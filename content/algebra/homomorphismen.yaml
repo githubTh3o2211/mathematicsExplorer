@@ -1,0 +1,99 @@
+id: homomorphismen
+titel: Homomorphismen und Quotienten
+fach: algebra
+stufe: 4
+grad: 3
+teaser: Manchmal versteht man eine Gruppe am besten, indem man Einzelheiten absichtlich vergisst.
+umfasst: [Homomorphismus, Isomorphismus, Kern, Bild, Normalteiler, Faktorgruppe, Quotient, Homomorphiesatz, Isomorphiesätze, Wohldefiniertheit, einfache Gruppe]
+fragen: ['Wann sind zwei Gruppen im Grunde gleich?', 'Was ist ein Normalteiler?', 'Was bedeutet es, modulo einer Untergruppe zu rechnen?', 'Was sagt der Homomorphiesatz?']
+werkzeuge: [gruppen, modulo]
+experimente:
+  - { titel: 'Mit Farben rechnen', werte: { gruppe: zyklisch, n: 6, faerbe: nebenklassen }, auftrag: 'Vergiss die einzelnen Elemente und achte nur auf die Farben. Hängt die Farbe eines Ergebnisses nur von den Farben der beiden Elemente ab?', beobachtung: 'Ja. Man kann also die Farben selbst verknüpfen. Die Farben bilden wieder eine Gruppe, die Faktorgruppe.' }
+  - { titel: 'Drehen oder umklappen?', werte: { gruppe: dieder, n: 4, faerbe: elemente }, auftrag: 'Merke dir bei jeder Symmetrie des Quadrats nur, ob sie eine Drehung oder eine Spiegelung ist. Was ergibt Spiegelung nach Spiegelung?', beobachtung: 'Immer eine Drehung. Drehung mal Drehung ist Drehung, gemischt ergibt Spiegelung. Das ist genau die Regel „plus mal plus, minus mal minus“: ein Homomorphismus auf {1, −1}.' }
+  - { titel: 'Die Zahlengerade aufwickeln', werkzeug: modulo, werte: { m: 6, k: 4, ansicht: addition }, auftrag: 'Jede ganze Zahl landet auf einem von sechs Punkten. Welche Zahlen landen bei 0?', beobachtung: 'Genau die Vielfachen von 6. Sie bilden den Kern der Abbildung. Zwei Zahlen treffen denselben Punkt, wenn ihre Differenz im Kern liegt.' }
+ebenen:
+  einfach: |
+    Ob eine Zahl gerade oder ungerade ist, reicht manchmal schon: gerade plus gerade ist gerade, ungerade plus ungerade ist gerade. Du rechnest mit zwei Sorten statt mit unendlich vielen Zahlen.
+    Das klappt nur, weil es egal ist, welche ungerade Zahl du nimmst. Die Sorte des Ergebnisses ist immer dieselbe.
+  schule: |
+    Eine Abbildung $f$ zwischen Gruppen heißt **Homomorphismus**, wenn sie die Verknüpfung respektiert: $f(a \cdot b) = f(a) \cdot f(b)$. Es ist also egal, ob man erst rechnet und dann abbildet oder umgekehrt.
+    Bekannte Beispiele:
+    - Potenzieren: $2^{a+b} = 2^a \cdot 2^b$ macht aus Plus ein Mal.
+    - Logarithmus: $\ln(ab) = \ln a + \ln b$ macht aus Mal ein Plus.
+    - Betrag: $|ab| = |a| \cdot |b|$.
+    Ist die Abbildung zusätzlich umkehrbar, heißt sie **Isomorphismus**. Dann sind beide Gruppen gleich gebaut, nur die Namen der Elemente sind verschieden.
+  fortgeschritten: |
+    Der **Kern** von $f: G \to H$ besteht aus allen Elementen, die auf das neutrale Element abgebildet werden. $f$ ist genau dann injektiv, wenn der Kern nur aus $e$ besteht. Zwei Elemente haben dasselbe Bild, wenn sie in derselben Nebenklasse des Kerns liegen.
+    Mit Nebenklassen einer Untergruppe $N$ kann man nur rechnen, wenn $aN \cdot bN = abN$ nicht von den gewählten Vertretern abhängt. Das ist genau dann so, wenn $N$ ein **Normalteiler** ist: $aNa^{-1} = N$ für alle $a$. Die Klassen bilden dann die **Faktorgruppe** $G/N$.
+    Der **Homomorphiesatz** fasst alles zusammen: $G / \ker f \cong \operatorname{im} f$. Teilt man genau das heraus, was $f$ nicht unterscheiden kann, bleibt das Bild übrig.
+  universitaet: |
+    Eine Untergruppe $N \le G$ heißt **normal**, $N \trianglelefteq G$, wenn $aNa^{-1} \subseteq N$ für alle $a \in G$ gilt. Normalteiler sind genau die Kerne von Homomorphismen. Jede Untergruppe vom Index 2 und jede Untergruppe einer abelschen Gruppe ist normal.
+    **Universelle Eigenschaft**: Ist $f: G \to H$ ein Homomorphismus mit $N \subseteq \ker f$, so gibt es genau einen Homomorphismus $\bar f: G/N \to H$ mit $\bar f \circ \pi = f$.
+    **Zweiter Isomorphiesatz**: Für $U \le G$ und $N \trianglelefteq G$ ist $U/(U \cap N) \cong UN/N$. **Dritter Isomorphiesatz**: Für Normalteiler $N \subseteq M$ von $G$ ist $(G/N)/(M/N) \cong G/M$. (Die Nummerierung ist in der Literatur nicht einheitlich.)
+    Normal zu sein ist **nicht transitiv**: In $D_4$ ist $\{e, s\}$ mit einer Spiegelung $s$ normal in $\{e, s, r^2, r^2 s\}$, und diese Gruppe ist normal in $D_4$. Aber $\{e, s\}$ ist nicht normal in $D_4$, denn $r s r^{-1} = r^2 s$.
+    Gruppen ohne echte nichttriviale Normalteiler heißen **einfach**. Sie sind die Bausteine aller endlichen Gruppen (Satz von Jordan und Hölder). Die kleinste nichtabelsche einfache Gruppe ist $A_5$ mit 60 Elementen. Dass $A_5$ einfach ist, ist der Kern des Beweises, dass Gleichungen fünften Grades im Allgemeinen nicht durch Wurzeln lösbar sind.
+formeln:
+  - { name: Homomorphismus, latex: 'f(ab) = f(a)\,f(b)', aussage: 'Erst verknüpfen, dann abbilden ist dasselbe wie erst abbilden, dann verknüpfen.', gilt: 'Für alle $a, b \in G$ und eine Abbildung $f: G \to H$ zwischen Gruppen. Daraus folgt $f(e) = e$ und $f(a^{-1}) = f(a)^{-1}$.' }
+  - { name: Homomorphiesatz, latex: 'G / \ker f \;\cong\; \operatorname{im} f', aussage: 'Das Bild ist die Gruppe, in der man alles aus dem Kern vergisst.', gilt: 'Für jeden Gruppenhomomorphismus $f: G \to H$.' }
+  - { name: Größe von Kern und Bild, latex: '|G| = |\ker f| \cdot |\operatorname{im} f|', aussage: 'Jedes Element des Bilds wird gleich oft getroffen, nämlich $|\ker f|$-mal.', gilt: 'Für endliche Gruppen $G$.' }
+beispiele:
+  - titel: Drehungen als Quotient der reellen Zahlen
+    gegeben: '$f: (\mathbb{R}, +) \to (\mathbb{C} \setminus \{0\}, \cdot)$ mit $f(x) = e^{2\pi i x}$'
+    gesucht: 'Kern, Bild und die Aussage des Homomorphiesatzes'
+    methode: Homomorphiesatz
+    warum: '$f$ macht aus Addition Multiplikation. Der Satz sagt dann ohne weitere Rechnung, was für eine Gruppe das Bild ist.'
+    schritte:
+      - { text: 'Homomorphismus prüfen.', latex: 'f(x + y) = e^{2\pi i x + 2\pi i y} = f(x)\,f(y)' }
+      - { text: 'Kern bestimmen.', latex: 'e^{2\pi i x} = 1 \;\Leftrightarrow\; x \in \mathbb{Z}' }
+      - { text: 'Bild bestimmen.', latex: '\operatorname{im} f = \{z \in \mathbb{C} : |z| = 1\} = S^1' }
+      - { text: 'Satz anwenden.', latex: '\mathbb{R}/\mathbb{Z} \cong S^1' }
+    ergebnis: 'Die reellen Zahlen modulo 1 sind dasselbe wie Punkte auf dem Einheitskreis. Man wickelt die Gerade auf den Kreis, ganze Zahlen landen alle bei 1.'
+beweise:
+  - id: faktorgruppe-wohldefiniert
+    titel: Mit Nebenklassen eines Normalteilers kann man rechnen
+    satz: 'Ist $N$ ein Normalteiler von $G$, so ist $aN \cdot bN := abN$ wohldefiniert, und die Nebenklassen bilden damit eine Gruppe $G/N$.'
+    voraussetzungen: ['$N \le G$ mit $g^{-1} n g \in N$ für alle $g \in G$ und $n \in N$.', 'Für Nebenklassen gilt $xN = yN$ genau dann, wenn $x = y n$ für ein $n \in N$ ist.']
+    idee: 'Wechsle beide Vertreter und schiebe das störende Element von $N$ mit der Normalität nach rechts.'
+    schritte:
+      - { aussage: 'Wähle andere Vertreter derselben Klassen.', latex: 'a'' = a n_1, \qquad b'' = b n_2 \qquad (n_1, n_2 \in N)', grund: 'Gleichheit von Nebenklassen', warum: '$a''N = aN$ und $b''N = bN$ bedeuten genau das.' }
+      - { aussage: 'Das Produkt der neuen Vertreter umformen.', latex: 'a'' b'' = a n_1 b n_2 = ab\,(b^{-1} n_1 b)\,n_2', grund: 'Assoziativität und $b b^{-1} = e$', warum: 'Man schiebt $bb^{-1}$ zwischen $a$ und $n_1$ ein.' }
+      - { aussage: 'Der hintere Teil liegt in $N$, also ist die Klasse dieselbe.', latex: '(b^{-1} n_1 b)\,n_2 \in N \;\Rightarrow\; a''b''N = abN', grund: 'Normalität und Abgeschlossenheit von $N$', warum: 'Genau hier wird gebraucht, dass $N$ ein Normalteiler ist. Bei einer beliebigen Untergruppe scheitert dieser Schritt.' }
+      - { aussage: 'Die Gruppenaxiome vererben sich von $G$.', latex: '(aN\,bN)\,cN = abcN = aN\,(bN\,cN), \quad eN \cdot aN = aN, \quad a^{-1}N \cdot aN = eN', grund: 'Gruppenaxiome in $G$', warum: 'Man darf mit Vertretern rechnen, weil die Verknüpfung wohldefiniert ist.' }
+    schluss: 'Die Projektion $\pi: G \to G/N$, $a \mapsto aN$ ist ein surjektiver Homomorphismus mit Kern $N$. Jeder Normalteiler ist also ein Kern.'
+  - id: homomorphiesatz
+    titel: Homomorphiesatz für Gruppen
+    satz: 'Ist $f: G \to H$ ein Gruppenhomomorphismus mit Kern $N$, so ist $N$ ein Normalteiler, und $\bar f: G/N \to \operatorname{im} f$, $\bar f(aN) = f(a)$ ist ein Isomorphismus.'
+    voraussetzungen: ['$G, H$ sind Gruppen, $f(ab) = f(a)f(b)$ für alle $a, b \in G$.', '$N = \ker f = \{a \in G : f(a) = e\}$', 'Bekannt: $f(e) = e$ und $f(a^{-1}) = f(a)^{-1}$. Daher ist $N$ eine Untergruppe von $G$ und $\operatorname{im} f$ eine von $H$.']
+    idee: '$f$ ist auf jeder Nebenklasse des Kerns konstant und unterscheidet verschiedene Nebenklassen.'
+    schritte:
+      - { aussage: 'Der Kern ist ein Normalteiler.', latex: 'n \in N \;\Rightarrow\; f(g^{-1} n g) = f(g)^{-1}\, e\, f(g) = e', grund: 'Homomorphieeigenschaft', warum: 'Also liegt $g^{-1} n g$ wieder in $N$. Damit ist $G/N$ nach dem vorigen Beweis eine Gruppe.' }
+      - { aussage: 'Zwei Elemente haben genau dann dasselbe Bild, wenn sie in derselben Nebenklasse liegen.', latex: 'f(a) = f(b) \;\Leftrightarrow\; f(b^{-1} a) = e \;\Leftrightarrow\; b^{-1}a \in N \;\Leftrightarrow\; aN = bN', grund: 'Homomorphieeigenschaft und Definition des Kerns', warum: 'Jede Umformung ist umkehrbar.' }
+      - { aussage: '$\bar f$ ist wohldefiniert und injektiv.', latex: 'aN = bN \;\Leftrightarrow\; \bar f(aN) = \bar f(bN)', grund: 'Schritt 2', warum: 'Die Richtung von links nach rechts ist die Wohldefiniertheit, die andere die Injektivität.' }
+      - { aussage: '$\bar f$ ist ein Homomorphismus.', latex: '\bar f(aN \cdot bN) = \bar f(abN) = f(ab) = f(a)f(b) = \bar f(aN)\,\bar f(bN)', grund: 'Definition der Verknüpfung in $G/N$', warum: 'Die Verknüpfung ist nach Schritt 1 wohldefiniert.' }
+      - { aussage: '$\bar f$ ist surjektiv auf das Bild.', latex: 'h = f(a) \in \operatorname{im} f \;\Rightarrow\; h = \bar f(aN)', grund: 'Definition des Bilds', warum: 'Jedes Element des Bilds hat ein Urbild $a$ in $G$.' }
+    schluss: 'Jedes homomorphe Bild von $G$ ist also bis auf Umbenennung ein Quotient von $G$. Der gleiche Beweis funktioniert für Vektorräume und Ringe und liefert dort zum Beispiel den [Dimensionssatz](thema:lineare-abbildungen).'
+fehler:
+  - { falsch: 'Mit den Nebenklassen jeder Untergruppe kann man rechnen.', richtig: 'Nur bei Normalteilern ist das Ergebnis unabhängig von den Vertretern. In $D_4$ versagt es für die Untergruppe aus einer Spiegelung und der Identität.' }
+  - { falsch: 'Zwei Gruppen mit gleich vielen Elementen sind isomorph.', richtig: '$\mathbb{Z}/4$ hat ein Element der Ordnung 4, $\mathbb{Z}/2 \times \mathbb{Z}/2$ nicht. Ein Isomorphismus erhält Ordnungen.' }
+  - { falsch: 'Normalteiler bedeutet, dass $an = na$ für alle $n \in N$ gilt.', richtig: 'Verlangt wird nur $aN = Na$ als Mengen. Das $n$ darf sich dabei ändern: $an = n''a$ mit einem anderen $n'' \in N$.' }
+aufgaben:
+  - art: wahl
+    grad: 1
+    aufgabe: 'Welche Abbildung ist ein Homomorphismus von $(\mathbb{Z}, +)$ nach $(\mathbb{Z}, +)$?'
+    hinweise: ['Prüfe $f(a + b) = f(a) + f(b)$.', 'Ein Homomorphismus bildet 0 auf 0 ab.']
+    antworten: [{ t: '$f(x) = 3x$', richtig: true, weil: '$3(a+b) = 3a + 3b$.' }, { t: '$f(x) = x + 3$', weil: '$f(0) = 3 \ne 0$.' }, { t: '$f(x) = x^2$', weil: '$(1+1)^2 = 4$, aber $1^2 + 1^2 = 2$.' }, { t: '$f(x) = |x|$', weil: '$|1 + (-1)| = 0$, aber $|1| + |-1| = 2$.' }]
+    loesung: [{ text: 'Alle Homomorphismen von $(\mathbb{Z}, +)$ in sich haben die Form $x \mapsto kx$ mit $k = f(1)$.' }]
+  - { art: zahl, grad: 2, aufgabe: 'Ein Homomorphismus $f: \mathbb{Z}/12\mathbb{Z} \to G$ hat ein Bild mit 4 Elementen. Wie viele Elemente hat sein Kern?', ergebnis: '12/4', hinweise: ['Homomorphiesatz: $|G/\ker f| = |\operatorname{im} f|$.', 'Teile 12 durch die Größe des Bilds.'], loesung: [{ text: 'Größenformel.', latex: '|\ker f| = \frac{12}{4} = 3' }, { text: 'Es ist der Kern $\{0, 4, 8\}$.' }], irrtum: 'Kern und Bild liegen in verschiedenen Gruppen. Ihre Größen werden multipliziert, nicht addiert.' }
+  - art: schritte
+    grad: 2
+    aufgabe: 'Das Signum bildet die 24 Permutationen von vier Dingen auf $\{1, -1\}$ ab und ist ein surjektiver Homomorphismus.'
+    hinweise: ['Das Bild hat zwei Elemente.', 'Der Kern heißt alternierende Gruppe $A_4$.']
+    teile: [{ frage: 'Wie viele Elemente hat der Kern?', ergebnis: '4!/2' }, { frage: 'Welchen Index hat der Kern?', ergebnis: '2' }]
+    loesung: [{ text: 'Homomorphiesatz.', latex: '|A_4| = \frac{4!}{2} = 12' }, { text: 'Der Index ist die Größe des Quotienten.', latex: '[S_4 : A_4] = |\{1, -1\}| = 2' }]
+    irrtum: 'Es gibt genauso viele gerade wie ungerade Permutationen.'
+  - { art: zahl, grad: 3, aufgabe: 'Wie viele Homomorphismen gibt es von $\mathbb{Z}/6\mathbb{Z}$ nach $\mathbb{Z}/9\mathbb{Z}$?', ergebnis: '3', hinweise: ['Ein Homomorphismus ist durch das Bild $x$ von 1 festgelegt.', 'Es muss $6x \equiv 0 \pmod 9$ gelten.'], loesung: [{ text: 'Bedingung vereinfachen.', latex: '9 \mid 6x \;\Leftrightarrow\; 3 \mid 2x \;\Leftrightarrow\; 3 \mid x' }, { text: 'Es bleiben $x = 0, 3, 6$, also 3 Möglichkeiten. Allgemein ist die Anzahl $\operatorname{ggT}(6, 9)$.' }], irrtum: 'Nicht jedes Bild von 1 ist erlaubt: Aus $1 \mapsto 1$ würde $0 = 6 \mapsto 6 \ne 0$.' }
+  - { art: ordnen, grad: 3, aufgabe: 'Ordne den Beweis des Homomorphiesatzes.', teile: ['Zeigen, dass $N = \ker f$ ein Normalteiler ist, sodass $G/N$ eine Gruppe ist', 'Zeigen: $f(a) = f(b) \Leftrightarrow aN = bN$', 'Folgern, dass $\bar f(aN) = f(a)$ wohldefiniert und injektiv ist', 'Nachrechnen, dass $\bar f$ ein Homomorphismus auf ganz $\operatorname{im} f$ ist'], hinweise: ['Ohne Normalteiler gibt es keine Gruppe $G/N$.', 'Wohldefiniertheit braucht die Äquivalenz.'], loesung: [{ text: 'Normalteiler, Äquivalenz, wohldefiniert und injektiv, Homomorphismus und surjektiv.' }] }
+verbindungen: [{ zu: gruppen, warum: 'Nebenklassen und der Satz von Lagrange sind die Grundlage.' }, { zu: mengen-relationen, warum: 'Quotienten entstehen aus Äquivalenzrelationen.' }, { zu: lineare-abbildungen, warum: 'Kern und Bild gibt es dort genauso.' }, { zu: ringe-koerper, warum: 'Bei Ringen treten Ideale an die Stelle der Normalteiler.' }]
+quellen:
+  - { titel: 'Wikipedia: Homomorphiesatz', url: 'https://de.wikipedia.org/wiki/Homomorphiesatz' }
+  - { titel: 'Wikipedia: Normalteiler', url: 'https://de.wikipedia.org/wiki/Normalteiler' }

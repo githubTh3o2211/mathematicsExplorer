@@ -1,0 +1,76 @@
+id: formen
+titel: Formen und Symmetrie
+fach: geometrie
+stufe: 1
+grad: 1
+teaser: Ein Quadrat hat vier Spiegelachsen, ein Kreis hat unendlich viele.
+umfasst: [Punkt, Gerade, Strecke, Kreis, Dreieck, Viereck, Rechteck, Quadrat, Spiegelachse, Symmetrie, rechter Winkel, parallel, Tangram]
+fragen: ['Was ist der Unterschied zwischen Rechteck und Quadrat?', 'Was ist eine Spiegelachse?', 'Was ist der Unterschied zwischen Strecke und Gerade?', 'Wie viele Symmetrieachsen hat ein Quadrat?']
+werkzeuge: [formen, symmetrie]
+experimente:
+  - { titel: 'Sieben Teile, ein Quadrat', werte: { satz: tangram, umriss: quadrat }, auftrag: 'Lege aus allen sieben Teilen ein großes Quadrat. Beginne mit den zwei größten Dreiecken.', beobachtung: 'Die zwei großen Dreiecke füllen zusammen genau die Hälfte des Quadrats. Die fünf anderen Teile füllen die andere Hälfte.' }
+  - { titel: 'Im Spiegel', werkzeug: symmetrie, werte: { modus: zeichnen, achse: senkrecht }, auftrag: 'Zeichne auf einer Seite der Achse etwas. Was passiert, wenn du näher an die Achse kommst?', beobachtung: 'Das Spiegelbild kommt auch näher. Punkt und Spiegelpunkt sind immer gleich weit von der Achse entfernt.' }
+  - { titel: 'Achsen zählen', werkzeug: symmetrie, werte: { modus: vieleck, ecken: 4 }, auftrag: 'Wie viele Spiegelachsen hat das Quadrat? Stelle dann 5 und 6 Ecken ein.', beobachtung: 'Das Quadrat hat 4 Achsen, das Fünfeck 5, das Sechseck 6. Sind alle Seiten und Winkel gleich, gibt es genau so viele Achsen wie Ecken.' }
+ebenen:
+  einfach: |
+    Schau dich um. Eine Tür ist ein **Rechteck**. Ein Teller ist ein **Kreis**. Ein Verkehrsschild kann ein **Dreieck** sein.
+    Ein Dreieck hat 3 Ecken und 3 Seiten. Ein Viereck hat 4 Ecken und 4 Seiten. Ein Kreis hat keine Ecke.
+    Falte ein Blatt und schneide etwas aus. Beide Hälften passen genau aufeinander. Das ist **symmetrisch**. Die Faltlinie heißt **Spiegelachse**.
+  schule: |
+    - Eine **Strecke** hat zwei Endpunkte. Du kannst sie messen.
+    - Eine **Gerade** geht auf beiden Seiten immer weiter. Du kannst nur ein Stück davon zeichnen.
+    - Ein **Rechteck** hat vier rechte Winkel. Gegenüberliegende Seiten sind gleich lang.
+    - Ein **Quadrat** ist ein Rechteck, bei dem alle vier Seiten gleich lang sind.
+    - Beim **Kreis** sind alle Punkte auf dem Rand gleich weit vom Mittelpunkt entfernt.
+    Das Quadrat hat 4 Spiegelachsen: zwei durch die Seitenmitten und zwei durch die Ecken. Ein Rechteck, das kein Quadrat ist, hat nur 2.
+  fortgeschritten: |
+    Formen ordnet man nach ihren Eigenschaften. Jedes Quadrat ist ein Rechteck, und jedes Rechteck ist ein Viereck. Umgekehrt gilt das nicht.
+    Bei der **Achsenspiegelung** steht die Verbindung von Punkt und Bildpunkt senkrecht auf der Achse und wird von ihr halbiert. Längen und Winkel bleiben erhalten. Nur der Umlaufsinn dreht sich um: Aus einer linken Hand wird eine rechte.
+    Es gibt auch **Drehsymmetrie**. Ein Parallelogramm ist im Allgemeinen nicht achsensymmetrisch, aber nach einer halben Drehung sieht es wieder gleich aus.
+  universitaet: |
+    Eine **Symmetrie** einer Figur $F$ ist eine abstandserhaltende Abbildung $\varphi$ der Ebene mit $\varphi(F) = F$. Alle Symmetrien von $F$ bilden mit der Hintereinanderausführung eine **Gruppe**: Verkettungen und Umkehrungen von Symmetrien sind wieder Symmetrien.
+    Das regelmäßige $n$-Eck mit $n \ge 3$ hat genau $2n$ Symmetrien, nämlich $n$ Drehungen (mit der Identität) und $n$ Spiegelungen. Diese Gruppe heißt **Diedergruppe** $D_n$. Für das Quadrat sind es 8.
+    Spiegelt man nacheinander an zwei Achsen, die sich unter dem Winkel $\alpha$ schneiden, entsteht eine Drehung um $2\alpha$. Die Reihenfolge ist wichtig, $D_n$ ist nicht kommutativ. Beim Kreis bilden die Symmetrien eine unendliche Gruppe, die orthogonale Gruppe $O(2)$.
+    Euklid begann die Geometrie mit Erklärungen wie „Ein Punkt ist, was keine Teile hat“. Heute lässt man Punkt und Gerade undefiniert und beschreibt nur ihre Beziehungen durch **Axiome**, etwa: Durch zwei verschiedene Punkte geht genau eine Gerade. Mehr zu Gruppen steht [hier](thema:gruppen).
+formeln:
+  - { name: Seiten im Quadrat, latex: 'a = b = c = d', aussage: 'Im Quadrat sind alle vier Seiten gleich lang, dazu sind alle Winkel rechte Winkel.', gilt: 'Für jedes Quadrat. Gleiche Seiten allein reichen nicht, auch die Raute hat vier gleiche Seiten.' }
+  - { name: Spiegelachsen im regelmäßigen Vieleck, latex: '\text{Zahl der Achsen} = \text{Zahl der Ecken}', aussage: 'Ein regelmäßiges Fünfeck hat 5 Spiegelachsen, ein regelmäßiges Sechseck hat 6.', gilt: 'Wenn alle Seiten gleich lang und alle Winkel gleich groß sind.' }
+beispiele:
+  - titel: Rechteck oder Quadrat?
+    gegeben: 'Ein Viereck mit vier rechten Winkeln. Zwei Seiten, die sich an einer Ecke treffen, sind 5 cm und 5 cm lang.'
+    gesucht: 'Wie heißt die Form?'
+    methode: Eigenschaften nacheinander prüfen
+    warum: Der Name einer Form hängt nur von ihren Eigenschaften ab, nicht davon, wie sie auf dem Blatt liegt.
+    schritte:
+      - { text: 'Vier rechte Winkel: Es ist ein Rechteck.' }
+      - { text: 'Im Rechteck sind gegenüberliegende Seiten gleich lang. Also sind auch die beiden anderen Seiten 5 cm lang.' }
+      - { text: 'Alle vier Seiten sind gleich lang.', latex: 'a = b = c = d = 5 \text{ cm}' }
+    ergebnis: 'Es ist ein Quadrat. Probe durch Falten: Von Ecke zu Ecke gefaltet passen beide Hälften aufeinander. Bei einem länglichen Rechteck geht das nicht.'
+fehler:
+  - { falsch: 'Ein Quadrat, das auf der Spitze steht, ist kein Quadrat mehr.', richtig: 'Durch Drehen ändern sich Seiten und Winkel nicht. Es bleibt ein Quadrat.' }
+  - { falsch: 'Die Diagonale ist eine Spiegelachse des Rechtecks.', richtig: 'Falte ein Blatt Papier von Ecke zu Ecke. Die Hälften liegen nicht aufeinander. Das klappt nur beim Quadrat.' }
+aufgaben:
+  - art: wahl
+    grad: 1
+    aufgabe: Welcher Satz stimmt immer?
+    hinweise: ['Was braucht ein Rechteck? Vier rechte Winkel.', 'Hat ein Quadrat vier rechte Winkel?']
+    antworten: [{ t: 'Jedes Quadrat ist ein Rechteck.', richtig: true, weil: 'Ein Quadrat hat vier rechte Winkel. Mehr braucht ein Rechteck nicht.' }, { t: 'Jedes Rechteck ist ein Quadrat.', weil: 'Eine Tür ist ein Rechteck, aber höher als breit.' }, { t: 'Jedes Viereck ist ein Rechteck.', weil: 'Ein Drachen hat vier Ecken, aber meist keine vier rechten Winkel.' }]
+    loesung: [{ text: 'Das Quadrat erfüllt alles, was ein Rechteck erfüllen muss, und hat zusätzlich vier gleich lange Seiten.' }]
+  - { art: text, grad: 1, aufgabe: 'Wie heißt eine gerade Linie mit zwei Endpunkten?', akzeptiert: [Strecke, die Strecke, eine Strecke], hinweise: ['Du kannst ihre Länge messen.', 'Eine Gerade ist es nicht, denn die hat keine Endpunkte.'], loesung: [{ text: 'Sie heißt Strecke. Die Gerade geht auf beiden Seiten immer weiter.' }] }
+  - { art: punkt, grad: 2, aufgabe: 'Die Spiegelachse ist die senkrechte Linie bei $x = 0$. Spiegle den Punkt $(3 \mid 2)$ und setze den Bildpunkt.', x: [-5, 5], y: [-1, 5], ziele: [[-3, 2]], hinweise: ['Der Bildpunkt liegt auf der anderen Seite der Achse, auf gleicher Höhe.', 'Der Punkt ist 3 Kästchen von der Achse entfernt. Gehe auf der anderen Seite auch 3 Kästchen.'], loesung: [{ text: 'Gleiche Höhe, gleicher Abstand, andere Seite.', latex: '(-3 \mid 2)' }], irrtum: 'Bei $(3 \mid -2)$ wurde an der waagerechten Linie gespiegelt.' }
+  - art: konstruktion
+    grad: 2
+    aufgabe: 'Ziehe die Ecke D so, dass ein Quadrat entsteht.'
+    x: [-1, 6]
+    y: [-1, 6]
+    punkte: { A: [0, 0], B: [4, 0], C: [4, 4], D: [1.5, 3] }
+    beweglich: [D]
+    strecken: [AB, BC, CD, DA]
+    bedingungen: [{ text: 'D liegt genau über A', 'null': 'x_D-x_A' }, { text: 'D liegt auf der Höhe von C', 'null': 'y_D-y_C' }]
+    hinweise: ['Alle vier Seiten sollen 4 Kästchen lang sein.', 'D muss genau über A liegen und so hoch wie C.']
+    loesung: [{ text: 'Von A aus 4 Kästchen nach oben.', latex: 'D(0 \mid 4)' }]
+  - { art: zahl, grad: 3, aufgabe: 'Wie viele Quadrate siehst du in einem Gitter aus 2 mal 2 Kästchen? Zähle kleine und große.', ergebnis: '4+1', hinweise: ['Zähle zuerst die kleinen Kästchen.', 'Gibt es noch ein Quadrat, das aus allen Kästchen besteht?'], loesung: [{ text: '4 kleine Quadrate und 1 großes.', latex: '4 + 1 = 5' }], irrtum: 'Wer 4 sagt, hat das große Quadrat außen herum übersehen.' }
+verbindungen: [{ zu: koerper, warum: 'Die Flächen von Körpern sind Formen.' }, { zu: vierecke-flaechen, warum: 'Dort lernst du weitere Vierecke kennen und berechnest ihre Fläche.' }, { zu: winkel-dreiecke, warum: 'Dort misst du Winkel und konstruierst Dreiecke.' }, { zu: gruppen, warum: 'Die Symmetrien einer Figur bilden eine Gruppe.' }]
+quellen:
+  - { titel: 'Serlo: Mathematik', url: 'https://de.serlo.org/mathe', hinweis: 'Freie Lernplattform auf Deutsch.' }
+  - { titel: 'Wikipedia: Symmetrie (Geometrie)', url: 'https://de.wikipedia.org/wiki/Symmetrie_(Geometrie)', hinweis: 'Für Lehrkräfte und Neugierige.' }

@@ -1,0 +1,88 @@
+id: bayes-statistik
+titel: Bayes-Statistik
+fach: stochastik
+stufe: 4
+grad: 2
+teaser: Vorwissen plus Daten ergibt neues Wissen. Der Satz von Bayes macht daraus eine Rechnung.
+umfasst: [Prior, Likelihood, Posterior, Beta-Verteilung, konjugierte Verteilungen, Bayes-Schätzer, Kredibilitätsintervall, Vorhersageverteilung, Laplace-Regel, Aktualisieren]
+fragen: ['Wie lernt man aus Daten, wenn man schon etwas weiß?', 'Was ist ein Prior?', 'Worin unterscheidet sich ein Kredibilitätsintervall von einem Konfidenzintervall?', 'Wie wahrscheinlich ist ein Ereignis, das noch nie eingetreten ist?']
+werkzeuge: [bayes, baumdiagramm]
+experimente:
+  - { titel: 'Ohne Vorwissen', werte: { a: 1, b: 1, treffer: 7, nieten: 3 }, auftrag: 'Beta(1, 1) ist die Gleichverteilung: Jede Trefferwahrscheinlichkeit ist zunächst gleich plausibel. Wo liegt das Maximum nach 7 Treffern und 3 Nieten?', beobachtung: 'Bei 0,7, also bei der relativen Häufigkeit. Der Mittelwert der Verteilung Beta(8, 4) ist etwas vorsichtiger: 8/12 ≈ 0,667.' }
+  - { titel: 'Mit starkem Vorwissen', werte: { a: 20, b: 20, treffer: 7, nieten: 3 }, auftrag: 'Jetzt bist du vorher schon ziemlich sicher, dass die Münze fair ist. Wie stark bewegen dieselben zehn Würfe die Kurve?', beobachtung: 'Kaum. Der Mittelwert steigt nur von 0,5 auf 27/50 = 0,54. Das Vorwissen zählt wie 40 frühere Würfe.' }
+  - { titel: 'Daten schlagen Vorwissen', werte: { a: 20, b: 20, treffer: 35, nieten: 15 }, auftrag: 'Vergleiche mit a = 1 und b = 1 bei denselben 50 Würfen. Wie weit liegen die Ergebnisse auseinander?', beobachtung: 'Die Mittelwerte sind 55/90 ≈ 0,611 und 36/52 ≈ 0,692. Mit noch mehr Daten rücken beide weiter zusammen.' }
+  - { titel: 'Zweiter Test, neues Vorwissen', werkzeug: baumdiagramm, werte: { modus: test, basis: 0.088, sens: 0.95, spez: 0.9 }, auftrag: 'Nach einem positiven Test war die Wahrscheinlichkeit für die Krankheit etwa 8,8 %. Nimm das als neue Grundrate. Was bewirkt ein zweiter, unabhängiger positiver Test?', beobachtung: 'Die Wahrscheinlichkeit steigt auf knapp 48 %. Der Posterior von heute ist der Prior von morgen.' }
+ebenen:
+  einfach: |
+    Du hast eine Vermutung. Dann beobachtest du etwas. Passt es gut zu deiner Vermutung, wirst du sicherer. Passt es schlecht, änderst du deine Meinung.
+    Wie stark du sie änderst, hängt von zwei Dingen ab: wie sicher du vorher warst und wie viele Beobachtungen du hast.
+  schule: |
+    Die Bayes-Statistik beschreibt Unsicherheit über eine unbekannte Größe durch Wahrscheinlichkeiten.
+    - **Prior**: was du vor den Daten glaubst
+    - **Likelihood**: wie gut jeder mögliche Wert die Daten erklärt
+    - **Posterior**: was du danach glaubst, also Prior mal Likelihood, so skaliert, dass die Summe 1 ist
+    Beispiel: In einem Beutel liegt entweder eine faire Münze oder eine mit zwei Köpfen. Vorher steht es 1 : 1. Nach einmal Kopf steht es 1 : 2, nach dreimal Kopf 1 : 8. Jeder Kopf ist bei der falschen Münze doppelt so wahrscheinlich.
+  fortgeschritten: |
+    Für einen Anteil $\theta$ eignet sich die **Beta-Verteilung** mit Dichte proportional zu $\theta^{a-1}(1-\theta)^{b-1}$ und Erwartungswert $\frac{a}{a+b}$. Nach $k$ Treffern in $n$ Versuchen wird aus $\text{Beta}(a, b)$ einfach $\text{Beta}(a + k, b + n - k)$. Man zählt die Treffer zu $a$ und die Nieten zu $b$. Eine solche Familie heißt **konjugiert**.
+    Der Erwartungswert des Posteriors ist ein gewichtetes Mittel aus Vorwissen und relativer Häufigkeit. Das Vorwissen hat das Gewicht $\frac{a+b}{a+b+n}$ und verliert mit wachsendem $n$ an Einfluss.
+    Ein **Kredibilitätsintervall** enthält den Parameter mit 95 % Wahrscheinlichkeit, gegeben Modell, Prior und Daten. Das ist die Aussage, die man einem [Konfidenzintervall](thema:schaetztheorie) fälschlich zuschreibt.
+  universitaet: |
+    Sei $\pi$ eine Prior-Dichte auf $\Theta$ und $f(x \mid \theta)$ die Dichte der Daten. Ist die **Randdichte** $m(x) = \int_\Theta f(x \mid \theta)\,\pi(\theta)\,d\theta$ positiv und endlich, so ist $\pi(\theta \mid x) = \frac{f(x \mid \theta)\,\pi(\theta)}{m(x)}$ die **Posterior-Dichte**.
+    Ein **Bayes-Schätzer** minimiert das erwartete Risiko bezüglich $\pi$. Bei quadratischem Verlust ist er der Posterior-Erwartungswert, denn $E[(\theta - c)^2 \mid x] = \operatorname{Var}(\theta \mid x) + (E[\theta \mid x] - c)^2$. Bei absolutem Verlust ist es ein Median des Posteriors.
+    **Satz von Bernstein und von Mises** (zitiert): In regulären Modellen mit endlichdimensionalem Parameter und positiver, stetiger Prior-Dichte am wahren Wert nähert sich der Posterior in Totalvariation einer Normalverteilung um den ML-Schätzer mit Kovarianz $\frac{1}{n}I(\theta)^{-1}$. Der Prior spielt asymptotisch keine Rolle.
+    Voraussetzung ist, dass der Prior den wahren Wert nicht ausschließt. Ist $\pi$ in einer Umgebung des wahren Werts 0, bleibt es auch der Posterior, egal wie viele Daten kommen. **Uneigentliche** Priors mit $\int \pi = \infty$ sind nur zulässig, wenn $m(x) < \infty$ gilt.
+formeln:
+  - { name: Posterior, latex: '\pi(\theta \mid x) = \frac{f(x \mid \theta)\,\pi(\theta)}{\int_\Theta f(x \mid \vartheta)\,\pi(\vartheta)\,d\vartheta}', aussage: 'Likelihood mal Prior, geteilt durch eine Konstante, die alles auf 1 normiert.', gilt: 'Wenn das Integral im Nenner positiv und endlich ist.' }
+  - { name: Beta-Binomial-Regel, latex: '\theta \sim \text{Beta}(a, b), \ k \text{ Treffer in } n \;\Rightarrow\; \theta \mid k \sim \text{Beta}(a+k,\; b+n-k)', aussage: 'Treffer zu $a$ zählen, Nieten zu $b$ zählen.', gilt: 'Für $a, b > 0$ und Versuche, die bei gegebenem $\theta$ unabhängig sind.' }
+  - { name: Posterior-Erwartungswert, latex: 'E[\theta \mid k] = \frac{a + k}{a + b + n}', aussage: 'Vorwissen wirkt wie $a + b$ zusätzliche Versuche.', gilt: 'Im Beta-Binomial-Modell. Mit $a = b = 1$ entsteht die Laplace-Regel $\frac{k+1}{n+2}$.' }
+beispiele:
+  - titel: Eine neue Bewertungsplattform
+    gegeben: 'Händler A hat 9 von 10 positive Bewertungen, Händler B 170 von 200. Der Prior für die Zufriedenheit ist jeweils Beta(8, 2), weil Händler im Schnitt 80 % erreichen.'
+    gesucht: 'Welcher Händler hat den höheren Posterior-Erwartungswert?'
+    methode: Beta-Binomial-Regel
+    warum: 'Die Anteile 90 % und 85 % beruhen auf sehr verschieden vielen Daten. Der Prior verhindert, dass wenige Bewertungen zu stark zählen.'
+    schritte:
+      - { text: 'Posterior von A: 9 Treffer, 1 Niete.', latex: '\text{Beta}(17, 3), \qquad E = \frac{17}{20} = 0{,}85' }
+      - { text: 'Posterior von B: 170 Treffer, 30 Nieten.', latex: '\text{Beta}(178, 32), \qquad E = \frac{178}{210} \approx 0{,}848' }
+      - { text: 'Unsicherheit vergleichen mit $\operatorname{Var} = \frac{ab}{(a+b)^2(a+b+1)}$.', latex: '\sigma_A = \sqrt{\frac{51}{400 \cdot 21}} \approx 0{,}078, \qquad \sigma_B = \sqrt{\frac{5696}{44100 \cdot 211}} \approx 0{,}025' }
+    ergebnis: 'Beide liegen praktisch gleichauf bei etwa 0,85, B ist aber rund dreimal so genau bekannt. Der scheinbare Vorsprung von A verschwindet.'
+beweise:
+  - id: beta-binomial-konjugiert
+    titel: Beta-Prior und Binomialdaten ergeben einen Beta-Posterior
+    satz: 'Ist $\theta \sim \text{Beta}(a, b)$ und werden bei gegebenem $\theta$ in $n$ unabhängigen Versuchen $k$ Treffer beobachtet, so ist $\theta \mid k \sim \text{Beta}(a+k, b+n-k)$ mit Erwartungswert $\frac{a+k}{a+b+n}$. Er liegt zwischen $\frac{a}{a+b}$ und $\frac{k}{n}$.'
+    voraussetzungen: ['$a, b > 0$ und $n \ge 1$, $k \in \{0, \dots, n\}$', 'Beta-Dichte: $\pi(\theta) = \frac{\theta^{a-1}(1-\theta)^{b-1}}{B(a,b)}$ auf $(0,1)$ mit $B(a,b) = \int_0^1 t^{a-1}(1-t)^{b-1}\,dt = \frac{\Gamma(a)\Gamma(b)}{\Gamma(a+b)}$']
+    idee: 'Betrachte nur die Abhängigkeit von $\theta$. Die Form der Beta-Dichte bleibt erhalten, und die Normierung ist dadurch schon festgelegt.'
+    schritte:
+      - { aussage: 'Likelihood der Beobachtung.', latex: 'f(k \mid \theta) = \binom{n}{k} \theta^{k} (1-\theta)^{n-k}', grund: 'Binomialverteilung', warum: 'Die Versuche sind bei festem $\theta$ unabhängig mit gleicher Trefferwahrscheinlichkeit.' }
+      - { aussage: 'Prior und Likelihood multiplizieren.', latex: 'f(k \mid \theta)\,\pi(\theta) = \underbrace{\frac{\binom{n}{k}}{B(a,b)}}_{c} \, \theta^{a+k-1} (1-\theta)^{b+n-k-1}', grund: 'Potenzgesetze', warum: 'Der Faktor $c > 0$ hängt nicht von $\theta$ ab.' }
+      - { aussage: 'Die Normierungskonstante bestimmen.', latex: '\int_0^1 f(k \mid \theta)\,\pi(\theta)\,d\theta = c \cdot B(a+k,\; b+n-k)', grund: 'Definition der Betafunktion', warum: 'Das Integral konvergiert, weil $a + k > 0$ und $b + n - k > 0$ sind.' }
+      - { aussage: 'Teilen, die Konstante $c$ kürzt sich.', latex: '\pi(\theta \mid k) = \frac{\theta^{a+k-1} (1-\theta)^{b+n-k-1}}{B(a+k,\; b+n-k)}', grund: 'Satz von Bayes für Dichten', warum: 'Die Randwahrscheinlichkeit aus Schritt 3 ist positiv. Das Ergebnis ist genau die Dichte von $\text{Beta}(a+k, b+n-k)$.' }
+      - { aussage: 'Erwartungswert einer Beta-Verteilung mit beliebigen Parametern $\alpha, \beta > 0$.', latex: 'E[\theta] = \frac{B(\alpha+1, \beta)}{B(\alpha,\beta)} = \frac{\Gamma(\alpha+1)}{\Gamma(\alpha)} \cdot \frac{\Gamma(\alpha+\beta)}{\Gamma(\alpha+\beta+1)} = \frac{\alpha}{\alpha+\beta}', grund: 'Funktionalgleichung $\Gamma(x+1) = x\,\Gamma(x)$', warum: 'Der zusätzliche Faktor $\theta$ erhöht nur den Exponenten um 1. Einsetzen von $\alpha = a+k$, $\beta = b+n-k$ gibt die Formel im Satz.' }
+      - { aussage: 'Als gewichtetes Mittel schreiben.', latex: '\frac{a+k}{a+b+n} = w \cdot \frac{a}{a+b} + (1-w) \cdot \frac{k}{n}, \qquad w = \frac{a+b}{a+b+n}', grund: 'Nachrechnen: $w \frac{a}{a+b} = \frac{a}{a+b+n}$ und $(1-w)\frac{k}{n} = \frac{k}{a+b+n}$', warum: 'Wegen $0 < w < 1$ liegt der Wert zwischen beiden Anteilen.' }
+    schluss: 'Aktualisieren heißt hier zählen. Für $n \to \infty$ geht das Gewicht $w$ gegen 0, das Vorwissen verblasst.'
+fehler:
+  - { falsch: 'Der Prior ist reine Willkür, also ist das Ergebnis wertlos.', richtig: 'Der Prior steht offen in der Rechnung und lässt sich variieren. Ändert sich das Ergebnis kaum, sprechen die Daten. Ändert es sich stark, reichen die Daten nicht aus.' }
+  - { falsch: 'Wurde ein Fehler in 20 Versuchen nie beobachtet, ist seine Wahrscheinlichkeit 0.', richtig: 'Mit gleichverteiltem Prior ist der Posterior-Erwartungswert $\frac{0+1}{20+2} = \frac{1}{22}$. Selten ist nicht unmöglich.' }
+  - { falsch: 'Einen Prior mit Wahrscheinlichkeit 0 kann man später durch Daten korrigieren.', richtig: 'Null mal irgendetwas bleibt null. Was der Prior ausschließt, kann keine Beobachtung zurückbringen.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Dein Prior für eine Trefferwahrscheinlichkeit ist Beta(1, 1). Du beobachtest 3 Treffer in 4 Versuchen. Wie groß ist der Posterior-Erwartungswert?', ergebnis: '(1+3)/(1+1+4)', hinweise: ['Zähle die Treffer zu $a$ und die Nieten zu $b$.', 'Der Posterior ist Beta(4, 2).'], loesung: [{ text: 'Aktualisieren.', latex: '\text{Beta}(1+3,\ 1+1) = \text{Beta}(4, 2)' }, { text: 'Erwartungswert.', latex: '\frac{4}{4+2} = \frac{2}{3}' }], irrtum: '$\frac{3}{4}$ ist die relative Häufigkeit und zugleich das Maximum des Posteriors, nicht sein Erwartungswert.' }
+  - art: schritte
+    grad: 2
+    aufgabe: 'Ein Beutel enthält eine faire Münze und eine mit zwei Köpfen. Du ziehst eine und wirfst dreimal Kopf.'
+    hinweise: ['Vorher hat jede Münze die Wahrscheinlichkeit $\frac12$.', 'Die Likelihoods sind $1$ und $\frac18$.', 'Für den nächsten Wurf mittelst du über beide Möglichkeiten.']
+    teile: [{ frage: 'Wie wahrscheinlich hast du die Münze mit zwei Köpfen?', ergebnis: '1/(1+1/8)' }, { frage: 'Wie wahrscheinlich ist im vierten Wurf wieder Kopf?', ergebnis: '8/9+1/9*1/2' }]
+    loesung: [{ text: 'Posterior.', latex: '\frac{\frac12 \cdot 1}{\frac12 \cdot 1 + \frac12 \cdot \frac18} = \frac{8}{9}' }, { text: 'Vorhersage durch totale Wahrscheinlichkeit.', latex: '\frac89 \cdot 1 + \frac19 \cdot \frac12 = \frac{17}{18}' }]
+    irrtum: 'Wer $\frac12$ für den nächsten Wurf nennt, hat die Information aus den ersten drei Würfen weggeworfen.'
+  - { art: formel, grad: 2, aufgabe: 'Der Prior ist Beta(a, a). Du beobachtest nur Treffer, nämlich $n$ Stück. Gib den Posterior-Erwartungswert als Ausdruck in $a$ und $n$ an.', ergebnis: '(a+n)/(2a+n)', hinweise: ['Es gibt keine Nieten, also bleibt der zweite Parameter $a$.', 'Der Posterior ist Beta($a+n$, $a$).'], loesung: [{ text: 'Posterior und Erwartungswert.', latex: '\text{Beta}(a+n, a) \;\Rightarrow\; \frac{a+n}{2a+n}' }], irrtum: 'Der Wert ist immer kleiner als 1. Das Vorwissen verhindert den voreiligen Schluss auf Sicherheit.' }
+  - art: wahl
+    grad: 2
+    aufgabe: 'Zwei Personen haben verschiedene Priors, Beta(1, 1) und Beta(10, 2). Beide sehen dieselben 10000 Versuche. Was gilt?'
+    hinweise: ['Welches Gewicht hat das Vorwissen bei $n = 10000$?']
+    antworten: [{ t: 'Ihre Posteriors sind fast gleich.', richtig: true, weil: 'Das Gewicht des Vorwissens ist $\frac{2}{10002}$ beziehungsweise $\frac{12}{10012}$, also winzig.' }, { t: 'Ihre Posteriors sind exakt gleich.', weil: 'Die Parameter unterscheiden sich weiterhin um 9 und 1.' }, { t: 'Die Meinungen bleiben so verschieden wie vorher.', weil: 'Die Daten dominieren bei großem $n$.' }]
+    loesung: [{ text: 'Gewicht des Priors.', latex: 'w = \frac{a+b}{a+b+n} \to 0' }]
+  - { art: ordnen, grad: 2, aufgabe: 'Ordne die Herleitung des Beta-Posteriors.', teile: ['Likelihood aufstellen: $\binom{n}{k}\theta^k(1-\theta)^{n-k}$', 'Mit der Prior-Dichte multiplizieren und Exponenten addieren', 'Über $\theta$ integrieren, das ergibt die Normierung mit $B(a+k, b+n-k)$', 'Teilen und die Dichte von $\text{Beta}(a+k, b+n-k)$ erkennen'], hinweise: ['Normiert wird das Produkt aus Likelihood und Prior.'], loesung: [{ text: 'Likelihood, Produkt, Integral, Quotient. Das ist der Satz von Bayes für Dichten.' }] }
+  - { art: text, grad: 1, aufgabe: 'Wie heißt die Verteilung, die das Wissen über einen Parameter **nach** den Daten beschreibt?', akzeptiert: [Posterior, Posteriorverteilung, Posterior-Verteilung, 'A-posteriori-Verteilung', 'a posteriori', Aposterioriverteilung], hinweise: ['Es ist das lateinische Gegenstück zu Prior.'], loesung: [{ text: 'Posterior oder A-posteriori-Verteilung. Der Prior beschreibt das Wissen davor.' }] }
+verbindungen: [{ zu: wahrscheinlichkeitsraeume, warum: 'Dort wird der Satz von Bayes bewiesen.' }, { zu: schaetztheorie, warum: 'Dort ist der Parameter fest und nur die Daten sind zufällig.' }, { zu: binomialverteilung, warum: 'Sie liefert die Likelihood für Treffer und Nieten.' }, { zu: informationstheorie, warum: 'Der Informationsgewinn durch Daten lässt sich mit der Entropie messen.' }]
+quellen:
+  - { titel: 'Wikipedia: Bayessche Statistik', url: 'https://de.wikipedia.org/wiki/Bayessche_Statistik' }
+  - { titel: 'Wikipedia: Betaverteilung', url: 'https://de.wikipedia.org/wiki/Beta-Verteilung' }

@@ -1,0 +1,88 @@
+id: fraktale
+titel: Fraktale und Dynamik
+fach: vertiefung
+stufe: 5
+grad: 1
+teaser: Eine Zahl quadrieren, eine feste Zahl addieren, wiederholen. Mehr braucht es nicht für eine der verwickeltsten Figuren der Mathematik.
+umfasst: [Selbstähnlichkeit, fraktale Dimension, Koch-Kurve, Sierpinski-Dreieck, Mandelbrot-Menge, Julia-Mengen, Iteration, Fixpunkte, logistische Abbildung, Chaos, Bifurkation]
+fragen: ['Was ist ein Fraktal?', 'Wie entsteht die Mandelbrot-Menge?', 'Was bedeutet Dimension 1,26?', 'Was ist Chaos in der Mathematik?']
+werkzeuge: [fraktal, funktionen]
+experimente:
+  - { titel: 'Hineinzoomen', werte: { art: mandelbrot, iterationen: 200 }, auftrag: 'Klicke auf den Rand der Menge und zoome hinein. Wird der Rand irgendwann glatt?', beobachtung: 'Nein. Es tauchen immer neue Einzelheiten auf, darunter kleine Kopien der ganzen Menge. Tief im Zoom brauchst du mehr Iterationen, sonst wirkt der Rand unscharf.' }
+  - { titel: 'Zusammenhängend', werte: { art: julia, cre: -1, cim: 0, iterationen: 200 }, auftrag: 'Verfolge die Zahl 0 unter $z \mapsto z^2 - 1$. Was passiert? Und wie sieht die Julia-Menge aus?', beobachtung: 'Die 0 springt zwischen 0 und $-1$ hin und her und bleibt beschränkt. Die ausgefüllte Julia-Menge ist ein einziges zusammenhängendes Stück. Der Punkt $c = -1$ liegt in der Mandelbrot-Menge.' }
+  - { titel: 'Staub', werte: { art: julia, cre: 1, cim: 0, iterationen: 200 }, auftrag: 'Jetzt ist $c = 1$. Verfolge wieder die 0.', beobachtung: 'Sie läuft davon: 0, 1, 2, 5, 26 und so weiter. Die Julia-Menge zerfällt in unendlich viele getrennte Punkte. $c = 1$ liegt nicht in der Mandelbrot-Menge.' }
+  - { titel: 'Fixpunkt, der abstößt', werkzeug: funktionen, werte: { modus: funktion, f: '3,2x*(1-x)', g: 'x', tangente: true, x0: 0.6875 }, auftrag: 'Wo schneiden sich Kurve und Gerade, und wie steil ist die Kurve dort?', beobachtung: 'Neben 0 schneiden sie sich bei 0,6875. Die Steigung ist dort $-1{,}2$. Ihr Betrag ist größer als 1, also entfernen sich nahe Startwerte vom Fixpunkt. Die Folge pendelt am Ende zwischen zwei Werten.' }
+ebenen:
+  einfach: |
+    Schau dir einen Farnwedel an. Jedes kleine Blatt sieht fast aus wie der ganze Wedel. Und jedes Stück davon wieder. Formen, die in jeder Vergrößerung neue Einzelheiten zeigen, heißen **Fraktale**.
+    Man kann sie mit einer einfachen Regel bauen, die man immer wieder anwendet. Nimm eine Strecke und setze auf das mittlere Drittel eine Zacke. Mach dasselbe mit jeder neuen kleinen Strecke. Nach vielen Runden hast du eine Schneeflocke. Ihr Rand wird **unendlich lang**, obwohl sie auf ein Blatt Papier passt.
+  schule: |
+    Verkleinerst du ein Quadrat auf ein Drittel, brauchst du $3^2 = 9$ Kopien, um das große zu füllen. Bei einer Strecke sind es $3^1 = 3$, bei einem Würfel $3^3 = 27$. Der Exponent ist die Dimension.
+    Die **Koch-Kurve** besteht aus 4 Kopien von sich selbst, jede auf ein Drittel verkleinert. Ihre Dimension $D$ erfüllt also $3^D = 4$. Daraus folgt $D = \frac{\ln 4}{\ln 3} \approx 1{,}26$. Sie ist mehr als eine Linie und weniger als eine Fläche.
+    Die **Mandelbrot-Menge** entsteht durch Wiederholen: Starte mit $z = 0$ und ersetze $z$ immer wieder durch $z^2 + c$. Bleiben die Werte beschränkt, gehört $c$ zur Menge. Für $c = -1$ bleiben sie es, für $c = 1$ nicht.
+  fortgeschritten: |
+    Ein **dynamisches System** wendet eine Abbildung $f$ immer wieder an. Ein Fixpunkt $x^* = f(x^*)$ ist anziehend, wenn $|f'(x^*)| < 1$ ist, und abstoßend, wenn $|f'(x^*)| > 1$ ist.
+    Die **logistische Abbildung** $f(x) = r x (1 - x)$ hat für $r > 1$ den Fixpunkt $1 - \frac{1}{r}$ mit der Steigung $2 - r$. Er zieht für $1 < r < 3$ an. Danach verdoppelt sich die Periode: 2, 4, 8 und so weiter, bis bei $r \approx 3{,}5699$ Chaos einsetzt. Die Abstände der Verdopplungen schrumpfen in der Grenze mit dem Faktor $\delta \approx 4{,}6692$, der Feigenbaum-Konstanten.
+    Chaos heißt nicht Zufall. Jeder Schritt ist genau festgelegt. Winzige Unterschiede am Anfang wachsen aber im Mittel exponentiell, sodass langfristige Vorhersagen praktisch unmöglich werden.
+  universitaet: |
+    Für kontrahierende Ähnlichkeiten $S_1, \dots, S_m$ des $\mathbb{R}^n$ mit Faktoren $r_i \in (0, 1)$ gibt es genau eine nicht leere kompakte Menge $K = \bigcup_i S_i(K)$ (Satz von Hutchinson, Anwendung des Banachschen Fixpunktsatzes auf die Hausdorff-Metrik). Erfüllen die $S_i$ die **Bedingung der offenen Menge**, so ist die Hausdorff-Dimension von $K$ die Lösung $D$ von $\sum_i r_i^D = 1$ (Moran, Hutchinson, zitiert). Bei starken Überlappungen kann die Dimension kleiner sein.
+    Für $f_c(z) = z^2 + c$ ist die **ausgefüllte Julia-Menge** $K_c$ die Menge der $z$ mit beschränkter Bahn, die Julia-Menge $J_c = \partial K_c$. Die **Mandelbrot-Menge** ist $M = \{c \in \mathbb{C} : (f_c^n(0))_n \text{ beschränkt}\}$. Sie liegt in der Kreisscheibe $|c| \le 2$ und ist kompakt.
+    - **Fatou und Julia** (zitiert): $J_c$ ist zusammenhängend, wenn $c \in M$ ist. Sonst ist $J_c$ eine Cantor-Menge.
+    - **Douady und Hubbard** (zitiert): $M$ ist zusammenhängend.
+    - **Shishikura** (zitiert): Der Rand von $M$ hat die Hausdorff-Dimension 2.
+    Ob $M$ lokal zusammenhängend ist, ist offen (MLC-Vermutung).
+    Eine stetige Abbildung $f: X \to X$ eines unendlichen metrischen Raums heißt **chaotisch** nach Devaney, wenn sie topologisch transitiv ist und ihre periodischen Punkte dicht liegen. Die empfindliche Abhängigkeit vom Startwert folgt daraus.
+formeln:
+  - { name: Ähnlichkeitsdimension, latex: 'N \cdot r^D = 1 \;\Leftrightarrow\; D = \frac{\ln N}{\ln(1/r)}', aussage: 'Besteht eine Figur aus $N$ Kopien, die mit $r$ verkleinert sind, legt das ihre Dimension fest.', gilt: 'Für $0 < r < 1$ und Kopien, die sich höchstens am Rand treffen.' }
+  - { name: Mandelbrot-Iteration, latex: 'z_{n+1} = z_n^2 + c, \qquad z_0 = 0', aussage: '$c$ gehört zur Mandelbrot-Menge, wenn die Folge beschränkt bleibt. Dafür darf kein $|z_n|$ größer als 2 werden.', gilt: 'Für $c \in \mathbb{C}$.' }
+  - { name: Stabilität eines Fixpunkts, latex: '|f''(x^*)| < 1 \;\Rightarrow\; x^* \text{ zieht an}', aussage: 'Ist die Kurve im Fixpunkt flach genug, laufen nahe Startwerte in ihn hinein.', gilt: 'Für stetig differenzierbares $f$ mit $f(x^*) = x^*$. Bei Betrag 1 ist keine Aussage möglich.' }
+  - { name: Logistische Abbildung, latex: 'x_{n+1} = r \, x_n (1 - x_n)', aussage: 'Ein einfaches Modell für Wachstum mit begrenztem Platz, das chaotisch werden kann.', gilt: 'Für $0 \le x_0 \le 1$ und $0 \le r \le 4$ bleiben alle Werte in $[0, 1]$.' }
+beispiele:
+  - titel: Umfang und Fläche der Koch-Schneeflocke
+    gegeben: 'ein gleichseitiges Dreieck mit Seitenlänge 1. In jedem Schritt wird auf das mittlere Drittel jeder Strecke ein kleines gleichseitiges Dreieck gesetzt.'
+    gesucht: 'Umfang und Flächeninhalt im Grenzfall'
+    methode: 'Folge für den Umfang, geometrische Reihe für die Fläche'
+    warum: 'In jedem Schritt ändern sich Anzahl und Größe der Teile um feste Faktoren.'
+    schritte:
+      - { text: 'Jede Strecke wird durch 4 Strecken mit einem Drittel der Länge ersetzt.', latex: 'U_n = 3 \cdot \left(\frac{4}{3}\right)^n \to \infty' }
+      - { text: 'Im Schritt $n$ kommen $3 \cdot 4^{n-1}$ Dreiecke dazu, jedes mit dem Inhalt $\frac{A_0}{9^n}$. Das Startdreieck hat $A_0 = \frac{\sqrt{3}}{4}$.', latex: 'A = A_0 \left(1 + \sum_{n=1}^{\infty} \frac{3 \cdot 4^{n-1}}{9^n}\right)' }
+      - { text: 'Geometrische Reihe mit erstem Glied $\frac{1}{3}$ und Quotient $\frac{4}{9}$.', latex: '\sum_{n=1}^{\infty} \frac{3 \cdot 4^{n-1}}{9^n} = \frac{1/3}{1 - 4/9} = \frac{3}{5}' }
+      - { text: 'Zusammensetzen.', latex: 'A = \frac{\sqrt{3}}{4} \cdot \frac{8}{5} = \frac{2\sqrt{3}}{5} \approx 0{,}693' }
+    ergebnis: 'Der Umfang ist unendlich, die Fläche nur $\frac{2\sqrt{3}}{5}$. Plausibel, denn die Schneeflocke bleibt im Umkreis des Startdreiecks mit der Fläche $\frac{\pi}{3} \approx 1{,}047$.'
+beweise:
+  - id: mandelbrot-fluchtradius
+    titel: Fluchtradius 2 der Mandelbrot-Menge
+    satz: 'Sei $z_0 = 0$ und $z_{n+1} = z_n^2 + c$. Gilt $|z_n| > 2$ für irgendein $n$, so ist die Folge unbeschränkt. Also ist $c \in M$ genau dann, wenn $|z_n| \le 2$ für alle $n$ gilt.'
+    voraussetzungen: ['$c$ ist eine komplexe Zahl.', '$M$ ist die Menge aller $c$, für die die Folge beschränkt ist.']
+    idee: 'Außerhalb des Kreises mit Radius 2 vergrößert das Quadrieren stärker, als das Addieren von $c$ ausgleichen kann.'
+    schritte:
+      - { aussage: 'Für jeden Schritt gilt eine Abschätzung nach unten.', latex: '|z_{n+1}| = |z_n^2 + c| \ge |z_n|^2 - |c|', grund: Umgekehrte Dreiecksungleichung, warum: 'Sie gilt für alle komplexen Zahlen. Außerdem ist $|z^2| = |z|^2$.' }
+      - { aussage: 'Fall 1: $|c| \le 2$. Sei $|z_n| = 2 + \delta$ mit $\delta > 0$.', latex: '|z_{n+1}| \ge (2 + \delta)^2 - 2 = 2 + 4\delta + \delta^2 \ge 2 + 4\delta', grund: 'Schritt 1 und $|c| \le 2$', warum: 'Der Überschuss über 2 vervierfacht sich mindestens.' }
+      - { aussage: 'Durch Induktion wächst der Überschuss über alle Grenzen.', latex: '|z_{n+k}| \ge 2 + 4^k \delta \to \infty', grund: Vollständige Induktion, warum: 'Die Voraussetzung $|z| > 2$ bleibt in jedem Schritt erfüllt, daher lässt sich Schritt 2 wiederholen.' }
+      - { aussage: 'Fall 2: $|c| > 2$. Es ist $z_1 = c$. Aus $|z_n| \ge |c|$ folgt ein fester Wachstumsfaktor.', latex: '|z_{n+1}| \ge |z_n|^2 - |z_n| = |z_n| \, (|z_n| - 1) \ge |z_n| \, (|c| - 1)', grund: 'Schritt 1 und $|c| \le |z_n|$', warum: 'Wegen $|c| - 1 > 1$ ist insbesondere $|z_{n+1}| \ge |c|$. Die Annahme überträgt sich also auf den nächsten Schritt.' }
+      - { aussage: 'Also wächst die Folge mindestens geometrisch.', latex: '|z_n| \ge |c| \, (|c| - 1)^{n-1} \to \infty', grund: 'Vollständige Induktion ab $n = 1$', warum: 'Der Faktor $|c| - 1$ ist größer als 1.' }
+    schluss: 'Wird irgendein $|z_n|$ größer als 2, ist die Folge unbeschränkt. Bleiben umgekehrt alle $|z_n| \le 2$, ist sie beschränkt. Deshalb darf der Computer bei $|z_n| > 2$ abbrechen.'
+fehler:
+  - { falsch: 'Jedes selbstähnliche Gebilde hat eine gebrochene Dimension.', richtig: 'Auch eine Strecke und ein Quadrat sind selbstähnlich und haben die Dimensionen 1 und 2. Die Sierpinski-Pyramide aus 4 halb so großen Kopien hat die Dimension genau 2.' }
+  - { falsch: 'Chaotisch bedeutet zufällig.', richtig: 'Chaotische Systeme sind vollständig bestimmt. Unvorhersagbar sind sie, weil man den Startwert nie exakt kennt.' }
+  - { falsch: 'Bleibt $|z_n|$ nach 200 Schritten unter 2, liegt $c$ sicher in der Mandelbrot-Menge.', richtig: 'Die Folge kann später noch entkommen. Das Bild ist nahe am Rand eine Näherung.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Das Sierpinski-Dreieck besteht aus 3 Kopien von sich selbst, jede halb so groß. Wie groß ist seine Dimension?', ergebnis: 'ln(3)/ln(2)', toleranz: 0.01, hinweise: ['Gesucht ist $D$ mit $2^D = 3$.', 'Logarithmiere beide Seiten.'], loesung: [{ text: 'Nach $D$ auflösen.', latex: 'D = \frac{\ln 3}{\ln 2} \approx 1{,}585' }], irrtum: '0,63 entsteht, wenn man Zähler und Nenner vertauscht.' }
+  - art: schritte
+    grad: 2
+    aufgabe: 'Die Koch-Schneeflocke startet mit dem Umfang 3. In jedem Schritt wird jede Strecke durch vier Strecken mit einem Drittel ihrer Länge ersetzt.'
+    hinweise: ['Der Umfang wird in jedem Schritt mit $\frac{4}{3}$ multipliziert.', 'Für die Dimension einer Seite löst du $3^D = 4$.']
+    teile: [{ frage: 'Wie groß ist der Umfang nach einem Schritt?', ergebnis: '3*4/3' }, { frage: 'Wie groß ist er nach zwei Schritten?', ergebnis: '3*(4/3)^2' }, { frage: 'Welche Dimension hat die Koch-Kurve?', ergebnis: 'ln(4)/ln(3)', toleranz: 0.01 }]
+    loesung: [{ text: 'Umfang.', latex: '3 \cdot \frac{4}{3} = 4, \qquad 4 \cdot \frac{4}{3} = \frac{16}{3} \approx 5{,}33' }, { text: 'Dimension.', latex: 'D = \frac{\ln 4}{\ln 3} \approx 1{,}262' }]
+  - art: wahl
+    grad: 2
+    aufgabe: Welcher Wert $c$ gehört zur Mandelbrot-Menge?
+    hinweise: ['Berechne die ersten Glieder von $z \mapsto z^2 + c$ ab 0.', 'Sobald ein Betrag größer als 2 ist, bist du fertig.']
+    antworten: [{ t: '$c = -1$', richtig: true, weil: 'Die Folge ist 0, $-1$, 0, $-1$ und so weiter, also beschränkt.' }, { t: '$c = 1$', weil: '0, 1, 2, 5: Der Betrag wird größer als 2.' }, { t: '$c = 0{,}5$', weil: '0; 0,5; 0,75; 1,0625; 1,63; 3,15: Auch diese Folge entkommt.' }, { t: '$c = 2i$', weil: 'Es ist $z_2 = (2i)^2 + 2i = -4 + 2i$ mit einem Betrag größer als 2.' }]
+    loesung: [{ text: 'Nur bei $c = -1$ bleibt die Folge beschränkt.', latex: '0 \to -1 \to (-1)^2 - 1 = 0 \to -1 \to \dots' }]
+  - { art: zahl, grad: 2, aufgabe: 'Welchen Fixpunkt $x \ne 0$ hat $f(x) = 2{,}5 \, x (1 - x)$?', ergebnis: '1-1/2,5', hinweise: ['Setze $f(x) = x$.', 'Teile durch $x$: $2{,}5 (1 - x) = 1$.'], loesung: [{ text: 'Gleichung lösen.', latex: '1 - x = \frac{1}{2{,}5} = 0{,}4 \;\Rightarrow\; x = 0{,}6' }, { text: 'Die Steigung dort ist $2 - 2{,}5 = -0{,}5$. Ihr Betrag ist kleiner als 1, der Fixpunkt zieht an.' }], irrtum: '0,4 ist $1 - x$, nicht $x$.' }
+  - { art: ordnen, grad: 3, aufgabe: 'Ordne den Beweis für den Fluchtradius im Fall $|c| \le 2$.', teile: ['Sei $|z_n| = 2 + \delta$ mit $\delta > 0$.', 'Es gilt $|z_{n+1}| \ge |z_n|^2 - |c|$.', 'Mit $|c| \le 2$ folgt $|z_{n+1}| \ge 2 + 4\delta$.', 'Induktiv ist $|z_{n+k}| \ge 2 + 4^k \delta$.', 'Also ist die Folge unbeschränkt und $c \notin M$.'], hinweise: ['Beginne mit dem Glied außerhalb des Kreises.', 'Erst ein Schritt, dann beliebig viele.'], loesung: [{ text: 'Annahme, Abschätzung eines Schritts, Einsetzen von $|c| \le 2$, Induktion, Folgerung.' }] }
+verbindungen: [{ zu: komplexe-zahlen, warum: 'Die Mandelbrot-Menge lebt in der komplexen Ebene.' }, { zu: folgen-grenzwerte, warum: 'Alles beruht auf Folgen, die beschränkt bleiben oder nicht.' }, { zu: exponential-logarithmus, warum: 'Die Dimension berechnet man mit Logarithmen.' }, { zu: dgl-systeme, warum: 'Auch Differentialgleichungen sind dynamische Systeme.' }]
+quellen:
+  - { titel: 'Wikipedia: Mandelbrot-Menge', url: 'https://de.wikipedia.org/wiki/Mandelbrot-Menge' }
+  - { titel: 'Wikipedia: Fraktal', url: 'https://de.wikipedia.org/wiki/Fraktal' }

@@ -1,0 +1,96 @@
+id: binomische-formeln
+titel: Binomische Formeln
+fach: algebra
+stufe: 2
+grad: 2
+teaser: 47 · 53 im Kopf? Mit der dritten Formel sind das 2500 minus 9.
+umfasst: [erste binomische Formel, zweite binomische Formel, dritte binomische Formel, Faktorisieren, quadratische Ergänzung, geschickt Kopfrechnen]
+fragen: ['Wie lauten die binomischen Formeln?', 'Warum ist (a + b)² nicht a² + b²?', 'Wie faktorisiert man mit binomischen Formeln?', 'Was ist die quadratische Ergänzung?']
+werkzeuge: [binomische-formel]
+experimente:
+  - { titel: 'Vier Teile eines Quadrats', werte: { formel: plus, a: 5, b: 2, zerlegt: true }, auftrag: 'Das große Quadrat hat die Seite 5 + 2. Welche Teile findest du? Was fehlt, wenn man nur a² + b² rechnet?', beobachtung: 'Ein Quadrat mit 25, eins mit 4 und zwei Rechtecke mit je 10, zusammen 49. Ohne die Rechtecke wären es nur 29.' }
+  - { titel: 'Zu viel abgezogen', werte: { formel: minus, a: 5, b: 2, zerlegt: true }, auftrag: 'Vom Quadrat mit Seite 5 nimmst du zwei Streifen 5 mal 2 weg. Warum kommt am Ende b² wieder dazu?', beobachtung: 'Die Streifen überlappen sich in einem kleinen Quadrat mit Fläche 4. Es wird doppelt abgezogen, darum addiert man es einmal: 25 − 20 + 4 = 9.' }
+  - { titel: 'Umlegen', werte: { formel: plusminus, a: 5, b: 2, zerlegt: true }, auftrag: 'Aus einem Quadrat mit Seite 5 wird eine Ecke 2 mal 2 ausgeschnitten. Lässt sich der Rest zu einem Rechteck umlegen?', beobachtung: 'Ja, zu einem Rechteck mit den Seiten 5 + 2 = 7 und 5 − 2 = 3. Beide Flächen sind 21.' }
+ebenen:
+  einfach: |
+    Ein Quadrat hat die Seite $a + b$. Schneide es an der Stelle $a$ waagerecht und senkrecht durch.
+    Du bekommst vier Teile: ein Quadrat mit der Fläche $a^2$, ein kleines Quadrat mit $b^2$ und **zwei** gleiche Rechtecke mit je $a \cdot b$.
+    Zusammen: $(a + b)^2 = a^2 + 2ab + b^2$. Die zwei Rechtecke werden gern vergessen.
+  schule: |
+    - **Erste**: $(a + b)^2 = a^2 + 2ab + b^2$
+    - **Zweite**: $(a - b)^2 = a^2 - 2ab + b^2$
+    - **Dritte**: $(a + b)(a - b) = a^2 - b^2$
+    Von links nach rechts sparen sie das Ausmultiplizieren. Von rechts nach links **faktorisieren** sie: $x^2 - 10x + 25 = (x - 5)^2$.
+    Zum Faktorisieren prüfst du: Sind zwei Glieder Quadrate? Ist das dritte Glied das doppelte Produkt der Wurzeln? Bei zwei Quadraten mit Minus dazwischen passt die dritte Formel.
+  fortgeschritten: |
+    Die **quadratische Ergänzung** macht aus jeder Summe $x^2 + px$ ein Quadrat: $x^2 + px = \left(x + \frac{p}{2}\right)^2 - \left(\frac{p}{2}\right)^2$. Sie ist der Schlüssel zur [Lösungsformel](thema:quadratische-gleichungen) und zur Scheitelform.
+    Mit der dritten Formel macht man Nenner wurzelfrei: $\frac{1}{\sqrt{5} - 2} = \frac{\sqrt{5} + 2}{5 - 4} = \sqrt{5} + 2$.
+    Sie liefert auch die Ungleichung zwischen geometrischem und arithmetischem Mittel: Aus $(\sqrt{a} - \sqrt{b})^2 \ge 0$ folgt $\frac{a + b}{2} \ge \sqrt{ab}$ für $a, b \ge 0$.
+    Eine Summe $a^2 + b^2$ lässt sich mit reellen Zahlen nicht in lineare Faktoren zerlegen, wenn $a$ und $b$ Variablen sind.
+  universitaet: |
+    Die Formeln gelten in jedem **kommutativen** Ring. Allgemein ist $(A + B)^2 = A^2 + AB + BA + B^2$. Bei Matrizen gilt die erste Formel genau dann, wenn $AB = BA$ ist. Dasselbe gilt für die dritte.
+    Die Verallgemeinerung ist der **binomische Lehrsatz** $(a + b)^n = \sum_{k=0}^{n} \binom{n}{k} a^{n-k} b^k$. Der Koeffizient $\binom{n}{k}$ zählt, auf wie viele Arten man aus $n$ Klammern genau $k$-mal das $b$ auswählt. Das ist reine [Kombinatorik](thema:kombinatorik).
+    In einem kommutativen Ring der Charakteristik $p$, $p$ prim, ist $(a + b)^p = a^p + b^p$, denn $p$ teilt $\binom{p}{k}$ für $0 < k < p$. Modulo 2 ist der beliebte Fehler $(a + b)^2 = a^2 + b^2$ also richtig.
+    Über $\mathbb{C}$ zerfällt auch die Summe zweier Quadrate: $a^2 + b^2 = (a + bi)(a - bi)$.
+formeln:
+  - { name: Erste binomische Formel, latex: '(a + b)^2 = a^2 + 2ab + b^2', aussage: 'Das Quadrat einer Summe ist die Summe der Quadrate plus das doppelte Produkt.', gilt: 'Für alle reellen Zahlen $a$ und $b$.' }
+  - { name: Zweite binomische Formel, latex: '(a - b)^2 = a^2 - 2ab + b^2', aussage: 'Nur das doppelte Produkt bekommt ein Minus, beide Quadrate bleiben positiv.', gilt: 'Für alle reellen Zahlen $a$ und $b$.' }
+  - { name: Dritte binomische Formel, latex: '(a + b)(a - b) = a^2 - b^2', aussage: 'Summe mal Differenz ist die Differenz der Quadrate.', gilt: 'Für alle reellen Zahlen $a$ und $b$.' }
+beispiele:
+  - titel: Einen Bruchterm kürzen
+    gegeben: '$\dfrac{x^2 - 9}{x^2 + 6x + 9}$'
+    gesucht: der gekürzte Bruch
+    methode: Zähler und Nenner mit binomischen Formeln faktorisieren
+    warum: Kürzen darf man nur Faktoren. Zähler und Nenner sind aber Summen, also muss man sie erst als Produkte schreiben.
+    schritte:
+      - { text: 'Zähler: dritte Formel mit $a = x$ und $b = 3$.', latex: 'x^2 - 9 = (x + 3)(x - 3)' }
+      - { text: 'Nenner: erste Formel. Das Mittelglied passt, denn $2 \cdot x \cdot 3 = 6x$.', latex: 'x^2 + 6x + 9 = (x + 3)^2' }
+      - { text: 'Den gemeinsamen Faktor kürzen.', latex: '\frac{(x + 3)(x - 3)}{(x + 3)^2} = \frac{x - 3}{x + 3}' }
+    ergebnis: '$\frac{x - 3}{x + 3}$ für $x \neq -3$. Probe mit $x = 0$: $\frac{-9}{9} = -1$ und $\frac{-3}{3} = -1$.'
+  - titel: Geschickt im Kopf rechnen
+    gegeben: '$47 \cdot 53$'
+    gesucht: das Produkt
+    methode: Dritte binomische Formel
+    warum: Beide Zahlen liegen gleich weit von 50 entfernt. Dadurch werden sie zu Differenz und Summe derselben Zahlen.
+    schritte:
+      - { text: 'Um die Mitte schreiben.', latex: '47 \cdot 53 = (50 - 3)(50 + 3)' }
+      - { text: 'Formel anwenden.', latex: '50^2 - 3^2 = 2500 - 9 = 2491' }
+    ergebnis: '2491. Die Endziffer passt: $7 \cdot 3 = 21$ endet auf 1.'
+beweise:
+  - id: binomische-formeln-herleiten
+    titel: Herleitung der drei binomischen Formeln
+    satz: 'Für alle reellen Zahlen $a$ und $b$ gelten $(a+b)^2 = a^2 + 2ab + b^2$, $(a-b)^2 = a^2 - 2ab + b^2$ und $(a+b)(a-b) = a^2 - b^2$.'
+    voraussetzungen: ['Es gelten das Distributivgesetz und das Kommutativgesetz der Multiplikation.', '$a$ und $b$ sind beliebige reelle Zahlen, auch negative oder 0.']
+    idee: Nur ausmultiplizieren. Die zweite Formel folgt aus der ersten, indem man eine negative Zahl einsetzt.
+    schritte:
+      - { aussage: 'Das Quadrat als Produkt schreiben und jedes mit jedem multiplizieren.', latex: '(a + b)(a + b) = a \cdot a + a \cdot b + b \cdot a + b \cdot b', grund: 'Definition des Quadrats und zweimal das Distributivgesetz', warum: 'Jeder Summand der ersten Klammer trifft auf jeden der zweiten.' }
+      - { aussage: 'Die gemischten Produkte zusammenfassen. Das ist die erste Formel.', latex: 'a^2 + ab + ba + b^2 = a^2 + 2ab + b^2', grund: 'Kommutativgesetz $ba = ab$', warum: 'Nur weil man die Faktoren tauschen darf, sind $ab$ und $ba$ gleich.' }
+      - { aussage: 'In der ersten Formel $b$ durch $-b$ ersetzen. Das ist die zweite Formel.', latex: '\bigl(a + (-b)\bigr)^2 = a^2 + 2a(-b) + (-b)^2 = a^2 - 2ab + b^2', grund: 'Erste Formel und die Vorzeichenregeln', warum: 'Die erste Formel gilt für alle reellen Zahlen, also auch für $-b$.' }
+      - { aussage: 'Bei der dritten Formel heben sich die gemischten Produkte auf.', latex: '(a + b)(a - b) = a^2 - ab + ba - b^2 = a^2 - b^2', grund: 'Distributivgesetz und Kommutativgesetz', warum: 'Wegen $ba = ab$ ist $-ab + ba = 0$.' }
+    schluss: Alle drei Formeln sind Ausmultiplizieren auf Vorrat. Das Flächenbild zeigt dasselbe, aber nur für positive Längen. Die Rechnung gilt für alle Zahlen.
+fehler:
+  - { falsch: '$(a + b)^2 = a^2 + b^2$', richtig: 'Es fehlt $2ab$. Test: $(1 + 1)^2 = 4$, aber $1^2 + 1^2 = 2$.' }
+  - { falsch: '$(a - b)^2 = a^2 - 2ab - b^2$', richtig: '$(-b)^2$ ist positiv. Am Ende steht immer $+ b^2$.' }
+  - { falsch: '$(3x + 2)^2 = 3x^2 + 12x + 4$', richtig: 'Der ganze Ausdruck $3x$ wird quadriert: $9x^2 + 12x + 4$.' }
+aufgaben:
+  - art: wahl
+    grad: 1
+    aufgabe: 'Was ergibt $(2x - 5)^2$?'
+    hinweise: ['Es ist die zweite Formel mit $a = 2x$ und $b = 5$.', 'Das Mittelglied ist $2 \cdot 2x \cdot 5$.']
+    antworten: [{ t: '$4x^2 - 20x + 25$', richtig: true, weil: 'Quadrate $4x^2$ und 25, doppeltes Produkt $20x$ mit Minus.' }, { t: '$4x^2 - 25$', weil: 'Hier fehlt das doppelte Produkt. Das wäre $(2x + 5)(2x - 5)$.' }, { t: '$4x^2 - 10x + 25$', weil: 'Das Produkt $2x \cdot 5$ wurde nicht verdoppelt.' }]
+    loesung: [{ text: 'Zweite binomische Formel.', latex: '(2x)^2 - 2 \cdot 2x \cdot 5 + 5^2 = 4x^2 - 20x + 25' }]
+  - { art: zahl, grad: 1, aufgabe: 'Berechne $38 \cdot 42$ geschickt mit der dritten binomischen Formel.', ergebnis: '38*42', hinweise: ['Welche Zahl liegt genau in der Mitte?', '$(40 - 2)(40 + 2)$'], loesung: [{ text: 'Formel anwenden.', latex: '40^2 - 2^2 = 1600 - 4 = 1596' }] }
+  - art: schritte
+    grad: 2
+    aufgabe: 'Ergänze $x^2 + 10x$ zu einem vollständigen Quadrat $(x + b)^2$.'
+    hinweise: ['Vergleiche $10x$ mit $2bx$.', 'Es fehlt $b^2$.']
+    teile: [{ frage: 'Wie groß ist $b$?', ergebnis: '10/2' }, { frage: 'Welche Zahl musst du addieren?', ergebnis: '(10/2)^2' }]
+    loesung: [{ text: 'Mittelglied vergleichen.', latex: '2b = 10 \;\Rightarrow\; b = 5' }, { text: 'Das Quadrat ergänzen.', latex: 'x^2 + 10x + 25 = (x + 5)^2' }]
+    irrtum: 'Wer 100 ergänzt, hat vergessen, die 10 zu halbieren.'
+  - { art: formel, grad: 2, aufgabe: 'Vereinfache $(x + 3)^2 - (x - 3)^2$ so weit wie möglich.', ergebnis: '12x', hinweise: ['Wende die erste und die zweite Formel an und setze Klammern.', 'Was bleibt, wenn sich $x^2$ und 9 aufheben?'], loesung: [{ text: 'Beide Quadrate ausschreiben.', latex: '(x^2 + 6x + 9) - (x^2 - 6x + 9)' }, { text: 'Minusklammer auflösen und zusammenfassen.', latex: '6x + 6x = 12x' }], irrtum: 'Wer 0 oder 18 erhält, hat die Minusklammer nicht vollständig umgekehrt.' }
+  - { art: ordnen, grad: 2, aufgabe: 'Beweise die dritte binomische Formel. Bringe die Schritte in die richtige Reihenfolge.', teile: ['Beginne mit $(a + b)(a - b)$.', 'Jedes mit jedem multiplizieren: $a^2 - ab + ba - b^2$.', 'Kommutativgesetz anwenden: $ba = ab$, also $-ab + ba = 0$.', 'Es bleibt $a^2 - b^2$.'], hinweise: ['Erst ausmultiplizieren, dann vereinfachen.'], loesung: [{ text: 'Ausmultiplizieren, gemischte Glieder aufheben.', latex: '(a+b)(a-b) = a^2 - b^2' }] }
+  - { art: zahl, grad: 3, aufgabe: 'Zwei Zahlen haben die Summe 12 und das Produkt 20. Wie groß ist die Summe ihrer Quadrate?', ergebnis: '12^2-2*20', hinweise: ['Du musst die Zahlen nicht einzeln kennen.', 'Es ist $a^2 + b^2 = (a + b)^2 - 2ab$.'], loesung: [{ text: 'Erste Formel umstellen.', latex: 'a^2 + b^2 = (a + b)^2 - 2ab = 144 - 40 = 104' }, { text: 'Probe: Die Zahlen sind 2 und 10.', latex: '2^2 + 10^2 = 104' }] }
+verbindungen: [{ zu: terme, warum: 'Die Formeln sind Spezialfälle des Produkts zweier Klammern.' }, { zu: quadratische-gleichungen, warum: 'Die quadratische Ergänzung liefert die Lösungsformel.' }, { zu: quadratische-funktionen, warum: 'Damit findet man den Scheitel einer Parabel.' }, { zu: kombinatorik, warum: 'Dort zählt man die Koeffizienten von $(a + b)^n$.' }]
+quellen:
+  - { titel: 'Wikipedia: Binomische Formeln', url: 'https://de.wikipedia.org/wiki/Binomische_Formeln' }
+  - { titel: 'OpenStax: Elementary Algebra 2e', url: 'https://openstax.org/details/books/elementary-algebra-2e', hinweis: 'Englisch, frei zugänglich, mit einem Kapitel zum Faktorisieren.' }

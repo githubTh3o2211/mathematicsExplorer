@@ -1,0 +1,101 @@
+id: metrische-raeume
+titel: Metrische Räume
+fach: vertiefung
+stufe: 4
+grad: 2
+teaser: Ein Kreis kann eckig sein. Es kommt nur darauf an, wie man Entfernung misst.
+umfasst: [Metrik, Abstand, Dreiecksungleichung, Norm, offene Kugel, offene Menge, abgeschlossene Menge, stetige Abbildung, Cauchy-Folge, Vollständigkeit, Kontraktion, Fixpunktsatz von Banach]
+fragen: ['Was ist ein Abstand in der Mathematik?', 'Kann ein Kreis quadratisch aussehen?', 'Was sind offene und abgeschlossene Mengen?', 'Warum konvergiert eine Folge, wenn man immer wieder dieselbe Rechnung ausführt?']
+werkzeuge: [metriken, epsilon-delta]
+experimente:
+  - { titel: 'Eckige Kreise', werte: { p: 2, zeige: kreise }, auftrag: 'Der Einheitskreis enthält alle Punkte mit Abstand 1 vom Ursprung. Verschiebe p von 2 auf 1 und dann auf 10. Welche Form entsteht?', beobachtung: 'Bei p = 1 ist es ein Quadrat auf der Spitze, bei p = 2 der gewohnte Kreis, bei p = 10 fast ein achsenparalleles Quadrat. Jede Form gehört zu einer anderen Art, Entfernung zu messen.' }
+  - { titel: 'Taxi oder Luftlinie', werte: { p: 1, zeige: abstand }, auftrag: 'Im Straßennetz darf man nur waagrecht und senkrecht fahren. Verschiebe die Punkte. Wann ist die Luftlinie genauso lang?', beobachtung: 'Nur wenn beide Punkte auf derselben waagrechten oder senkrechten Linie liegen. Sonst ist der Straßenweg länger, höchstens um den Faktor √2 ≈ 1,414.' }
+  - { titel: 'Kein Abstand mehr', werte: { p: 0.5, zeige: kreise }, auftrag: 'Bei p = 0,5 ist der Umriss nach innen gewölbt. Vergleiche den Weg vom Ursprung nach (1, 1) direkt und über (1, 0).', beobachtung: 'Direkt ergibt die Formel (1 + 1)² = 4, über (1, 0) nur 1 + 1 = 2. Ein Umweg wäre kürzer. Die Dreiecksungleichung ist verletzt, deshalb ist das keine Metrik.' }
+  - { titel: 'Kugeln treffen Kugeln', werkzeug: epsilon-delta, werte: { f: 'x^2/2', x0: 1, eps: 0.8, delta: 0.5 }, auftrag: 'Der senkrechte Streifen ist eine Kugel um x₀ mit Radius δ, der waagrechte eine um f(x₀) mit Radius ε. Wie groß darf δ höchstens sein?', beobachtung: 'Etwa 0,612, denn bei x = √2,6 ≈ 1,612 ist der obere Rand erreicht. Stetigkeit heißt: Zu jeder Zielkugel gibt es eine Startkugel, die ganz hineinpasst. Das funktioniert in jedem metrischen Raum.' }
+ebenen:
+  einfach: |
+    Wie weit ist es zur Schule? Ein Vogel fliegt geradeaus. Du musst den Straßen folgen. Beides sind Entfernungen, aber verschiedene.
+    Für jede vernünftige Entfernung gilt: Hin ist es so weit wie zurück. Und ein Umweg ist nie kürzer als der direkte Weg.
+  schule: |
+    Ein **Abstand** (eine Metrik) $d(x, y)$ erfüllt drei Regeln:
+    - $d(x, y) \ge 0$, und 0 nur für $x = y$
+    - $d(x, y) = d(y, x)$
+    - **Dreiecksungleichung**: $d(x, z) \le d(x, y) + d(y, z)$
+    In der Ebene gibt es viele solche Abstände. Zwischen $(1 \mid 2)$ und $(4 \mid 6)$ beträgt die Luftlinie 5, der Straßenweg $3 + 4 = 7$.
+    Abstände gibt es auch ohne Geometrie, etwa zwischen Wörtern: die kleinste Zahl von Tippfehlern, die aus dem einen das andere machen.
+  fortgeschritten: |
+    Mit einem Abstand kann man Grenzwerte und Stetigkeit definieren, ohne von Zahlen zu reden. $x_n \to x$ heißt einfach $d(x_n, x) \to 0$. Punkte dürfen dabei auch Funktionen sein, mit $d(f, g) = \max_x |f(x) - g(x)|$.
+    Eine Menge heißt **offen**, wenn um jeden ihrer Punkte noch eine ganze Kugel in ihr liegt. **Abgeschlossen** heißt sie, wenn ihr Komplement offen ist, oder gleichwertig: wenn Grenzwerte von Folgen aus der Menge in der Menge bleiben. $(0, 1]$ ist weder offen noch abgeschlossen in $\mathbb{R}$.
+    Eine **Kontraktion** verkleinert alle Abstände mindestens um einen festen Faktor $q < 1$. Wendet man sie immer wieder an, landet man in einem vollständigen Raum stets beim selben Punkt. Das ist der **Fixpunktsatz von Banach**, die Grundlage vieler Näherungsverfahren.
+  universitaet: |
+    Ein **metrischer Raum** $(X, d)$ ist eine Menge mit einer Abbildung $d: X \times X \to [0, \infty)$, die definit, symmetrisch und subadditiv ist. Die offenen Mengen sind abgeschlossen unter beliebigen Vereinigungen und endlichen Durchschnitten, sie bilden also eine **Topologie**. Unendliche Durchschnitte müssen nicht offen sein: $\bigcap_{n \ge 1} \left(-\frac1n, \frac1n\right) = \{0\}$.
+    $(x_n)$ ist eine **Cauchy-Folge**, wenn $\forall \varepsilon > 0\ \exists N\ \forall m, n \ge N: d(x_m, x_n) < \varepsilon$. $X$ heißt **vollständig**, wenn jede Cauchy-Folge konvergiert. $\mathbb{R}^n$ und $C[a,b]$ mit der Maximumsnorm sind vollständig, $\mathbb{Q}$ ist es nicht. Jeder metrische Raum hat eine bis auf Isometrie eindeutige Vervollständigung.
+    Vollständigkeit ist **keine topologische Eigenschaft**: $(0, 1)$ und $\mathbb{R}$ sind homöomorph, aber nur $\mathbb{R}$ ist mit der üblichen Metrik vollständig.
+    Auf $\mathbb{R}^n$ sind alle Normen **äquivalent**, sie liefern dieselben offenen Mengen. In unendlicher Dimension ist das falsch: Auf $C[0,1]$ geht $f_n(x) = x^n$ in der Norm $\int_0^1 |f|$ gegen 0, hat aber stets die Maximumsnorm 1.
+    Im Fixpunktsatz genügt $d(Tx, Ty) < d(x, y)$ für $x \ne y$ nicht. $T(x) = x + \frac1x$ auf $[1, \infty)$ erfüllt das und hat keinen Fixpunkt.
+formeln:
+  - { name: Dreiecksungleichung, latex: 'd(x, z) \le d(x, y) + d(y, z)', aussage: 'Umwege sind nie kürzer.', gilt: 'In jedem metrischen Raum für alle $x, y, z$.' }
+  - { name: p-Normen, latex: '\|x\|_p = \left( \sum_{i=1}^{n} |x_i|^p \right)^{1/p}, \qquad \|x\|_\infty = \max_{i} |x_i|', aussage: '$p = 1$ ist das Straßennetz, $p = 2$ die Luftlinie, $p = \infty$ die größte Koordinate.', gilt: 'Für $x \in \mathbb{R}^n$ und $p \ge 1$. Für $p < 1$ und $n \ge 2$ ist die Dreiecksungleichung verletzt.' }
+  - { name: Fehler der Fixpunktiteration, latex: 'd(x_n, x^*) \le \frac{q^n}{1 - q}\, d(x_1, x_0)', aussage: 'Schon nach dem ersten Schritt weiß man, wie viele Schritte genügen.', gilt: 'Für $x_{n+1} = T(x_n)$ mit einer Kontraktion $T$ auf einem vollständigen metrischen Raum und Faktor $q < 1$.' }
+beispiele:
+  - titel: Eine Kontraktion für die Wurzel aus 2
+    gegeben: '$T(x) = \frac{x}{2} + \frac{1}{x}$ auf $X = [1, 2]$'
+    gesucht: 'Fixpunkt und eine garantierte Schrittzahl für den Fehler $10^{-3}$ bei $x_0 = 1$'
+    methode: Fixpunktsatz von Banach
+    warum: 'Er liefert Existenz, Eindeutigkeit und eine Fehlerschranke zugleich. Dazu muss man nur drei Voraussetzungen prüfen.'
+    schritte:
+      - { text: 'Vollständig: $[1, 2]$ ist abgeschlossen in $\mathbb{R}$. Selbstabbildung: Das Minimum von $T$ liegt bei $\sqrt2$, am Rand ist $T(1) = T(2) = 1{,}5$.', latex: 'T([1,2]) = [\sqrt2;\ 1{,}5] \subset [1, 2]' }
+      - { text: 'Kontraktion mit dem Mittelwertsatz.', latex: 'T''(x) = \frac12 - \frac{1}{x^2} \in \left[-\tfrac12,\ \tfrac14\right] \;\Rightarrow\; q = \frac12' }
+      - { text: 'Fixpunkt ausrechnen.', latex: 'x = \frac{x}{2} + \frac1x \;\Leftrightarrow\; x^2 = 2 \;\Rightarrow\; x^* = \sqrt2' }
+      - { text: 'Fehlerschranke mit $|x_1 - x_0| = 0{,}5$.', latex: '|x_n - \sqrt2| \le \frac{(1/2)^n}{1/2} \cdot \frac12 = 2^{-n} \le 10^{-3} \;\text{für}\; n \ge 10' }
+    ergebnis: 'Zehn Schritte genügen sicher. Tatsächlich ist schon $x_3 = \frac{577}{408} \approx 1{,}414216$ auf etwa $2 \cdot 10^{-6}$ genau, denn $T$ ist das Newton-Verfahren. Die Schranke ist also richtig, aber vorsichtig.'
+beweise:
+  - id: banach-fixpunktsatz
+    titel: Fixpunktsatz von Banach
+    satz: 'Sei $(X, d)$ ein nichtleerer vollständiger metrischer Raum und $T: X \to X$ mit $d(Tx, Ty) \le q\,d(x, y)$ für alle $x, y$ und ein festes $q < 1$. Dann hat $T$ genau einen Fixpunkt $x^*$, und für jeden Start $x_0$ konvergiert $x_{n+1} = Tx_n$ gegen $x^*$.'
+    voraussetzungen: ['$X \neq \emptyset$ ist vollständig.', '$T$ bildet $X$ in sich ab.', '$0 \le q < 1$ ist für alle Paare $x, y$ derselbe Faktor.']
+    idee: 'Die Schritte der Folge werden geometrisch kleiner. Also ist sie eine Cauchy-Folge, und ihr Grenzwert ist ein Fixpunkt.'
+    schritte:
+      - { aussage: 'Aufeinanderfolgende Glieder rücken geometrisch zusammen.', latex: 'd(x_{k+1}, x_k) \le q\,d(x_k, x_{k-1}) \le \dots \le q^k\,d(x_1, x_0)', grund: 'Kontraktionsbedingung und Induktion', warum: '$x_{k+1} = Tx_k$ und $x_k = Tx_{k-1}$.' }
+      - { aussage: 'Für $m > n$ mit der Dreiecksungleichung aufsummieren.', latex: 'd(x_m, x_n) \le \sum_{k=n}^{m-1} q^k\,d(x_1, x_0) \le \frac{q^n}{1-q}\,d(x_1, x_0)', grund: 'Dreiecksungleichung und geometrische Reihe', warum: 'Die geometrische Reihe konvergiert wegen $0 \le q < 1$.' }
+      - { aussage: 'Also ist $(x_n)$ eine Cauchy-Folge und konvergiert.', latex: 'q^n \to 0 \;\Rightarrow\; x_n \to x^* \in X', grund: 'Vollständigkeit von $X$', warum: 'Die Schranke in Schritt 2 hängt nicht von $m$ ab und geht gegen 0.' }
+      - { aussage: 'Der Grenzwert ist ein Fixpunkt.', latex: 'd(Tx^*, x^*) \le d(Tx^*, Tx_n) + d(x_{n+1}, x^*) \le q\,d(x^*, x_n) + d(x_{n+1}, x^*) \to 0', grund: 'Dreiecksungleichung und Kontraktionsbedingung', warum: 'Die linke Seite hängt nicht von $n$ ab, ist also 0. Nach der ersten Eigenschaft einer Metrik ist $Tx^* = x^*$.' }
+      - { aussage: 'Es gibt keinen zweiten.', latex: 'Ty = y \;\Rightarrow\; d(x^*, y) = d(Tx^*, Ty) \le q\,d(x^*, y) \;\Rightarrow\; (1-q)\,d(x^*, y) \le 0', grund: 'Kontraktionsbedingung', warum: '$1 - q > 0$, also ist $d(x^*, y) = 0$ und damit $y = x^*$.' }
+    schluss: 'Lässt man in Schritt 2 $m \to \infty$ gehen, erhält man die Fehlerschranke. Jede Voraussetzung ist nötig: Auf $(0, 1]$ hat $T(x) = \frac{x}{2}$ keinen Fixpunkt, weil der Raum nicht vollständig ist.'
+  - id: stetig-urbilder-offen
+    titel: Stetig heißt, Urbilder offener Mengen sind offen
+    satz: 'Seien $(X, d)$ und $(Y, e)$ metrische Räume. $f: X \to Y$ ist genau dann in jedem Punkt stetig, wenn $f^{-1}(V)$ für jede offene Menge $V \subseteq Y$ offen ist.'
+    voraussetzungen: ['Stetig in $a$: Zu jedem $\varepsilon > 0$ gibt es $\delta > 0$ mit $f(B_\delta(a)) \subseteq B_\varepsilon(f(a))$.', '$B_r(a) = \{x : d(x, a) < r\}$', '$U$ ist offen, wenn es zu jedem $a \in U$ ein $r > 0$ mit $B_r(a) \subseteq U$ gibt.']
+    idee: 'Übersetze die $\varepsilon$-$\delta$-Bedingung in die Sprache der Kugeln.'
+    schritte:
+      - { aussage: 'Vorbemerkung: Offene Kugeln sind offen.', latex: 'x \in B_r(a),\ s = r - d(x, a) > 0 \;\Rightarrow\; B_s(x) \subseteq B_r(a)', grund: 'Dreiecksungleichung', warum: 'Für $z \in B_s(x)$ ist $d(z, a) \le d(z, x) + d(x, a) < s + d(x, a) = r$.' }
+      - { aussage: 'Sei $f$ stetig, $V$ offen und $a \in f^{-1}(V)$. Um $f(a)$ passt eine Kugel in $V$.', latex: 'f(a) \in V \;\Rightarrow\; \exists\,\varepsilon > 0:\ B_\varepsilon(f(a)) \subseteq V', grund: 'Definition einer offenen Menge', warum: '$V$ ist offen.' }
+      - { aussage: 'Die Stetigkeit liefert eine passende Kugel um $a$.', latex: 'f(B_\delta(a)) \subseteq B_\varepsilon(f(a)) \subseteq V \;\Rightarrow\; B_\delta(a) \subseteq f^{-1}(V)', grund: 'Stetigkeit in $a$', warum: '$a$ war ein beliebiger Punkt des Urbilds, also ist $f^{-1}(V)$ offen.' }
+      - { aussage: 'Umgekehrt seien alle Urbilder offener Mengen offen. Zu $a \in X$ und $\varepsilon > 0$ betrachte die Kugel um $f(a)$.', latex: 'a \in f^{-1}\left(B_\varepsilon(f(a))\right) \text{ offen}', grund: 'Schritt 1 und Voraussetzung', warum: 'Die Kugel ist nach Schritt 1 eine offene Menge in $Y$.' }
+      - { aussage: 'Also gibt es ein $\delta$.', latex: '\exists\,\delta > 0:\ B_\delta(a) \subseteq f^{-1}\left(B_\varepsilon(f(a))\right) \;\Rightarrow\; f(B_\delta(a)) \subseteq B_\varepsilon(f(a))', grund: 'Definition einer offenen Menge', warum: 'Das ist genau die Stetigkeit in $a$.' }
+    schluss: 'Stetigkeit hängt nur von den offenen Mengen ab, nicht von der genauen Metrik. Deshalb kann man sie auch in topologischen Räumen ohne Abstand definieren.'
+fehler:
+  - { falsch: 'Eine Menge ist entweder offen oder abgeschlossen.', richtig: '$(0, 1]$ ist keines von beiden, $\mathbb{R}$ und die leere Menge sind beides.' }
+  - { falsch: 'Stetige Abbildungen bilden offene Mengen auf offene Mengen ab.', richtig: 'Das gilt für Urbilder. $f(x) = x^2$ bildet $(-1, 1)$ auf $[0, 1)$ ab, und das ist nicht offen in $\mathbb{R}$.' }
+  - { falsch: 'Rücken die Glieder einer Folge immer näher zusammen, konvergiert sie.', richtig: '$d(x_{n+1}, x_n) \to 0$ reicht nicht. Die Partialsummen von $1 + \frac12 + \frac13 + \dots$ haben Schritte, die gegen 0 gehen, und wachsen doch über jede Grenze.' }
+aufgaben:
+  - art: schritte
+    grad: 1
+    aufgabe: 'Berechne die Abstände der Punkte $(1, 2)$ und $(4, 6)$.'
+    hinweise: ['Die Unterschiede in den Koordinaten sind 3 und 4.']
+    teile: [{ frage: 'Straßennetz ($p = 1$)', ergebnis: '3+4' }, { frage: 'Luftlinie ($p = 2$)', ergebnis: 'sqrt(3^2+4^2)' }, { frage: 'Maximumsabstand ($p = \infty$)', ergebnis: 'max(3; 4)' }]
+    loesung: [{ text: 'Alle drei Werte.', latex: '3 + 4 = 7, \qquad \sqrt{9 + 16} = 5, \qquad \max(3, 4) = 4' }]
+    irrtum: 'Es gilt immer $\|x\|_\infty \le \|x\|_2 \le \|x\|_1$. Eine andere Reihenfolge deutet auf einen Rechenfehler hin.'
+  - art: wahl
+    grad: 1
+    aufgabe: 'Welche Vorschrift ist **keine** Metrik auf $\mathbb{R}$?'
+    hinweise: ['Teste die Dreiecksungleichung mit 0, 1 und 2.']
+    antworten: [{ t: '$d(x, y) = (x - y)^2$', richtig: true, weil: '$d(0, 2) = 4 > 1 + 1 = d(0, 1) + d(1, 2)$. Die Dreiecksungleichung ist verletzt.' }, { t: '$d(x, y) = |x - y|$', weil: 'Das ist der übliche Abstand.' }, { t: '$d(x, y) = 1$ für $x \ne y$, sonst 0', weil: 'Das ist die diskrete Metrik. Alle drei Regeln gelten.' }, { t: '$d(x, y) = \sqrt{|x - y|}$', weil: 'Wegen $\sqrt{a + b} \le \sqrt a + \sqrt b$ gilt die Dreiecksungleichung.' }]
+    loesung: [{ text: 'Ein Gegenbeispiel genügt.', latex: '(0-2)^2 = 4 > 2 = (0-1)^2 + (1-2)^2' }]
+  - { art: zahl, grad: 2, aufgabe: 'Eine Kontraktion hat den Faktor $q = \frac12$, und der erste Schritt hat die Länge $d(x_1, x_0) = 1$. Ab welchem $n$ garantiert die Fehlerschranke $d(x_n, x^*) \le 0{,}001$?', ergebnis: 'ceil(log(2; 2000))', hinweise: ['Setze in $\frac{q^n}{1-q} \cdot d(x_1, x_0)$ ein.', 'Es muss $2 \cdot 2^{-n} \le 0{,}001$ gelten, also $2^n \ge 2000$.'], loesung: [{ text: 'Schranke auswerten.', latex: '\frac{(1/2)^n}{1/2} = 2^{1-n} \le 10^{-3} \;\Leftrightarrow\; 2^n \ge 2000' }, { text: 'Kleinstes $n$.', latex: '2^{10} = 1024 < 2000 \le 2048 = 2^{11} \;\Rightarrow\; n = 11' }], irrtum: 'Ohne den Nenner $1 - q$ käme man auf 10.' }
+  - { art: text, grad: 1, aufgabe: 'Wie heißt ein metrischer Raum, in dem jede Cauchy-Folge konvergiert?', akzeptiert: ['vollständig', 'vollständiger Raum', 'vollständiger metrischer Raum'], hinweise: ['Es fehlt sozusagen kein Punkt.', '$\mathbb{Q}$ hat diese Eigenschaft nicht, $\mathbb{R}$ schon.'], loesung: [{ text: 'Vollständig. In $\mathbb{Q}$ gibt es Cauchy-Folgen, die auf $\sqrt2$ zulaufen und dort keinen Grenzwert finden.' }] }
+  - { art: ordnen, grad: 3, aufgabe: 'Ordne den Beweis des Fixpunktsatzes von Banach.', teile: ['Schritte abschätzen: $d(x_{k+1}, x_k) \le q^k d(x_1, x_0)$', 'Aufsummieren: $d(x_m, x_n) \le \frac{q^n}{1-q} d(x_1, x_0)$ für $m > n$', 'Folgern, dass $(x_n)$ eine Cauchy-Folge ist und im vollständigen Raum gegen ein $x^*$ konvergiert', 'Zeigen, dass $Tx^* = x^*$ ist', 'Mit der Kontraktionsbedingung einen zweiten Fixpunkt ausschließen'], hinweise: ['Bevor man über den Grenzwert spricht, muss er existieren.', 'Die Eindeutigkeit vergleicht einen zweiten Fixpunkt mit dem gefundenen.'], loesung: [{ text: 'Schritte, Summe, Grenzwert, Fixpunkt, Eindeutigkeit.' }] }
+verbindungen: [{ zu: stetigkeit, warum: 'Epsilon und Delta werden hier auf beliebige Räume übertragen.' }, { zu: kompaktheit-zusammenhang, warum: 'Dort geht es um weitere Eigenschaften, die nur von offenen Mengen abhängen.' }, { zu: differentialgleichungen, warum: 'Der Fixpunktsatz beweist Existenz und Eindeutigkeit von Lösungen.' }, { zu: funktionalanalysis, warum: 'Dort sind die Punkte Funktionen und die Räume unendlichdimensional.' }]
+quellen:
+  - { titel: 'Wikipedia: Metrischer Raum', url: 'https://de.wikipedia.org/wiki/Metrischer_Raum' }
+  - { titel: 'Wikipedia: Fixpunktsatz von Banach', url: 'https://de.wikipedia.org/wiki/Fixpunktsatz_von_Banach' }

@@ -1,0 +1,97 @@
+id: ringe-koerper
+titel: Ringe, Körper und Polynomringe
+fach: algebra
+stufe: 4
+grad: 3
+teaser: Es gibt ein Zahlensystem mit nur sieben Zahlen, in dem man trotzdem alles teilen kann.
+umfasst: [Ring, Körper, Nullteiler, Einheit, Integritätsring, Ideal, Faktorring, Polynomring, Polynomdivision, irreduzible Polynome, endliche Körper, Quotientenkörper, Körpererweiterung]
+fragen: ['Was ist der Unterschied zwischen Ring und Körper?', 'Kann ein Produkt null sein, obwohl kein Faktor null ist?', 'Wie viele Nullstellen hat ein Polynom höchstens?', 'Gibt es Körper mit endlich vielen Elementen?']
+werkzeuge: [modulo, funktionen]
+experimente:
+  - { titel: 'Sieben Zahlen genügen', werte: { m: 7, k: 3, ansicht: multiplikation }, auftrag: 'Jede Zahl x wird mit 3x verbunden, gerechnet modulo 7. Welche Zahl wird auf 1 abgebildet?', beobachtung: 'Die 5, denn 3 · 5 = 15 = 14 + 1. Also ist 5 das Inverse von 3. Modulo einer Primzahl hat jede Zahl außer 0 ein Inverses, man kann also teilen.' }
+  - { titel: 'Null ohne Null', werte: { m: 6, k: 2, ansicht: multiplikation }, auftrag: 'Jetzt modulo 6. Welche Zahlen landen bei 0? Trifft etwas die 1?', beobachtung: '0 und 3 landen bei 0, denn 2 · 3 = 6. Die 1 wird nie getroffen. 2 und 3 sind Nullteiler, ein Inverses haben sie nicht.' }
+  - { titel: 'Höchstens drei', werkzeug: funktionen, werte: { modus: funktion, f: 'x^3-3x+c', c: 0, punkte: true }, auftrag: 'Verschiebe den Graphen mit c. Wie viele Nullstellen kann ein Polynom dritten Grades haben?', beobachtung: 'Drei für c = 0, zwei für c = 2 (bei x = 1 berührt der Graph die Achse), eine für c = 4. Mehr als drei sind es nie. Das lässt sich über jedem Körper beweisen.' }
+ebenen:
+  einfach: |
+    Mit ganzen Zahlen kannst du plus, minus und mal rechnen, und das Ergebnis ist wieder eine ganze Zahl. Beim Teilen klappt das nicht immer: 3 geteilt durch 2 ist keine ganze Zahl.
+    Bei Brüchen klappt auch das Teilen, nur nicht durch 0. Die ganzen Zahlen heißen deshalb **Ring**, die Brüche heißen **Körper**.
+  schule: |
+    - Ein **Ring** erlaubt Plus, Minus und Mal mit den gewohnten Klammerregeln. Beispiel: $\mathbb{Z}$.
+    - Ein **Körper** erlaubt zusätzlich Teilen durch alles außer 0. Beispiele: $\mathbb{Q}$, $\mathbb{R}$, $\mathbb{C}$.
+    Auch **Polynome** bilden einen Ring. Man kann sie wie ganze Zahlen mit Rest dividieren: $(x^2 + 1) : (x - 1) = x + 1$ Rest $2$.
+    Ist $a$ eine Nullstelle, geht die Division durch $(x - a)$ ohne Rest auf. So zerlegt man Polynome in Faktoren. Ein Polynom vom Grad $n$ hat daher höchstens $n$ Nullstellen.
+  fortgeschritten: |
+    Ein **Nullteiler** ist ein Element $a \ne 0$, zu dem es ein $b \ne 0$ mit $ab = 0$ gibt. In solchen Ringen darf man nicht kürzen, und „ein Produkt ist null, wenn ein Faktor null ist“ stimmt nicht mehr. Kommutative Ringe mit $1 \ne 0$ ohne Nullteiler heißen **Integritätsringe**.
+    $\mathbb{Z}/m\mathbb{Z}$ ist genau dann ein Körper, wenn $m$ eine Primzahl ist. Über Ringen mit Nullteilern versagt die Schranke für Nullstellen: $x^2 - 1$ hat modulo 8 vier Nullstellen, nämlich 1, 3, 5 und 7.
+    Die Analogie zwischen $\mathbb{Z}$ und dem Polynomring $K[x]$ reicht weit: Division mit Rest, euklidischer Algorithmus, eindeutige Zerlegung in unzerlegbare Bausteine. An die Stelle der Primzahlen treten **irreduzible Polynome**.
+  universitaet: |
+    Sei $R$ ein kommutativer Ring mit 1. Ein **Ideal** $I \subseteq R$ ist eine additive Untergruppe mit $RI \subseteq I$. Dann ist $R/I$ ein Ring. $I$ ist genau dann **prim**, wenn $R/I$ ein Integritätsring ist, und genau dann **maximal**, wenn $R/I$ ein Körper ist. Jedes maximale Ideal ist also prim.
+    Es gilt die Kette: Körper $\Rightarrow$ euklidischer Ring $\Rightarrow$ Hauptidealring $\Rightarrow$ faktorieller Ring $\Rightarrow$ Integritätsring. Keine Umkehrung gilt. $\mathbb{Z}[x]$ ist faktoriell, aber kein Hauptidealring, denn $(2, x)$ wird nicht von einem Element erzeugt. In $\mathbb{Z}[\sqrt{-5}]$ ist $6 = 2 \cdot 3 = (1+\sqrt{-5})(1-\sqrt{-5})$, die Zerlegung ist nicht eindeutig.
+    Ist $f \in K[x]$ **irreduzibel** vom Grad $n$, so ist $K[x]/(f)$ ein Körper, der $K$ enthält, mit Dimension $n$ über $K$. Darin hat $f$ eine Nullstelle, die Klasse von $x$. So entsteht $\mathbb{C} = \mathbb{R}[x]/(x^2+1)$.
+    **Endliche Körper**: Zu jeder Primzahlpotenz $q = p^n$ gibt es bis auf Isomorphie genau einen Körper $\mathbb{F}_q$, und andere endliche Körper gibt es nicht. Vorsicht: $\mathbb{F}_4 = \mathbb{F}_2[x]/(x^2 + x + 1)$ ist nicht $\mathbb{Z}/4\mathbb{Z}$, denn dort ist $2 \cdot 2 = 0$.
+formeln:
+  - { name: Division mit Rest für Polynome, latex: 'f = q\,g + r, \qquad r = 0 \text{ oder } \deg r < \deg g', aussage: '$q$ und $r$ sind eindeutig bestimmt.', gilt: 'Für Polynome $f, g$ über einem Körper mit $g \ne 0$. Über einem kommutativen Ring genügt es, dass der Leitkoeffizient von $g$ eine Einheit ist.' }
+  - { name: Abspalten einer Nullstelle, latex: 'f(a) = 0 \;\Leftrightarrow\; f(x) = (x - a)\,q(x)', aussage: 'Jede Nullstelle liefert einen Linearfaktor.', gilt: 'Für Polynome $f$ über einem kommutativen Ring mit 1 und $a$ aus diesem Ring.' }
+  - { name: Restklassenkörper, latex: '\mathbb{Z}/m\mathbb{Z} \text{ ist ein Körper} \;\Leftrightarrow\; m \text{ ist eine Primzahl}', aussage: 'Teilen modulo $m$ geht genau bei Primzahlen immer.', gilt: 'Für ganze Zahlen $m \ge 1$.' }
+beispiele:
+  - titel: Ein Polynom vollständig zerlegen
+    gegeben: '$f(x) = x^3 - 2x^2 - 5x + 6$'
+    gesucht: 'Zerlegung in Linearfaktoren über $\mathbb{Q}$'
+    methode: Nullstelle raten, dann Polynomdivision
+    warum: 'Ganzzahlige Nullstellen eines normierten Polynoms mit ganzen Koeffizienten teilen das konstante Glied, hier 6. Es gibt also nur wenige Kandidaten.'
+    schritte:
+      - { text: 'Teiler von 6 probieren.', latex: 'f(1) = 1 - 2 - 5 + 6 = 0' }
+      - { text: 'Durch $x - 1$ teilen.', latex: 'x^3 - 2x^2 - 5x + 6 = (x - 1)(x^2 - x - 6)' }
+      - { text: 'Den quadratischen Faktor zerlegen.', latex: 'x^2 - x - 6 = (x - 3)(x + 2)' }
+    ergebnis: '$f(x) = (x-1)(x-3)(x+2)$. Probe: Das Produkt der konstanten Glieder ist $(-1)(-3) \cdot 2 = 6$.'
+beweise:
+  - id: restklassenkoerper
+    titel: Z modulo m ist genau für Primzahlen ein Körper
+    satz: 'Für $m \ge 1$ ist $\mathbb{Z}/m\mathbb{Z}$ genau dann ein Körper, wenn $m$ eine Primzahl ist.'
+    voraussetzungen: ['$\mathbb{Z}/m\mathbb{Z}$ ist ein kommutativer Ring mit 1.', 'Ein Körper ist ein kommutativer Ring mit $1 \neq 0$, in dem jedes Element ungleich 0 ein multiplikatives Inverses hat.', 'Benutzt wird das Lemma von Euklid: Eine Primzahl, die ein Produkt teilt, teilt einen Faktor.']
+    idee: 'Ist $m$ prim, ist Malnehmen mit $a \ne 0$ injektiv, auf einer endlichen Menge also auch surjektiv. Ist $m$ zusammengesetzt, gibt es Nullteiler.'
+    schritte:
+      - { aussage: 'Der Fall $m = 1$: Es gibt nur ein Element, also ist $1 = 0$.', grund: 'Definition eines Körpers', warum: 'Körper verlangen $1 \ne 0$. Und 1 ist keine Primzahl, die Aussage stimmt also.' }
+      - { aussage: 'Sei $m = kl$ mit $1 < k, l < m$. Dann gibt es Nullteiler.', latex: '[k] \cdot [l] = [m] = [0], \qquad [k], [l] \ne [0]', grund: 'Definition der Multiplikation von Restklassen', warum: '$k$ und $l$ sind kleiner als $m$ und positiv, also nicht durch $m$ teilbar.' }
+      - { aussage: 'Dann hat $[k]$ kein Inverses, es liegt kein Körper vor.', latex: '[u][k] = [1] \;\Rightarrow\; [l] = [u][k][l] = [u][0] = [0]', grund: 'Assoziativität', warum: 'Das widerspricht $[l] \ne [0]$.' }
+      - { aussage: 'Sei nun $m = p$ prim und $[a] \ne [0]$. Multiplikation mit $[a]$ ist injektiv.', latex: '[a][x] = [a][y] \;\Rightarrow\; p \mid a(x - y) \;\Rightarrow\; p \mid x - y \;\Rightarrow\; [x] = [y]', grund: 'Lemma von Euklid', warum: '$p$ teilt $a$ nicht, weil $[a] \ne [0]$ ist.' }
+      - { aussage: 'Auf einer endlichen Menge ist sie dann auch surjektiv, die 1 wird also getroffen.', latex: '\exists\,[x]:\ [a][x] = [1]', grund: 'Schubfachprinzip', warum: '$p$ verschiedene Bilder in einer Menge mit $p$ Elementen treffen jedes Element. Außerdem ist $[1] \ne [0]$ wegen $p > 1$.' }
+    schluss: 'Der letzte Schritt zeigt allgemeiner: Jeder endliche Integritätsring ist ein Körper. Das Inverse berechnet man mit dem erweiterten euklidischen Algorithmus.'
+  - id: nullstellen-hoechstens-grad
+    titel: Ein Polynom hat höchstens so viele Nullstellen wie sein Grad
+    satz: 'Ist $K$ ein Körper und $f \in K[x]$ ein Polynom vom Grad $n \ge 0$, so hat $f$ höchstens $n$ verschiedene Nullstellen in $K$.'
+    voraussetzungen: ['$K$ ist ein Körper, also insbesondere nullteilerfrei.', '$f$ ist nicht das Nullpolynom.', 'Benutzt wird die Division mit Rest in $K[x]$.']
+    idee: 'Vollständige Induktion über den Grad: Spalte eine Nullstelle als Linearfaktor ab.'
+    schritte:
+      - { aussage: 'Induktionsanfang $n = 0$: Eine Konstante ungleich 0 hat keine Nullstelle.', latex: 'f(x) = c \ne 0', grund: 'Definition des Grads', warum: 'Der Leitkoeffizient ist nicht 0.' }
+      - { aussage: 'Sei $n \ge 1$ und die Aussage für den Grad $n - 1$ richtig. Hat $f$ keine Nullstelle, ist nichts zu zeigen. Sonst sei $f(a) = 0$. Division durch $x - a$:', latex: 'f(x) = (x - a)\,q(x) + r, \qquad r \in K', grund: 'Division mit Rest', warum: 'Der Rest hat einen kleineren Grad als $x - a$, ist also eine Konstante.' }
+      - { aussage: 'Der Rest ist 0.', latex: '0 = f(a) = (a - a)\,q(a) + r = r', grund: 'Einsetzen von $a$', warum: '$a$ ist Nullstelle von $f$.' }
+      - { aussage: 'Jede andere Nullstelle $b \ne a$ von $f$ ist eine Nullstelle von $q$.', latex: '0 = f(b) = (b - a)\,q(b) \;\Rightarrow\; q(b) = 0', grund: 'Nullteilerfreiheit von $K$', warum: '$b - a \ne 0$, und in einem Körper ist ein Produkt nur null, wenn ein Faktor null ist.' }
+      - { aussage: 'Zählen mit der Induktionsvoraussetzung.', latex: '\deg q = n - 1 \;\Rightarrow\; \#\{\text{Nullstellen von } f\} \le 1 + (n - 1) = n', grund: 'Induktionsvoraussetzung für $q$', warum: 'In $K[x]$ addieren sich die Grade beim Multiplizieren, also hat $q$ den Grad $n - 1$.' }
+    schluss: 'Zwei Polynome vom Grad höchstens $n$, die an $n + 1$ Stellen übereinstimmen, sind also gleich. Darauf beruht die Eindeutigkeit der [Interpolation](beweis:interpolation-eindeutig).'
+fehler:
+  - { falsch: 'Aus $ab = 0$ folgt immer $a = 0$ oder $b = 0$.', richtig: 'Nur in nullteilerfreien Ringen. Modulo 6 ist $2 \cdot 3 = 0$, und auch zwei Matrizen ungleich 0 können das Produkt 0 haben.' }
+  - { falsch: 'Der Körper mit 4 Elementen ist $\mathbb{Z}/4\mathbb{Z}$.', richtig: '$\mathbb{Z}/4\mathbb{Z}$ ist kein Körper, weil 2 kein Inverses hat. $\mathbb{F}_4$ wird aus Polynomen über $\mathbb{F}_2$ gebaut.' }
+  - { falsch: 'Ein Polynom ohne Nullstelle ist irreduzibel.', richtig: 'Das stimmt über Körpern nur für Grad 2 und 3. $x^4 + 2x^2 + 1 = (x^2 + 1)^2$ hat keine reelle Nullstelle und ist trotzdem zerlegbar.' }
+aufgaben:
+  - { art: formel, grad: 1, aufgabe: 'Berechne $(x^3 - 1) : (x - 1)$.', ergebnis: 'x^2+x+1', hinweise: ['1 ist eine Nullstelle von $x^3 - 1$, die Division geht also auf.', 'Beginne mit $x^3 : x = x^2$. Es bleibt $x^2 - 1$ übrig.'], loesung: [{ text: 'Polynomdivision.', latex: 'x^3 - 1 = x^2(x-1) + x(x-1) + 1(x-1)' }, { text: 'Ausklammern.', latex: '(x^3 - 1) : (x - 1) = x^2 + x + 1' }], irrtum: '$x^2 - 1$ wäre $(x^3 - x) : x$, das ist etwas anderes. Probe durch Ausmultiplizieren hilft.' }
+  - { art: zahl, grad: 1, aufgabe: 'Welche Zahl zwischen 1 und 10 ist das Inverse von 4 modulo 11?', ergebnis: '(11+1)/4', hinweise: ['Gesucht ist $x$ mit $4x = 11k + 1$.', 'Probiere 12, 23, 34, … Welche Zahl ist durch 4 teilbar?'], loesung: [{ text: 'Passendes Vielfaches finden.', latex: '4 \cdot 3 = 12 = 11 + 1 \;\Rightarrow\; 4^{-1} = 3' }], irrtum: '$\frac14$ gibt es hier nicht als Bruch. Das Inverse ist wieder eine der elf Restklassen.' }
+  - { art: zahl, grad: 2, aufgabe: 'Wie viele Lösungen hat $x^2 = 1$ in $\mathbb{Z}/15\mathbb{Z}$?', ergebnis: '2*2', hinweise: ['Teste 1, 4, 11 und 14.', '15 teilt $(x-1)(x+1)$ genau dann, wenn 3 und 5 das Produkt teilen.'], loesung: [{ text: 'Modulo 3 und modulo 5 gibt es je zwei Lösungen, nämlich $\pm 1$. Nach dem chinesischen Restsatz lassen sie sich beliebig kombinieren.', latex: 'x \in \{1, 4, 11, 14\}' }, { text: 'Zum Beispiel', latex: '4^2 = 16 = 15 + 1' }], irrtum: 'Die Schranke „höchstens zwei Nullstellen“ gilt nur über Körpern, und 15 ist keine Primzahl.' }
+  - art: wahl
+    grad: 2
+    aufgabe: 'Welches Polynom ist über $\mathbb{R}$ irreduzibel?'
+    hinweise: ['Vom Grad 2 oder 3 ist ein Polynom genau dann irreduzibel, wenn es keine Nullstelle hat.', 'Jedes reelle Polynom vom Grad 3 hat eine reelle Nullstelle.']
+    antworten: [{ t: '$x^2 + x + 1$', richtig: true, weil: 'Die Diskriminante ist $1 - 4 = -3 < 0$, es gibt keine reelle Nullstelle.' }, { t: '$x^2 - 2$', weil: 'Über $\mathbb{R}$ ist es $(x - \sqrt2)(x + \sqrt2)$. Irreduzibel ist es nur über $\mathbb{Q}$.' }, { t: '$x^3 + 1$', weil: '$-1$ ist eine Nullstelle.' }, { t: '$x^4 + 1$', weil: '$x^4 + 1 = (x^2 + \sqrt2 x + 1)(x^2 - \sqrt2 x + 1)$, obwohl es keine reelle Nullstelle gibt.' }]
+    loesung: [{ text: 'Über $\mathbb{R}$ sind nur Polynome vom Grad 1 und Grad 2 mit negativer Diskriminante irreduzibel.' }]
+  - art: schritte
+    grad: 2
+    aufgabe: 'Teile $x^3 + 2x + 5$ durch $x - 2$ mit Rest.'
+    hinweise: ['Den Rest bekommst du ohne Division: Er ist der Funktionswert an der Stelle 2.', 'Der Quotient hat die Form $x^2 + bx + c$.', 'Vergleiche Koeffizienten: $b - 2 = 0$ und $c - 2b = 2$.']
+    teile: [{ frage: 'Wie groß ist der Rest?', ergebnis: '2^3+2*2+5' }, { frage: 'Welcher Koeffizient steht im Quotienten vor $x$?', ergebnis: '2' }, { frage: 'Wie lautet das konstante Glied des Quotienten?', ergebnis: '2+2*2' }]
+    loesung: [{ text: 'Division.', latex: 'x^3 + 2x + 5 = (x - 2)(x^2 + 2x + 6) + 17' }, { text: 'Probe an der Stelle 2.', latex: '8 + 4 + 5 = 17' }]
+    irrtum: 'Das fehlende $x^2$ muss man als $0 \cdot x^2$ mitführen.'
+  - { art: ordnen, grad: 3, aufgabe: 'Ordne den Induktionsschritt im Beweis, dass ein Polynom vom Grad $n$ höchstens $n$ Nullstellen hat.', teile: ['Eine Nullstelle $a$ wählen und $f = (x - a)q + r$ schreiben', 'Durch Einsetzen von $a$ zeigen, dass $r = 0$ ist', 'Für jede andere Nullstelle $b$ aus $(b - a)q(b) = 0$ folgern, dass $q(b) = 0$ ist', 'Induktionsvoraussetzung auf $q$ mit Grad $n - 1$ anwenden und zusammenzählen'], hinweise: ['Dass $f = (x-a)q$ ohne Rest gilt, braucht man für die anderen Nullstellen.'], loesung: [{ text: 'Dividieren, Rest null, andere Nullstellen, zählen.' }] }
+verbindungen: [{ zu: zahlentheorie, warum: 'Restklassen und Inverse werden dort zum Rechnen und Verschlüsseln benutzt.' }, { zu: homomorphismen, warum: 'Faktorringe entstehen wie Faktorgruppen.' }, { zu: algebraische-geometrie, warum: 'Nullstellenmengen von Polynomen werden durch Ideale beschrieben.' }, { zu: komplexe-zahlen, warum: 'Sie entstehen aus reellen Polynomen modulo einem irreduziblen.' }]
+quellen:
+  - { titel: 'Wikipedia: Ring (Algebra)', url: 'https://de.wikipedia.org/wiki/Ring_(Algebra)' }
+  - { titel: 'Wikipedia: Endlicher Körper', url: 'https://de.wikipedia.org/wiki/Endlicher_K%C3%B6rper' }

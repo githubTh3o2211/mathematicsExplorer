@@ -1,0 +1,10 @@
+- { id: zahlen, titel: Zahlen und Rechnen, beschreibung: 'Vom Zählen bis zu den Primzahlen. Hier lernst du, wie Zahlen gebaut sind und warum die Rechenregeln so sind, wie sie sind.' }
+- { id: algebra, titel: Algebra, beschreibung: 'Rechnen mit dem Unbekannten. Terme umformen, Gleichungen lösen und die Strukturen dahinter erkennen.' }
+- { id: funktionen, titel: Funktionen, beschreibung: 'Wie eine Größe von einer anderen abhängt. Geraden, Parabeln, Wachstum und Schwingungen zum Anfassen.' }
+- { id: geometrie, titel: Geometrie, beschreibung: 'Formen, Winkel, Flächen und Körper. Zieh an einer Ecke und sieh, was sich ändert und was gleich bleibt.' }
+- { id: analysis, titel: Analysis, beschreibung: 'Die Mathematik der Veränderung. Von der Steigung in einem Punkt bis zur Fläche unter einer Kurve.' }
+- { id: lineare-algebra, titel: Lineare Algebra, beschreibung: 'Vektoren und Matrizen bewegen, drehen und verzerren den Raum. Computergrafik und Datenanalyse leben davon.' }
+- { id: stochastik, titel: Stochastik und Statistik, beschreibung: 'Ordnung im Zufall. Simuliere tausend Würfe, werte Daten aus und lerne, wie sicher ein Schluss ist.' }
+- { id: diskret, titel: Diskrete Mathematik, beschreibung: 'Logik, Mengen, Graphen und Algorithmen. Die Mathematik hinter jedem Computer.' }
+- { id: numerik, titel: Numerische Mathematik, beschreibung: 'Rechnen, wenn es keine Formel gibt. Wie man Näherungen findet und wie genau sie sind.' }
+- { id: vertiefung, titel: Universität und Vertiefung, beschreibung: 'Differentialgleichungen, Topologie, Maßtheorie und mehr. Hier beginnt die Mathematik, an der heute geforscht wird.' }

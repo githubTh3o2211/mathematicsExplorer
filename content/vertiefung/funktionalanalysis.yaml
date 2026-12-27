@@ -1,0 +1,102 @@
+id: funktionalanalysis
+titel: Funktionalanalysis
+fach: vertiefung
+stufe: 5
+grad: 3
+teaser: Eine Funktion als Punkt in einem Raum mit unendlich vielen Richtungen. Geometrie funktioniert dort noch, aber nicht mehr alles.
+umfasst: [normierte Räume, Banachräume, Hilberträume, Lp-Räume, beschränkte Operatoren, Operatornorm, Dualraum, Satz von Riesz, Satz von Hahn-Banach, Orthonormalbasen]
+fragen: ['Wie misst man den Abstand zweier Funktionen?', 'Was ist ein Hilbertraum?', 'Was ist in unendlich vielen Dimensionen anders?', 'Warum kann eine lineare Abbildung unstetig sein?']
+werkzeuge: [metriken, fourier]
+experimente:
+  - { titel: 'Viele Arten, Länge zu messen', werte: { p: 1, zeige: kreise }, auftrag: 'Schiebe $p$ von 1 langsam nach 10. Welche Formen nimmt der Einheitskreis an?', beobachtung: 'Bei $p = 1$ ist er eine Raute, bei $p = 2$ der gewohnte Kreis, bei $p = 10$ fast ein Quadrat. Jede dieser Formen ist konvex und gehört zu einer Norm.' }
+  - { titel: 'Keine Norm mehr', werte: { p: 0.5, zeige: kreise }, auftrag: 'Was geht bei $p = 0{,}5$ verloren?', beobachtung: 'Die Form ist nach innen eingedellt, also nicht konvex. Das Mittel zweier Punkte der Einheitskugel kann außerhalb liegen. Die Dreiecksungleichung gilt nicht, es ist keine Norm.' }
+  - { titel: 'Nah im Mittel, nicht überall', werkzeug: fourier, werte: { signal: rechteck, n: 60, ansicht: summe }, auftrag: 'Kommt die Fourier-Summe dem Rechtecksignal mit 60 überall nahe? Achte auf die Sprünge.', beobachtung: 'Neben den Sprüngen bleibt ein Überschwingen, das nur schmaler wird. Der größte Abstand geht nicht gegen 0, der mittlere quadratische Abstand schon. Welche Norm man wählt, entscheidet über Konvergenz.' }
+ebenen:
+  einfach: |
+    Ein Punkt auf einer Landkarte hat zwei Koordinaten. Ein Punkt im Zimmer hat drei. Eine **Funktion** hat unendlich viele: ihren Wert an jeder einzelnen Stelle. Man kann sie sich also als einen Punkt in einem riesigen Raum vorstellen.
+    In diesem Raum kann man Abstände messen. Zwei Melodien liegen nahe beieinander, wenn sie fast gleich klingen. Die Funktionalanalysis überträgt Länge, Winkel und Senkrechtstehen auf solche Räume. Damit findet man zum Beispiel die beste Näherung für ein Tonsignal.
+  schule: |
+    Für Vektoren im Raum kennst du die Länge $\sqrt{x_1^2 + x_2^2 + x_3^2}$. Bei Funktionen auf $[0, 1]$ wird aus der Summe ein Integral: $\|f\|_2 = \sqrt{\int_0^1 f(x)^2 \, dx}$. Man kann auch einfach den größten Betrag nehmen: $\|f\|_\infty = \max |f(x)|$.
+    Beide messen Verschiedenes. Eine schmale hohe Spitze ist für $\|\cdot\|_\infty$ groß und für $\|\cdot\|_2$ klein.
+    Auch ein [Skalarprodukt](thema:skalar-kreuzprodukt) gibt es: $\langle f, g \rangle = \int_0^1 f(x) g(x) \, dx$. Ist es 0, nennt man $f$ und $g$ senkrecht zueinander.
+  fortgeschritten: |
+    Im $\mathbb{R}^n$ sind alle Normen gleichwertig, und die abgeschlossene Einheitskugel ist kompakt. In unendlich vielen Dimensionen ist beides falsch. In einem Hilbertraum mit Orthonormalfolge $e_1, e_2, \dots$ haben je zwei Glieder den Abstand $\sqrt{2}$. Keine Teilfolge kann konvergieren.
+    Ein normierter Raum heißt **Banachraum**, wenn jede Cauchy-Folge in ihm konvergiert. Kommt die Norm von einem Skalarprodukt, heißt er **Hilbertraum**. Dort funktionieren Projektion und Pythagoras wie gewohnt.
+    Lineare Abbildungen heißen **Operatoren**. Sie sind genau dann stetig, wenn sie beschränkt sind. Die Ableitung ist auf $C^1[0,1]$ mit der Maximumsnorm unbeschränkt: $f_n(x) = \sin(nx)$ hat für $n \ge 2$ die Norm 1, die Ableitung hat die Norm $n$.
+  universitaet: |
+    Seien $X, Y$ normierte Räume über $\mathbb{K} \in \{\mathbb{R}, \mathbb{C}\}$. Ein linearer Operator $T: X \to Y$ heißt **beschränkt**, wenn $\|T\| := \sup_{\|x\| \le 1} \|Tx\| < \infty$ ist. Der Raum $L(X, Y)$ der beschränkten Operatoren ist mit dieser Norm ein Banachraum, sobald $Y$ einer ist. Der **Dualraum** ist $X' = L(X, \mathbb{K})$.
+    Für $1 \le p < \infty$ besteht $L^p(\mu)$ aus Klassen messbarer Funktionen mit $\|f\|_p = (\int |f|^p \, d\mu)^{1/p} < \infty$, wobei fast überall gleiche Funktionen identifiziert werden. Nach dem Satz von Riesz-Fischer ist $L^p(\mu)$ vollständig. Dagegen ist $C[0,1]$ mit $\|\cdot\|_1$ nicht vollständig.
+    Die vier Grundpfeiler, hier zitiert:
+    - **Hahn-Banach**: Jedes stetige lineare Funktional auf einem Unterraum lässt sich normerhaltend auf den ganzen Raum fortsetzen.
+    - **Gleichmäßige Beschränktheit** (Banach-Steinhaus): Eine punktweise beschränkte Familie in $L(X, Y)$ ist normbeschränkt, wenn $X$ ein Banachraum ist.
+    - **Offene Abbildung**: Ein surjektiver stetiger linearer Operator zwischen Banachräumen ist offen.
+    - **Abgeschlossener Graph**: Ein linearer Operator zwischen Banachräumen mit abgeschlossenem Graphen ist stetig.
+    In Hilberträumen kommt der [Darstellungssatz von Riesz](beweis:riesz-darstellungssatz) dazu. Für kompakte selbstadjungierte Operatoren gilt ein Spektralsatz, der den [Spektralsatz](thema:spektralsatz) für Matrizen verallgemeinert.
+formeln:
+  - { name: Operatornorm, latex: '\|T\| = \sup_{\|x\| \le 1} \|Tx\|, \qquad \|Tx\| \le \|T\| \, \|x\|', aussage: 'Der größte Streckfaktor, den der Operator auf Vektoren ausübt.', gilt: 'Für beschränkte lineare Operatoren zwischen normierten Räumen.' }
+  - { name: Cauchy-Schwarz-Ungleichung, latex: '|\langle x, y \rangle| \le \|x\| \, \|y\|', aussage: 'Das Skalarprodukt ist höchstens das Produkt der Längen.', gilt: 'In jedem Raum mit Skalarprodukt. Gleichheit genau bei linearer Abhängigkeit.' }
+  - { name: Parsevalsche Gleichung, latex: '\|x\|^2 = \sum_{k=1}^{\infty} |\langle x, e_k \rangle|^2', aussage: 'Pythagoras mit unendlich vielen Seiten.', gilt: 'Für eine Orthonormalbasis $(e_k)$ eines separablen unendlichdimensionalen Hilbertraums.' }
+  - { name: Darstellungssatz von Riesz, latex: '\varphi(x) = \langle x, y \rangle, \qquad \|\varphi\| = \|y\|', aussage: 'Jedes stetige lineare Funktional ist das Skalarprodukt mit einem festen Vektor.', gilt: 'In Hilberträumen. $y$ ist durch $\varphi$ eindeutig bestimmt.' }
+beispiele:
+  - titel: Die Norm eines Funktionals
+    gegeben: '$T: C[0, 1] \to \mathbb{R}$, $\; Tf = \int_0^1 x \, f(x) \, dx$, mit der Maximumsnorm auf $C[0,1]$'
+    gesucht: 'die Operatornorm $\|T\|$'
+    methode: Nach oben abschätzen und eine Funktion suchen, die die Schranke erreicht
+    warum: 'Das Supremum lässt sich nicht direkt ausrechnen, weil über unendlich viele Funktionen gebildet wird. Eine Abschätzung mit passendem Beispiel legt den Wert trotzdem exakt fest.'
+    schritte:
+      - { text: 'Abschätzung nach oben mit $|f(x)| \le \|f\|_\infty$.', latex: '|Tf| \le \int_0^1 x \, |f(x)| \, dx \le \|f\|_\infty \int_0^1 x \, dx = \frac{1}{2} \|f\|_\infty' }
+      - { text: 'Also ist $\|T\| \le \frac{1}{2}$. Teste die konstante Funktion $f = 1$ mit $\|f\|_\infty = 1$.', latex: 'T1 = \int_0^1 x \, dx = \frac{1}{2}' }
+      - { text: 'Obere Schranke und Beispiel stimmen überein.', latex: '\|T\| = \frac{1}{2}' }
+    ergebnis: '$\|T\| = \frac{1}{2}$. Plausibel, denn das Gewicht $x$ hat auf $[0,1]$ den Mittelwert $\frac{1}{2}$.'
+beweise:
+  - id: stetig-gleich-beschraenkt
+    titel: Lineare Operatoren sind genau dann stetig, wenn sie beschränkt sind
+    satz: 'Ein linearer Operator $T: X \to Y$ zwischen normierten Räumen ist genau dann stetig, wenn es ein $C \ge 0$ mit $\|Tx\| \le C \|x\|$ für alle $x \in X$ gibt.'
+    voraussetzungen: ['$X$ und $Y$ sind normierte Räume über demselben Körper $\mathbb{R}$ oder $\mathbb{C}$.', '$T$ ist linear.']
+    idee: 'Linearität überträgt das Verhalten nahe 0 durch Strecken auf den ganzen Raum.'
+    schritte:
+      - { aussage: 'Ist $T$ beschränkt, so ist $T$ Lipschitz-stetig, also stetig.', latex: '\|Tx - Tx''\| = \|T(x - x'')\| \le C \, \|x - x''\|', grund: 'Linearität und Beschränktheit', warum: 'Die Schranke gilt für jeden Vektor, also auch für die Differenz $x - x''$.' }
+      - { aussage: 'Sei umgekehrt $T$ stetig. Dann gibt es ein $\delta > 0$, sodass Vektoren der Länge höchstens $\delta$ auf Vektoren der Länge höchstens 1 abgebildet werden.', latex: '\|u\| \le \delta \;\Rightarrow\; \|Tu\| \le 1', grund: 'Definition der Stetigkeit in 0 mit $\varepsilon = 1$', warum: 'Es gilt $T0 = 0$ wegen der Linearität.' }
+      - { aussage: 'Für $x \ne 0$ setze $u = \delta \, x / \|x\|$. Dieser Vektor hat die Länge $\delta$.', latex: '\left\| T\left(\frac{\delta \, x}{\|x\|}\right) \right\| \le 1', grund: Homogenität der Norm und der vorige Schritt, warum: 'Man darf durch $\|x\|$ teilen, weil $x \ne 0$ ist.' }
+      - { aussage: 'Den Faktor herausziehen und umstellen.', latex: '\|Tx\| \le \frac{1}{\delta} \, \|x\|', grund: 'Linearität von $T$ und Homogenität der Norm', warum: 'Der Faktor $\delta / \|x\|$ ist eine positive Zahl. Für $x = 0$ ist die Ungleichung klar.' }
+    schluss: 'Mit $C = 1/\delta$ ist $T$ beschränkt. Stetigkeit in einem einzigen Punkt genügt also schon.'
+  - id: riesz-darstellungssatz
+    titel: Darstellungssatz von Riesz
+    satz: 'Sei $H$ ein Hilbertraum und $\varphi: H \to \mathbb{K}$ stetig und linear. Dann gibt es genau ein $y \in H$ mit $\varphi(x) = \langle x, y \rangle$ für alle $x \in H$. Es gilt $\|\varphi\| = \|y\|$.'
+    voraussetzungen: ['$H$ ist vollständig.', 'Das Skalarprodukt ist im ersten Argument linear.', 'Benutzt wird der Projektionssatz: Für einen abgeschlossenen Unterraum $N$ gilt $H = N \oplus N^{\perp}$.']
+    idee: 'Der Kern von $\varphi$ hat senkrecht dazu nur eine Richtung. Der gesuchte Vektor zeigt in diese Richtung.'
+    schritte:
+      - { aussage: 'Ist $\varphi = 0$, leistet $y = 0$ das Gewünschte. Sei nun $\varphi \ne 0$ und $N$ der Kern.', latex: 'N = \{x \in H : \varphi(x) = 0\} \ne H', grund: 'Stetigkeit von $\varphi$', warum: '$N$ ist als Urbild der abgeschlossenen Menge $\{0\}$ abgeschlossen. Das verlangt der Projektionssatz.' }
+      - { aussage: 'Es gibt einen Vektor $z \in N^{\perp}$ mit $\|z\| = 1$.', latex: 'H = N \oplus N^{\perp}, \quad N^{\perp} \ne \{0\}', grund: Projektionssatz, warum: 'Hier geht die Vollständigkeit von $H$ ein. Wegen $N \ne H$ enthält $N^\perp$ einen Vektor ungleich 0, den man normieren kann.' }
+      - { aussage: 'Für jedes $x \in H$ liegt $u$ im Kern.', latex: 'u = \varphi(x) \, z - \varphi(z) \, x, \qquad \varphi(u) = \varphi(x)\varphi(z) - \varphi(z)\varphi(x) = 0', grund: 'Linearität von $\varphi$', warum: '$\varphi(x)$ und $\varphi(z)$ sind Zahlen und vertauschen miteinander.' }
+      - { aussage: 'Also steht $u$ senkrecht auf $z$.', latex: '0 = \langle u, z \rangle = \varphi(x) \, \langle z, z \rangle - \varphi(z) \, \langle x, z \rangle = \varphi(x) - \varphi(z) \, \langle x, z \rangle', grund: '$u \in N$ und $z \in N^{\perp}$', warum: 'Außerdem ist $\langle z, z \rangle = \|z\|^2 = 1$.' }
+      - { aussage: 'Damit ist $y$ gefunden.', latex: '\varphi(x) = \langle x, y \rangle \quad \text{mit} \quad y = \overline{\varphi(z)} \, z', grund: 'Konjugierte Linearität im zweiten Argument', warum: 'Ein Faktor im zweiten Argument kommt konjugiert heraus, daher der Querstrich.' }
+      - { aussage: '$y$ ist eindeutig.', latex: '\langle x, y - y'' \rangle = 0 \text{ für alle } x \;\Rightarrow\; \|y - y''\|^2 = 0', grund: Positive Definitheit des Skalarprodukts, warum: 'Leisten $y$ und $y''$ beide das Gewünschte, darf man $x = y - y''$ einsetzen.' }
+      - { aussage: 'Die Normen stimmen überein.', latex: '|\varphi(x)| \le \|x\| \, \|y\|, \qquad \varphi(y) = \|y\|^2', grund: Cauchy-Schwarz-Ungleichung, warum: 'Die erste Aussage liefert $\|\varphi\| \le \|y\|$, die zweite zeigt mit $x = y$, dass Gleichheit angenommen wird.' }
+    schluss: 'Hilberträume sind also ihr eigener Dualraum. In allgemeinen Banachräumen ist das falsch.'
+fehler:
+  - { falsch: 'Lineare Abbildungen sind immer stetig.', richtig: 'Das gilt, wenn der Definitionsbereich endlichdimensional ist. Die Ableitung auf $C^1[0,1]$ mit der Maximumsnorm ist linear und unstetig.' }
+  - { falsch: 'Beschränkte Folgen haben immer eine konvergente Teilfolge.', richtig: 'In unendlichdimensionalen normierten Räumen gibt es beschränkte Folgen ohne konvergente Teilfolge. Eine Orthonormalfolge ist das Standardbeispiel.' }
+  - { falsch: 'Ein beschränkter Operator hat ein beschränktes Bild.', richtig: 'Gemeint ist: Die Einheitskugel wird auf eine beschränkte Menge abgebildet. Das ganze Bild ist außer für $T = 0$ immer unbeschränkt.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Bestimme $\|f\|_\infty$ für $f(x) = x(1 - x)$ auf $[0, 1]$.', ergebnis: '1/4', hinweise: ['Gesucht ist der größte Betrag.', 'Der Graph ist eine Parabel mit Nullstellen 0 und 1. Wo liegt der Scheitel?'], loesung: [{ text: 'Der Scheitel liegt in der Mitte der Nullstellen.', latex: 'f\left(\tfrac{1}{2}\right) = \frac{1}{2} \cdot \frac{1}{2} = \frac{1}{4}' }] }
+  - { art: zahl, grad: 2, aufgabe: 'Berechne die Norm der Folge $x = (1, \frac{1}{2}, \frac{1}{4}, \frac{1}{8}, \dots)$ im Hilbertraum $\ell^2$.', ergebnis: 'sqrt(1/(1-1/4))', toleranz: 0.005, hinweise: ['Es ist $\|x\|^2 = \sum |x_k|^2$.', 'Die Quadrate bilden eine geometrische Reihe mit dem Quotienten $\frac{1}{4}$.'], loesung: [{ text: 'Quadrate summieren.', latex: '\|x\|^2 = \sum_{k=0}^{\infty} \frac{1}{4^k} = \frac{1}{1 - 1/4} = \frac{4}{3}' }, { text: 'Wurzel ziehen.', latex: '\|x\| = \frac{2}{\sqrt{3}} \approx 1{,}155' }], irrtum: 'Der Wert 2 ist die Norm in $\ell^1$, dort werden die Beträge ohne Quadrat addiert.' }
+  - art: wahl
+    grad: 2
+    aufgabe: Welcher dieser normierten Räume ist kein Banachraum?
+    hinweise: ['Suche eine Cauchy-Folge, deren Grenzwert nicht im Raum liegt.', 'Stetige Funktionen können im Mittel gegen eine Sprungfunktion streben.']
+    antworten: [{ t: '$C[0,1]$ mit $\|f\|_1 = \int_0^1 |f| \, dx$', richtig: true, weil: 'Immer steilere Rampen bilden eine Cauchy-Folge, die im Mittel gegen eine Funktion mit Sprung strebt. Diese ist nicht stetig.' }, { t: '$C[0,1]$ mit der Maximumsnorm', weil: 'Gleichmäßige Grenzwerte stetiger Funktionen sind stetig, der Raum ist vollständig.' }, { t: '$\ell^2$', weil: 'Das ist ein Hilbertraum, also vollständig.' }, { t: '$\mathbb{R}^3$ mit der Summennorm', weil: 'Endlichdimensionale normierte Räume über $\mathbb{R}$ sind immer vollständig.' }]
+    loesung: [{ text: 'Rampen, die auf einem Intervall der Länge $\frac{1}{n}$ von 0 auf 1 steigen, sind in $\|\cdot\|_1$ eine Cauchy-Folge. Ein stetiger Grenzwert müsste links 0 und rechts 1 sein und dazwischen springen.' }]
+  - { art: text, grad: 1, aufgabe: 'Wie heißt ein vollständiger Raum, dessen Norm von einem Skalarprodukt kommt?', akzeptiert: [Hilbertraum, Hilbert-Raum, Hilberträume, Hilbert Raum], hinweise: ['Er ist nach einem Mathematiker aus Göttingen benannt.', 'Ohne Skalarprodukt hieße er Banachraum.'], loesung: [{ text: 'Ein vollständiger Raum mit Skalarprodukt heißt Hilbertraum.' }], irrtum: 'Jeder Hilbertraum ist ein Banachraum, aber nicht umgekehrt.' }
+  - art: schritte
+    grad: 3
+    aufgabe: 'Auf dem reellen Hilbertraum $L^2[0, 1]$ ist $\varphi(f) = \int_0^1 x \, f(x) \, dx$ gegeben. Bestimme $\|\varphi\|$ mit dem Satz von Riesz.'
+    hinweise: ['Vergleiche $\varphi(f)$ mit $\langle f, y \rangle = \int_0^1 f(x) y(x) \, dx$.', 'Es ist $y(x) = x$ und $\|\varphi\| = \|y\|_2$.']
+    teile: [{ frage: 'Wie groß ist $\|y\|_2^2 = \int_0^1 x^2 \, dx$?', ergebnis: '1/3' }, { frage: 'Wie groß ist $\|\varphi\|$?', ergebnis: 'sqrt(1/3)', toleranz: 0.005 }]
+    loesung: [{ text: 'Der darstellende Vektor ist $y(x) = x$.', latex: '\|y\|_2^2 = \int_0^1 x^2 \, dx = \frac{1}{3}' }, { text: 'Nach Riesz stimmen die Normen überein.', latex: '\|\varphi\| = \frac{1}{\sqrt{3}} \approx 0{,}577' }]
+    irrtum: 'Der Wert $\frac{1}{2}$ gehört zur Maximumsnorm auf $C[0,1]$. Die Norm eines Funktionals hängt vom Raum ab.'
+  - { art: ordnen, grad: 2, aufgabe: 'Ordne den Beweis, dass ein stetiger linearer Operator beschränkt ist.', teile: ['Es gilt $T0 = 0$, weil $T$ linear ist.', 'Zu $\varepsilon = 1$ gibt es $\delta > 0$ mit $\|u\| \le \delta \Rightarrow \|Tu\| \le 1$.', 'Für $x \ne 0$ hat $u = \delta x / \|x\|$ die Norm $\delta$.', 'Also ist $\|T(\delta x / \|x\|)\| \le 1$.', 'Mit der Linearität folgt $\|Tx\| \le \frac{1}{\delta} \|x\|$.'], hinweise: ['Die Stetigkeit wird nur im Punkt 0 benutzt.', 'Erst $\delta$ festlegen, dann den Vektor darauf skalieren.'], loesung: [{ text: 'Stetigkeit in 0 liefert $\delta$. Jeder Vektor wird auf die Länge $\delta$ skaliert, abgeschätzt und zurückskaliert.' }] }
+verbindungen: [{ zu: metrische-raeume, warum: 'Jede Norm liefert eine Metrik. Vollständigkeit und Stetigkeit kommen von dort.' }, { zu: spektralsatz, warum: 'Selbstadjungierte Operatoren verallgemeinern symmetrische Matrizen.' }, { zu: masstheorie, warum: 'Die Räume $L^p$ brauchen das Lebesgue-Integral.' }, { zu: mathematische-physik, warum: 'Zustände der Quantenmechanik sind Vektoren in einem Hilbertraum.' }]
+quellen:
+  - { titel: 'Wikipedia: Funktionalanalysis', url: 'https://de.wikipedia.org/wiki/Funktionalanalysis' }
+  - { titel: 'Wikipedia: Hilbertraum', url: 'https://de.wikipedia.org/wiki/Hilbertraum' }

@@ -1,0 +1,108 @@
+id: jordan-normalform
+titel: Jordan-Normalform
+fach: lineare-algebra
+stufe: 4
+grad: 3
+teaser: Nicht jede Matrix wird diagonal. Aber fast, denn ein paar Einsen über der Diagonalen genügen immer.
+umfasst: [Jordan-Block, Jordan-Kette, Hauptraum, verallgemeinerter Eigenvektor, nilpotente Matrix, Minimalpolynom, algebraische Vielfachheit, geometrische Vielfachheit, Matrixexponential]
+fragen: ['Was tun, wenn eine Matrix nicht diagonalisierbar ist?', 'Was ist ein Jordan-Block?', 'Wie bestimmt man die Größe der Jordan-Blöcke?', 'Wie potenziert man eine nicht diagonalisierbare Matrix?']
+werkzeuge: [matrix, dgl-system]
+experimente:
+  - { titel: 'Der kleinste Jordan-Block', werte: { vorlage: frei, a: 1, b: 1, c: 0, d: 1, t: 1, eigen: true }, auftrag: 'Suche die Eigenrichtungen der Scherung. Was macht die Matrix mit (0|1)?', beobachtung: 'Es gibt nur eine Eigenrichtung, die x-Achse. (0|1) wandert nach (1|1): Es bleibt es selbst, und der Eigenvektor (1|0) kommt dazu. So wirkt die Eins über der Diagonalen.' }
+  - { titel: 'Eine versteckte Scherung', werte: { vorlage: frei, a: 1, b: 1, c: -1, d: 3, t: 1, eigen: true }, auftrag: 'Diese Matrix sieht nicht wie eine Scherung aus. Wie viele Eigenrichtungen hat sie?', beobachtung: 'Nur eine, die Richtung (1|1) mit dem doppelten Eigenwert 2. In einer passenden Basis wird daraus der Block mit zwei Zweien und einer Eins.' }
+  - { titel: 'Erst wachsen, dann abklingen', werkzeug: dgl-system, werte: { modell: linear, a: -1, b: 1, c: 0, d: -1, x0: 0, y0: 3 }, auftrag: 'Beide Eigenwerte sind −1, alles sollte abklingen. Was macht $x$ am Anfang?', beobachtung: '$x$ wächst zuerst und klingt danach ab. Die Lösung ist $x(t) = 3t\,e^{-t}$ mit dem größten Wert $\frac{3}{e} \approx 1{,}10$ bei $t = 1$. Der Faktor $t$ kommt vom Jordan-Block.' }
+ebenen:
+  einfach: |
+    Manche Bewegungen strecken ein Bild einfach in zwei Richtungen. Das ist leicht zu verstehen.
+    Andere schieben das Bild zusätzlich schräg, wie einen Kartenstapel, den man oben anschiebt. Die unterste Karte bleibt liegen, die oberste rutscht am weitesten.
+    Jede Bewegung dieser Art lässt sich aus **Strecken** und **Schieben** zusammensetzen. Man muss nur aus der richtigen Richtung hinschauen.
+  schule: |
+    Eine Matrix ist [diagonalisierbar](thema:eigenwerte), wenn es genug Eigenvektoren für eine Basis gibt. Bei $\begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix}$ gibt es nur eine Eigenrichtung. Diagonal wird sie also nie.
+    Eine solche Matrix heißt **Jordan-Block**: überall derselbe Eigenwert auf der Diagonalen, direkt darüber Einsen, sonst Nullen.
+    Potenzen kann man trotzdem gut berechnen: $\begin{pmatrix} \lambda & 1 \\ 0 & \lambda \end{pmatrix}^n = \begin{pmatrix} \lambda^n & n\lambda^{n-1} \\ 0 & \lambda^n \end{pmatrix}$.
+  fortgeschritten: |
+    Jede komplexe quadratische Matrix ist ähnlich zu einer Matrix aus Jordan-Blöcken auf der Diagonalen. Die Blöcke sind bis auf ihre Reihenfolge eindeutig.
+    So liest man die Struktur zum Eigenwert $\lambda$ mit $N = A - \lambda E$ ab:
+    - Anzahl der Blöcke: $\dim \ker N$.
+    - Anzahl der Blöcke mit Größe mindestens $k$: $\dim \ker N^k - \dim \ker N^{k-1}$.
+    - Summe der Blockgrößen: die algebraische Vielfachheit von $\lambda$.
+    Eine **Jordan-Kette** beginnt mit einem Vektor $v$ und läuft über $Nv, N^2v, \dots$ bis zu einem Eigenvektor. Der nächste Schritt ergibt 0.
+  universitaet: |
+    Sei $V$ endlichdimensional über $K$, und $\chi_f$ zerfalle über $K$ in Linearfaktoren. Dann ist $V = \bigoplus_\lambda H_\lambda$ die direkte Summe der **Haupträume** $H_\lambda = \ker (f - \lambda\,\mathrm{id})^{\mu_\lambda}$ mit $\dim H_\lambda = \mu_\lambda$. Auf jedem Hauptraum ist $f - \lambda\,\mathrm{id}$ nilpotent und besitzt eine Basis aus Jordan-Ketten.
+    Zwei Matrizen über einem algebraisch abgeschlossenen Körper sind genau dann ähnlich, wenn sie bis auf die Reihenfolge der Blöcke dieselbe Jordan-Normalform haben. Charakteristisches und Minimalpolynom allein reichen ab $n = 4$ nicht: Nilpotente Matrizen mit Blöcken $2, 2$ und $2, 1, 1$ haben beide $\chi = x^4$ und Minimalpolynom $x^2$.
+    Der Exponent von $x - \lambda$ im **Minimalpolynom** ist die Größe des größten Blocks zu $\lambda$. Also ist $f$ genau dann diagonalisierbar, wenn alle Exponenten 1 sind.
+    **Jordan-Chevalley-Zerlegung**: $f = d + n$ mit $d$ diagonalisierbar, $n$ nilpotent und $dn = nd$, eindeutig bestimmt. Daraus folgt $e^{tf} = e^{td} \sum_{j} \frac{t^jn^j}{j!}$ mit endlicher Summe, was [lineare Differentialgleichungssysteme](thema:dgl-systeme) löst. Numerisch ist die Jordan-Form ungeeignet, weil beliebig kleine Störungen die Blockstruktur zerstören können.
+formeln:
+  - { name: Jordan-Block, latex: 'J_k(\lambda) = \begin{pmatrix} \lambda & 1 & & \\ & \lambda & \ddots & \\ & & \ddots & 1 \\ & & & \lambda \end{pmatrix} \in K^{k \times k}', aussage: 'Der Eigenwert auf der Diagonalen, Einsen direkt darüber, sonst Nullen.', gilt: 'Für $k \ge 1$. Der Block $J_1(\lambda)$ ist die Zahl $\lambda$. Manche Bücher setzen die Einsen unter die Diagonale.' }
+  - { name: Zahl der Blöcke, latex: '\#\{\text{Blöcke zu } \lambda \text{ der Größe} \ge k\} = \dim \ker (A - \lambda E)^k - \dim \ker (A - \lambda E)^{k-1}', aussage: 'Aus den Dimensionen der Kerne liest man die ganze Blockstruktur ab.', gilt: 'Für $k \ge 1$, wenn das charakteristische Polynom in Linearfaktoren zerfällt.' }
+  - { name: Potenzen eines 2×2-Blocks, latex: '\begin{pmatrix} \lambda & 1 \\ 0 & \lambda \end{pmatrix}^n = \begin{pmatrix} \lambda^n & n\lambda^{n-1} \\ 0 & \lambda^n \end{pmatrix}', aussage: 'Zum exponentiellen Wachstum kommt ein Faktor $n$.', gilt: 'Für ganze $n \ge 1$, beweisbar durch Induktion.' }
+beispiele:
+  - titel: Eine 2×2-Matrix auf Jordan-Form bringen
+    gegeben: '$A = \begin{pmatrix} 1 & 1 \\ -1 & 3 \end{pmatrix}$'
+    gesucht: 'eine Matrix $S$, so dass $S^{-1}AS$ ein Jordan-Block ist'
+    methode: Jordan-Kette bauen
+    warum: 'Es gibt nur einen Eigenwert und nur eine Eigenrichtung. Diagonalisieren geht also nicht, der zweite Basisvektor muss anders gefunden werden.'
+    schritte:
+      - { text: 'Charakteristische Gleichung.', latex: '(1 - \lambda)(3 - \lambda) + 1 = \lambda^2 - 4\lambda + 4 = (\lambda - 2)^2 = 0' }
+      - { text: '$N = A - 2E$ hat den Rang 1, es gibt also nur eine Eigenrichtung.', latex: 'N = \begin{pmatrix} -1 & 1 \\ -1 & 1 \end{pmatrix}, \qquad N^2 = 0' }
+      - { text: 'Wähle $v$ mit $Nv \neq 0$ und berechne $Nv$.', latex: 'v = \begin{pmatrix} 0 \\ 1 \end{pmatrix}, \qquad Nv = \begin{pmatrix} 1 \\ 1 \end{pmatrix}' }
+      - { text: 'Kette als Spalten: zuerst der Eigenvektor $Nv$, dann $v$.', latex: 'S = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}, \qquad S^{-1}AS = \begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix}' }
+    ergebnis: 'Probe ohne Inverse: $AS = \begin{pmatrix} 2 & 1 \\ 2 & 3 \end{pmatrix}$ und $SJ = \begin{pmatrix} 2 & 1 \\ 2 & 3 \end{pmatrix}$. Beide stimmen überein.'
+  - titel: Blockgrößen aus Kerndimensionen
+    gegeben: 'eine $4 \times 4$-Matrix $A$ mit $\chi_A = (x - 2)^4$, $N = A - 2E$, $\dim \ker N = 2$, $\dim \ker N^2 = 3$'
+    gesucht: die Größen der Jordan-Blöcke
+    methode: Formel für die Zahl der Blöcke
+    warum: 'Die Matrix selbst braucht man nicht. Die Kerndimensionen legen die Blockstruktur vollständig fest.'
+    schritte:
+      - { text: 'Zahl aller Blöcke.', latex: '\dim \ker N = 2' }
+      - { text: 'Blöcke der Größe mindestens 2.', latex: '\dim \ker N^2 - \dim \ker N = 3 - 2 = 1' }
+      - { text: 'Ein Block hat also die Größe 1. Die Größen ergeben zusammen 4.', latex: '4 = 3 + 1' }
+    ergebnis: 'Ein Block der Größe 3 und einer der Größe 1. Dazu passt $\dim \ker N^3 = 4$. Das Minimalpolynom ist $(x - 2)^3$.'
+beweise:
+  - id: jordan-kette-unabhaengig
+    titel: Eine Jordan-Kette ist linear unabhängig
+    satz: 'Ist $N: V \to V$ linear, $k \ge 1$ und $v \in V$ mit $N^{k-1}v \neq 0$ und $N^kv = 0$, so sind $v, Nv, \dots, N^{k-1}v$ linear unabhängig.'
+    voraussetzungen: ['$V$ ist ein Vektorraum über einem Körper $K$, $N$ ist linear.', '$N^0 = \mathrm{id}$, $N^{k-1}v \neq 0$ und $N^kv = 0$.']
+    idee: 'So oft $N$ anwenden, dass von einer angenommenen Linearkombination nur der Summand mit dem ersten Koeffizienten ungleich 0 übrig bleibt.'
+    schritte:
+      - { aussage: 'Angenommen, es gibt eine Linearkombination mit Wert 0, in der nicht alle Koeffizienten 0 sind.', latex: 'c_0 v + c_1 Nv + \dots + c_{k-1}N^{k-1}v = 0', grund: 'Beweis durch Widerspruch', warum: 'Das ist die Verneinung der linearen Unabhängigkeit.' }
+      - { aussage: 'Sei $j$ der kleinste Index mit $c_j \neq 0$. Dann beginnt die Summe erst bei $j$.', latex: 'c_j N^jv + c_{j+1}N^{j+1}v + \dots + c_{k-1}N^{k-1}v = 0', grund: 'Wahl von $j$', warum: 'Unter endlich vielen Indizes gibt es einen kleinsten. Alle Summanden davor sind 0.' }
+      - { aussage: 'Wende $N^{k-1-j}$ an.', latex: 'c_j N^{k-1}v + c_{j+1}N^kv + \dots + c_{k-1}N^{2k-2-j}v = 0', grund: 'Linearität von $N$', warum: 'Wegen $j \le k - 1$ ist der Exponent $k - 1 - j$ nicht negativ.' }
+      - { aussage: 'Nur der erste Summand bleibt.', latex: 'c_j N^{k-1}v = 0', grund: '$N^kv = 0$', warum: 'Alle weiteren Summanden enthalten mindestens die $k$-te Potenz von $N$, angewandt auf $v$, und sind deshalb 0.' }
+      - { aussage: 'Das ist ein Widerspruch.', latex: 'c_j \neq 0,\; N^{k-1}v \neq 0 \;\Rightarrow\; c_jN^{k-1}v \neq 0', grund: 'Rechenregel in Vektorräumen', warum: 'Ein Produkt aus Skalar und Vektor ist nur 0, wenn einer von beiden 0 ist.' }
+    schluss: 'Bezüglich der Basis $N^{k-1}v, \dots, Nv, v$ der linearen Hülle der Kette hat $N$ genau die Matrix $J_k(0)$, denn jeder Vektor wird auf seinen linken Nachbarn abgebildet und der erste auf 0.'
+  - id: jordan-zwei-mal-zwei
+    titel: Jordan-Normalform für 2×2-Matrizen
+    satz: 'Ist $A \in \mathbb{C}^{2 \times 2}$ nicht diagonalisierbar, so ist $A$ ähnlich zu $\begin{pmatrix} \lambda & 1 \\ 0 & \lambda \end{pmatrix}$, wobei $\lambda$ der einzige Eigenwert von $A$ ist.'
+    voraussetzungen: ['$A$ ist eine komplexe $2 \times 2$-Matrix ohne Basis aus Eigenvektoren.', 'Der Satz von Cayley und Hamilton: $\chi_A(A) = 0$.']
+    idee: 'Aus einem Vektor, der kein Eigenvektor ist, eine Kette der Länge 2 bauen.'
+    schritte:
+      - { aussage: '$A$ hat genau einen Eigenwert $\lambda$.', latex: '\chi_A(x) = (x - \lambda)^2', grund: 'Fundamentalsatz der Algebra und [Unabhängigkeit von Eigenvektoren](beweis:eigenvektoren-unabhaengig)', warum: 'Über $\mathbb{C}$ zerfällt das Polynom. Bei zwei verschiedenen Eigenwerten gäbe es eine Basis aus Eigenvektoren.' }
+      - { aussage: 'Setze $N = A - \lambda E$. Dann ist $N \neq 0$ und $N^2 = 0$.', latex: 'N^2 = (A - \lambda E)^2 = \chi_A(A) = 0', grund: 'Satz von Cayley und Hamilton', warum: 'Wäre $N = 0$, so wäre $A = \lambda E$ schon diagonal.' }
+      - { aussage: 'Wähle $v$ mit $Nv \neq 0$. Dann ist $Nv, v$ eine Basis von $\mathbb{C}^2$.', latex: 'Nv \neq 0, \quad N^2v = 0', grund: '[Kettenlemma](beweis:jordan-kette-unabhaengig) mit $k = 2$', warum: 'So ein $v$ gibt es, weil $N$ nicht die Nullmatrix ist. Zwei linear unabhängige Vektoren im $\mathbb{C}^2$ bilden eine Basis.' }
+      - { aussage: 'Berechne die Bilder der Basisvektoren unter $A = \lambda E + N$.', latex: 'A(Nv) = \lambda\,Nv + N^2v = \lambda\,Nv, \qquad Av = 1 \cdot Nv + \lambda\,v', grund: 'Einsetzen', warum: 'Die Koordinaten der Bilder sind $(\lambda, 0)$ und $(1, \lambda)$. Sie bilden die Spalten der Darstellungsmatrix.' }
+    schluss: 'Mit $S = (Nv \mid v)$ ist $S^{-1}AS = \begin{pmatrix} \lambda & 1 \\ 0 & \lambda \end{pmatrix}$. Der allgemeine Fall benutzt dieselbe Idee, braucht aber zusätzlich die Zerlegung in Haupträume.'
+fehler:
+  - { falsch: 'Die algebraische Vielfachheit gibt die Zahl der Jordan-Blöcke an.', richtig: 'Die Zahl der Blöcke ist die geometrische Vielfachheit $\dim \ker(A - \lambda E)$. Die algebraische ist die Summe der Blockgrößen.' }
+  - { falsch: 'Die Spalten von $S$ sind lauter Eigenvektoren.', richtig: 'Nur der erste Vektor jeder Kette ist ein Eigenvektor. Die anderen heißen verallgemeinerte Eigenvektoren oder Hauptvektoren.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Welcher Eintrag steht rechts oben in $\begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix}^5$?', ergebnis: '5*2^4', hinweise: ['Berechne zuerst das Quadrat und erkenne das Muster.', 'Rechts oben steht $n\lambda^{n-1}$.'], loesung: [{ text: 'Formel mit $n = 5$ und $\lambda = 2$.', latex: '5 \cdot 2^4 = 80' }], irrtum: '1 wäre richtig, wenn man eine Matrix Eintrag für Eintrag potenzieren dürfte.' }
+  - art: schritte
+    grad: 2
+    aufgabe: 'Eine $6 \times 6$-Matrix hat nur den Eigenwert 0. Es ist $\dim \ker A = 3$, $\dim \ker A^2 = 5$, $\dim \ker A^3 = 6$.'
+    hinweise: ['Die Zahl aller Blöcke ist $\dim \ker A$.', 'Blöcke der Größe mindestens 2: $5 - 3$. Blöcke der Größe mindestens 3: $6 - 5$.', 'Die Größen müssen zusammen 6 ergeben.']
+    teile: [{ frage: 'Wie viele Jordan-Blöcke gibt es?', ergebnis: '3' }, { frage: 'Wie viele Blöcke haben mindestens die Größe 2?', ergebnis: '5-3' }, { frage: 'Welche Größe hat der größte Block?', ergebnis: '3' }, { frage: 'Welche Größe hat der kleinste Block?', ergebnis: '6-3-2' }]
+    loesung: [{ text: 'Drei Blöcke, davon zwei mit Größe mindestens 2 und einer mit Größe mindestens 3.', latex: '6 = 3 + 2 + 1' }]
+  - art: wahl
+    grad: 2
+    aufgabe: 'Das Minimalpolynom von $A$ ist $(x - 1)(x - 3)^2$. Was folgt daraus?'
+    hinweise: ['Der Exponent gibt die Größe des größten Blocks an.', 'Wann ist eine Matrix diagonalisierbar?']
+    antworten: [{ t: 'Der größte Block zum Eigenwert 3 hat die Größe 2, also ist $A$ nicht diagonalisierbar.', richtig: true, weil: 'Der Exponent 2 bei $x - 3$ bedeutet genau das.' }, { t: '$A$ ist eine $3 \times 3$-Matrix.', weil: 'Die Größe ist mindestens 3. Es kann weitere Blöcke geben, die im Minimalpolynom nicht auffallen.' }, { t: '$A$ ist diagonalisierbar.', weil: 'Dafür müssten alle Exponenten 1 sein.' }]
+    loesung: [{ text: 'Die Exponenten im Minimalpolynom sind die größten Blockgrößen.' }]
+  - { art: formel, grad: 3, aufgabe: 'Welcher Ausdruck in $t$ steht rechts oben in $e^{tJ}$ für $J = \begin{pmatrix} 3 & 1 \\ 0 & 3 \end{pmatrix}$?', ergebnis: 't*e^(3t)', hinweise: ['Zerlege $J = 3E + N$ mit $N^2 = 0$.', '$e^{tJ} = e^{3t}(E + tN)$, weil $E$ und $N$ vertauschen.'], loesung: [{ text: 'Reihe für $N$ bricht nach zwei Summanden ab.', latex: 'e^{tN} = E + tN = \begin{pmatrix} 1 & t \\ 0 & 1 \end{pmatrix}' }, { text: 'Mit $e^{3t}$ multiplizieren.', latex: 'e^{tJ} = \begin{pmatrix} e^{3t} & t\,e^{3t} \\ 0 & e^{3t} \end{pmatrix}' }] }
+  - { art: zahl, grad: 3, aufgabe: 'Wie viele nilpotente $4 \times 4$-Matrizen über $\mathbb{C}$ gibt es, wenn man ähnliche Matrizen nur einmal zählt?', ergebnis: '5', hinweise: ['Nilpotent heißt: Der einzige Eigenwert ist 0.', 'Zähle die Möglichkeiten, 4 als Summe von Blockgrößen zu schreiben.'], loesung: [{ text: 'Jede Zerlegung von 4 in positive Summanden (ohne Reihenfolge) gehört zu genau einer Jordan-Form.', latex: '4 = 4, \quad 3 + 1, \quad 2 + 2, \quad 2 + 1 + 1, \quad 1 + 1 + 1 + 1' }], irrtum: 'Die Nullmatrix gehört dazu. Sie besteht aus vier Blöcken der Größe 1.' }
+  - { art: ordnen, grad: 2, aufgabe: 'Ordne den Beweis, dass eine Jordan-Kette $v, Nv, \dots, N^{k-1}v$ linear unabhängig ist.', teile: ['Nimm an, es gibt eine Linearkombination mit Wert 0 und nicht lauter Koeffizienten 0.', 'Wähle den kleinsten Index $j$ mit $c_j \neq 0$.', 'Wende $N^{k-1-j}$ auf die Gleichung an.', 'Wegen $N^kv = 0$ bleibt nur $c_jN^{k-1}v = 0$ übrig.', 'Das widerspricht $c_j \neq 0$ und $N^{k-1}v \neq 0$.'], hinweise: ['Der Exponent hängt von $j$ ab.', 'Der Widerspruch kommt zuletzt.'], loesung: [{ text: 'Annahme, kleinster Index, $N$-Potenz anwenden, Rest betrachten, Widerspruch.' }] }
+verbindungen: [{ zu: eigenwerte, warum: 'Die Jordan-Form ist der Ersatz, wenn das Diagonalisieren scheitert.' }, { zu: lineare-abbildungen, warum: 'Kerndimensionen legen die Blockgrößen fest.' }, { zu: dgl-systeme, warum: 'Jordan-Blöcke erklären Lösungen der Form $t\,e^{\lambda t}$.' }]
+quellen:
+  - { titel: 'Wikipedia: Jordansche Normalform', url: 'https://de.wikipedia.org/wiki/Jordansche_Normalform', hinweis: 'Berechnung und Eindeutigkeit.' }
+  - { titel: 'MathWorld: Jordan Canonical Form', url: 'https://mathworld.wolfram.com/JordanCanonicalForm.html', hinweis: 'Englisch, kurze Übersicht.' }

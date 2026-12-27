@@ -1,0 +1,91 @@
+id: stetigkeit
+titel: Stetigkeit
+fach: analysis
+stufe: 4
+grad: 2
+teaser: Kleine Änderung rein, kleine Änderung raus. Wie macht man daraus eine Definition, die man prüfen kann?
+umfasst: [Epsilon-Delta-Definition, Folgenstetigkeit, Unstetigkeitsstelle, Sprungstelle, Zwischenwertsatz, Nullstellensatz, Satz vom Maximum und Minimum, gleichmäßige Stetigkeit, stetige Fortsetzung]
+fragen: ['Was bedeutet stetig genau?', 'Wie findet man zu Epsilon ein Delta?', 'Warum hat eine Funktion mit Vorzeichenwechsel eine Nullstelle?', 'Hat jede stetige Funktion ein Maximum?']
+werkzeuge: [epsilon-delta, nullstellen, funktionen]
+experimente:
+  - { titel: 'Das Spiel mit Epsilon', werte: { f: 'x^2/2', x0: 1, eps: 0.8, delta: 0.5 }, auftrag: 'Passt $\delta = 0{,}5$ zu $\varepsilon = 0{,}8$? Wie groß darf $\delta$ höchstens sein?', beobachtung: 'Ja. Zwischen 0,5 und 1,5 weicht $f$ um höchstens 0,625 von $f(1) = 0{,}5$ ab. Das größte passende $\delta$ ist $\sqrt{2{,}6} - 1 \approx 0{,}61$.' }
+  - { titel: 'Ein Sprung', werte: { f: 'sign(x)', x0: 0, eps: 0.5, delta: 0.1 }, auftrag: 'Mach $\delta$ so klein du willst. Bleiben die Funktionswerte im Streifen?', beobachtung: 'Nein. Beliebig nahe bei 0 liegen Werte 1 und −1, der Streifen reicht aber nur von −0,5 bis 0,5. Zu $\varepsilon = 0{,}5$ gibt es kein $\delta$. Die Funktion ist in 0 unstetig.' }
+  - { titel: 'Delta hängt vom Ort ab', werte: { f: '1/x', x0: 0.5, eps: 0.5, delta: 0.1 }, auftrag: 'Bei $x_0 = 0{,}5$ ist $\delta = 0{,}1$ gerade passend. Verschiebe $x_0$ auf 2. Wie groß darf $\delta$ jetzt sein?', beobachtung: 'Bei $x_0 = 2$ genügt $\delta = 1$. Je näher man an 0 kommt, desto kleiner muss $\delta$ werden. Deshalb ist $\frac{1}{x}$ auf $(0, \infty)$ stetig, aber nicht gleichmäßig stetig.' }
+  - { titel: 'Irgendwo dazwischen', werkzeug: nullstellen, werte: { f: 'x^3-x-1', verfahren: bisektion, start: 1, zweiter: 2, n: 5 }, auftrag: 'Links ist der Wert negativ, rechts positiv. Warum muss es dazwischen eine Nullstelle geben?', beobachtung: 'Die Funktion ist stetig und kann die 0 nicht überspringen. Das Halbieren führt zu $x \approx 1{,}325$. Der Zwischenwertsatz garantiert, dass dort wirklich eine Nullstelle liegt.' }
+ebenen:
+  einfach: |
+    Drehst du den Wasserhahn ein kleines bisschen weiter auf, kommt ein kleines bisschen mehr Wasser. Das ist **stetig**: Kleine Änderungen haben kleine Folgen.
+    Ein Lichtschalter ist nicht stetig. Eine winzige Bewegung, und das Licht springt von aus auf an.
+    Bei einer stetigen Kurve ohne Lücken im Bereich kannst du die Linie zeichnen, ohne den Stift abzusetzen.
+  schule: |
+    Eine Funktion ist an der Stelle $x_0$ **stetig**, wenn der Grenzwert dort existiert und mit dem Funktionswert übereinstimmt: $\lim_{x \to x_0} f(x) = f(x_0)$.
+    - Polynome, Sinus, Kosinus, Exponentialfunktion und Wurzel sind auf ihrem ganzen Definitionsbereich stetig.
+    - Summen, Produkte, Quotienten (Nenner ungleich 0) und Verkettungen stetiger Funktionen sind stetig.
+    - **Zwischenwertsatz**: Auf einem Intervall nimmt eine stetige Funktion jeden Wert zwischen zwei Funktionswerten an.
+    Bei abschnittsweise definierten Funktionen prüft man die Nahtstelle: Der Wert von links und der von rechts müssen gleich sein.
+  fortgeschritten: |
+    Exakt: Zu jeder erlaubten Abweichung $\varepsilon > 0$ der Funktionswerte gibt es eine Umgebung mit Radius $\delta > 0$ um $x_0$, in der diese Abweichung eingehalten wird. $\delta$ darf von $\varepsilon$ **und** von $x_0$ abhängen.
+    Gleichwertig ist die **Folgenstetigkeit**: Für jede Folge $x_n \to x_0$ im Definitionsbereich gilt $f(x_n) \to f(x_0)$. Um Unstetigkeit zu zeigen, genügt eine einzige Folge, bei der das schiefgeht.
+    Auf einem **abgeschlossenen, beschränkten** Intervall ist jede stetige Funktion beschränkt und nimmt Maximum und Minimum an. Auf $(0, 1)$ ist das falsch, wie $f(x) = \frac{1}{x}$ zeigt.
+  universitaet: |
+    Eine Abbildung $f: X \to Y$ zwischen [metrischen Räumen](thema:metrische-raeume) ist genau dann stetig, wenn Urbilder offener Mengen offen sind. Diese Fassung dient als Definition in topologischen Räumen.
+    Stetige Bilder kompakter Mengen sind [kompakt](thema:kompaktheit-zusammenhang), stetige Bilder zusammenhängender Mengen zusammenhängend. Der Satz vom Maximum und der Zwischenwertsatz sind Spezialfälle davon.
+    **Satz von Heine**: Eine stetige Funktion auf einer kompakten Menge ist gleichmäßig stetig, das $\delta$ lässt sich also unabhängig von $x_0$ wählen.
+    Die Dirichlet-Funktion $\mathbf{1}_{\mathbb{Q}}$ ist in keinem Punkt stetig. Die Thomae-Funktion mit $f(\frac{p}{q}) = \frac{1}{q}$ für gekürzte Brüche ($q > 0$) und $f(x) = 0$ für irrationales $x$ ist genau in den irrationalen Punkten stetig.
+formeln:
+  - { name: Epsilon-Delta-Definition, latex: '\forall \varepsilon > 0\; \exists \delta > 0\; \forall x \in D\colon\; |x - x_0| < \delta \Rightarrow |f(x) - f(x_0)| < \varepsilon', aussage: 'Zu jeder Toleranz bei den Werten gibt es eine Toleranz bei den Stellen.', gilt: 'Definition der Stetigkeit von $f: D \to \mathbb{R}$ in $x_0 \in D$.' }
+  - { name: Zwischenwertsatz, latex: 'f(a) < c < f(b) \;\Rightarrow\; \exists\, \xi \in (a, b)\colon\; f(\xi) = c', aussage: 'Eine stetige Funktion überspringt keinen Wert.', gilt: 'Für stetiges $f: [a, b] \to \mathbb{R}$, ebenso für $f(a) > c > f(b)$.' }
+  - { name: Satz vom Maximum und Minimum, latex: '\exists\, p, q \in [a, b]\; \forall x \in [a, b]\colon\; f(p) \le f(x) \le f(q)', aussage: 'Größter und kleinster Wert werden wirklich angenommen.', gilt: 'Für stetiges $f$ auf einem abgeschlossenen und beschränkten Intervall $[a, b]$.' }
+beispiele:
+  - titel: Ein Delta für die Quadratfunktion
+    gegeben: '$f(x) = x^2$ und eine Stelle $x_0 \in \mathbb{R}$'
+    gesucht: 'zu jedem $\varepsilon > 0$ ein passendes $\delta > 0$'
+    methode: Epsilon-Delta-Definition mit Abschätzung
+    warum: 'Der Abstand der Funktionswerte enthält den Faktor $|x - x_0|$, den man klein machen kann. Den anderen Faktor muss man nur beschränken.'
+    schritte:
+      - { text: 'Abstand zerlegen.', latex: '|x^2 - x_0^2| = |x - x_0| \cdot |x + x_0|' }
+      - { text: 'Für $|x - x_0| < 1$ den zweiten Faktor beschränken.', latex: '|x + x_0| = |x - x_0 + 2x_0| < 1 + 2|x_0|' }
+      - { text: '$\delta$ so wählen, dass beides passt.', latex: '\delta = \min\left(1,\; \frac{\varepsilon}{1 + 2|x_0|}\right)' }
+      - { text: 'Zusammensetzen.', latex: '|x - x_0| < \delta \;\Rightarrow\; |x^2 - x_0^2| < \delta\,(1 + 2|x_0|) \le \varepsilon' }
+    ergebnis: '$f$ ist in jedem Punkt stetig. Das $\delta$ wird für große $|x_0|$ kleiner. Das passt dazu, dass die Parabel dort steiler ist.'
+beweise:
+  - id: zwischenwertsatz
+    titel: Zwischenwertsatz
+    satz: 'Ist $f: [a, b] \to \mathbb{R}$ stetig und $f(a) < c < f(b)$, so gibt es ein $\xi \in (a, b)$ mit $f(\xi) = c$.'
+    voraussetzungen: ['$a < b$, und $f$ ist in jedem Punkt von $[a, b]$ stetig.', '$f(a) < c < f(b)$.', 'In $\mathbb{R}$ gilt das Supremumsaxiom.']
+    idee: 'Die letzte Stelle betrachten, bis zu der $f$ noch Werte unter $c$ hat. Dort kann $f$ weder kleiner noch größer als $c$ sein.'
+    schritte:
+      - { aussage: 'Setze $M = \{x \in [a, b] : f(x) < c\}$ und $\xi = \sup M$.', latex: '\xi = \sup M \in [a, b]', grund: Supremumsaxiom, warum: '$M$ enthält $a$, ist also nicht leer, und $b$ ist eine obere Schranke.' }
+      - { aussage: 'Angenommen, $f(\xi) < c$. Dann ist $\xi < b$, und es gibt rechts von $\xi$ Punkte aus $M$.', latex: 'f(x) < c \text{ für alle } x \in [a,b] \text{ mit } |x - \xi| < \delta', grund: 'Stetigkeit in $\xi$ mit $\varepsilon = c - f(\xi) > 0$', warum: 'Aus $f(b) > c$ folgt $\xi \neq b$. Also gibt es ein $x \in [a,b]$ mit $\xi < x < \xi + \delta$. Es liegt in $M$ und ist größer als $\xi$. Das widerspricht $\xi = \sup M$.' }
+      - { aussage: 'Angenommen, $f(\xi) > c$. Dann ist $\xi > a$, und kurz vor $\xi$ liegt kein Punkt aus $M$.', latex: 'f(x) > c \text{ für alle } x \in [a,b] \text{ mit } |x - \xi| < \delta', grund: 'Stetigkeit in $\xi$ mit $\varepsilon = f(\xi) - c > 0$', warum: 'Dann liegt kein Element von $M$ in $(\xi - \delta, \xi]$. Somit wäre schon $\xi - \delta$ eine obere Schranke von $M$, kleiner als das Supremum. Widerspruch.' }
+      - { aussage: 'Es bleibt nur $f(\xi) = c$.', latex: 'f(\xi) = c, \qquad \xi \in (a, b)', grund: 'Für reelle Zahlen gilt genau eine der Beziehungen $<$, $=$, $>$', warum: 'Die beiden anderen Fälle sind ausgeschlossen. Wegen $f(a) \neq c \neq f(b)$ ist $\xi$ keiner der Randpunkte.' }
+    schluss: 'Der Fall $f(a) > c > f(b)$ folgt, indem man den Satz auf $-f$ und $-c$ anwendet. Für $c = 0$ erhält man den Nullstellensatz. Über $\mathbb{Q}$ ist der Satz falsch: $x^2 - 2$ wechselt das Vorzeichen, hat dort aber keine Nullstelle.'
+  - id: satz-vom-maximum
+    titel: Satz vom Maximum
+    satz: 'Jede stetige Funktion $f: [a, b] \to \mathbb{R}$ nimmt auf $[a, b]$ ein Maximum und ein Minimum an.'
+    voraussetzungen: ['$a \le b$ sind reelle Zahlen, das Intervall ist abgeschlossen und beschränkt.', '$f$ ist stetig, also gilt $f(x_n) \to f(p)$ für jede Folge $x_n \to p$ in $[a, b]$.']
+    idee: 'Eine Folge wählen, deren Funktionswerte dem Supremum beliebig nahe kommen, und mit Bolzano-Weierstraß eine Stelle finden, an der sie sich häuft.'
+    schritte:
+      - { aussage: 'Setze $S = \sup f([a, b])$, wobei $S = \infty$ sein darf. Es gibt eine Folge $(x_n)$ in $[a, b]$ mit $f(x_n) \to S$.', latex: 'f(x_n) \to S', grund: 'Definition des Supremums', warum: 'Ist $S$ endlich, wählt man $x_n$ mit $f(x_n) > S - \frac{1}{n}$. Ist $S = \infty$, wählt man $f(x_n) > n$.' }
+      - { aussage: 'Eine Teilfolge konvergiert gegen ein $p$.', latex: 'x_{n_k} \to p', grund: '[Satz von Bolzano und Weierstraß](beweis:bolzano-weierstrass)', warum: 'Die Folge liegt in $[a, b]$ und ist deshalb beschränkt.' }
+      - { aussage: 'Der Grenzwert $p$ liegt in $[a, b]$.', latex: 'a \le x_{n_k} \le b \;\Rightarrow\; a \le p \le b', grund: 'Schwache Ungleichungen bleiben beim Grenzübergang erhalten', warum: 'Hier geht ein, dass das Intervall abgeschlossen ist. In $(a, b)$ könnte $p$ ein fehlender Randpunkt sein.' }
+      - { aussage: 'Der Funktionswert in $p$ ist $S$.', latex: 'f(p) = \lim_{k \to \infty} f(x_{n_k}) = S', grund: 'Folgenstetigkeit von $f$ in $p$ und [Eindeutigkeit des Grenzwerts](beweis:grenzwert-eindeutig)', warum: 'Als Teilfolge strebt $f(x_{n_k})$ ebenfalls gegen $S$. Da $f(p)$ eine reelle Zahl ist, ist $S$ endlich.' }
+    schluss: '$f$ ist nach oben beschränkt und nimmt in $p$ das Maximum an. Für das Minimum wendet man das Ergebnis auf $-f$ an.'
+fehler:
+  - { falsch: 'Stetig heißt, dass man den Graphen ohne Absetzen zeichnen kann.', richtig: 'Das ist nur ein Bild für Funktionen auf Intervallen. $f(x) = \frac{1}{x}$ ist auf $\mathbb{R} \setminus \{0\}$ stetig, obwohl der Graph aus zwei Teilen besteht. In 0 ist $f$ gar nicht definiert.' }
+  - { falsch: 'Hat eine Funktion keinen Vorzeichenwechsel, hat sie keine Nullstelle.', richtig: 'Der Satz gilt nur in eine Richtung. $x^2$ hat eine Nullstelle ohne Vorzeichenwechsel.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Es ist $f(x) = 3x + 1$. Bestimme das größte $\delta$, das zu $\varepsilon = 0{,}6$ passt.', ergebnis: '0,6/3', hinweise: ['Berechne $|f(x) - f(x_0)|$.', 'Der Abstand ist $3\,|x - x_0|$.'], loesung: [{ text: 'Abstand der Funktionswerte.', latex: '|3x + 1 - 3x_0 - 1| = 3\,|x - x_0|' }, { text: 'Bedingung auflösen.', latex: '3\,|x - x_0| < 0{,}6 \iff |x - x_0| < 0{,}2' }], irrtum: '1,8 entsteht durch Malnehmen. Je steiler die Gerade, desto kleiner muss $\delta$ sein.' }
+  - { art: zahl, grad: 1, aufgabe: 'Für welches $a$ ist $f(x) = \begin{cases} x^2 + a & x < 1 \\ 3x & x \ge 1 \end{cases}$ überall stetig?', ergebnis: '3-1', hinweise: ['Nur die Nahtstelle $x = 1$ ist kritisch.', 'Setze $1^2 + a$ gleich $3 \cdot 1$.'], loesung: [{ text: 'Linksseitiger Grenzwert und Funktionswert müssen gleich sein.', latex: '1 + a = 3 \;\Rightarrow\; a = 2' }] }
+  - { art: zahl, grad: 2, aufgabe: 'Die Funktion $f(x) = \frac{x^2 - 9}{x - 3}$ ist in $x = 3$ nicht definiert. Welchen Wert muss man dort festlegen, damit sie stetig wird?', ergebnis: '3+3', hinweise: ['Faktorisiere den Zähler.', 'Für $x \neq 3$ ist $f(x) = x + 3$.'], loesung: [{ text: 'Dritte binomische Formel und kürzen für $x \neq 3$.', latex: '\frac{(x-3)(x+3)}{x-3} = x + 3 \to 6 \quad (x \to 3)' }], irrtum: 'Der Bruch $\frac{0}{0}$ ist nicht 0 und nicht 1. Er sagt nur, dass man genauer hinsehen muss.' }
+  - art: wahl
+    grad: 2
+    aufgabe: 'Für welche Funktion garantiert der Zwischenwertsatz eine Nullstelle in $(-1, 1)$?'
+    hinweise: ['Prüfe zuerst, ob die Funktion auf ganz $[-1, 1]$ stetig ist.', 'Dann das Vorzeichen an den Rändern.']
+    antworten: [{ t: '$f(x) = x^3 + x - 1$', richtig: true, weil: '$f$ ist stetig, $f(-1) = -3 < 0$ und $f(1) = 1 > 0$.' }, { t: '$f(x) = \frac{1}{x}$', weil: 'Die Vorzeichen wechseln zwar, aber $f$ ist in 0 nicht definiert. Es gibt keine Nullstelle.' }, { t: '$f(x) = x^2 + 1$', weil: 'Beide Randwerte sind 2. Es gibt keinen Vorzeichenwechsel und auch keine reelle Nullstelle.' }]
+    loesung: [{ text: 'Nur beim Polynom sind beide Voraussetzungen erfüllt: Stetigkeit auf $[-1, 1]$ und Vorzeichenwechsel.' }]
+  - { art: ordnen, grad: 3, aufgabe: 'Ordne den Beweis, dass eine stetige Funktion auf $[a, b]$ ihr Maximum annimmt.', teile: ['Setze $S = \sup f([a, b])$.', 'Wähle eine Folge $(x_n)$ in $[a, b]$ mit $f(x_n) \to S$.', 'Nach Bolzano-Weierstraß hat sie eine Teilfolge $x_{n_k} \to p$.', 'Weil $[a, b]$ abgeschlossen ist, liegt $p$ in $[a, b]$.', 'Wegen der Stetigkeit in $p$ ist $f(p) = \lim f(x_{n_k}) = S$.'], hinweise: ['Die Folge braucht $S$, die Teilfolge braucht die Folge.', 'Bevor man $f(p)$ schreiben darf, muss $p$ im Definitionsbereich liegen.'], loesung: [{ text: 'Supremum, Folge, Teilfolge, Lage des Grenzwerts, Stetigkeit.' }] }
+verbindungen: [{ zu: konvergenz, warum: 'Folgen und Bolzano-Weierstraß stecken in den Beweisen.' }, { zu: mittelwertsaetze, warum: 'Der Satz von Rolle braucht den Satz vom Maximum.' }, { zu: nullstellenverfahren, warum: 'Die Bisektion setzt den Zwischenwertsatz in ein Verfahren um.' }, { zu: metrische-raeume, warum: 'Dort wird Stetigkeit allgemein gefasst.' }]
+quellen:
+  - { titel: 'Wikibooks: Mathe für Nicht-Freaks, Analysis 1', url: 'https://de.wikibooks.org/wiki/Mathe_für_Nicht-Freaks:_Analysis_1', hinweis: 'Freies Lehrbuch mit ausführlichen Beweisen.' }
+  - { titel: 'Wikipedia: Stetige Funktion', url: 'https://de.wikipedia.org/wiki/Stetige_Funktion', hinweis: 'Definitionen und Beispiele.' }

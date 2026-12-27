@@ -1,0 +1,86 @@
+id: vektoren
+titel: Vektoren
+fach: lineare-algebra
+stufe: 3
+grad: 1
+teaser: Ein Pfeil sagt, wie weit und in welche Richtung. Damit lässt sich rechnen wie mit Zahlen.
+umfasst: [Vektor, Ortsvektor, Verbindungsvektor, Vektoraddition, Vielfaches eines Vektors, Linearkombination, Betrag, Einheitsvektor, Punkte im Raum, Mittelpunkt]
+fragen: ['Was ist der Unterschied zwischen einem Punkt und einem Vektor?', 'Wie addiert man zwei Vektoren?', 'Wie berechnet man die Länge eines Vektors?', 'Wie weit sind zwei Punkte im Raum voneinander entfernt?']
+werkzeuge: [vektor2d, vektor3d]
+experimente:
+  - { titel: 'Zwei Wege hintereinander', werte: { op: plus, ax: 3, ay: 1, bx: 1, by: 3 }, auftrag: 'Gehe erst den Pfeil a, dann den Pfeil b. Wo kommst du an? Ist der direkte Weg so lang wie beide Wege zusammen?', beobachtung: 'Du kommst bei (4|4) an, denn die Koordinaten addieren sich. Der direkte Weg hat die Länge $\sqrt{32} \approx 5{,}66$, beide Wege zusammen sind $2\sqrt{10} \approx 6{,}32$ lang.' }
+  - { titel: 'Umdrehen und strecken', werte: { op: vielfaches, ax: 2, ay: 1, k: -2 }, auftrag: 'Was macht der Faktor −2 mit dem Pfeil (2|1)?', beobachtung: 'Der Pfeil wird doppelt so lang und zeigt in die Gegenrichtung. Es entsteht (−4|−2).' }
+  - { titel: 'Von Spitze zu Spitze', werte: { op: minus, ax: 4, ay: 1, bx: 1, by: 3 }, auftrag: 'Welcher Pfeil führt von der Spitze von b zur Spitze von a?', beobachtung: 'Es ist die Differenz a − b = (3|−2). Ziel minus Start gilt immer.' }
+  - { titel: 'Eine Dimension mehr', werkzeug: vektor3d, werte: { op: plus, ax: 3, ay: 0, az: 1, bx: 0, by: 3, bz: 1 }, auftrag: 'Addiere die Vektoren im Raum. Brauchst du eine neue Regel?', beobachtung: 'Nein. Man addiert weiter jede Koordinate für sich und erhält (3|3|2) mit der Länge $\sqrt{22} \approx 4{,}69$.' }
+ebenen:
+  einfach: |
+    Ein **Vektor** ist eine Verschiebung: zum Beispiel 3 nach rechts und 1 nach oben. Man zeichnet ihn als Pfeil.
+    Wo der Pfeil beginnt, ist egal. Zwei Pfeile mit gleicher Länge und gleicher Richtung zeigen denselben Vektor.
+    Machst du zwei Verschiebungen nacheinander, zählst du die Schritte nach rechts zusammen und die Schritte nach oben zusammen.
+  schule: |
+    - Der **Ortsvektor** $\overrightarrow{OP}$ führt vom Ursprung zum Punkt $P$ und hat dieselben Koordinaten wie $P$.
+    - Der **Verbindungsvektor** ist Ziel minus Start: $\overrightarrow{AB} = \overrightarrow{OB} - \overrightarrow{OA}$.
+    - **Addiert** und **vervielfacht** wird in jeder Koordinate getrennt.
+    - Der **Betrag** $|\vec a|$ ist die Länge des Pfeils. Er folgt aus dem [Satz des Pythagoras](thema:pythagoras).
+    - Ein **Einheitsvektor** hat die Länge 1. Man erhält ihn, indem man $\vec a \neq \vec 0$ durch seinen Betrag teilt.
+    Der Mittelpunkt der Strecke $AB$ hat den Ortsvektor $\frac{1}{2}(\overrightarrow{OA} + \overrightarrow{OB})$.
+  fortgeschritten: |
+    Eine Summe $r\vec a + s\vec b$ heißt **Linearkombination**. Sind $\vec a$ und $\vec b$ in der Ebene nicht parallel, so ist jeder Vektor der Ebene auf genau eine Weise eine solche Kombination.
+    Zwei Vektoren heißen **kollinear**, wenn einer ein Vielfaches des anderen ist. Drei Vektoren im Raum heißen **komplanar**, wenn sie in einer Ebene liegen.
+    Für alle Vektoren gilt die **Dreiecksungleichung** $|\vec a + \vec b| \le |\vec a| + |\vec b|$. Gleichheit gilt genau dann, wenn einer der Vektoren ein nichtnegatives Vielfaches des anderen ist.
+  universitaet: |
+    Auf der Menge der Pfeile ist „gleiche Länge und gleiche Richtung“ eine Äquivalenzrelation. Ein Vektor ist eine Klasse solcher Pfeile. Nach Wahl eines Koordinatensystems entspricht er einem Element von $\mathbb{R}^n$.
+    $\mathbb{R}^n$ ist mit komponentenweiser Addition und Skalarmultiplikation ein [Vektorraum](thema:vektorraeume) über $\mathbb{R}$. Punkte bilden dagegen einen **affinen Raum**: Die Differenz zweier Punkte ist ein Vektor, die Summe zweier Punkte hat keine Bedeutung, die vom Ursprung unabhängig wäre.
+    Der Betrag ist die euklidische **Norm** $\|x\|_2 = \sqrt{\langle x, x \rangle}$. Andere Normen, etwa $\|x\|_1 = \sum_i |x_i|$, messen Längen anders, erfüllen aber dieselben Axiome.
+formeln:
+  - { name: Addition und Vielfaches, latex: '\begin{pmatrix} a_1 \\ a_2 \\ a_3 \end{pmatrix} + k \begin{pmatrix} b_1 \\ b_2 \\ b_3 \end{pmatrix} = \begin{pmatrix} a_1 + k b_1 \\ a_2 + k b_2 \\ a_3 + k b_3 \end{pmatrix}', aussage: 'Jede Koordinate wird für sich berechnet.', gilt: 'Für alle Vektoren gleicher Dimension und jede reelle Zahl $k$.' }
+  - { name: Betrag eines Vektors, latex: '|\vec a| = \sqrt{a_1^2 + a_2^2 + a_3^2}', aussage: 'Die Länge ist die Wurzel aus der Summe der quadrierten Koordinaten.', gilt: 'In einem kartesischen Koordinatensystem, also mit senkrechten Achsen und gleichen Einheiten.' }
+  - { name: Verbindungsvektor, latex: '\overrightarrow{AB} = \begin{pmatrix} b_1 - a_1 \\ b_2 - a_2 \\ b_3 - a_3 \end{pmatrix}', aussage: 'Ziel minus Start.', gilt: 'Für alle Punkte $A$ und $B$. Der Abstand der Punkte ist $|\overrightarrow{AB}|$.' }
+beispiele:
+  - titel: Abstand zweier Punkte im Raum
+    gegeben: '$A(1|2|0)$ und $B(3|-1|6)$'
+    gesucht: 'der Abstand von $A$ und $B$'
+    methode: Verbindungsvektor bilden, dann seinen Betrag berechnen
+    warum: 'Der Abstand ist die Länge der Strecke $AB$. Der Pfeil von $A$ nach $B$ hat genau diese Länge.'
+    schritte:
+      - { text: 'Ziel minus Start.', latex: '\overrightarrow{AB} = \begin{pmatrix} 3 - 1 \\ -1 - 2 \\ 6 - 0 \end{pmatrix} = \begin{pmatrix} 2 \\ -3 \\ 6 \end{pmatrix}' }
+      - { text: 'Koordinaten quadrieren und addieren.', latex: '2^2 + (-3)^2 + 6^2 = 4 + 9 + 36 = 49' }
+      - { text: 'Wurzel ziehen.', latex: '|\overrightarrow{AB}| = \sqrt{49} = 7' }
+    ergebnis: 'Der Abstand ist 7. Das ist plausibel: Er ist größer als die größte einzelne Differenz 6 und kleiner als die Summe $2 + 3 + 6 = 11$.'
+beweise:
+  - id: parallelogramm-diagonalen
+    titel: Die Diagonalen im Parallelogramm halbieren sich
+    satz: 'In jedem Parallelogramm $ABCD$ haben die Diagonalen $AC$ und $BD$ denselben Mittelpunkt.'
+    voraussetzungen: ['$ABCD$ ist ein Parallelogramm, also gilt $\overrightarrow{AB} = \overrightarrow{DC}$ und $\overrightarrow{AD} = \overrightarrow{BC}$.', 'Der Mittelpunkt einer Strecke $PQ$ hat den Ortsvektor $\overrightarrow{OP} + \frac{1}{2}\overrightarrow{PQ}$.']
+    idee: 'Beide Mittelpunkte durch dieselben zwei Vektoren ausdrücken und vergleichen.'
+    schritte:
+      - { aussage: 'Die Seitenvektoren bekommen Namen.', latex: '\vec a = \overrightarrow{AB}, \qquad \vec b = \overrightarrow{AD} = \overrightarrow{BC}', grund: 'Voraussetzung Parallelogramm', warum: 'Gegenüberliegende Seiten sind gleich lang und gleich gerichtet, also derselbe Vektor.' }
+      - { aussage: 'Die Diagonalen lassen sich durch $\vec a$ und $\vec b$ ausdrücken.', latex: '\overrightarrow{AC} = \overrightarrow{AB} + \overrightarrow{BC} = \vec a + \vec b, \qquad \overrightarrow{BD} = \overrightarrow{AD} - \overrightarrow{AB} = \vec b - \vec a', grund: 'Addition und Subtraktion von Verbindungsvektoren', warum: 'Man geht von $A$ über $B$ nach $C$, und von $B$ zurück nach $A$ und weiter nach $D$.' }
+      - { aussage: 'Der Mittelpunkt $M$ von $AC$.', latex: '\overrightarrow{OM} = \overrightarrow{OA} + \tfrac{1}{2}(\vec a + \vec b)', grund: 'Formel für den Mittelpunkt', warum: 'Man startet in $A$ und geht die halbe Diagonale.' }
+      - { aussage: 'Der Mittelpunkt $N$ von $BD$.', latex: '\overrightarrow{ON} = \overrightarrow{OB} + \tfrac{1}{2}(\vec b - \vec a) = \overrightarrow{OA} + \vec a + \tfrac{1}{2}\vec b - \tfrac{1}{2}\vec a = \overrightarrow{OA} + \tfrac{1}{2}(\vec a + \vec b)', grund: 'Formel für den Mittelpunkt und $\overrightarrow{OB} = \overrightarrow{OA} + \vec a$', warum: 'Das Zusammenfassen benutzt nur das Distributivgesetz und die Vertauschbarkeit der Addition.' }
+      - { aussage: 'Also ist $M = N$.', latex: '\overrightarrow{OM} = \overrightarrow{ON}', grund: 'Vergleich der letzten beiden Schritte', warum: 'Zwei Punkte mit demselben Ortsvektor sind gleich.' }
+    schluss: 'Der gemeinsame Punkt liegt auf beiden Diagonalen und halbiert beide. Er ist damit ihr Schnittpunkt. Koordinaten waren nicht nötig, deshalb gilt der Beweis auch im Raum.'
+fehler:
+  - { falsch: 'Die Länge der Summe ist die Summe der Längen.', richtig: 'Das stimmt nur, wenn beide Vektoren in dieselbe Richtung zeigen oder einer der Nullvektor ist. Sonst ist der direkte Weg kürzer.' }
+  - { falsch: 'Der Vektor von $A$ nach $B$ ist $A$ minus $B$.', richtig: 'Es ist Ziel minus Start, also $\overrightarrow{OB} - \overrightarrow{OA}$. Andersherum zeigt der Pfeil von $B$ nach $A$.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Berechne die Länge von $\vec a = \begin{pmatrix} 2 \\ -6 \\ 3 \end{pmatrix}$.', ergebnis: 'sqrt(2^2+(-6)^2+3^2)', hinweise: ['Denke an den Satz des Pythagoras.', 'Quadriere jede Koordinate und addiere.', 'Unter der Wurzel steht $4 + 36 + 9$.'], loesung: [{ text: 'Betragsformel anwenden.', latex: '|\vec a| = \sqrt{4 + 36 + 9} = \sqrt{49} = 7' }], irrtum: 'Wer $-36$ statt $+36$ rechnet, erhält eine negative Zahl unter der Wurzel. Quadrate sind nie negativ.' }
+  - { art: punkt, grad: 2, aufgabe: 'Gegeben sind $A(-2|-1)$, $B(2|0)$ und $C(3|3)$. Markiere den Punkt $D$, der $ABCD$ zu einem Parallelogramm ergänzt.', x: [-4, 5], y: [-3, 5], ziele: [[-1, 2]], hinweise: ['Im Parallelogramm ist $\overrightarrow{AD} = \overrightarrow{BC}$.', 'Berechne $\overrightarrow{BC}$ und hänge ihn an $A$ an.', '$\overrightarrow{BC}$ geht 1 nach rechts und 3 nach oben.'], loesung: [{ text: 'Verbindungsvektor bestimmen.', latex: '\overrightarrow{BC} = \begin{pmatrix} 3 - 2 \\ 3 - 0 \end{pmatrix} = \begin{pmatrix} 1 \\ 3 \end{pmatrix}' }, { text: 'An $A$ antragen.', latex: '\overrightarrow{OD} = \begin{pmatrix} -2 + 1 \\ -1 + 3 \end{pmatrix} = \begin{pmatrix} -1 \\ 2 \end{pmatrix}' }], irrtum: 'Wer $\overrightarrow{BC}$ rückwärts anträgt, landet bei $(-3|-4)$. Dann stimmt die Reihenfolge der Ecken nicht.' }
+  - art: wahl
+    grad: 1
+    aufgabe: 'Welcher Vektor ist kollinear zu $\begin{pmatrix} 2 \\ -4 \\ 6 \end{pmatrix}$?'
+    hinweise: ['Suche einen Faktor, der für alle drei Koordinaten passt.', 'Teile die Koordinaten paarweise durcheinander.']
+    antworten: [{ t: '$\begin{pmatrix} -3 \\ 6 \\ -9 \end{pmatrix}$', richtig: true, weil: 'Der Faktor $-\frac{3}{2}$ passt für alle drei Koordinaten.' }, { t: '$\begin{pmatrix} 1 \\ -2 \\ 4 \end{pmatrix}$', weil: 'Für die ersten beiden Koordinaten wäre der Faktor $\frac{1}{2}$, für die dritte $\frac{2}{3}$.' }, { t: '$\begin{pmatrix} 4 \\ -2 \\ 8 \end{pmatrix}$', weil: 'Hier wurde addiert statt vervielfacht. Die Faktoren $2$, $\frac{1}{2}$ und $\frac{4}{3}$ sind verschieden.' }]
+    loesung: [{ text: 'Der gesuchte Vektor muss ein Vielfaches sein.', latex: '-\tfrac{3}{2} \cdot \begin{pmatrix} 2 \\ -4 \\ 6 \end{pmatrix} = \begin{pmatrix} -3 \\ 6 \\ -9 \end{pmatrix}' }]
+  - art: schritte
+    grad: 2
+    aufgabe: 'Schreibe $\begin{pmatrix} 7 \\ 1 \end{pmatrix}$ als $r \begin{pmatrix} 1 \\ 1 \end{pmatrix} + s \begin{pmatrix} 2 \\ -1 \end{pmatrix}$.'
+    hinweise: ['Jede Koordinate liefert eine Gleichung.', 'Es entstehen $r + 2s = 7$ und $r - s = 1$.', 'Ziehe die zweite Gleichung von der ersten ab.']
+    teile: [{ frage: 'Wie groß ist $s$?', ergebnis: '(7-1)/3' }, { frage: 'Wie groß ist $r$?', ergebnis: '1+(7-1)/3' }]
+    loesung: [{ text: 'Gleichungen je Koordinate aufstellen.', latex: 'r + 2s = 7, \quad r - s = 1' }, { text: 'Subtrahieren.', latex: '3s = 6 \;\Rightarrow\; s = 2' }, { text: 'Einsetzen.', latex: 'r = 1 + s = 3' }]
+    irrtum: 'Prüfe durch Einsetzen: $3 \cdot 1 + 2 \cdot 2 = 7$ und $3 \cdot 1 - 2 = 1$.'
+  - { art: ordnen, grad: 2, aufgabe: 'Ordne den Beweis, dass sich die Diagonalen im Parallelogramm $ABCD$ halbieren.', teile: ['Setze $\vec a = \overrightarrow{AB} = \overrightarrow{DC}$ und $\vec b = \overrightarrow{AD} = \overrightarrow{BC}$.', 'Drücke die Diagonalen aus: $\overrightarrow{AC} = \vec a + \vec b$ und $\overrightarrow{BD} = \vec b - \vec a$.', 'Berechne aus diesen Vektoren die Ortsvektoren der beiden Diagonalenmitten.', 'Beide Male entsteht $\overrightarrow{OA} + \frac{1}{2}(\vec a + \vec b)$.', 'Gleiche Ortsvektoren gehören zum selben Punkt, also halbieren sich die Diagonalen.'], hinweise: ['Zuerst brauchst du Namen für die Seiten.', 'Die Mittelpunkte kannst du erst berechnen, wenn die Diagonalen bekannt sind.'], loesung: [{ text: 'Seiten benennen, Diagonalen ausdrücken, Mittelpunkte berechnen, vergleichen, Schluss ziehen.' }] }
+verbindungen: [{ zu: pythagoras, warum: 'Die Länge eines Vektors ist ein doppelt angewandter Pythagoras.' }, { zu: skalar-kreuzprodukt, warum: 'Dort kommen Winkel und Flächen dazu.' }, { zu: geraden-ebenen, warum: 'Geraden und Ebenen werden mit Vektoren beschrieben.' }, { zu: vektorraeume, warum: 'Der allgemeine Begriff hinter den Pfeilen.' }]
+quellen:
+  - { titel: 'Wikipedia: Vektor', url: 'https://de.wikipedia.org/wiki/Vektor', hinweis: 'Übersicht mit Geschichte.' }
+  - { titel: 'OpenStax Calculus Volume 3, Kapitel über Vektoren', url: 'https://openstax.org/details/books/calculus-volume-3', hinweis: 'Englisch, frei zugänglich.' }

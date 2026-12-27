@@ -1,0 +1,94 @@
+id: kombinatorik
+titel: Kombinatorik
+fach: stochastik
+stufe: 3
+grad: 1
+teaser: Zählen, ohne zu zählen. Zwei Fragen reichen meistens aus, um die richtige Formel zu finden.
+umfasst: [Permutationen, Kombinationen, Variationen, Fakultät, Binomialkoeffizient, Zählprinzip, Urnenmodell, Ziehen mit Zurücklegen, Ziehen ohne Zurücklegen, Pascalsches Dreieck]
+fragen: ['Wie viele Möglichkeiten gibt es, Dinge anzuordnen?', 'Wann spielt die Reihenfolge eine Rolle?', 'Wie wahrscheinlich ist ein Sechser im Lotto?', 'Was bedeutet n über k?']
+werkzeuge: [baumdiagramm, galton]
+experimente:
+  - { titel: 'Mit Zurücklegen', werte: { modus: urne, rot: 3, blau: 2, zurueck: true }, auftrag: 'Denk dir die fünf Kugeln nummeriert. Wie viele Paare aus erster und zweiter Kugel gibt es?', beobachtung: 'Es sind $5 \cdot 5 = 25$. Davon sind $3 \cdot 3 = 9$ rot und rot, also hat dieser Pfad die Wahrscheinlichkeit $\frac{9}{25}$.' }
+  - { titel: 'Ohne Zurücklegen', werte: { modus: urne, rot: 3, blau: 2, zurueck: false }, auftrag: 'Jetzt fehlt beim zweiten Zug eine Kugel. Wie viele Paare bleiben übrig?', beobachtung: 'Nur noch $5 \cdot 4 = 20$. Davon sind $3 \cdot 2 = 6$ rot und rot, also $\frac{6}{20} = \frac{3}{10}$.' }
+  - { titel: 'Wege zählen', werkzeug: galton, werte: { reihen: 4, p: 0.5 }, auftrag: 'Eine Kugel fällt viermal nach links oder rechts. Wie viele Wege führen ins mittlere Fach?', beobachtung: 'Man wählt aus, bei welchen 2 der 4 Stifte die Kugel nach rechts fällt: $\binom{4}{2} = 6$ von $2^4 = 16$ Wegen. Deshalb sammeln sich in der Mitte die meisten Kugeln.' }
+ebenen:
+  einfach: |
+    Hast du 3 Hosen und 4 T-Shirts, kannst du $3 \cdot 4 = 12$ verschiedene Kombinationen anziehen. Zu jeder Hose passen alle vier T-Shirts.
+    So zählt man auch schwierige Dinge: Schritt für Schritt überlegen, wie viele Möglichkeiten es gibt, und dann **malnehmen**.
+    Bei drei Kindern in einer Schlange gibt es für den ersten Platz 3 Möglichkeiten, für den zweiten 2, für den letzten 1. Das sind $3 \cdot 2 \cdot 1 = 6$ Reihenfolgen.
+  schule: |
+    Stelle dir zwei Fragen: **Zählt die Reihenfolge?** Und: **Darf sich etwas wiederholen?**
+    - Alle $n$ Dinge anordnen (**Permutation**): $n!$
+    - $k$ aus $n$ mit Reihenfolge, mit Wiederholung: $n^k$
+    - $k$ aus $n$ mit Reihenfolge, ohne Wiederholung: $n \cdot (n-1) \cdots (n-k+1) = \frac{n!}{(n-k)!}$
+    - $k$ aus $n$ ohne Reihenfolge, ohne Wiederholung (**Kombination**): $\binom{n}{k}$
+    Sind alle Ergebnisse gleich wahrscheinlich, teilst du die günstigen durch die möglichen. So kommst du von der Anzahl zur [Wahrscheinlichkeit](thema:wahrscheinlichkeit).
+  fortgeschritten: |
+    Zieht man ohne Reihenfolge, aber mit Wiederholung, gibt es $\binom{n+k-1}{k}$ Möglichkeiten. Man denkt sich $k$ Sterne und $n - 1$ Trennstriche und wählt die Plätze der Sterne.
+    Sind unter $n$ Dingen gleiche, teilt man durch deren Anordnungen: $\frac{n!}{k_1!\,k_2!\cdots k_r!}$ (**Multinomialkoeffizient**).
+    Die Binomialkoeffizienten bilden das **Pascalsche Dreieck**. Es gilt $\binom{n}{k} = \binom{n-1}{k-1} + \binom{n-1}{k}$ für $1 \le k \le n-1$: Entweder ist ein festes Element dabei oder nicht.
+    Bei Zählproblemen mit „mindestens einer“ zählt man oft besser das Gegenteil.
+  universitaet: |
+    $\binom{n}{k}$ ist definiert als die Anzahl der $k$-elementigen Teilmengen einer $n$-elementigen Menge. Der **binomische Lehrsatz** $(x+y)^n = \sum_{k=0}^n \binom{n}{k} x^k y^{n-k}$ gilt in jedem kommutativen Ring. Mit $x = y = 1$ folgt $\sum_k \binom{n}{k} = 2^n$, die Mächtigkeit der Potenzmenge.
+    Das **Prinzip von Inklusion und Exklusion** lautet $\left|\bigcup_{i=1}^n A_i\right| = \sum_{\emptyset \neq I \subseteq \{1,\dots,n\}} (-1)^{|I|+1} \left|\bigcap_{i \in I} A_i\right|$ für endliche Mengen. Es liefert die Zahl der fixpunktfreien Permutationen $D_n = n! \sum_{k=0}^n \frac{(-1)^k}{k!}$. Der Anteil $D_n/n!$ konvergiert gegen $\frac{1}{e}$.
+    Gleichheit von Anzahlen zeigt man oft durch eine Bijektion oder durch doppeltes Abzählen.
+formeln:
+  - { name: Permutationen, latex: 'n! = n \cdot (n-1) \cdots 2 \cdot 1', aussage: 'So viele Reihenfolgen haben $n$ verschiedene Dinge.', gilt: 'Für natürliche Zahlen $n$, mit der Festlegung $0! = 1$.' }
+  - { name: Binomialkoeffizient, latex: '\binom{n}{k} = \frac{n!}{k!\,(n-k)!}', aussage: 'So viele Möglichkeiten gibt es, $k$ von $n$ Dingen auszuwählen, wenn die Reihenfolge egal ist.', gilt: 'Für ganze Zahlen $0 \le k \le n$.' }
+  - { name: Geordnete Auswahl, latex: 'n^k \quad \text{oder} \quad \frac{n!}{(n-k)!}', aussage: 'Mit Reihenfolge: links mit Wiederholung, rechts ohne Wiederholung.', gilt: 'Links für alle $n, k \ge 1$, rechts für $0 \le k \le n$.' }
+beispiele:
+  - titel: Sechs Richtige im Lotto
+    gegeben: 6 Zahlen werden aus 49 ohne Zurücklegen gezogen.
+    gesucht: die Wahrscheinlichkeit für sechs Richtige mit einem Tipp
+    methode: Kombinationen ohne Wiederholung zählen
+    warum: 'Auf dem Schein zählt nur, welche Zahlen gezogen wurden, nicht in welcher Reihenfolge. Keine Zahl kommt doppelt vor.'
+    schritte:
+      - { text: 'Anzahl aller möglichen Ziehungen.', latex: '\binom{49}{6} = \frac{49 \cdot 48 \cdot 47 \cdot 46 \cdot 45 \cdot 44}{6 \cdot 5 \cdot 4 \cdot 3 \cdot 2 \cdot 1} = 13\,983\,816' }
+      - { text: 'Genau eine davon ist günstig, und alle sind gleich wahrscheinlich.', latex: 'P = \frac{1}{13\,983\,816} \approx 7{,}2 \cdot 10^{-8}' }
+    ergebnis: 'Etwa 1 zu 14 Millionen. Bei einem Tipp pro Woche wartet man im Mittel rund 270 000 Jahre.'
+  - titel: Wörter aus gleichen Buchstaben
+    gegeben: das Wort ANANAS
+    gesucht: die Anzahl verschiedener Anordnungen seiner Buchstaben
+    methode: Permutationen mit gleichen Elementen
+    warum: 'Tauscht man zwei gleiche Buchstaben, entsteht kein neues Wort. Die 6! Anordnungen zählen jedes Wort deshalb mehrfach.'
+    schritte:
+      - { text: 'Buchstaben zählen: dreimal A, zweimal N, einmal S.', latex: '3 + 2 + 1 = 6' }
+      - { text: 'Durch die Vertauschungen gleicher Buchstaben teilen.', latex: '\frac{6!}{3! \cdot 2! \cdot 1!} = \frac{720}{12} = 60' }
+    ergebnis: 'Es gibt 60 Anordnungen. Kontrolle: Man wählt 3 von 6 Plätzen für A, dann 2 von 3 für N, also $20 \cdot 3 = 60$.'
+beweise:
+  - id: anzahl-teilmengen
+    titel: Die Formel für n über k
+    satz: 'Eine Menge mit $n$ Elementen hat genau $\frac{n!}{k!\,(n-k)!}$ Teilmengen mit $k$ Elementen.'
+    voraussetzungen: ['$n$ und $k$ sind ganze Zahlen mit $0 \le k \le n$.', 'Es gilt $0! = 1$, und das leere Produkt ist 1.']
+    idee: 'Geordnete Auswahlen auf zwei Arten zählen: direkt, und über die Teilmengen.'
+    schritte:
+      - { aussage: 'Es gibt $\frac{n!}{(n-k)!}$ geordnete Auswahlen von $k$ verschiedenen Elementen.', latex: 'n \cdot (n-1) \cdots (n-k+1) = \frac{n!}{(n-k)!}', grund: 'Zählprinzip (Produktregel)', warum: 'Für den ersten Platz gibt es $n$ Möglichkeiten. Mit jedem Platz wird es eine weniger, weil sich nichts wiederholen darf.' }
+      - { aussage: 'Dieselben Auswahlen entstehen, wenn man erst eine $k$-elementige Teilmenge wählt und sie dann anordnet. $T$ sei die gesuchte Anzahl der Teilmengen.', latex: 'T \cdot k!', grund: 'Zählprinzip und Anzahl der Permutationen', warum: 'Jede geordnete Auswahl gehört zu genau einer Teilmenge, und jede Teilmenge hat genau $k!$ Reihenfolgen.' }
+      - { aussage: 'Beide Zählungen sind gleich.', latex: 'T \cdot k! = \frac{n!}{(n-k)!}', grund: 'Doppeltes Abzählen', warum: 'Es wurde zweimal dieselbe endliche Menge gezählt.' }
+      - { aussage: 'Nach $T$ auflösen.', latex: 'T = \frac{n!}{k!\,(n-k)!}', grund: 'Division durch $k!$', warum: 'Erlaubt, weil $k! \ge 1$ ist.' }
+    schluss: 'Insbesondere ist der Bruch immer eine ganze Zahl, weil er etwas zählt. Aus der Formel liest man auch $\binom{n}{k} = \binom{n}{n-k}$ ab: Auswählen und Weglassen sind gleich viele Möglichkeiten.'
+fehler:
+  - { falsch: 'Beim Lotto muss man die Reihenfolge der gezogenen Zahlen beachten.', richtig: 'Der Tipp ist eine Menge. Mit Reihenfolge zählt man jede Ziehung 720 mal.' }
+  - { falsch: 'Bei „und“ addiert man Möglichkeiten.', richtig: 'Bei aufeinanderfolgenden Entscheidungen multipliziert man. Addiert wird nur bei getrennten Fällen, von denen genau einer eintritt.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Auf wie viele Arten kann man 5 verschiedene Bücher nebeneinander ins Regal stellen?', ergebnis: '5!', hinweise: ['Wie viele Möglichkeiten gibt es für den ersten Platz, wie viele dann für den zweiten?', 'Rechne $5 \cdot 4 \cdot 3 \cdot 2 \cdot 1$.'], loesung: [{ text: 'Alle Dinge werden angeordnet, also eine Permutation.', latex: '5! = 120' }], irrtum: '$5 + 4 + 3 + 2 + 1 = 15$ entsteht durch Addieren. Die Plätze werden aber nacheinander besetzt.' }
+  - { art: zahl, grad: 1, aufgabe: 'Wie viele vierstellige PINs aus den Ziffern 0 bis 9 gibt es, wenn alle vier Ziffern verschieden sein sollen?', ergebnis: '10*9*8*7', hinweise: ['Die Reihenfolge zählt, Wiederholungen sind verboten.', 'Eine PIN darf mit 0 beginnen.'], loesung: [{ text: 'Geordnete Auswahl ohne Wiederholung.', latex: '10 \cdot 9 \cdot 8 \cdot 7 = 5040' }], irrtum: '$10^4 = 10\,000$ zählt auch PINs mit gleichen Ziffern.' }
+  - art: wahl
+    grad: 1
+    aufgabe: 'Aus einer Klasse mit 25 Kindern werden 3 für den Tafeldienst ausgelost. Alle haben dieselbe Aufgabe. Welche Rechnung passt?'
+    hinweise: ['Ändert sich etwas, wenn dieselben drei in anderer Reihenfolge gezogen werden?', 'Kann ein Kind doppelt gezogen werden?']
+    antworten: [{ t: '$\binom{25}{3}$', richtig: true, weil: 'Ohne Reihenfolge und ohne Wiederholung. Es sind 2300 Gruppen.' }, { t: '$25 \cdot 24 \cdot 23$', weil: 'Das zählt jede Gruppe $3! = 6$ mal, weil die Reihenfolge mitgezählt wird.' }, { t: '$25^3$', weil: 'Dann könnte ein Kind mehrfach gezogen werden.' }]
+    loesung: [{ text: 'Reihenfolge egal, keine Wiederholung.', latex: '\binom{25}{3} = \frac{25 \cdot 24 \cdot 23}{6} = 2300' }]
+  - art: schritte
+    grad: 2
+    aufgabe: 'Aus 6 Frauen und 4 Männern wird zufällig eine Gruppe von 3 Personen ausgelost.'
+    hinweise: ['Wähle zuerst die Frauen, dann den Mann.', 'Die Auswahlen sind unabhängig voneinander, also malnehmen.', 'Teile am Ende durch $\binom{10}{3}$.']
+    teile: [{ frage: 'Wie viele Gruppen gibt es insgesamt?', ergebnis: '10*9*8/6' }, { frage: 'Wie viele Gruppen haben genau 2 Frauen und 1 Mann?', ergebnis: '(6*5/2)*4' }, { frage: 'Wie groß ist die Wahrscheinlichkeit dafür?', ergebnis: '60/120' }]
+    loesung: [{ text: 'Alle Gruppen.', latex: '\binom{10}{3} = 120' }, { text: 'Günstige Gruppen.', latex: '\binom{6}{2} \cdot \binom{4}{1} = 15 \cdot 4 = 60' }, { text: 'Wahrscheinlichkeit nach Laplace.', latex: 'P = \frac{60}{120} = \frac{1}{2}' }]
+    irrtum: '$15 + 4 = 19$ entsteht durch Addieren. Zu jedem Frauenpaar passt aber jeder der vier Männer.'
+  - { art: formel, grad: 2, aufgabe: 'Auf einem Fest sind $n$ Personen. Jede stößt mit jeder anderen genau einmal an. Wie oft klingt es?', ergebnis: 'n(n-1)/2', hinweise: ['Jedes Klingen gehört zu einem Paar.', 'Wie viele Paare gibt es ohne Reihenfolge?', 'Berechne $\binom{n}{2}$.'], loesung: [{ text: 'Zweiergruppen ohne Reihenfolge zählen.', latex: '\binom{n}{2} = \frac{n(n-1)}{2}' }], irrtum: '$n(n-1)$ zählt jedes Paar doppelt.' }
+  - { art: ordnen, grad: 2, aufgabe: 'Ordne den Beweis für die Anzahl $T$ der $k$-elementigen Teilmengen einer $n$-elementigen Menge.', teile: ['Zähle die geordneten Auswahlen direkt: $\frac{n!}{(n-k)!}$.', 'Zähle dieselben Auswahlen über die Teilmengen: $T$ Teilmengen mit je $k!$ Reihenfolgen.', 'Setze beide Anzahlen gleich: $T \cdot k! = \frac{n!}{(n-k)!}$.', 'Teile durch $k!$ und erhalte $T = \frac{n!}{k!(n-k)!}$.'], hinweise: ['Zuerst die direkte Zählung, dann die zweite.'], loesung: [{ text: 'Zweimal zählen, gleichsetzen, auflösen.' }] }
+verbindungen: [{ zu: wahrscheinlichkeit, warum: 'Laplace braucht die Anzahl der günstigen und möglichen Ergebnisse.' }, { zu: binomialverteilung, warum: 'Der Binomialkoeffizient zählt dort die Pfade.' }, { zu: binomische-formeln, warum: 'Die Vorfaktoren von $(a+b)^n$ sind Binomialkoeffizienten.' }, { zu: mengen-relationen, warum: 'Kombinationen sind Teilmengen.' }]
+quellen:
+  - { titel: 'Wikipedia: Kombinatorik', url: 'https://de.wikipedia.org/wiki/Kombinatorik', hinweis: 'Überblick über alle Zählformeln.' }
+  - { titel: 'OpenStax Introductory Statistics 2e', url: 'https://openstax.org/details/books/introductory-statistics-2e', hinweis: 'Englisch, frei zugänglich.' }

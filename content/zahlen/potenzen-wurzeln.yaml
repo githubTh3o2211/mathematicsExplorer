@@ -1,0 +1,90 @@
+id: potenzen-wurzeln
+titel: Potenzen, Wurzeln und reelle Zahlen
+fach: zahlen
+stufe: 2
+grad: 3
+teaser: Die Diagonale eines Quadrats ist eine Zahl, die kein Bruch sein kann.
+umfasst: [Potenzen, Exponent, Basis, Potenzgesetze, negative Exponenten, Quadratwurzel, Wurzelgesetze, teilweise Wurzelziehen, Zehnerpotenzen, irrationale Zahlen, reelle Zahlen]
+fragen: ['Warum ist eine Zahl hoch null gleich eins?', 'Was bedeutet ein negativer Exponent?', 'Warum ist Wurzel aus 2 kein Bruch?', 'Darf man Wurzeln addieren?']
+werkzeuge: [funktionen, nullstellen]
+experimente:
+  - { titel: 'Welche Zahl hat das Quadrat 2?', werte: { modus: funktion, f: 'x^2', g: '2', h: '', punkte: true }, auftrag: 'Lies ab, wo die Parabel die Höhe 2 erreicht. Wie viele Stellen gibt es?', beobachtung: 'Zwei Stellen: bei etwa 1,414 und bei etwa −1,414. Die Wurzel aus 2 ist die positive davon.' }
+  - { titel: 'Wurzel einer Summe', werte: { modus: funktion, f: 'sqrt(x+9)', g: 'sqrt(x)+3', h: '', punkte: true }, auftrag: 'Ist √(x + 9) dasselbe wie √x + 3? Vergleiche die Graphen bei x = 0 und bei x = 7.', beobachtung: 'Nur bei x = 0 stimmen beide überein. Bei x = 7 ist die erste Funktion genau 4, die zweite etwa 5,65. Wurzeln darf man nicht auf Summanden verteilen.' }
+  - { titel: 'Immer enger einkreisen', werkzeug: nullstellen, werte: { f: 'x^2-2', verfahren: bisektion, start: 1, zweiter: 2, n: 4 }, auftrag: 'Das Intervall wird immer halbiert. Wo liegt die Wurzel aus 2 nach vier Schritten?', beobachtung: 'Zwischen 1,375 und 1,4375. Man kommt beliebig nah heran, trifft die Zahl mit solchen Brüchen aber nie genau.' }
+ebenen:
+  einfach: |
+    Eine **Potenz** ist kurzes Malnehmen: $2^5 = 2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 = 32$. Die 2 heißt Basis, die 5 heißt Exponent.
+    Die **Wurzel** ist die Umkehrung vom Quadrieren. Ein Quadrat mit der Fläche 9 hat die Seite 3, also ist $\sqrt{9} = 3$.
+    Bei der Fläche 2 ist die Seite etwa $1{,}414$. Diese Zahl hat unendlich viele Stellen und keine Periode.
+  schule: |
+    - **Gleiche Basis**: $a^m \cdot a^n = a^{m+n}$ und $a^m : a^n = a^{m-n}$.
+    - **Gleicher Exponent**: $a^n \cdot b^n = (ab)^n$.
+    - **Potenz einer Potenz**: $(a^m)^n = a^{m \cdot n}$.
+    - **Festlegungen**: $a^0 = 1$ und $a^{-n} = \frac{1}{a^n}$ für $a \neq 0$.
+    Die **Quadratwurzel** $\sqrt{a}$ ist die nicht negative Zahl, deren Quadrat $a$ ist. Es gilt $\sqrt{a} \cdot \sqrt{b} = \sqrt{ab}$. Damit zieht man **teilweise** die Wurzel: $\sqrt{12} = \sqrt{4 \cdot 3} = 2\sqrt{3}$.
+    **Rationale** Zahlen sind Brüche. Zahlen wie $\sqrt{2}$ und $\pi$ sind **irrational**. Zusammen bilden sie die **reellen Zahlen** $\mathbb{R}$.
+  fortgeschritten: |
+    Warum $a^0 = 1$? Damit $a^m \cdot a^n = a^{m+n}$ weiter gilt, muss $a^0 \cdot a^n = a^{0+n} = a^n$ sein. Aus demselben Grund ist $a^{-n} = \frac{1}{a^n}$, denn $a^n \cdot a^{-n} = a^0 = 1$.
+    Auch Brüche als Exponenten sind so festgelegt: $\left(a^{1/n}\right)^n = a^1$, also $a^{1/n} = \sqrt[n]{a}$ und $a^{m/n} = \sqrt[n]{a^m}$ für $a > 0$.
+    Die Voraussetzung $a > 0$ ist nötig. Sonst wäre $-2 = \sqrt[3]{-8} = (-8)^{1/3} = (-8)^{2/6} = \sqrt[6]{64} = 2$.
+    Für jede reelle Zahl gilt $\sqrt{x^2} = |x|$, nicht $x$.
+    Dass $\sqrt{2}$ nicht rational ist, zeigt der [Beweis](beweis:wurzel-2-irrational) durch Widerspruch.
+  universitaet: |
+    Zu $a \ge 0$ und $n \ge 1$ gibt es genau ein $x \ge 0$ in $\mathbb{R}$ mit $x^n = a$. Die Existenz braucht die **Vollständigkeit**: Man nimmt $x = \sup\{t \ge 0 : t^n \le a\}$. In $\mathbb{Q}$ ist der Satz falsch, denn $\{t \in \mathbb{Q} : t \ge 0,\ t^2 \le 2\}$ ist beschränkt und hat dort kein Supremum.
+    **Satz.** Für $n \in \mathbb{N}$ ist $\sqrt{n}$ entweder eine natürliche Zahl oder irrational. Das folgt aus der eindeutigen Primfaktorzerlegung: In $p^2 = n q^2$ kommt jeder Primfaktor in $p^2$ und $q^2$ mit geradem Exponenten vor, also auch in $n$.
+    Für reelle Exponenten definiert man $a^x := \exp(x \ln a)$ mit $a > 0$. Alle Potenzgesetze folgen aus $\exp(x + y) = \exp(x)\exp(y)$.
+    $\mathbb{Q}$ ist abzählbar, $\mathbb{R}$ nicht. Es gibt also „mehr“ irrationale als rationale Zahlen, obwohl beide dicht liegen. Dass $a + b$ für irrationale $a, b$ rational sein kann, zeigt $\sqrt{2} + (-\sqrt{2}) = 0$. Die irrationalen Zahlen bilden keinen Körper.
+formeln:
+  - { name: Potenzen mit gleicher Basis, latex: 'a^m \cdot a^n = a^{m+n}, \qquad \frac{a^m}{a^n} = a^{m-n}', aussage: 'Beim Multiplizieren addiert man die Exponenten, beim Dividieren subtrahiert man sie.', gilt: 'Für $a \ne 0$ und ganze Exponenten, für $a > 0$ auch für reelle Exponenten.' }
+  - { name: Potenz einer Potenz, latex: '\left(a^m\right)^n = a^{m \cdot n}', aussage: 'Beim Potenzieren einer Potenz multipliziert man die Exponenten.', gilt: 'Für $a \ne 0$ und ganze Exponenten, für $a > 0$ auch für reelle Exponenten.' }
+  - { name: Potenzen mit gleichem Exponenten, latex: 'a^n \cdot b^n = (a \cdot b)^n', aussage: 'Bei gleichem Exponenten darf man die Basen multiplizieren.', gilt: 'Für $a, b \ne 0$ und ganzes $n$, für $a, b > 0$ auch für reelles $n$.' }
+  - { name: Wurzelgesetze, latex: '\sqrt{a} \cdot \sqrt{b} = \sqrt{a \cdot b}, \qquad \frac{\sqrt{a}}{\sqrt{b}} = \sqrt{\frac{a}{b}}', aussage: 'Wurzeln darf man bei Produkten und Quotienten zusammenfassen, nicht bei Summen.', gilt: 'Für $a \ge 0$ und $b \ge 0$, beim Quotienten $b > 0$.' }
+beispiele:
+  - titel: Wurzeln zusammenfassen
+    gegeben: '$\sqrt{72} - \sqrt{18} + \sqrt{2}$'
+    gesucht: ein möglichst einfacher Ausdruck
+    methode: Teilweise Wurzelziehen
+    warum: Wurzeln kann man nur zusammenfassen, wenn unter allen dieselbe Zahl steht. Darum spaltet man die größte Quadratzahl ab.
+    schritte:
+      - { text: 'Quadratzahlen abspalten.', latex: '\sqrt{72} = \sqrt{36 \cdot 2} = 6\sqrt{2}, \qquad \sqrt{18} = \sqrt{9 \cdot 2} = 3\sqrt{2}' }
+      - { text: 'Gleiche Wurzeln zusammenfassen wie Äpfel.', latex: '6\sqrt{2} - 3\sqrt{2} + \sqrt{2} = 4\sqrt{2}' }
+    ergebnis: '$4\sqrt{2} \approx 5{,}66$. Probe mit Näherungen: $8{,}49 - 4{,}24 + 1{,}41 = 5{,}66$.'
+beweise:
+  - id: wurzel-2-irrational
+    titel: Die Wurzel aus 2 ist irrational
+    satz: 'Es gibt keinen Bruch $\frac{p}{q}$ mit ganzen Zahlen $p$ und $q \neq 0$, dessen Quadrat 2 ist.'
+    voraussetzungen: ['$\sqrt{2}$ ist die positive Zahl, deren Quadrat 2 ist.', 'Jeder Bruch lässt sich vollständig kürzen.']
+    idee: Annehmen, es gäbe so einen Bruch, und zeigen, dass man ihn dann immer noch weiter kürzen könnte. Das ist ein Widerspruch zum vollständigen Kürzen.
+    schritte:
+      - { aussage: 'Angenommen, es gibt einen solchen Bruch. Dann dürfen wir ihn vollständig gekürzt wählen.', latex: '\sqrt{2} = \frac{p}{q}, \quad \operatorname{ggT}(p, q) = 1', grund: 'Annahme für den Widerspruchsbeweis', warum: 'Kürzen ändert den Wert des Bruchs nicht.' }
+      - { aussage: 'Quadrieren und mit $q^2$ multiplizieren.', latex: '2 = \frac{p^2}{q^2} \;\Rightarrow\; p^2 = 2q^2', grund: Äquivalenzumformung, warum: 'Es ist $q \neq 0$, also auch $q^2 \neq 0$.' }
+      - { aussage: 'Also ist $p^2$ gerade und damit auch $p$ gerade.', latex: 'p = 2k, \quad k \in \mathbb{Z}', grund: 'Das Quadrat einer ungeraden Zahl ist ungerade.', warum: 'Es ist $(2m+1)^2 = 2(2m^2 + 2m) + 1$. Wäre $p$ ungerade, wäre es auch $p^2$.' }
+      - { aussage: 'Einsetzen zeigt, dass auch $q$ gerade ist.', latex: '(2k)^2 = 2q^2 \;\Rightarrow\; q^2 = 2k^2', grund: 'Schritt 2, danach dasselbe Argument wie in Schritt 3', warum: 'Beide Seiten von $4k^2 = 2q^2$ werden durch 2 geteilt. Danach ist $q^2$ gerade, also auch $q$.' }
+      - { aussage: 'Dann haben $p$ und $q$ den gemeinsamen Teiler 2. Das widerspricht Schritt 1.', latex: '2 \mid p \text{ und } 2 \mid q, \quad \text{aber } \operatorname{ggT}(p,q) = 1', grund: 'Schritte 3 und 4', warum: 'Eine Aussage und ihr Gegenteil können nicht beide wahr sein. Die Annahme muss falsch sein.' }
+    schluss: 'Kein Bruch hat das Quadrat 2. Trotzdem gibt es die Zahl $\sqrt{2}$ auf der Zahlengeraden: Sie ist die Länge der Diagonale im Quadrat mit der Seite 1. Die Brüche füllen die Zahlengerade also nicht aus.'
+fehler:
+  - { falsch: '$\sqrt{9 + 16} = \sqrt{9} + \sqrt{16} = 7$', richtig: '$\sqrt{9 + 16} = \sqrt{25} = 5$. Das Wurzelgesetz gilt für Produkte, nicht für Summen.' }
+  - { falsch: '$2^3 \cdot 2^4 = 4^7$ oder $2^{12}$', richtig: 'Die Basis bleibt, die Exponenten werden addiert: $2^{3+4} = 2^7$. Man hat drei Zweien und noch vier Zweien.' }
+  - { falsch: '$2^{-3}$ ist negativ.', richtig: '$2^{-3} = \frac{1}{2^3} = \frac{1}{8}$. Das Minus im Exponenten bedeutet Kehrwert, nicht negatives Vorzeichen.' }
+  - { falsch: '$\sqrt{25} = \pm 5$', richtig: 'Die Wurzel ist als nicht negative Zahl festgelegt, also $\sqrt{25} = 5$. Nur die Gleichung $x^2 = 25$ hat zwei Lösungen.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Berechne $2^3 \cdot 2^2$.', ergebnis: '2^3*2^2', hinweise: ['Schreibe beide Potenzen als Produkt aus.', 'Wie viele Zweien stehen insgesamt da?'], loesung: [{ text: 'Exponenten addieren.', latex: '2^3 \cdot 2^2 = 2^5 = 32' }], irrtum: '64 entsteht, wenn man die Exponenten multipliziert.' }
+  - { art: zahl, grad: 2, aufgabe: 'Berechne $4^{-2}$ als Bruch oder Dezimalzahl.', ergebnis: '4^(-2)', hinweise: ['Ein negativer Exponent bedeutet Kehrwert.', '$4^{-2} = \frac{1}{4^2}$'], loesung: [{ text: 'Kehrwert bilden.', latex: '4^{-2} = \frac{1}{16} = 0{,}0625' }], irrtum: '$-16$ oder $-8$ zeigen, dass das Minus als Vorzeichen gelesen wurde.' }
+  - art: wahl
+    grad: 2
+    aufgabe: 'Welcher Ausdruck ist gleich $\sqrt{50}$?'
+    hinweise: ['Suche die größte Quadratzahl, die 50 teilt.', '$50 = 25 \cdot 2$']
+    antworten: [{ t: '$5\sqrt{2}$', richtig: true, weil: 'Es gilt $\sqrt{25 \cdot 2} = \sqrt{25} \cdot \sqrt{2}$.' }, { t: '$25\sqrt{2}$', weil: 'Aus der 25 muss noch die Wurzel gezogen werden.' }, { t: '$2\sqrt{5}$', weil: 'Das ist $\sqrt{4 \cdot 5} = \sqrt{20}$.' }]
+    loesung: [{ text: 'Teilweise die Wurzel ziehen.', latex: '\sqrt{50} = \sqrt{25} \cdot \sqrt{2} = 5\sqrt{2}' }]
+  - { art: formel, grad: 2, aufgabe: 'Vereinfache $\dfrac{(x^3)^2}{x^4}$ für $x \neq 0$.', ergebnis: 'x^2', hinweise: ['Vereinfache zuerst den Zähler.', '$(x^3)^2 = x^6$, danach Exponenten subtrahieren.'], loesung: [{ text: 'Potenz einer Potenz, dann Quotient.', latex: '\frac{x^6}{x^4} = x^{6-4} = x^2' }], irrtum: 'Bei $x$ wurden im Zähler die Exponenten addiert statt multipliziert.' }
+  - art: schritte
+    grad: 2
+    aufgabe: 'Ein Bakterium ist etwa $2 \cdot 10^{-6}$ m lang. Lege $3 \cdot 10^4$ davon hintereinander.'
+    hinweise: ['Multipliziere die Zahlen und die Zehnerpotenzen getrennt.', '$10^{4} \cdot 10^{-6} = 10^{-2}$']
+    teile: [{ frage: 'Welcher Exponent steht an der 10, wenn du die Zehnerpotenzen multiplizierst?', ergebnis: '4-6' }, { frage: 'Wie lang ist die Kette in Metern?', ergebnis: '6*10^(-2)', einheit: 'm' }]
+    loesung: [{ text: 'Ordnen und zusammenfassen.', latex: '2 \cdot 3 \cdot 10^{-6} \cdot 10^{4} = 6 \cdot 10^{-2}' }, { text: 'Das sind 0,06 m, also 6 cm.' }]
+  - { art: ordnen, grad: 3, aufgabe: 'Bringe den Beweis, dass $\sqrt{2}$ irrational ist, in die richtige Reihenfolge.', teile: ['Annahme: $\sqrt{2} = \frac{p}{q}$ mit vollständig gekürztem Bruch.', 'Quadrieren: $p^2 = 2q^2$.', '$p^2$ ist gerade, also ist $p$ gerade: $p = 2k$.', 'Einsetzen: $q^2 = 2k^2$, also ist auch $q$ gerade.', '$p$ und $q$ sind beide durch 2 teilbar. Widerspruch zum gekürzten Bruch.'], hinweise: ['Ein Widerspruchsbeweis beginnt mit der Annahme des Gegenteils.', 'Dass $q$ gerade ist, folgt erst, wenn $p = 2k$ bekannt ist.'], loesung: [{ text: 'Annahme, Quadrieren, $p$ gerade, $q$ gerade, Widerspruch.' }] }
+verbindungen: [{ zu: teilbarkeit-primzahlen, warum: 'Der Beweis für die Irrationalität nutzt gerade Zahlen und Teiler.' }, { zu: pythagoras, warum: 'Wurzeln entstehen beim Berechnen von Seitenlängen.' }, { zu: quadratische-gleichungen, warum: 'Zum Lösen braucht man die Wurzel.' }, { zu: reelle-zahlen-induktion, warum: 'Dort wird genau gesagt, was die reellen Zahlen von den Brüchen unterscheidet.' }]
+quellen:
+  - { titel: 'OpenStax: Elementary Algebra 2e', url: 'https://openstax.org/details/books/elementary-algebra-2e', hinweis: 'Englisch, frei zugänglich, mit Kapiteln zu Potenzen und Wurzeln.' }
+  - { titel: 'Wikipedia: Irrationale Zahl', url: 'https://de.wikipedia.org/wiki/Irrationale_Zahl' }

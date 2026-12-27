@@ -1,0 +1,100 @@
+id: graphentheorie
+titel: Graphentheorie
+fach: diskret
+stufe: 4
+grad: 1
+teaser: Ein Spaziergang über sieben Brücken wurde zu einer Theorie, die heute Navigationsgeräte steuert.
+umfasst: [Graph, Knoten, Kante, Knotengrad, Weg, Kreis, Zusammenhang, Eulerkreis, Eulerweg, Baum, Spannbaum, Breitensuche, Tiefensuche, kürzeste Wege, Dijkstra, Netzwerk, Färbung]
+fragen: ['Kann man das Haus vom Nikolaus in einem Zug zeichnen?', 'Wie findet ein Navi den kürzesten Weg?', 'Was ist ein Baum in der Mathematik?', 'Wie viele Farben braucht eine Landkarte?']
+werkzeuge: [graph]
+experimente:
+  - { titel: 'In einem Zug', werte: { verfahren: euler, beispiel: haus }, auftrag: 'Zähle an jedem Knoten die Kanten. Wo muss man beginnen, damit man jede Linie genau einmal zeichnet?', beobachtung: 'Genau zwei Knoten haben einen ungeraden Grad. Nur dort kann der Weg beginnen und enden. Startet man anderswo, bleibt am Ende mindestens eine Linie übrig.' }
+  - { titel: 'Der kürzeste Weg', werte: { verfahren: dijkstra, beispiel: netz }, auftrag: 'Geh Schritt für Schritt. Welcher Knoten wird jeweils als nächster fertig?', beobachtung: 'Immer der noch offene Knoten mit der kleinsten bisher bekannten Entfernung. Sein Wert ist endgültig, denn jeder Umweg über andere offene Knoten wäre mindestens so lang.' }
+  - { titel: 'Billig verbinden', werte: { verfahren: spannbaum, beispiel: netz }, auftrag: 'Alle Knoten sollen verbunden werden, die Summe der Kantenlängen soll möglichst klein sein. Wie viele Kanten werden gewählt?', beobachtung: 'Genau eine weniger als es Knoten gibt, und es entsteht kein Kreis. Jede weitere Kante wäre überflüssig.' }
+  - { titel: 'Nachbarn verschieden färben', werte: { verfahren: faerbung, beispiel: petersen }, auftrag: 'Benachbarte Knoten sollen verschiedene Farben haben. Warum reichen zwei Farben hier nicht?', beobachtung: 'Der Petersen-Graph enthält Kreise mit fünf Knoten. Auf einem ungeraden Kreis kann man zwei Farben nicht abwechseln. Drei Farben genügen.' }
+ebenen:
+  einfach: |
+    Zeichne Punkte und verbinde manche davon mit Linien. Das ist ein **Graph**. Punkte können Orte sein, Linien Straßen. Oder Punkte sind Menschen, und Linien zeigen, wer befreundet ist.
+    Wo genau die Punkte liegen, ist egal. Wichtig ist nur, was womit verbunden ist.
+  schule: |
+    - Die Zahl der Kanten an einem Knoten heißt **Grad**.
+    - Eine Figur lässt sich in einem Zug zeichnen, wenn sie zusammenhängt und **keiner oder genau zwei** Knoten einen ungeraden Grad haben. Bei zwei ungeraden beginnt man an einem davon und endet am anderen.
+    - Ein **Baum** ist zusammenhängend und hat keinen Kreis. Mit $n$ Knoten hat er immer $n - 1$ Kanten.
+    Zählt man alle Grade zusammen, zählt man jede Kante doppelt. Deshalb ist die Zahl der Knoten mit ungeradem Grad immer gerade.
+  fortgeschritten: |
+    Algorithmen auf Graphen:
+    - **Breitensuche** besucht erst alle Nachbarn, dann deren Nachbarn. Sie findet Wege mit möglichst wenigen Kanten.
+    - **Dijkstra** findet kürzeste Wege bei nichtnegativen Kantengewichten. Bei negativen Gewichten kann das Verfahren falsch liegen.
+    - **Kruskal** nimmt immer die kürzeste Kante, die keinen Kreis schließt. So entsteht ein **minimaler Spannbaum**.
+    Eine kreuzungsfreie Zeichnung heißt eben. Für jede ebene, zusammenhängende Zeichnung gilt die **Eulersche Polyederformel** $V - E + F = 2$, wobei das Außengebiet mitzählt. Nach dem **Vierfarbensatz** genügen für jeden ebenen Graphen vier Farben. Sein Beweis braucht bis heute den Computer.
+  universitaet: |
+    Ein (einfacher, ungerichteter) **Graph** ist ein Paar $G = (V, E)$ mit $E \subseteq \{\{u, v\} : u, v \in V, u \ne v\}$. Für einen endlichen Graphen mit $n \geq 1$ Knoten sind gleichwertig: $G$ ist ein Baum; $G$ ist zusammenhängend mit $n - 1$ Kanten; $G$ ist kreisfrei mit $n - 1$ Kanten; je zwei Knoten sind durch genau einen Pfad verbunden.
+    Die **Adjazenzmatrix** $A$ übersetzt Graphen in lineare Algebra: $(A^k)_{ij}$ zählt die Kantenfolgen der Länge $k$ von $i$ nach $j$. Der **Satz von Kirchhoff** liefert die Zahl der Spannbäume als beliebigen Kofaktor der Laplace-Matrix $D - A$. Für den vollständigen Graphen ergibt sich die Cayley-Formel $n^{n-2}$.
+    **Satz von Kuratowski**: Ein endlicher Graph ist genau dann planar, wenn er keine Unterteilung von $K_5$ oder $K_{3,3}$ als Teilgraph enthält.
+    Ähnlich klingende Fragen können verschieden schwer sein. Ein **Eulerkreis** (jede Kante einmal) ist in linearer Zeit entscheidbar. Ein **Hamiltonkreis** (jeder Knoten einmal) ist ein NP-vollständiges Problem. Der Petersen-Graph ist 3-regulär und zusammenhängend, hat aber keinen Hamiltonkreis.
+formeln:
+  - { name: Handschlaglemma, latex: '\sum_{v \in V} \deg(v) = 2\,|E|', aussage: 'Jede Kante trägt an ihren zwei Enden je 1 bei.', gilt: 'Für jeden endlichen ungerichteten Graphen.' }
+  - { name: Kantenzahl eines Baums, latex: '|E| = |V| - 1', aussage: 'Ein Baum hat genau eine Kante weniger als Knoten.', gilt: 'Für endliche Bäume mit mindestens einem Knoten.' }
+  - { name: Eulersche Polyederformel, latex: '|V| - |E| + |F| = 2', aussage: 'Knoten minus Kanten plus Gebiete ergibt immer 2.', gilt: 'Für zusammenhängende, kreuzungsfrei in die Ebene gezeichnete endliche Graphen, das Außengebiet zählt mit.' }
+beispiele:
+  - titel: Dijkstra von Hand
+    gegeben: 'Straßen mit Längen: A–B 4, A–C 1, B–C 2, B–D 5, C–D 8'
+    gesucht: 'der kürzeste Weg von A nach D'
+    methode: Algorithmus von Dijkstra
+    warum: 'Alle Längen sind nichtnegativ. Dann ist die kleinste vorläufige Entfernung immer schon endgültig.'
+    schritte:
+      - { text: 'Start bei A. Vorläufige Entfernungen eintragen.', latex: 'd(A) = 0, \quad d(B) = 4, \quad d(C) = 1, \quad d(D) = \infty' }
+      - { text: 'C ist am nächsten und wird fertig. Wege über C prüfen.', latex: 'd(B) = \min(4,\ 1 + 2) = 3, \qquad d(D) = 1 + 8 = 9' }
+      - { text: 'B ist als nächstes fertig. Wege über B prüfen.', latex: 'd(D) = \min(9,\ 3 + 5) = 8' }
+      - { text: 'D ist fertig. Den Weg rückwärts ablesen: D kam von B, B von C, C von A.', latex: 'A \to C \to B \to D' }
+    ergebnis: 'Länge 8 über C und B. Der Weg mit weniger Kanten A–C–D hat die Länge 9, der direkte Beginn A–B–D ebenfalls 9.'
+beweise:
+  - id: euler-kreis
+    titel: Satz von Euler über Eulerkreise
+    satz: 'Ein endlicher, zusammenhängender Graph mit mindestens einer Kante besitzt genau dann einen Eulerkreis (geschlossene Kantenfolge, die jede Kante genau einmal benutzt), wenn jeder Knoten geraden Grad hat.'
+    voraussetzungen: ['$G$ ist endlich, zusammenhängend und hat mindestens eine Kante.', 'Ein Kantenzug ist eine Kantenfolge, die keine Kante doppelt benutzt. Knoten dürfen mehrfach vorkommen.']
+    idee: 'Notwendig: Wer in einen Knoten hineingeht, muss auch wieder hinaus. Hinreichend: Ein längster Kantenzug kann nichts auslassen.'
+    schritte:
+      - { aussage: 'Notwendigkeit: Durchlaufe den Eulerkreis. Jeder Besuch eines Knotens verbraucht zwei Kanten.', latex: '\deg(v) = 2 \cdot (\text{Anzahl der Besuche von } v)', grund: 'Jede Kante kommt genau einmal vor', warum: 'Man kommt über eine Kante an und geht über eine andere weg. Beim Startknoten gehören erste und letzte Kante zusammen. Also sind alle Grade gerade.' }
+      - { aussage: 'Hinreichend: Alle Grade seien gerade. Wähle einen Kantenzug $W$ mit möglichst vielen Kanten.', latex: 'W = (v_0, v_1, \dots, v_k)', grund: 'Endlichkeit', warum: 'Es gibt nur endlich viele Kantenzüge, weil jede der endlich vielen Kanten höchstens einmal vorkommt. Also existiert ein längster, und er hat mindestens eine Kante.' }
+      - { aussage: '$W$ ist geschlossen.', latex: 'v_k = v_0', grund: 'Widerspruch zur Maximalität', warum: 'Wäre $v_k \ne v_0$, hätte $W$ an $v_k$ eine ungerade Zahl von Kanten benutzt. Weil $\deg(v_k)$ gerade ist, gäbe es dort eine unbenutzte Kante, und $W$ ließe sich verlängern.' }
+      - { aussage: 'Angenommen, eine Kante fehlt in $W$. Dann gibt es eine fehlende Kante $e = \{u, w\}$ mit einem Knoten $u$ auf $W$.', grund: 'Zusammenhang', warum: 'Liegen alle Knoten auf $W$, nimm irgendeine fehlende Kante. Sonst führt ein Weg von $W$ zu einem Knoten außerhalb. Seine erste Kante, die $W$ verlässt, endet in einem Knoten außerhalb und ist daher unbenutzt.' }
+      - { aussage: 'Dann ließe sich $W$ doch verlängern.', latex: 'u \xrightarrow{\;W\;} u \xrightarrow{\;e\;} w', grund: 'Schritt 3', warum: '$W$ ist geschlossen. Man kann es auch in $u$ beginnen und enden lassen und danach $e$ anhängen. Das ergibt eine Kante mehr, im Widerspruch zur Maximalität.' }
+    schluss: 'Also enthält $W$ alle Kanten und ist ein Eulerkreis. Hat ein zusammenhängender Graph genau zwei ungerade Knoten, verbindet man sie durch eine zusätzliche Kante (notfalls über einen neuen Hilfsknoten), wendet den Satz an und entfernt sie wieder. Übrig bleibt ein Eulerweg zwischen beiden.'
+  - id: baum-kantenzahl
+    titel: Ein Baum mit n Knoten hat n − 1 Kanten
+    satz: 'Jeder endliche Baum mit $n \ge 1$ Knoten hat genau $n - 1$ Kanten.'
+    voraussetzungen: ['Ein Baum ist ein zusammenhängender Graph ohne Kreis.', 'Der Graph ist endlich und einfach.']
+    idee: 'Vollständige Induktion: Schneide ein Blatt ab, also einen Knoten vom Grad 1.'
+    schritte:
+      - { aussage: 'Induktionsanfang $n = 1$: Ein einzelner Knoten hat keine Kante.', latex: '|E| = 0 = 1 - 1', grund: 'Definition eines einfachen Graphen', warum: 'Eine Kante verbindet immer zwei verschiedene Knoten.' }
+      - { aussage: 'Ist $n \ge 2$, gibt es ein Blatt: Nimm einen längsten Pfad und seinen Endknoten $b$.', latex: '\deg(b) = 1', grund: 'Maximalität des Pfads und Kreisfreiheit', warum: 'Wegen des Zusammenhangs hat der Pfad mindestens eine Kante. Hätte $b$ einen weiteren Nachbarn, läge er entweder nicht auf dem Pfad (dann wäre der Pfad verlängerbar) oder auf dem Pfad (dann gäbe es einen Kreis).' }
+      - { aussage: 'Entferne $b$ und seine einzige Kante. Der Rest $T''$ ist wieder ein Baum.', grund: 'Ein Pfad zwischen zwei anderen Knoten benutzt $b$ nicht', warum: 'Im Inneren eines Pfads hat jeder Knoten mindestens zwei Kanten, $b$ hat nur eine. Also bleibt $T''$ zusammenhängend. Durch Entfernen entsteht auch kein Kreis.' }
+      - { aussage: 'Induktionsvoraussetzung auf $T''$ mit $n - 1$ Knoten anwenden und $b$ wieder anfügen.', latex: '|E(T)| = |E(T'')| + 1 = (n - 2) + 1 = n - 1', grund: 'Vollständige Induktion', warum: 'Mit $b$ kommt genau eine Kante zurück.' }
+    schluss: 'Darum braucht man für ein Netz aus $n$ Orten mindestens $n - 1$ Leitungen: Jeder zusammenhängende Graph enthält einen Spannbaum.'
+fehler:
+  - { falsch: 'Zwei verschieden gezeichnete Graphen sind verschieden.', richtig: 'Es zählt nur, welche Knoten verbunden sind. Ein Quadrat mit Diagonalen und ein Dreieck mit Mittelpunkt sind beide der vollständige Graph $K_4$.' }
+  - { falsch: 'Der Weg mit den wenigsten Kanten ist der kürzeste.', richtig: 'Nur wenn alle Kanten gleich lang sind. Im Beispiel hat der kürzeste Weg drei Kanten, obwohl es Wege mit zwei Kanten gibt.' }
+  - { falsch: 'Ein Eulerkreis besucht jeden Knoten genau einmal.', richtig: 'Er benutzt jede Kante genau einmal. Jeden Knoten genau einmal besucht ein Hamiltonkreis.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Auf einem Treffen geben sich 7 Personen alle gegenseitig einmal die Hand. Wie oft werden Hände geschüttelt?', ergebnis: '7*6/2', hinweise: ['Jede Person ist ein Knoten mit Grad 6.', 'Handschlaglemma: Summe der Grade geteilt durch 2.'], loesung: [{ text: 'Handschlaglemma für den vollständigen Graphen $K_7$.', latex: '|E| = \frac{7 \cdot 6}{2} = 21' }], irrtum: '42 zählt jeden Handschlag doppelt.' }
+  - art: wahl
+    grad: 1
+    aufgabe: 'Ein zusammenhängender Graph hat Knoten mit den Graden 2, 3, 3, 4, 4. Was gilt?'
+    hinweise: ['Zähle die Knoten mit ungeradem Grad.']
+    antworten: [{ t: 'Es gibt einen Eulerweg, aber keinen Eulerkreis.', richtig: true, weil: 'Genau zwei Knoten haben ungeraden Grad. Das ist das Haus vom Nikolaus.' }, { t: 'Es gibt einen Eulerkreis.', weil: 'Dafür müssten alle Grade gerade sein.' }, { t: 'Es gibt weder Eulerweg noch Eulerkreis.', weil: 'Zwei ungerade Knoten sind erlaubt, sie sind Anfang und Ende.' }, { t: 'Einen solchen Graphen gibt es nicht.', weil: 'Die Summe der Grade ist 16, also gerade. Er hat 8 Kanten.' }]
+    loesung: [{ text: 'Ungerade sind nur die beiden Knoten mit Grad 3.' }]
+  - art: schritte
+    grad: 2
+    aufgabe: 'Kanten mit Längen: S–A 2, S–B 6, A–B 3, A–Z 9, B–Z 4. Suche den kürzesten Weg von S nach Z.'
+    hinweise: ['Zuerst wird A fertig.', 'Prüfe, ob der Weg über A nach B kürzer ist als der direkte.', 'Vergleiche $2 + 9$ mit dem Weg über B.']
+    teile: [{ frage: 'Wie groß ist die kürzeste Entfernung von S nach B?', ergebnis: 'min(6; 2+3)' }, { frage: 'Wie groß ist die kürzeste Entfernung von S nach Z?', ergebnis: 'min(2+9; 5+4)' }]
+    loesung: [{ text: 'B über A erreichen.', latex: 'd(B) = \min(6,\ 2+3) = 5' }, { text: 'Z über B erreichen.', latex: 'd(Z) = \min(2 + 9,\ 5 + 4) = 9' }]
+    irrtum: 'Wer $d(B) = 6$ nicht verbessert, erhält für Z den Wert 10.'
+  - { art: zahl, grad: 2, aufgabe: 'Eine kreuzungsfreie, zusammenhängende Zeichnung hat 8 Knoten und 12 Kanten. In wie viele Gebiete teilt sie die Ebene, das Außengebiet mitgezählt?', ergebnis: '2-8+12', hinweise: ['Verwende $V - E + F = 2$.'], loesung: [{ text: 'Nach $F$ auflösen.', latex: 'F = 2 - 8 + 12 = 6' }], irrtum: 'Das passt zum Würfel mit seinen 6 Flächen. Das Außengebiet ist eine davon.' }
+  - { art: text, grad: 1, aufgabe: 'Wie heißt ein zusammenhängender Graph ohne Kreis?', akzeptiert: [Baum, 'ein Baum'], hinweise: ['Er verzweigt sich, wächst aber nie wieder zusammen.'], loesung: [{ text: 'Ein Baum. Mit $n$ Knoten hat er $n - 1$ Kanten.' }] }
+  - { art: ordnen, grad: 3, aufgabe: 'Ordne den Beweis: Sind alle Grade gerade, hat ein zusammenhängender Graph einen Eulerkreis.', teile: ['Einen Kantenzug $W$ mit möglichst vielen Kanten wählen', 'Zeigen, dass $W$ geschlossen ist, weil sonst am Ende eine Kante frei wäre', 'Annehmen, eine Kante fehlt, und mit dem Zusammenhang eine fehlende Kante an einem Knoten von $W$ finden', '$W$ dort beginnen lassen und die Kante anhängen: Widerspruch zur Maximalität'], hinweise: ['Dass $W$ geschlossen ist, braucht man, um den Startpunkt verschieben zu dürfen.'], loesung: [{ text: 'Längster Zug, geschlossen, fehlende Kante, Widerspruch.' }] }
+verbindungen: [{ zu: rekursion-komplexitaet, warum: 'Wie schnell Suchverfahren sind, misst man mit der O-Notation.' }, { zu: matrizen, warum: 'Die Adjazenzmatrix beschreibt einen Graphen als Tabelle.' }, { zu: algebraische-topologie, warum: 'Die Polyederformel wird dort zur Euler-Charakteristik.' }, { zu: koerper, warum: 'Ecken und Kanten eines Körpers bilden einen Graphen.' }]
+quellen:
+  - { titel: 'Wikipedia: Eulerkreisproblem', url: 'https://de.wikipedia.org/wiki/Eulerkreisproblem' }
+  - { titel: 'Wikipedia: Dijkstra-Algorithmus', url: 'https://de.wikipedia.org/wiki/Dijkstra-Algorithmus' }

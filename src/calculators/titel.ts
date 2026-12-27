@@ -1,0 +1,20 @@
+/** Titel der Rechner für Menü und Suche, getrennt vom Rechenkern, damit der Start klein bleibt */
+export const MODI: { id: string; titel: string; kurz: string }[] = [
+  { id: 'rechnen', titel: 'Rechnen', kurz: 'Grundrechenarten, Brüche, Potenzen, Wurzeln, Logarithmen, Winkelfunktionen. Exakt, mit Näherung daneben.' },
+  { id: 'brueche', titel: 'Brüche', kurz: 'Zwei Brüche verrechnen oder vergleichen, mit Hauptnenner und Kürzen.' },
+  { id: 'gleichung', titel: 'Gleichungen', kurz: 'Linear, quadratisch, mit Brüchen, Wurzeln, Exponenten oder Logarithmen.' },
+  { id: 'system', titel: 'Gleichungssysteme', kurz: 'Bis zu sechs lineare Gleichungen mit dem Gauß-Verfahren.' },
+  { id: 'untersuchung', titel: 'Funktion untersuchen', kurz: 'Nullstellen, Extrempunkte, Sattel- und Wendepunkte.' },
+  { id: 'ableitung', titel: 'Ableitungen', kurz: 'Jede Regel wird genannt: Potenz-, Produkt-, Quotienten- und Kettenregel.' },
+  { id: 'integral', titel: 'Integrale', kurz: 'Stammfunktion mit Rechenweg, mit Grenzen auch der Flächenwert.' },
+  { id: 'grenzwert', titel: 'Grenzwerte', kurz: 'An einer Stelle oder im Unendlichen, mit Kürzen und der Regel von de l’Hospital.' },
+  { id: 'summe', titel: 'Summen und Produkte', kurz: 'Endliche Summen und Produkte, exakt mit Brüchen.' },
+  { id: 'matrix', titel: 'Matrizen', kurz: 'Addieren, multiplizieren, transponieren, invertieren, Determinante, Rang, Eigenwerte.' },
+  { id: 'vektor', titel: 'Vektoren', kurz: 'Summe, Länge, Skalar- und Kreuzprodukt, Winkel, Projektion, lineare Abhängigkeit.' },
+  { id: 'komplex', titel: 'Komplexe Zahlen', kurz: 'Alle Rechenarten, Polarform, Potenzen und Wurzeln.' },
+  { id: 'statistik', titel: 'Statistik', kurz: 'Mittelwert, Median, Streuung und Quartile einer Datenreihe.' },
+  { id: 'regression', titel: 'Regression', kurz: 'Ausgleichsgerade und Korrelation zu Wertepaaren.' },
+  { id: 'verteilung', titel: 'Verteilungen', kurz: 'Binomial-, Normal- und Poissonverteilung, dazu Quantile.' },
+  { id: 'zahlentheorie', titel: 'Teiler und Primzahlen', kurz: 'Primfaktoren, ggT und kgV, Zahlensysteme, Potenzen mit Rest.' },
+  { id: 'weg', titel: 'Rechenweg prüfen', kurz: 'Schreib deinen Lösungsweg auf. Der Tutor findet den ersten falschen Schritt und nennt den Grund.' },
+];

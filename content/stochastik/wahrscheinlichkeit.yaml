@@ -1,0 +1,88 @@
+id: wahrscheinlichkeit
+titel: Zufall und Wahrscheinlichkeit
+fach: stochastik
+stufe: 2
+grad: 2
+teaser: Der nächste Wurf ist unberechenbar. Zehntausend Würfe zusammen sind es nicht.
+umfasst: [Zufallsexperiment, Ergebnis, Ereignis, Laplace-Wahrscheinlichkeit, relative Häufigkeit, Gegenereignis, Baumdiagramm, Pfadregeln, Ziehen mit und ohne Zurücklegen, Unabhängigkeit]
+fragen: ['Was ist ein Laplace-Experiment?', 'Wann multipliziere und wann addiere ich im Baumdiagramm?', 'Warum ist die 7 bei zwei Würfeln am häufigsten?', 'Ist nach fünfmal Zahl jetzt Kopf dran?']
+werkzeuge: [zufall, baumdiagramm]
+experimente:
+  - { titel: Viele Würfe, werte: { experiment: wuerfel, tempo: 100 }, auftrag: 'Beobachte die relativen Häufigkeiten nach 20 und nach 2000 Würfen. Wann schwanken sie stärker?', beobachtung: 'Am Anfang schwanken sie stark. Mit vielen Würfen liegen alle sechs meist nahe bei $\frac{1}{6} \approx 16{,}7\,\%$. Die genauen Zahlen sind bei jedem Versuch anders.' }
+  - { titel: Zwei Würfel, werte: { experiment: zweiwuerfel, tempo: 200 }, auftrag: 'Welche Augensumme kommt am häufigsten vor? Zähle, auf wie viele Arten sie entstehen kann.', beobachtung: 'Die 7. Sie entsteht auf 6 von 36 gleich wahrscheinlichen Arten, die 2 und die 12 nur auf je eine.' }
+  - { titel: Ziehen ohne Zurücklegen, werkzeug: baumdiagramm, werte: { modus: urne, rot: 3, blau: 2, zurueck: false }, auftrag: 'In der Urne sind 3 rote und 2 blaue Kugeln. Wie wahrscheinlich sind zwei rote? Schalte danach das Zurücklegen ein.', beobachtung: 'Ohne Zurücklegen ist es $\frac{3}{5} \cdot \frac{2}{4} = \frac{3}{10}$, denn nach der ersten roten fehlt eine. Mit Zurücklegen ist es $\frac{3}{5} \cdot \frac{3}{5} = \frac{9}{25}$, also etwas mehr.' }
+ebenen:
+  einfach: |
+    Bei einem Würfel weiß niemand, welche Zahl kommt. Aber alle sechs Zahlen haben die gleiche Chance.
+    Die **Wahrscheinlichkeit** ist eine Zahl zwischen 0 und 1. 0 heißt unmöglich, 1 heißt sicher. Eine Sechs hat die Wahrscheinlichkeit ein Sechstel, denn sie ist eine von sechs Möglichkeiten.
+    Das heißt nicht, dass bei sechs Würfen genau eine Sechs kommt. Erst bei sehr vielen Würfen ist ungefähr jeder sechste eine.
+  schule: |
+    Sind alle Ergebnisse gleich wahrscheinlich, spricht man von einem **Laplace-Experiment**. Dann zählst du: günstige Ergebnisse geteilt durch mögliche Ergebnisse.
+    Das **Gegenereignis** ist „alles andere“. Seine Wahrscheinlichkeit ist 1 minus die des Ereignisses. Bei „mindestens einmal“ ist dieser Umweg fast immer kürzer.
+    Mehrere Schritte zeichnest du als **Baumdiagramm**.
+    - **Erste Pfadregel**: Entlang eines Pfades werden die Wahrscheinlichkeiten **multipliziert**.
+    - **Zweite Pfadregel**: Gehören mehrere Pfade zu einem Ereignis, werden sie **addiert**.
+    Prüfe immer, ob sich die Wahrscheinlichkeiten beim zweiten Zug ändern. Beim Ziehen ohne Zurücklegen tun sie das.
+  fortgeschritten: |
+    Für zwei Ereignisse gilt der **Additionssatz** $P(A \cup B) = P(A) + P(B) - P(A \cap B)$. Ohne die Korrektur zählt man die gemeinsamen Ergebnisse doppelt.
+    Die Zahlen im zweiten Teil des Baums sind **bedingte Wahrscheinlichkeiten**: $P_A(B) = \frac{P(A \cap B)}{P(A)}$ ist die Wahrscheinlichkeit von $B$, wenn $A$ schon eingetreten ist. Die erste Pfadregel ist genau diese Definition, nach $P(A \cap B)$ umgestellt.
+    $A$ und $B$ heißen **unabhängig**, wenn $P(A \cap B) = P(A) \cdot P(B)$ ist. Eine Münze hat kein Gedächtnis: Die Würfe sind unabhängig, die Chance bleibt nach jeder Serie $\frac{1}{2}$.
+    Dass sich relative Häufigkeiten bei vielen Versuchen der Wahrscheinlichkeit nähern, ist das [Gesetz der großen Zahlen](thema:grenzwertsaetze). Es macht eine Aussage über lange Reihen, nicht über den nächsten Wurf.
+  universitaet: |
+    Ein **diskreter Wahrscheinlichkeitsraum** besteht aus einer höchstens abzählbaren Menge $\Omega \ne \emptyset$ und einer Funktion $p \colon \Omega \to [0, 1]$ mit $\sum_{\omega \in \Omega} p(\omega) = 1$. Für $A \subseteq \Omega$ setzt man $P(A) := \sum_{\omega \in A} p(\omega)$. Laplace-Räume sind der Fall einer endlichen Menge mit $p(\omega) = \frac{1}{|\Omega|}$. Auf einer abzählbar unendlichen Menge gibt es keine Gleichverteilung, denn eine konstante Reihe hat die Summe 0 oder divergiert.
+    Paarweise Unabhängigkeit genügt nicht für gemeinsame Unabhängigkeit: Wirft man zwei faire Münzen, so sind „erste zeigt Kopf“, „zweite zeigt Kopf“ und „beide zeigen dasselbe“ paarweise unabhängig. Alle drei zusammen treten aber mit Wahrscheinlichkeit $\frac{1}{4}$ und nicht $\frac{1}{8}$ ein.
+    Für überabzählbare $\Omega$ kann man im Allgemeinen nicht jeder Teilmenge eine Wahrscheinlichkeit geben. Dann braucht man eine $\sigma$-Algebra und die Axiome von Kolmogorow, siehe [Wahrscheinlichkeitsräume](thema:wahrscheinlichkeitsraeume).
+formeln:
+  - { name: Laplace-Wahrscheinlichkeit, latex: 'P(E) = \frac{\text{Anzahl der günstigen Ergebnisse}}{\text{Anzahl der möglichen Ergebnisse}}', aussage: 'Der Anteil der günstigen Ergebnisse.', gilt: 'Nur wenn es endlich viele Ergebnisse gibt und alle gleich wahrscheinlich sind.' }
+  - { name: Gegenwahrscheinlichkeit, latex: 'P(\overline{E}) = 1 - P(E)', aussage: 'Entweder tritt $E$ ein oder nicht, zusammen ist das sicher.', gilt: 'Für jedes Ereignis $E$.' }
+  - { name: Pfadregeln, latex: 'P(\text{Pfad}) = p_1 \cdot p_2 \cdots p_n, \qquad P(E) = \sum_{\text{Pfade zu } E} P(\text{Pfad})', aussage: 'Entlang des Pfades multiplizieren, verschiedene Pfade addieren.', gilt: 'Auf jedem Ast steht die Wahrscheinlichkeit unter der Bedingung der vorherigen Äste.' }
+  - { name: Additionssatz, latex: 'P(A \cup B) = P(A) + P(B) - P(A \cap B)', aussage: 'Was in beiden liegt, darf nur einmal zählen.', gilt: 'Für beliebige Ereignisse $A$ und $B$.' }
+beispiele:
+  - titel: Mindestens eine Sechs
+    gegeben: Ein fairer Würfel wird viermal geworfen
+    gesucht: die Wahrscheinlichkeit für mindestens eine Sechs
+    methode: Gegenereignis und erste Pfadregel
+    warum: 'Mindestens eine Sechs umfasst viele Fälle. Das Gegenteil „keine Sechs“ ist ein einziger Pfad im Baum mit den Ästen „keine Sechs“ und „Sechs“.'
+    schritte:
+      - { text: 'Wahrscheinlichkeit für keine Sechs in einem Wurf.', latex: '\frac{5}{6}' }
+      - { text: 'Viermal hintereinander, die Würfe sind unabhängig.', latex: '\left(\frac{5}{6}\right)^4 = \frac{625}{1296}' }
+      - { text: 'Gegenwahrscheinlichkeit.', latex: '1 - \frac{625}{1296} = \frac{671}{1296} \approx 0{,}518' }
+    ergebnis: 'Etwa 51,8 %. Es ist nicht $4 \cdot \frac{1}{6} \approx 67\,\%$, denn dabei würden Serien mit mehreren Sechsen mehrfach gezählt.'
+beweise:
+  - id: additionssatz
+    titel: Additionssatz und Gegenwahrscheinlichkeit
+    satz: 'In einem Laplace-Experiment mit der Ergebnismenge $\Omega$ gilt für alle Ereignisse $A, B \subseteq \Omega$: $P(A \cup B) = P(A) + P(B) - P(A \cap B)$. Insbesondere ist $P(\overline{A}) = 1 - P(A)$.'
+    voraussetzungen: ['$\Omega$ ist endlich und nicht leer, alle Ergebnisse sind gleich wahrscheinlich.', '$P(A) = \frac{|A|}{|\Omega|}$']
+    idee: 'Ergebnisse zählen. In $|A| + |B|$ werden die gemeinsamen Ergebnisse doppelt gezählt.'
+    schritte:
+      - { aussage: 'Zähle die Ergebnisse von $A$ und die von $B$ zusammen. Jedes Ergebnis in $A \cap B$ kommt dabei zweimal vor, jedes andere aus $A \cup B$ einmal.', latex: '|A| + |B| = |A \cup B| + |A \cap B|', grund: Abzählen endlicher Mengen, warum: '$\Omega$ ist endlich, also sind es auch alle Teilmengen.' }
+      - { aussage: 'Umstellen und durch die Zahl aller Ergebnisse teilen.', latex: '\frac{|A \cup B|}{|\Omega|} = \frac{|A|}{|\Omega|} + \frac{|B|}{|\Omega|} - \frac{|A \cap B|}{|\Omega|}', grund: 'Division durch $|\Omega|$', warum: '$\Omega$ ist nicht leer, also ist $|\Omega| \ne 0$.' }
+      - { aussage: 'Das ist die Behauptung für Wahrscheinlichkeiten.', latex: 'P(A \cup B) = P(A) + P(B) - P(A \cap B)', grund: Definition der Laplace-Wahrscheinlichkeit, warum: 'Alle Ergebnisse sind gleich wahrscheinlich.' }
+      - { aussage: 'Setze für $B$ das Gegenereignis $\overline{A}$ ein.', latex: '1 = P(\Omega) = P(A) + P(\overline{A}) - 0', grund: 'Definition des Gegenereignisses', warum: '$A$ und $\overline{A}$ haben kein gemeinsames Ergebnis und ergeben zusammen $\Omega$.' }
+    schluss: 'Beide Regeln gelten auch in allgemeinen Wahrscheinlichkeitsräumen. Dort folgen sie aus den Axiomen statt aus dem Zählen.'
+fehler:
+  - { falsch: 'Nach fünfmal Zahl ist Kopf überfällig.', richtig: 'Die Münze erinnert sich nicht. Die Wahrscheinlichkeit für Kopf bleibt $\frac{1}{2}$.' }
+  - { falsch: 'Bei zwei Würfeln sind die Summen 2 bis 12 gleich wahrscheinlich, also je $\frac{1}{11}$.', richtig: 'Gleich wahrscheinlich sind die 36 geordneten Paare. Die 7 hat davon 6, die 12 nur eines.' }
+  - { falsch: 'Entweder es passiert oder nicht, also 50 zu 50.', richtig: 'Zwei mögliche Ausgänge müssen nicht gleich wahrscheinlich sein. Ein Lottogewinn ist das beste Beispiel.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Ein fairer Würfel wird einmal geworfen. Wie wahrscheinlich ist eine Primzahl?', ergebnis: '3/6', hinweise: ['Welche Zahlen von 1 bis 6 sind Primzahlen?', '1 ist keine Primzahl.'], loesung: [{ text: 'Günstig sind 2, 3 und 5.', latex: 'P = \frac{3}{6} = \frac{1}{2}' }], irrtum: 'Wer die 1 mitzählt, erhält $\frac{2}{3}$.' }
+  - art: schritte
+    grad: 2
+    aufgabe: 'In einer Schachtel liegen 4 rote und 6 blaue Stifte. Du ziehst zwei Stifte ohne Zurücklegen.'
+    hinweise: ['Nach dem ersten Zug sind nur noch 9 Stifte da.', 'Beide rot ist ein Pfad: $\frac{4}{10} \cdot \frac{3}{9}$.', 'Genau ein roter hat zwei Pfade: erst rot, dann blau, oder umgekehrt.']
+    teile: [{ frage: 'Wie wahrscheinlich sind zwei rote?', ergebnis: '4/10*3/9' }, { frage: 'Wie wahrscheinlich ist genau ein roter?', ergebnis: '4/10*6/9+6/10*4/9' }]
+    loesung: [{ text: 'Erste Pfadregel.', latex: '\frac{4}{10} \cdot \frac{3}{9} = \frac{2}{15}' }, { text: 'Zwei Pfade addieren.', latex: '\frac{4}{10} \cdot \frac{6}{9} + \frac{6}{10} \cdot \frac{4}{9} = \frac{8}{15}' }, { text: 'Probe: Zwei blaue haben $\frac{6}{10} \cdot \frac{5}{9} = \frac{5}{15}$. Zusammen ist das 1.' }]
+    irrtum: '$\frac{4}{15}$ enthält nur einen der beiden Pfade.'
+  - art: wahl
+    grad: 1
+    aufgabe: Eine faire Münze zeigt fünfmal nacheinander Zahl. Wie wahrscheinlich ist Zahl beim sechsten Wurf?
+    hinweise: ['Weiß die Münze, was vorher war?', 'Gesucht ist nur der sechste Wurf, nicht die ganze Serie.']
+    antworten: [{ t: '$\frac{1}{2}$', richtig: true, weil: 'Die Würfe sind unabhängig, die Vorgeschichte spielt keine Rolle.' }, { t: '$\frac{1}{64}$', weil: 'Das ist die Wahrscheinlichkeit für sechsmal Zahl, bevor man anfängt zu werfen.' }, { t: 'weniger als $\frac{1}{2}$', weil: 'Das wäre ein Ausgleich, den es beim einzelnen Wurf nicht gibt.' }, { t: 'mehr als $\frac{1}{2}$', weil: 'Bei einer fairen Münze gibt es keine Glückssträhne. Fünfmal Zahl kommt auch zufällig vor.' }]
+    loesung: [{ text: 'Unabhängige Würfe haben jedes Mal dieselbe Wahrscheinlichkeit.' }]
+  - { art: zahl, grad: 2, aufgabe: 'Zwei faire Würfel werden geworfen. Wie wahrscheinlich ist die Augensumme 10?', ergebnis: '3/36', hinweise: ['Es gibt 36 gleich wahrscheinliche geordnete Paare.', 'Zähle auf: $(4, 6)$, $(5, 5)$ und noch eines.'], loesung: [{ text: 'Günstig sind $(4, 6)$, $(5, 5)$ und $(6, 4)$.', latex: 'P = \frac{3}{36} = \frac{1}{12}' }], irrtum: 'Wer $(4, 6)$ und $(6, 4)$ nicht unterscheidet, zählt falsch. Stell dir einen roten und einen blauen Würfel vor.' }
+  - { art: formel, grad: 3, aufgabe: 'Ein Versuch gelingt mit der Wahrscheinlichkeit $p$. Er wird $n$-mal unabhängig wiederholt. Gib die Wahrscheinlichkeit für mindestens einen Erfolg an.', ergebnis: '1-(1-p)^n', hinweise: ['Was ist das Gegenteil von „mindestens einmal“?', 'Keinmal Erfolg hat die Wahrscheinlichkeit $(1 - p)^n$.'], loesung: [{ text: 'Gegenereignis „kein Erfolg“ mit der ersten Pfadregel.', latex: 'P(\text{kein Erfolg}) = (1 - p)^n' }, { text: 'Von 1 abziehen.', latex: 'P = 1 - (1 - p)^n' }], irrtum: '$n \cdot p$ kann größer als 1 werden und ist deshalb keine Wahrscheinlichkeit.' }
+  - { art: ordnen, grad: 2, aufgabe: 'Wie wahrscheinlich ist bei drei Münzwürfen mindestens einmal Kopf? Ordne die Schritte.', teile: ['Gegenereignis formulieren: dreimal Zahl', 'Erste Pfadregel anwenden: $\frac{1}{2} \cdot \frac{1}{2} \cdot \frac{1}{2} = \frac{1}{8}$', 'Von 1 abziehen: $1 - \frac{1}{8} = \frac{7}{8}$', 'Durch Zählen prüfen: 7 von 8 Folgen enthalten Kopf.'], hinweise: ['Beginne mit dem Satz „Das Gegenteil ist …“.'], loesung: [{ text: 'Gegenereignis, Pfadregel, Gegenwahrscheinlichkeit, Probe.' }] }
+verbindungen: [{ zu: kennwerte, warum: 'Relative Häufigkeiten sind die Brücke von Daten zur Wahrscheinlichkeit.' }, { zu: kombinatorik, warum: 'Bei Laplace-Experimenten muss man oft geschickt zählen.' }, { zu: binomialverteilung, warum: 'Viele gleiche Versuche hintereinander führen auf die Binomialverteilung.' }, { zu: bruchrechnung, warum: 'In jedem Baumdiagramm multiplizierst und addierst du Brüche.' }]
+quellen:
+  - { titel: 'Wikipedia: Wahrscheinlichkeit', url: 'https://de.wikipedia.org/wiki/Wahrscheinlichkeit' }
+  - { titel: 'OpenStax Introductory Statistics 2e', url: 'https://openstax.org/details/books/introductory-statistics-2e', hinweis: 'Englisch, frei zugänglich.' }

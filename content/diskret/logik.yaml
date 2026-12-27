@@ -1,0 +1,107 @@
+id: logik
+titel: Aussagen- und Prädikatenlogik
+fach: diskret
+stufe: 4
+grad: 1
+teaser: Logik sagt nicht, was wahr ist. Sie sagt, was wahr sein muss, wenn etwas anderes wahr ist.
+umfasst: [Aussage, Junktoren, Implikation, Wahrheitstafel, Tautologie, logische Äquivalenz, Kontraposition, De Morgansche Regeln, Quantoren, Negation, disjunktive Normalform, Beweismethoden, Widerspruchsbeweis]
+fragen: ['Warum ist „aus Falschem folgt alles“ keine Spitzfindigkeit?', 'Wie verneint man „alle“ und „es gibt“ richtig?', 'Was ist der Unterschied zwischen Umkehrung und Kontraposition?', 'Wie funktioniert ein Widerspruchsbeweis?']
+werkzeuge: [wahrheitstafel]
+experimente:
+  - { titel: 'Immer wahr', werte: { formel: '(A -> B) & A -> B', zweite: '' }, auftrag: 'Lies die letzte Spalte. Gibt es eine Belegung, bei der die Formel falsch ist?', beobachtung: 'Nein, sie ist eine Tautologie. Aus „wenn A, dann B“ und „A“ darf man immer auf „B“ schließen. Diese Regel heißt Modus ponens.' }
+  - { titel: 'Von hinten gelesen', werte: { formel: 'A -> B', zweite: '!B -> !A' }, auftrag: 'Vergleiche beide Spalten. Ersetze dann die zweite Formel durch B -> A.', beobachtung: 'Die Kontraposition !B -> !A hat in jeder Zeile denselben Wert. Die Umkehrung B -> A unterscheidet sich in zwei Zeilen, sie ist eine andere Aussage.' }
+  - { titel: 'Nicht beides', werte: { formel: '!(A & B)', zweite: '!A | !B' }, auftrag: 'Wie verneint man „A und B“? Probiere als zweite Formel auch !A & !B.', beobachtung: '„Nicht beides“ heißt „mindestens eines nicht“. Beim Verneinen wird aus Und ein Oder. !A & !B wäre „keins von beiden“ und damit stärker.' }
+ebenen:
+  einfach: |
+    „Wenn es regnet, ist die Straße nass.“ Ist die Straße trocken, dann regnet es nicht. Das kannst du sicher schließen.
+    Ist die Straße nass, weißt du dagegen wenig. Vielleicht hat jemand sein Auto gewaschen. Logik hilft, solche Fehlschlüsse zu erkennen.
+  schule: |
+    Eine **Aussage** ist entweder wahr oder falsch. Man verknüpft Aussagen mit
+    - **und** $A \wedge B$: wahr, wenn beide wahr sind,
+    - **oder** $A \vee B$: wahr, wenn mindestens eine wahr ist, auch wenn beide wahr sind,
+    - **nicht** $\neg A$: dreht den Wahrheitswert um,
+    - **wenn, dann** $A \Rightarrow B$: nur falsch, wenn $A$ wahr und $B$ falsch ist.
+    Eine Allaussage widerlegt man mit einem einzigen **Gegenbeispiel**. Beweisen kann man sie nicht durch noch so viele Beispiele.
+  fortgeschritten: |
+    Mathematische Sätze sprechen über viele Objekte. Dafür gibt es **Quantoren**: $\forall$ (für alle) und $\exists$ (es gibt). Beim Verneinen tauschen sie die Rollen: $\neg \forall x\, P(x)$ bedeutet $\exists x\, \neg P(x)$.
+    Die **Reihenfolge** zählt. „Zu jedem Schloss gibt es einen Schlüssel“ ist harmlos, „es gibt einen Schlüssel für alle Schlösser“ ist viel stärker.
+    Drei Beweisarten für $A \Rightarrow B$:
+    - **direkt**: $A$ annehmen und $B$ herleiten,
+    - **Kontraposition**: $\neg B$ annehmen und $\neg A$ herleiten,
+    - **Widerspruch**: $A$ und $\neg B$ annehmen und etwas Unmögliches herleiten.
+  universitaet: |
+    Eine **Belegung** ist eine Abbildung $\beta$ von den Aussagenvariablen nach $\{0, 1\}$. Sie setzt sich eindeutig auf alle Formeln fort. $\varphi$ ist eine **Tautologie**, wenn $\beta(\varphi) = 1$ für alle $\beta$ gilt, und aus einer Formelmenge $\Gamma$ **folgt** $\varphi$, geschrieben $\Gamma \models \varphi$, wenn jede Belegung, die $\Gamma$ erfüllt, auch $\varphi$ erfüllt.
+    In der **Prädikatenlogik erster Stufe** treten an die Stelle von Belegungen Strukturen: eine nichtleere Menge mit Deutungen der Konstanten-, Funktions- und Relationszeichen. Quantoren laufen nur über Elemente, nicht über Teilmengen.
+    **Gödels Vollständigkeitssatz**: $\Gamma \models \varphi$ gilt genau dann, wenn $\varphi$ aus $\Gamma$ in einem der üblichen Kalküle herleitbar ist. Daraus folgt der **Kompaktheitssatz**: Hat jede endliche Teilmenge von $\Gamma$ ein Modell, so hat $\Gamma$ eines.
+    Der **erste Unvollständigkeitssatz** betrifft etwas anderes: Jede widerspruchsfreie, rekursiv axiomatisierbare Theorie, die genügend Arithmetik enthält, lässt mindestens eine Aussage offen, die sie weder beweisen noch widerlegen kann (in dieser Fassung nach Rosser).
+    Aussagenlogische Erfüllbarkeit ist mit Wahrheitstafeln entscheidbar, aber mit $2^n$ Zeilen. Ob es stets wesentlich schneller geht, ist die Frage $P = NP$. Die Gültigkeit in der Prädikatenlogik ist nach Church und Turing unentscheidbar.
+formeln:
+  - { name: Kontraposition, latex: '(A \Rightarrow B) \;\Leftrightarrow\; (\neg B \Rightarrow \neg A)', aussage: 'Statt „aus A folgt B“ darf man „aus nicht B folgt nicht A“ beweisen.', gilt: 'Für beliebige Aussagen $A, B$ in der klassischen Logik.' }
+  - { name: De Morgansche Regeln, latex: '\neg(A \wedge B) \Leftrightarrow \neg A \vee \neg B, \qquad \neg(A \vee B) \Leftrightarrow \neg A \wedge \neg B', aussage: 'Beim Verneinen einer Klammer tauschen Und und Oder.', gilt: 'Für beliebige Aussagen $A, B$ in der klassischen Logik.' }
+  - { name: Verneinung von Quantoren, latex: '\neg \forall x\, P(x) \Leftrightarrow \exists x\, \neg P(x), \qquad \neg \exists x\, P(x) \Leftrightarrow \forall x\, \neg P(x)', aussage: 'Nicht alle heißt: mindestens eines nicht. Es gibt keines heißt: alle nicht.', gilt: 'Für jede Aussageform $P(x)$ über einem festen Grundbereich.' }
+beispiele:
+  - titel: Eine Definition verneinen
+    gegeben: 'Eine Folge konvergiert gegen $a$: $\forall \varepsilon > 0\ \exists N\ \forall n \ge N: |a_n - a| < \varepsilon$'
+    gesucht: 'Die genaue Aussage „$(a_n)$ konvergiert nicht gegen $a$“'
+    methode: Quantoren von außen nach innen verneinen
+    warum: 'Jede Negation wandert Schritt für Schritt nach rechts und tauscht dabei den Quantor. So kann man nichts übersehen.'
+    schritte:
+      - { text: 'Den ersten Quantor verneinen.', latex: '\exists \varepsilon > 0:\ \neg\left(\exists N\ \forall n \ge N: |a_n - a| < \varepsilon\right)' }
+      - { text: 'Den zweiten Quantor verneinen.', latex: '\exists \varepsilon > 0\ \forall N:\ \neg\left(\forall n \ge N: |a_n - a| < \varepsilon\right)' }
+      - { text: 'Den dritten Quantor und die Ungleichung verneinen.', latex: '\exists \varepsilon > 0\ \forall N\ \exists n \ge N:\ |a_n - a| \ge \varepsilon' }
+    ergebnis: 'Es gibt einen Abstand $\varepsilon$, sodass immer wieder Folgenglieder mindestens so weit von $a$ entfernt sind. Test: Für $a_n = (-1)^n$ und $a = 1$ klappt $\varepsilon = 1$ mit jedem ungeraden $n$.'
+beweise:
+  - id: kontraposition
+    titel: Eine Implikation und ihre Kontraposition sind gleichwertig
+    satz: 'Für alle Aussagen $A, B$ haben $A \Rightarrow B$ und $\neg B \Rightarrow \neg A$ denselben Wahrheitswert.'
+    voraussetzungen: ['Jede Aussage ist wahr oder falsch, nicht beides.', 'Definition: $X \Rightarrow Y$ ist genau dann falsch, wenn $X$ wahr und $Y$ falsch ist.']
+    idee: 'Es genügt zu prüfen, wann beide Aussagen falsch sind. Das ist jeweils nur in einem einzigen Fall so.'
+    schritte:
+      - { aussage: 'Wann ist die erste Aussage falsch?', latex: 'A \Rightarrow B \text{ falsch} \;\Leftrightarrow\; A \text{ wahr und } B \text{ falsch}', grund: 'Definition der Implikation', warum: 'Mit $X = A$ und $Y = B$.' }
+      - { aussage: 'Wann ist die zweite Aussage falsch?', latex: '\neg B \Rightarrow \neg A \text{ falsch} \;\Leftrightarrow\; \neg B \text{ wahr und } \neg A \text{ falsch}', grund: 'Definition der Implikation', warum: 'Mit $X = \neg B$ und $Y = \neg A$.' }
+      - { aussage: 'Die zweite Bedingung ist dieselbe wie die erste.', latex: '\neg B \text{ wahr und } \neg A \text{ falsch} \;\Leftrightarrow\; B \text{ falsch und } A \text{ wahr}', grund: 'Definition der Negation', warum: 'Die Negation dreht den Wahrheitswert um.' }
+      - { aussage: 'Beide Aussagen sind in genau demselben Fall falsch und sonst wahr.', grund: 'Zweiwertigkeit', warum: 'Jede Aussage hat genau einen von zwei Werten. Stimmen die falschen Fälle überein, dann auch die wahren.' }
+    schluss: 'Deshalb ist ein Beweis der Kontraposition ein vollständiger Beweis der ursprünglichen Aussage. Für die Umkehrung $B \Rightarrow A$ gilt das nicht.'
+  - id: disjunktive-normalform
+    titel: Nicht, Und, Oder genügen für jede Wahrheitstafel
+    satz: 'Jede Funktion $f: \{0,1\}^n \to \{0,1\}$ mit $n \ge 1$ wird durch eine Formel in den Variablen $x_1, \dots, x_n$ dargestellt, die nur $\neg, \wedge, \vee$ benutzt.'
+    voraussetzungen: ['$n \ge 1$', '1 steht für wahr, 0 für falsch.']
+    idee: 'Baue zu jeder Zeile mit Ergebnis 1 ein Und-Glied, das genau in dieser Zeile wahr ist. Verbinde alle mit Oder.'
+    schritte:
+      - { aussage: 'Ist $f$ überall 0, nimm eine Formel, die nie wahr ist.', latex: 'x_1 \wedge \neg x_1', grund: 'Definition von Und und Nicht', warum: '$x_1$ und $\neg x_1$ sind nie zugleich wahr. Ab jetzt nimmt $f$ den Wert 1 mindestens einmal an.' }
+      - { aussage: 'Zu jeder Zeile $c = (c_1, \dots, c_n)$ mit $f(c) = 1$ bilde ein Und-Glied.', latex: 'M_c = \ell_1 \wedge \dots \wedge \ell_n, \qquad \ell_i = \begin{cases} x_i & c_i = 1 \\ \neg x_i & c_i = 0 \end{cases}', grund: 'Konstruktion', warum: 'Jede Variable kommt genau einmal vor, je nach Zeile verneint oder nicht.' }
+      - { aussage: '$M_c$ ist genau bei der Eingabe $c$ wahr.', latex: 'M_c(x) = 1 \;\Leftrightarrow\; x_i = c_i \text{ für alle } i', grund: 'Definition von Und und Nicht', warum: '$\ell_i$ ist genau dann wahr, wenn $x_i = c_i$ ist. Ein Und verlangt das für alle $i$ zugleich.' }
+      - { aussage: 'Alle diese Glieder mit Oder verbinden.', latex: '\varphi = \bigvee_{c:\, f(c) = 1} M_c', grund: 'Konstruktion', warum: 'Es sind endlich viele Glieder, höchstens $2^n$, und mindestens eines.' }
+      - { aussage: 'Die Formel stellt $f$ dar.', latex: '\varphi(x) = 1 \;\Leftrightarrow\; \exists c: f(c) = 1 \text{ und } x = c \;\Leftrightarrow\; f(x) = 1', grund: 'Definition von Oder und Schritt 3', warum: 'Ein Oder ist genau dann wahr, wenn mindestens ein Glied wahr ist.' }
+    schluss: 'Jede Schaltung mit einem Ausgang lässt sich also aus drei Bausteinen bauen. Nach De Morgan genügen sogar Nicht und Und.'
+fehler:
+  - { falsch: '$A \Rightarrow B$ ist falsch, wenn $A$ falsch ist.', richtig: 'Dann ist die Implikation wahr. „Wenn du anrufst, komme ich“ ist kein gebrochenes Versprechen, solange niemand anruft.' }
+  - { falsch: 'Das Gegenteil von „alle sind da“ ist „niemand ist da“.', richtig: 'Die Verneinung ist „mindestens einer fehlt“.' }
+  - { falsch: 'Aus $A \Rightarrow B$ folgt $B \Rightarrow A$.', richtig: 'Aus „durch 4 teilbar“ folgt „gerade“, aber 6 ist gerade und nicht durch 4 teilbar.' }
+aufgaben:
+  - art: wahl
+    grad: 1
+    aufgabe: 'Was ist die Verneinung von „Jede Schülerin der Klasse hat ein Fahrrad“?'
+    hinweise: ['Wann wäre der Satz falsch?', 'Aus „für alle“ wird „es gibt“.']
+    antworten: [{ t: 'Mindestens eine Schülerin der Klasse hat kein Fahrrad.', richtig: true, weil: 'Ein einziges Gegenbeispiel genügt.' }, { t: 'Keine Schülerin der Klasse hat ein Fahrrad.', weil: 'Das ist viel stärker. Der Satz ist schon falsch, wenn eine kein Fahrrad hat.' }, { t: 'Jeder Schüler der Klasse hat ein Fahrrad.', weil: 'Das ist eine andere Aussage über andere Personen.' }, { t: 'Mindestens eine Schülerin der Klasse hat ein Fahrrad.', weil: 'Das kann zugleich mit der ursprünglichen Aussage wahr sein.' }]
+    loesung: [{ text: 'Quantor tauschen und Aussage verneinen.', latex: '\neg \forall x\, F(x) \Leftrightarrow \exists x\, \neg F(x)' }]
+  - { art: text, grad: 1, aufgabe: 'Wie heißt eine Formel, die bei jeder Belegung wahr ist?', akzeptiert: [Tautologie, 'allgemeingültig', 'allgemeingültige Formel'], hinweise: ['Das Wort kommt aus dem Griechischen und beginnt mit T.'], loesung: [{ text: 'Tautologie. Ein Beispiel ist $A \vee \neg A$.' }] }
+  - art: schritte
+    grad: 2
+    aufgabe: 'Betrachte Wahrheitstafeln.'
+    hinweise: ['Jede Variable verdoppelt die Zahl der Zeilen.', 'Eine Implikation ist nur falsch, wenn links wahr und rechts falsch steht.']
+    teile: [{ frage: 'Wie viele Zeilen hat eine Tafel mit 4 Variablen?', ergebnis: '2^4' }, { frage: 'In wie vielen der 8 Zeilen ist $(A \vee B) \Rightarrow C$ falsch?', ergebnis: '3' }, { frage: 'In wie vielen Zeilen ist die Formel also wahr?', ergebnis: '8-3' }]
+    loesung: [{ text: 'Zeilenzahl.', latex: '2^4 = 16' }, { text: 'Falsch ist die Formel, wenn $C$ falsch und $A \vee B$ wahr ist. Für $(A, B)$ gibt es dann die drei Fälle $(1,1), (1,0), (0,1)$.', latex: '8 - 3 = 5' }]
+    irrtum: 'Zeilen mit falschem $A \vee B$ zählen als wahr.'
+  - art: wahl
+    grad: 2
+    aufgabe: 'Welche Aussage über reelle Zahlen ist wahr?'
+    hinweise: ['Darf $y$ von $x$ abhängen?', 'Bei $\exists y\, \forall x$ muss ein einziges $y$ für alle $x$ passen.']
+    antworten: [{ t: '$\forall x\, \exists y: y > x$', richtig: true, weil: 'Zu jedem $x$ passt $y = x + 1$.' }, { t: '$\exists y\, \forall x: y > x$', weil: 'Das wäre eine größte reelle Zahl. Schon $x = y$ widerlegt es.' }, { t: '$\forall x\, \forall y: y > x$', weil: 'Falsch für $x = 1$, $y = 0$.' }]
+    loesung: [{ text: 'Die Reihenfolge der Quantoren entscheidet, ob $y$ von $x$ abhängen darf.' }]
+  - { art: ordnen, grad: 2, aufgabe: 'Beweise durch Kontraposition: Ist $n^2$ gerade, dann ist $n$ gerade.', teile: ['Annahme: $n$ ist ungerade', 'Dann ist $n = 2k + 1$ mit einer ganzen Zahl $k$', 'Quadrieren: $n^2 = 4k^2 + 4k + 1$', 'Umschreiben: $n^2 = 2(2k^2 + 2k) + 1$, also ist $n^2$ ungerade', 'Kontraposition: Ist $n^2$ gerade, so ist $n$ gerade'], hinweise: ['Bei der Kontraposition beginnt man mit der Verneinung der Folgerung.'], loesung: [{ text: 'Man zeigt „$n$ ungerade ⟹ $n^2$ ungerade“. Das ist gleichwertig zur Behauptung.' }] }
+  - { art: zahl, grad: 3, aufgabe: 'Wie viele verschiedene Wahrheitsfunktionen gibt es für 2 Variablen?', ergebnis: '2^(2^2)', hinweise: ['Die Tafel hat 4 Zeilen.', 'In jeder Zeile kann 0 oder 1 stehen.'], loesung: [{ text: 'Zwei Möglichkeiten in jeder der vier Zeilen.', latex: '2^{4} = 16' }], irrtum: '4 ist die Zahl der Zeilen, nicht die Zahl der Funktionen.' }
+verbindungen: [{ zu: mengen-relationen, warum: 'Und, Oder, Nicht entsprechen Schnitt, Vereinigung und Komplement.' }, { zu: reelle-zahlen-induktion, warum: 'Die vollständige Induktion ist eine weitere Beweismethode.' }, { zu: konvergenz, warum: 'Dort kommt es auf die Reihenfolge der Quantoren an.' }, { zu: rekursion-komplexitaet, warum: 'Erfüllbarkeit ist das Musterbeispiel eines schweren Problems.' }]
+quellen:
+  - { titel: 'Wikibooks: Mathe für Nicht-Freaks', url: 'https://de.wikibooks.org/wiki/Mathe_f%C3%BCr_Nicht-Freaks' }
+  - { titel: 'Wikipedia: Aussagenlogik', url: 'https://de.wikipedia.org/wiki/Aussagenlogik' }

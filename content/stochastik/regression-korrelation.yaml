@@ -1,0 +1,91 @@
+id: regression-korrelation
+titel: Regression und Korrelation
+fach: stochastik
+stufe: 4
+grad: 1
+teaser: Durch eine Punktwolke passt genau eine beste Gerade. Und man kann sie mit einer binomischen Formel finden.
+umfasst: [Ausgleichsgerade, Methode der kleinsten Quadrate, Residuen, Kovarianz, Korrelationskoeffizient, Bestimmtheitsmaß, Ausreißer, Kausalität, Normalgleichungen]
+fragen: ['Wie findet man die beste Gerade durch Messpunkte?', 'Was sagt der Korrelationskoeffizient aus?', 'Bedeutet Korrelation auch Ursache?', 'Warum nimmt man Quadrate und nicht einfach Abstände?']
+werkzeuge: [regression, vektor2d]
+experimente:
+  - { titel: 'Quadrate schrumpfen lassen', werte: { daten: positiv, quadrate: true }, auftrag: 'Jedes Quadrat gehört zu einem senkrechten Abstand zwischen Punkt und Gerade. Zieh einen Punkt nach oben. Was macht die Gerade?', beobachtung: 'Sie folgt dem Punkt ein Stück. Sie liegt immer so, dass die Gesamtfläche der Quadrate so klein wie möglich ist.' }
+  - { titel: 'Die Macht eines Ausreißers', werte: { daten: ausreisser, quadrate: true }, auftrag: 'Beobachte Gerade und Korrelation, während du den Ausreißer zu den anderen Punkten ziehst.', beobachtung: 'Ein einzelner Punkt kann die Gerade stark kippen, weil sein großer Abstand quadratisch zählt. Ohne ihn passt die Gerade viel besser zum Rest.' }
+  - { titel: 'Kein Zusammenhang?', werte: { daten: ohne, quadrate: false }, auftrag: 'Hier liegt r nahe bei 0. Zieh die Punkte auf einen Bogen wie bei einer Parabel. Kann r trotz des klaren Musters klein bleiben?', beobachtung: 'Ja. Der Korrelationskoeffizient misst nur, wie gut eine Gerade passt. Ein symmetrischer Bogen kann r = 0 haben.' }
+  - { titel: 'Korrelation ist ein Winkel', werkzeug: vektor2d, werte: { op: skalarprodukt, ax: 3, ay: 1, bx: 1, by: 3 }, auftrag: 'Teile das Skalarprodukt durch beide Längen. Welche Größe erhältst du?', beobachtung: 'Den Kosinus des Winkels, hier 6 : 10 = 0,6. Genauso entsteht r aus den Vektoren der Abweichungen vom Mittelwert.' }
+ebenen:
+  einfach: |
+    Größere Menschen haben meist größere Füße. Trägt man viele Menschen als Punkte ein, entsteht eine schräge Wolke. Die **Ausgleichsgerade** beschreibt, wie es im Durchschnitt weitergeht.
+    Je enger die Punkte an der Geraden liegen, desto stärker ist der Zusammenhang. Das sagt aber noch nicht, dass das eine das andere **verursacht**.
+  schule: |
+    Der senkrechte Abstand eines Punktes zur Geraden heißt **Residuum**. Die beste Gerade $y = mx + b$ macht die Summe der quadrierten Residuen möglichst klein.
+    - Sie geht immer durch den **Schwerpunkt** $(\overline{x} \mid \overline{y})$.
+    - Der **Korrelationskoeffizient** $r$ liegt zwischen $-1$ und $1$. Sein Vorzeichen ist das der Steigung.
+    - $r = \pm 1$ bedeutet, dass alle Punkte genau auf einer Geraden liegen.
+    Verwende die Gerade nur im Bereich der Daten. Weit außerhalb ist die Vorhersage reine Vermutung.
+  fortgeschritten: |
+    Warum Quadrate? Bei einfachen Abständen heben sich positive und negative auf. Quadrate sind nie negativ, bestrafen große Fehler stärker und führen auf ein Problem, das man exakt lösen kann.
+    Das **Bestimmtheitsmaß** $R^2 = r^2$ ist der Anteil der Streuung von $y$, den die Gerade erklärt. Der Rest $1 - r^2$ bleibt in den Residuen.
+    Die Regression ist nicht symmetrisch. Die Gerade für $y$ aus $x$ hat die Steigung $r\frac{s_y}{s_x}$. Sagt man umgekehrt $x$ aus $y$ voraus, erhält man in derselben Zeichnung die Steigung $\frac{1}{r}\frac{s_y}{s_x}$. Beide stimmen nur für $|r| = 1$ überein.
+    Ein Zusammenhang kann durch eine dritte Größe entstehen: Eisverkauf und Sonnenbrände steigen beide mit der Sonne.
+  universitaet: |
+    Allgemein sucht man $\beta \in \mathbb{R}^p$, das $\|y - X\beta\|_2^2$ minimiert, mit Designmatrix $X \in \mathbb{R}^{n \times p}$. Geometrisch ist $X\hat\beta$ die **orthogonale Projektion** von $y$ auf den Spaltenraum von $X$. Das ist gleichbedeutend mit den **Normalgleichungen** $X^\top X \hat\beta = X^\top y$. Hat $X$ vollen Spaltenrang, ist $\hat\beta = (X^\top X)^{-1} X^\top y$ eindeutig.
+    **Satz von Gauß und Markow.** Gilt $y = X\beta + \varepsilon$ mit $E[\varepsilon] = 0$, $\operatorname{Cov}(\varepsilon) = \sigma^2 I$ und vollem Spaltenrang, so hat $\hat\beta$ unter allen linearen erwartungstreuen Schätzern die kleinste Kovarianzmatrix (im Sinn der Löwner-Ordnung). Normalverteilung wird nicht gebraucht.
+    Sind die Fehler unabhängig und $\mathcal{N}(0, \sigma^2)$-verteilt, stimmt der Kleinste-Quadrate-Schätzer mit dem [Maximum-Likelihood-Schätzer](thema:schaetztheorie) überein.
+    Unkorreliert heißt nicht unabhängig: Für $X \sim \mathcal{N}(0,1)$ und $Y = X^2$ ist $\operatorname{Cov}(X, Y) = E[X^3] = 0$.
+formeln:
+  - { name: Steigung der Ausgleichsgeraden, latex: 'm = \frac{S_{xy}}{S_{xx}} = \frac{\sum_{i=1}^{n} (x_i - \overline{x})(y_i - \overline{y})}{\sum_{i=1}^{n} (x_i - \overline{x})^2}', aussage: 'Gemeinsame Abweichung geteilt durch die Streuung von $x$.', gilt: 'Wenn nicht alle $x_i$ gleich sind.' }
+  - { name: Achsenabschnitt der Ausgleichsgeraden, latex: 'b = \overline{y} - m \overline{x}', aussage: 'Die Gerade geht durch den Schwerpunkt der Daten.', gilt: 'Mit der Steigung $m$ der Ausgleichsgeraden.' }
+  - { name: Korrelationskoeffizient nach Pearson, latex: 'r = \frac{S_{xy}}{\sqrt{S_{xx}\, S_{yy}}}, \qquad -1 \le r \le 1', aussage: 'Maß für den linearen Zusammenhang, unabhängig von Einheiten.', gilt: 'Wenn weder alle $x_i$ noch alle $y_i$ gleich sind.' }
+beispiele:
+  - titel: Ausgleichsgerade durch vier Punkte
+    gegeben: '$(1 \mid 2)$, $(2 \mid 3)$, $(3 \mid 5)$, $(4 \mid 6)$'
+    gesucht: 'Ausgleichsgerade und Korrelationskoeffizient'
+    methode: Methode der kleinsten Quadrate
+    warum: 'Die Punkte liegen nicht auf einer Geraden, zeigen aber einen klaren linearen Verlauf.'
+    schritte:
+      - { text: 'Schwerpunkt bestimmen.', latex: '\overline{x} = \frac{10}{4} = 2{,}5, \qquad \overline{y} = \frac{16}{4} = 4' }
+      - { text: 'Summe der Abweichungsprodukte.', latex: 'S_{xy} = (-1{,}5)(-2) + (-0{,}5)(-1) + 0{,}5 \cdot 1 + 1{,}5 \cdot 2 = 7' }
+      - { text: 'Quadratsummen.', latex: 'S_{xx} = 2{,}25 + 0{,}25 + 0{,}25 + 2{,}25 = 5, \qquad S_{yy} = 4 + 1 + 1 + 4 = 10' }
+      - { text: 'Steigung und Achsenabschnitt.', latex: 'm = \frac{7}{5} = 1{,}4, \qquad b = 4 - 1{,}4 \cdot 2{,}5 = 0{,}5' }
+      - { text: 'Korrelationskoeffizient.', latex: 'r = \frac{7}{\sqrt{5 \cdot 10}} \approx 0{,}990' }
+    ergebnis: '$y = 1{,}4x + 0{,}5$ mit $r \approx 0{,}99$. Probe: Die Vorhersagen 1,9 und 3,3 und 4,7 und 6,1 liegen nahe an 2, 3, 5 und 6, und die Abweichungen ergeben zusammen 0.'
+beweise:
+  - id: kleinste-quadrate
+    titel: Die beste Gerade durch quadratische Ergänzung
+    satz: 'Unter allen Geraden $y = mx + b$ macht genau eine die Quadratsumme $Q(m, b) = \sum_{i=1}^n (y_i - m x_i - b)^2$ minimal, nämlich die mit $m = \frac{S_{xy}}{S_{xx}}$ und $b = \overline{y} - m\overline{x}$. Außerdem ist $|r| \le 1$.'
+    voraussetzungen: ['$(x_1, y_1), \dots, (x_n, y_n)$ sind reelle Datenpunkte und nicht alle $x_i$ sind gleich, also $S_{xx} > 0$.', '$S_{xx} = \sum (x_i - \overline x)^2$, $S_{yy} = \sum (y_i - \overline y)^2$, $S_{xy} = \sum (x_i - \overline x)(y_i - \overline y)$', 'Für die Aussage über $r$: auch $S_{yy} > 0$.']
+    idee: 'Verschiebe die Daten in den Schwerpunkt und ergänze quadratisch. Dann steht $Q$ als Summe zweier Quadrate und einer Konstanten da. Ableitungen sind nicht nötig.'
+    schritte:
+      - { aussage: 'Abweichungen vom Schwerpunkt einführen: $u_i = x_i - \overline{x}$, $v_i = y_i - \overline{y}$ und $d = \overline{y} - m\overline{x} - b$.', latex: 'y_i - m x_i - b = v_i - m u_i + d', grund: 'Einsetzen', warum: 'Es ist $y_i = v_i + \overline{y}$ und $x_i = u_i + \overline{x}$. Die konstanten Teile ergeben gerade $d$.' }
+      - { aussage: 'Quadrieren und summieren, die gemischten Terme mit $d$ fallen weg.', latex: 'Q(m,b) = \sum_{i=1}^{n} (v_i - m u_i)^2 + 2d \sum_{i=1}^{n} (v_i - m u_i) + n d^2 = \sum_{i=1}^{n} (v_i - m u_i)^2 + n d^2', grund: 'Erste binomische Formel und $\sum u_i = \sum v_i = 0$', warum: 'Die Summe der Abweichungen vom Mittelwert ist immer 0.' }
+      - { aussage: 'Die verbleibende Summe ausmultiplizieren.', latex: '\sum_{i=1}^{n} (v_i - m u_i)^2 = S_{yy} - 2m S_{xy} + m^2 S_{xx}', grund: 'Zweite binomische Formel und Definition der $S$-Größen', warum: '$m$ hängt nicht von $i$ ab.' }
+      - { aussage: 'Quadratisch in $m$ ergänzen.', latex: 'Q(m,b) = S_{xx}\left(m - \frac{S_{xy}}{S_{xx}}\right)^2 + n\,(\overline{y} - m\overline{x} - b)^2 + S_{yy} - \frac{S_{xy}^2}{S_{xx}}', grund: 'Quadratische Ergänzung', warum: 'Hier wird durch $S_{xx}$ geteilt. Das ist erlaubt, weil nicht alle $x_i$ gleich sind.' }
+      - { aussage: 'Das Minimum ablesen.', latex: 'Q(m,b) \ge S_{yy} - \frac{S_{xy}^2}{S_{xx}}, \quad \text{Gleichheit} \Leftrightarrow m = \frac{S_{xy}}{S_{xx}} \text{ und } b = \overline{y} - m\overline{x}', grund: 'Quadrate sind nichtnegativ', warum: 'Wegen $S_{xx} > 0$ und $n > 0$ verschwinden beide Quadrate nur für genau diese Werte.' }
+      - { aussage: 'Die Schranke für $r$ folgt sofort.', latex: '0 \le \min Q = S_{yy}\left(1 - \frac{S_{xy}^2}{S_{xx} S_{yy}}\right) = S_{yy}\,(1 - r^2)', grund: '$Q$ ist eine Summe von Quadraten', warum: 'Aus $S_{yy} > 0$ folgt $1 - r^2 \ge 0$, also $|r| \le 1$.' }
+    schluss: 'Die beste Gerade ist eindeutig und geht durch den Schwerpunkt. Der letzte Schritt zeigt auch: $r^2$ ist der erklärte Anteil der Streuung, und $|r| = 1$ gilt genau dann, wenn alle Punkte auf der Geraden liegen.'
+fehler:
+  - { falsch: 'Eine hohe Korrelation beweist, dass $x$ die Ursache von $y$ ist.', richtig: 'Eine dritte Größe kann beide steuern, die Richtung kann umgekehrt sein, oder es ist Zufall. Ursachen zeigt erst ein kontrolliertes Experiment oder ein begründetes Kausalmodell.' }
+  - { falsch: '$r = 0$ bedeutet: kein Zusammenhang.', richtig: 'Es gibt nur keinen linearen Zusammenhang. Punkte auf der Parabel $y = x^2$ mit symmetrischen $x$-Werten haben $r = 0$.' }
+  - { falsch: 'Ein größeres $r$ bedeutet eine steilere Gerade.', richtig: '$r$ misst, wie eng die Punkte an der Geraden liegen. Eine flache Gerade kann $r = 1$ haben.' }
+aufgaben:
+  - { art: punkt, grad: 1, aufgabe: 'Gegeben sind die Datenpunkte $(0 \mid 0)$, $(2 \mid 3)$ und $(4 \mid 3)$. Markiere einen Punkt, durch den die Ausgleichsgerade sicher geht, ohne sie zu berechnen.', x: [-1, 6], y: [-1, 5], ziele: [[2, 2]], hinweise: ['Es gibt einen Punkt, durch den jede Ausgleichsgerade geht.', 'Berechne den Mittelwert der $x$-Werte und den der $y$-Werte.'], loesung: [{ text: 'Der Schwerpunkt liegt immer auf der Ausgleichsgeraden.', latex: '\overline{x} = \frac{0+2+4}{3} = 2, \qquad \overline{y} = \frac{0+3+3}{3} = 2' }], irrtum: 'Der mittlere Datenpunkt $(2 \mid 3)$ liegt hier nicht auf der Geraden.' }
+  - art: schritte
+    grad: 2
+    aufgabe: 'Bestimme die Ausgleichsgerade und $r$ für $(1 \mid 1)$, $(2 \mid 3)$, $(3 \mid 2)$.'
+    hinweise: ['Beginne mit den Mittelwerten. Beide sind 2.', 'Die Abweichungen sind $-1, 0, 1$ in $x$ und $-1, 1, 0$ in $y$.', '$S_{xx} = S_{yy} = 2$ und $S_{xy} = 1$.']
+    teile: [{ frage: 'Wie groß ist die Steigung $m$?', ergebnis: '1/2' }, { frage: 'Wie groß ist der Achsenabschnitt $b$?', ergebnis: '2-1/2*2' }, { frage: 'Wie groß ist $r$?', ergebnis: '1/sqrt(2*2)' }]
+    loesung: [{ text: 'Summen bilden.', latex: 'S_{xy} = (-1)(-1) + 0 \cdot 1 + 1 \cdot 0 = 1, \quad S_{xx} = 2, \quad S_{yy} = 2' }, { text: 'Gerade.', latex: 'm = \tfrac12, \qquad b = 2 - \tfrac12 \cdot 2 = 1' }, { text: 'Korrelation.', latex: 'r = \frac{1}{\sqrt{2 \cdot 2}} = \tfrac12' }]
+    irrtum: 'Wer durch $S_{yy}$ statt durch $S_{xx}$ teilt, merkt es hier nicht, weil beide gleich sind. Im Allgemeinen ist das Ergebnis dann falsch.'
+  - art: wahl
+    grad: 1
+    aufgabe: 'In Städten mit mehr Störchen werden mehr Kinder geboren, $r = 0{,}6$. Was folgt daraus?'
+    hinweise: ['Gibt es eine dritte Größe, die beides beeinflusst?']
+    antworten: [{ t: 'Beide Größen hängen linear zusammen, die Ursache bleibt offen.', richtig: true, weil: 'Vermutlich steuert die Größe des Gebiets beide Zahlen.' }, { t: 'Störche erhöhen die Geburtenzahl.', weil: 'Korrelation allein begründet keine Ursache.' }, { t: '60 % der Kinder kommen durch Störche.', weil: '$r$ ist kein Prozentanteil. Selbst $r^2 = 0{,}36$ beschreibt nur erklärte Streuung.' }, { t: 'Der Zusammenhang muss ein Rechenfehler sein.', weil: 'Die Korrelation kann echt sein, auch wenn keine Ursache dahintersteht.' }]
+    loesung: [{ text: 'Eine gemeinsame Hintergrundgröße erzeugt Korrelation ohne direkte Wirkung.' }]
+  - { art: zahl, grad: 2, aufgabe: 'Eine Regression hat $r = -0{,}8$. Welcher Anteil der Streuung von $y$ wird durch die Gerade erklärt? Gib eine Dezimalzahl an.', ergebnis: '(-0,8)^2', hinweise: ['Gefragt ist das Bestimmtheitsmaß.', 'Quadriere $r$.'], loesung: [{ text: 'Bestimmtheitsmaß.', latex: 'R^2 = r^2 = 0{,}64' }], irrtum: 'Das Vorzeichen von $r$ sagt nur, dass die Gerade fällt. Ein Anteil ist nie negativ.' }
+  - { art: formel, grad: 3, aufgabe: 'Eine Gerade durch den Ursprung $y = mx$ soll die Punkte $(1 \mid a)$ und $(2 \mid b)$ im Sinn der kleinsten Quadrate annähern. Gib $m$ als Ausdruck in $a$ und $b$ an.', ergebnis: '(a+2b)/5', hinweise: ['Schreibe $Q(m) = (a - m)^2 + (b - 2m)^2$.', 'Multipliziere aus: $Q(m) = 5m^2 - 2(a + 2b)m + a^2 + b^2$.', 'Wo liegt der Scheitel dieser Parabel?'], loesung: [{ text: 'Quadratsumme ausmultiplizieren.', latex: 'Q(m) = 5m^2 - 2(a+2b)m + a^2 + b^2' }, { text: 'Scheitel der nach oben geöffneten Parabel.', latex: 'm = \frac{2(a+2b)}{2 \cdot 5} = \frac{a + 2b}{5}' }], irrtum: 'Der Mittelwert der Einzelsteigungen $\frac{1}{2}\left(a + \frac{b}{2}\right)$ minimiert die Quadratsumme im Allgemeinen nicht.' }
+  - { art: ordnen, grad: 3, aufgabe: 'Ordne den Beweis für die Formel der Ausgleichsgeraden.', teile: ['Daten in den Schwerpunkt verschieben: $u_i = x_i - \overline{x}$, $v_i = y_i - \overline{y}$', '$Q(m,b) = \sum (v_i - m u_i)^2 + n d^2$ zeigen, wobei $\sum u_i = \sum v_i = 0$ eingeht', 'Ausmultiplizieren: $S_{yy} - 2m S_{xy} + m^2 S_{xx} + n d^2$', 'Quadratische Ergänzung in $m$', 'Beide Quadrate gleich 0 setzen und $m$ und $b$ ablesen'], hinweise: ['Ergänzt werden kann erst, wenn ein quadratisches Polynom in $m$ dasteht.'], loesung: [{ text: 'Verschieben, summieren, ausmultiplizieren, ergänzen, ablesen.' }] }
+verbindungen: [{ zu: lineare-funktionen, warum: 'Steigung und Achsenabschnitt der Ausgleichsgeraden.' }, { zu: kennwerte, warum: 'Mittelwert und Streuung stecken in jeder Formel.' }, { zu: spektralsatz, warum: 'Kleinste Quadrate sind eine orthogonale Projektion im Sinn eines Skalarprodukts.' }, { zu: optimierung, warum: 'Die Quadratsumme ist eine konvexe Zielfunktion.' }]
+quellen:
+  - { titel: 'OpenStax Introductory Statistics 2e', url: 'https://openstax.org/details/books/introductory-statistics-2e', hinweis: 'Englisch, frei zugänglich.' }
+  - { titel: 'Wikipedia: Methode der kleinsten Quadrate', url: 'https://de.wikipedia.org/wiki/Methode_der_kleinsten_Quadrate' }

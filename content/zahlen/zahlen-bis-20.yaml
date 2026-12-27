@@ -1,0 +1,75 @@
+id: zahlen-bis-20
+titel: Zahlen und Mengen
+fach: zahlen
+stufe: 1
+grad: 1
+teaser: Wie du sieben Murmeln erkennst, ohne sie einzeln zu zählen.
+umfasst: [zählen, Mengen erkennen, Mengen vergleichen, größer und kleiner, Zahlen ordnen, Vorgänger, Nachfolger, gerade und ungerade Zahlen, "Null"]
+fragen: ['Was ist ein Vorgänger?', 'Was bedeuten die Zeichen < und >?', 'Wie erkennt man eine Menge auf einen Blick?', 'Ist null eine Zahl?']
+werkzeuge: [mengen, zahlenstrahl]
+experimente:
+  - { titel: 'Auf einen Blick', werte: { modus: zaehlen, a: 7, anordnung: zehnerfeld }, auftrag: 'Wie viele Plättchen liegen da? Versuche es, ohne einzeln zu zählen.', beobachtung: 'Es sind 7. Du siehst eine volle Fünf und noch 2 dazu. Drei Felder sind leer, denn bis 10 fehlen 3.' }
+  - { titel: 'Wer hat mehr?', werte: { modus: vergleichen, a: 8, b: 6, anordnung: bunt }, auftrag: 'Links liegen 8 Plättchen, rechts 6. Wie viele sind es links mehr?', beobachtung: 'Lege immer zwei zusammen, eins von links und eins von rechts. Links bleiben 2 übrig. 8 ist um 2 größer als 6.' }
+  - { titel: 'Die Nachbarn', werkzeug: zahlenstrahl, werte: { bereich: '20', zahl: 13, nachbarn: true }, auftrag: 'Suche die 13. Welche Zahl steht direkt davor, welche direkt danach?', beobachtung: 'Davor steht 12, das ist der Vorgänger. Danach steht 14, das ist der Nachfolger.' }
+ebenen:
+  einfach: |
+    Eine Zahl sagt, **wie viele** es sind. Fünf Äpfel, fünf Finger, fünf Autos: Es ist immer die Fünf.
+    Es ist egal, wie die Dinge liegen. Es ist auch egal, wo du mit dem Zählen anfängst.
+    Liegt gar nichts da, sind es **null**.
+    Zwei Mengen vergleichst du so: Lege immer zwei Dinge zusammen. Wo etwas übrig bleibt, sind es mehr.
+  schule: |
+    - **Vorgänger**: die Zahl direkt davor, also 1 weniger.
+    - **Nachfolger**: die Zahl direkt danach, also 1 mehr.
+    - $5 < 8$ heißt: 5 ist kleiner als 8.
+    - $8 > 5$ heißt: 8 ist größer als 5. Die offene Seite zeigt zur größeren Zahl.
+    Auf dem **Zahlenstrahl** werden die Zahlen nach rechts immer größer.
+    Eine Zahl ist **gerade**, wenn du alles in Paare legen kannst. Bleibt eins übrig, ist sie **ungerade**.
+  fortgeschritten: |
+    Zahlen haben zwei Aufgaben. „Fünf Kinder“ nennt eine Anzahl, das ist eine **Kardinalzahl**. „Die Fünfte in der Reihe“ nennt einen Platz, das ist eine **Ordnungszahl**.
+    Für das Vergleichen muss man nicht zählen können. Es reicht, die Dinge paarweise zuzuordnen: zu jedem Kind ein Stuhl. Geht es genau auf, sind es gleich viele.
+    Jede Zahl hat einen Nachfolger. Deshalb gibt es keine größte Zahl. Einen Vorgänger hat jede natürliche Zahl außer der 0.
+  universitaet: |
+    Hinter dem Weiterzählen stehen die **Peano-Axiome**. Sie beschreiben $\mathbb{N}$ allein durch die Zahl 0 und den Nachfolger $S(n)$:
+    - $0$ ist eine natürliche Zahl, und jede natürliche Zahl $n$ hat genau einen Nachfolger $S(n) \in \mathbb{N}$.
+    - $0$ ist kein Nachfolger.
+    - Verschiedene Zahlen haben verschiedene Nachfolger: Aus $S(m) = S(n)$ folgt $m = n$.
+    - **Induktion**: Enthält $A \subseteq \mathbb{N}$ die 0 und mit jedem $n$ auch $S(n)$, so ist $A = \mathbb{N}$.
+    Das letzte Axiom verhindert überzählige Elemente, die man von 0 aus durch Weiterzählen nie erreicht. Es ist die Grundlage der [vollständigen Induktion](thema:reelle-zahlen-induktion).
+    Auch das paarweise Zuordnen hat einen genauen Namen: Zwei Mengen heißen **gleichmächtig**, wenn es eine Bijektion zwischen ihnen gibt. Bei endlichen Mengen ist das dasselbe wie gleiche Anzahl. Bei unendlichen Mengen wird es überraschend: $\mathbb{N}$ und die Menge der geraden Zahlen sind gleichmächtig, denn $n \mapsto 2n$ ist eine Bijektion.
+formeln:
+  - { name: Nachfolger, latex: 'n + 1', aussage: 'Der Nachfolger einer Zahl ist um 1 größer.', gilt: 'Für jede natürliche Zahl $n$.' }
+  - { name: Vorgänger, latex: 'n - 1', aussage: 'Der Vorgänger einer Zahl ist um 1 kleiner.', gilt: 'Für jede natürliche Zahl $n$ außer 0. Die 0 hat unter den natürlichen Zahlen keinen Vorgänger.' }
+beispiele:
+  - titel: Drei Zahlen ordnen
+    gegeben: 'Mia hat 12 Murmeln, Ben hat 9, Ali hat 15.'
+    gesucht: 'Die Zahlen von klein nach groß'
+    methode: Auf dem Zahlenstrahl suchen
+    warum: Auf dem Zahlenstrahl steht die kleinere Zahl immer weiter links. Du musst nur von links nach rechts lesen.
+    schritte:
+      - { text: 'Nur die 9 steht vor der 10. Sie ist am kleinsten.' }
+      - { text: '12 und 15 stehen hinter der 10. Die 12 steht vor der 15.' }
+      - { text: 'Schreibe die Zahlen der Reihe nach auf.', latex: '9 < 12 < 15' }
+    ergebnis: 'Ben hat am wenigsten, dann kommt Mia, dann Ali. Probe: Von 9 bis 12 zählst du 3 weiter, von 12 bis 15 noch einmal 3.'
+fehler:
+  - { falsch: 'Weit auseinander gelegte Plättchen sind mehr.', richtig: 'Die Anzahl ändert sich beim Verschieben nicht. Nur die Lücken werden größer.' }
+  - { falsch: 'Der Vorgänger von 10 ist 11.', richtig: 'Der Vorgänger kommt beim Zählen davor. Vor der 10 kommt die 9.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Ein Zehnerfeld hat 10 Plätze. 4 Plätze sind leer. Wie viele Plättchen liegen darin?', ergebnis: '10-4', hinweise: ['Stell dir das volle Feld vor. Dann nimm 4 weg.', 'Zähle von 10 rückwärts: 9, 8, 7, …'], loesung: [{ text: 'Ein volles Feld hat 10 Plättchen. Es fehlen 4.', latex: '10 - 4 = 6' }], irrtum: 'Die 4 zählt die leeren Plätze, nicht die Plättchen.' }
+  - art: wahl
+    grad: 1
+    aufgabe: Welche Aussage stimmt?
+    hinweise: ['Welche Zahl kommt beim Zählen zuerst?', 'Die offene Seite des Zeichens zeigt zur größeren Zahl.']
+    antworten: [{ t: '$14 < 17$', richtig: true, weil: 'Beim Zählen kommt die 14 vor der 17. Also ist 14 kleiner.' }, { t: '$14 > 17$', weil: 'Das heißt „14 ist größer als 17“. Die 14 kommt aber zuerst.' }, { t: '$17 < 14$', weil: 'Das heißt „17 ist kleiner als 14“. Es ist umgekehrt.' }]
+    loesung: [{ text: '14 steht auf dem Zahlenstrahl links von 17, also ist 14 kleiner.', latex: '14 < 17' }]
+  - art: schritte
+    grad: 1
+    aufgabe: 'Lena hat die Hausnummer 19. Suche die Nachbarzahlen.'
+    hinweise: ['Der Vorgänger ist 1 weniger, der Nachfolger 1 mehr.', 'Zähle: 17, 18, 19, …']
+    teile: [{ frage: 'Wie heißt der Vorgänger von 19?', ergebnis: '19-1' }, { frage: 'Wie heißt der Nachfolger von 19?', ergebnis: '19+1' }]
+    loesung: [{ text: 'Eins weniger ist 18.', latex: '19 - 1 = 18' }, { text: 'Eins mehr ist 20.', latex: '19 + 1 = 20' }]
+  - { art: ordnen, grad: 2, aufgabe: 'Ordne die Kinder. Wer die wenigsten Sticker hat, steht oben.', teile: ['Tom hat 8 Sticker', 'Eva hat 11 Sticker', 'Can hat 13 Sticker', 'Ida hat 18 Sticker'], hinweise: ['Suche zuerst die kleinste Zahl.', 'Nur eine Zahl ist kleiner als 10.'], loesung: [{ text: 'Von klein nach groß geordnet.', latex: '8 < 11 < 13 < 18' }] }
+  - { art: zahl, grad: 3, aufgabe: 'Ich bin größer als 10 und kleiner als 16. Ich bin gerade. Mein Nachfolger ist 15. Welche Zahl bin ich?', ergebnis: '15-1', hinweise: ['Welcher Hinweis verrät am meisten?', 'Der Nachfolger ist 1 mehr. Gehe von 15 einen Schritt zurück.'], loesung: [{ text: 'Eins vor der 15 steht die 14.', latex: '15 - 1 = 14' }, { text: 'Die 14 liegt zwischen 10 und 16 und ist gerade. Alles passt.' }], irrtum: 'Wer 16 sagt, hat den Nachfolger von 15 genommen.' }
+verbindungen: [{ zu: plus-und-minus, warum: 'Wer weiterzählen kann, kann auch zusammenzählen.' }, { zu: stellenwerte, warum: 'Ab der 10 schreibt man Zahlen mit zwei Ziffern.' }, { zu: reelle-zahlen-induktion, warum: 'Aus dem Weiterzählen wird dort eine Beweismethode.' }]
+quellen:
+  - { titel: 'Serlo: Mathematik', url: 'https://de.serlo.org/mathe', hinweis: 'Freie Lernplattform auf Deutsch.' }
+  - { titel: 'Wikipedia: Peano-Axiome', url: 'https://de.wikipedia.org/wiki/Peano-Axiome', hinweis: 'Für Lehrkräfte und Neugierige.' }

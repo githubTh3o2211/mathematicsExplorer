@@ -1,0 +1,89 @@
+id: quadratische-funktionen
+titel: Quadratische Funktionen
+fach: funktionen
+stufe: 2
+grad: 2
+teaser: Ein geworfener Ball, eine Satellitenschüssel und eine Brücke haben dieselbe Kurve gemeinsam.
+umfasst: [Normalparabel, Parabel, Scheitelpunkt, Scheitelform, Normalform, quadratische Ergänzung, Nullstellen, Strecken und Stauchen, Verschieben, Extremwerte]
+fragen: ['Wie finde ich den Scheitelpunkt einer Parabel?', 'Warum verschiebt $(x - 3)^2$ die Parabel nach rechts und nicht nach links?', 'Was bewirkt der Faktor vor dem $x^2$?', 'Wie berechnet man den größten oder kleinsten Wert?']
+werkzeuge: [funktionen, gleichung]
+experimente:
+  - { titel: Die Parabel wandert, werte: { f: 'a*(x-b)^2+c', g: 'x^2', a: 1, b: 2, c: -1, punkte: true }, auftrag: 'Verändere $b$ und $c$. Wo liegt der tiefste Punkt von $f$?', beobachtung: 'Immer bei $(b \mid c)$, hier bei $(2 \mid -1)$. Die Form bleibt dieselbe wie bei der blauen Normalparabel. Die Nullstellen liegen bei 1 und 3, gleich weit links und rechts vom Scheitel.' }
+  - { titel: 'Schmal, breit, umgedreht', werte: { f: 'a*x^2', g: 'x^2', a: -0.5, punkte: false }, auftrag: 'Schiebe $a$ von $-3$ bis 3. Was passiert bei $a = 0$?', beobachtung: 'Für $a < 0$ öffnet sich die Parabel nach unten, für $a > 0$ nach oben. Je größer der Betrag von $a$, desto schmaler ist sie. Bei $a = 0$ bleibt nur die $x$-Achse übrig, das ist keine Parabel mehr.' }
+  - { titel: Ein Ball fliegt, werte: { f: '-0,25x^2+x+1', punkte: true }, auftrag: 'Ein Ball startet bei $x = 0$ in 1 m Höhe, alle Längen in Metern. Wo ist er am höchsten, wo landet er?', beobachtung: 'Am höchsten ist er bei $x = 2$ mit 2 m. Er landet bei $x \approx 4{,}83$, exakt $2 + 2\sqrt{2}$. Die linke Nullstelle gehört nicht zum Flug.' }
+  - { titel: Nullstellen berechnen, werkzeug: gleichung, werte: { gleichung: 'x^2 - 4x + 3 = 0' }, auftrag: 'Geh die Schritte durch. Vergleiche die Lösungen mit den Nullstellen der ersten Parabel.', beobachtung: 'Die Lösungen sind 1 und 3. Das passt, denn $(x - 2)^2 - 1$ ergibt ausmultipliziert $x^2 - 4x + 3$.' }
+ebenen:
+  einfach: |
+    Wirfst du einen Ball, fliegt er erst nach oben, wird langsamer, kehrt um und fällt. Seine Bahn ist ein Bogen mit einem höchsten Punkt. Links und rechts davon sieht der Bogen gleich aus.
+    So ein Bogen heißt **Parabel**. Der höchste oder tiefste Punkt heißt **Scheitelpunkt**. Kennst du ihn, kennst du das Wichtigste.
+  schule: |
+    Der Graph von $f(x) = x^2$ heißt **Normalparabel**. Jede andere Parabel entsteht aus ihr durch Strecken, Spiegeln und Verschieben.
+    In der **Scheitelform** $f(x) = a(x - d)^2 + e$ liest du alles ab:
+    - Der Scheitelpunkt ist $S(d \mid e)$.
+    - $a > 0$ öffnet nach oben, $a < 0$ nach unten.
+    - Für $|a| > 1$ ist die Parabel schmaler, für $0 < |a| < 1$ breiter als die Normalparabel.
+    Warum $x - d$ nach **rechts** verschiebt: Das Quadrat ist dort am kleinsten, wo die Klammer 0 wird, also bei $x = d$.
+    Aus der **Normalform** $ax^2 + bx + c$ kommst du mit der **quadratischen Ergänzung** zur Scheitelform.
+  fortgeschritten: |
+    Der Scheitel von $f(x) = ax^2 + bx + c$ liegt bei $x_S = -\frac{b}{2a}$. Das ist immer die Mitte zwischen den Nullstellen, falls es zwei gibt. Wie viele es sind, entscheidet die **Diskriminante** $b^2 - 4ac$: positiv zwei, null eine, negativ keine reelle.
+    Hat $f$ die Nullstellen $x_1$ und $x_2$, so gilt $f(x) = a(x - x_1)(x - x_2)$. Diese Form ist praktisch, wenn man eine Parabel aus ihren Nullstellen aufstellt.
+    Quadratische Funktionen liefern Extremwerte ganz ohne Ableitung: Weil $(x - d)^2 \ge 0$ ist, kann $a(x - d)^2 + e$ für $a > 0$ nie kleiner als $e$ werden.
+    Alle Parabeln haben übrigens dieselbe Form im Sinn der [Ähnlichkeit](thema:aehnlichkeit): Eine zentrische Streckung mit dem Faktor $\frac{1}{a}$ macht aus $y = x^2$ für $a > 0$ die Parabel $y = ax^2$.
+  universitaet: |
+    Geometrisch ist eine **Parabel** die Menge aller Punkte, die von einem festen Punkt, dem Brennpunkt, und einer festen Geraden, der Leitgeraden, gleich weit entfernt sind. Für $y = ax^2$ mit $a \ne 0$ ist der Brennpunkt $\left(0 \mid \frac{1}{4a}\right)$ und die Leitgerade $y = -\frac{1}{4a}$.
+    Allgemeiner ist $q(x) = x^{\mathsf T} A x + b^{\mathsf T} x + c$ mit symmetrischer Matrix $A \in \mathbb{R}^{n \times n}$ eine quadratische Funktion auf $\mathbb{R}^n$. Ist $A$ positiv definit, so liefert die quadratische Ergänzung $q(x) = (x - x_0)^{\mathsf T} A (x - x_0) + q(x_0)$ mit $x_0 = -\frac{1}{2} A^{-1} b$, und $x_0$ ist die eindeutige Minimalstelle.
+    Ist $A$ nur invertierbar, aber indefinit, so ist $x_0$ ein Sattelpunkt, etwa bei $q(x, y) = x^2 - y^2$ im Ursprung. In einer Dimension gibt es diesen Fall nicht. Die Klassifikation führt auf den [Spektralsatz](thema:spektralsatz).
+formeln:
+  - { name: Scheitelform, latex: 'f(x) = a(x - d)^2 + e', aussage: 'Der Scheitelpunkt ist $S(d \mid e)$, der Faktor $a$ bestimmt Öffnung und Breite.', gilt: 'Für $a \ne 0$.' }
+  - { name: Scheitelstelle aus der Normalform, latex: 'x_S = -\frac{b}{2a}, \qquad y_S = c - \frac{b^2}{4a}', aussage: 'So liest man den Scheitel aus $ax^2 + bx + c$ ab.', gilt: 'Für $a \ne 0$.' }
+  - { name: Nullstellenform, latex: 'f(x) = a(x - x_1)(x - x_2)', aussage: 'Aus den Nullstellen und dem Faktor $a$ entsteht die ganze Funktion.', gilt: 'Wenn $f$ reelle Nullstellen $x_1, x_2$ hat. Sie dürfen zusammenfallen.' }
+beispiele:
+  - titel: Scheitelpunkt bestimmen
+    gegeben: '$f(x) = 2x^2 - 12x + 13$'
+    gesucht: Scheitelform und Scheitelpunkt
+    methode: Quadratische Ergänzung
+    warum: 'Der Scheitel ist erst sichtbar, wenn $x$ nur noch in einem Quadrat vorkommt. Die Ergänzung erzeugt genau dieses Quadrat.'
+    schritte:
+      - { text: 'Den Faktor 2 aus den Termen mit $x$ ausklammern.', latex: 'f(x) = 2(x^2 - 6x) + 13' }
+      - { text: 'Die Hälfte von 6 quadrieren, addieren und wieder abziehen.', latex: 'f(x) = 2(x^2 - 6x + 9 - 9) + 13' }
+      - { text: 'Zweite binomische Formel anwenden und $2 \cdot (-9)$ aus der Klammer holen.', latex: 'f(x) = 2(x - 3)^2 - 18 + 13 = 2(x - 3)^2 - 5' }
+    ergebnis: 'Der Scheitel ist $S(3 \mid -5)$. Probe: $f(3) = 18 - 36 + 13 = -5$.'
+beweise:
+  - id: scheitelform
+    titel: Jede quadratische Funktion hat eine Scheitelform
+    satz: 'Für $f(x) = ax^2 + bx + c$ mit $a \ne 0$ gilt $f(x) = a\left(x + \frac{b}{2a}\right)^2 + c - \frac{b^2}{4a}$. Für $a > 0$ nimmt $f$ genau an der Stelle $x_S = -\frac{b}{2a}$ seinen kleinsten Wert an.'
+    voraussetzungen: ['$a, b, c$ sind reelle Zahlen mit $a \ne 0$.', 'Für die Aussage über den kleinsten Wert ist $a > 0$.']
+    idee: 'Den Teil mit $x$ zu einem vollständigen Quadrat ergänzen. Ein Quadrat ist nie negativ, daraus folgt das Minimum.'
+    schritte:
+      - { aussage: 'Klammere $a$ aus den ersten beiden Summanden aus.', latex: 'f(x) = a\left(x^2 + \frac{b}{a}x\right) + c', grund: Distributivgesetz, warum: 'Hier geht $a \ne 0$ ein, sonst dürfte man nicht durch $a$ teilen.' }
+      - { aussage: 'Ergänze das Quadrat der halben Vorzahl und ziehe es wieder ab.', latex: 'f(x) = a\left(x^2 + 2 \cdot \frac{b}{2a}x + \frac{b^2}{4a^2} - \frac{b^2}{4a^2}\right) + c', grund: Addition von 0, warum: 'Der eingefügte Term hebt sich auf, der Wert bleibt gleich.' }
+      - { aussage: 'Fasse die ersten drei Summanden als Quadrat zusammen.', latex: 'f(x) = a\left(x + \frac{b}{2a}\right)^2 - \frac{b^2}{4a} + c', grund: Erste binomische Formel, warum: 'Beim Auflösen der Klammer wird aus $a \cdot \frac{b^2}{4a^2}$ der Term $\frac{b^2}{4a}$.' }
+      - { aussage: 'Sei nun $a > 0$. Dann ist der quadratische Teil nie negativ.', latex: 'f(x) \ge c - \frac{b^2}{4a}', grund: 'Quadrate reeller Zahlen sind $\ge 0$', warum: 'Mit $a > 0$ multipliziert bleibt die Ungleichung erhalten.' }
+      - { aussage: 'Gleichheit gilt genau dann, wenn die Klammer 0 ist.', latex: 'x + \frac{b}{2a} = 0 \;\Leftrightarrow\; x = -\frac{b}{2a}', grund: Ein Quadrat ist nur für die Zahl 0 gleich 0, warum: 'Deshalb gibt es nur eine einzige Minimalstelle.' }
+    schluss: 'Der Scheitel liegt bei $\left(-\frac{b}{2a} \mid c - \frac{b^2}{4a}\right)$. Für $a < 0$ kehrt sich die Ungleichung um, dort liegt der größte Wert.'
+fehler:
+  - { falsch: '$f(x) = (x + 3)^2$ hat den Scheitel bei $x = 3$.', richtig: 'Die Klammer wird bei $x = -3$ null. Der Scheitel ist $(-3 \mid 0)$, die Parabel ist nach links verschoben.' }
+  - { falsch: 'Bei der quadratischen Ergänzung darf man einfach etwas addieren.', richtig: 'Was man addiert, muss man wieder abziehen. Sonst ändert sich die Funktion.' }
+  - { falsch: 'Jede Parabel schneidet die $x$-Achse.', richtig: '$x^2 + 1$ ist immer mindestens 1 und hat keine reelle Nullstelle.' }
+aufgaben:
+  - { art: punkt, grad: 1, aufgabe: 'Markiere den Scheitelpunkt der Parabel $f(x) = (x + 2)^2 - 3$.', x: [-6, 4], y: [-5, 5], graph: '(x+2)^2-3', ziele: [[-2, -3]], hinweise: ['Für welches $x$ wird die Klammer 0?', 'Die Zahl hinter dem Quadrat ist die Höhe des Scheitels.'], loesung: [{ text: 'Die Klammer wird bei $x = -2$ null, dort ist der Funktionswert $-3$.', latex: 'S(-2 \mid -3)' }], irrtum: 'Der Punkt $(2 \mid -3)$ entsteht, wenn man das Vorzeichen in der Klammer übernimmt.' }
+  - art: wahl
+    grad: 1
+    aufgabe: 'Wie entsteht der Graph von $g(x) = (x - 4)^2$ aus der Normalparabel?'
+    hinweise: ['Wo hat $g$ seinen kleinsten Wert?', 'Setze $x = 4$ ein.']
+    antworten: [{ t: 'Verschieben um 4 nach rechts', richtig: true, weil: 'Der kleinste Wert 0 wird bei $x = 4$ angenommen.' }, { t: 'Verschieben um 4 nach links', weil: 'Dann läge der Scheitel bei $x = -4$, dort ist aber $g(-4) = 64$.' }, { t: 'Verschieben um 4 nach unten', weil: 'Das wäre $x^2 - 4$. Die 4 steht hier in der Klammer.' }, { t: 'Strecken mit dem Faktor 4', weil: 'Das wäre $4x^2$.' }]
+    loesung: [{ text: 'Der Scheitel liegt dort, wo die Klammer 0 wird.', latex: 'x - 4 = 0 \;\Leftrightarrow\; x = 4' }]
+  - { art: zahl, grad: 2, aufgabe: 'An welcher Stelle $x$ hat $f(x) = 3x^2 + 12x - 1$ ihren kleinsten Wert?', ergebnis: '-12/(2*3)', hinweise: ['Gesucht ist die Scheitelstelle.', 'Klammere 3 aus: $3(x^2 + 4x) - 1$.', 'Es gilt $x_S = -\frac{b}{2a}$ mit $a = 3$ und $b = 12$.'], loesung: [{ text: 'Scheitelstelle berechnen.', latex: 'x_S = -\frac{12}{2 \cdot 3} = -2' }, { text: 'Probe mit der Scheitelform.', latex: '3(x + 2)^2 - 13 = 3x^2 + 12x + 12 - 13' }], irrtum: 'Das Minuszeichen in der Formel wird leicht vergessen.' }
+  - { art: formel, grad: 2, aufgabe: 'Eine Parabel hat den Scheitel $(1 \mid 3)$ und geht durch den Punkt $(2 \mid 5)$. Gib den Funktionsterm $f(x)$ an.', ergebnis: '2(x-1)^2+3', hinweise: ['Beginne mit $f(x) = a(x - 1)^2 + 3$.', 'Setze den Punkt ein: $5 = a \cdot 1 + 3$.'], loesung: [{ text: 'Scheitelform ansetzen und den Punkt einsetzen.', latex: '5 = a(2 - 1)^2 + 3 \;\Rightarrow\; a = 2' }, { text: 'Term angeben.', latex: 'f(x) = 2(x - 1)^2 + 3' }], irrtum: 'Mit $a = 1$ käme man bei $x = 2$ nur auf 4. Der Punkt entscheidet über $a$.' }
+  - art: schritte
+    grad: 3
+    aufgabe: 'Mit 20 m Zaun soll ein rechteckiges Beet eingezäunt werden, möglichst groß. Eine Seite sei $x$ Meter lang.'
+    hinweise: ['Zwei benachbarte Seiten sind zusammen 10 m lang.', 'Die Fläche ist $A(x) = x(10 - x) = -x^2 + 10x$.', 'Der Scheitel liegt in der Mitte zwischen den Nullstellen 0 und 10.']
+    teile: [{ frage: 'Für welches $x$ ist die Fläche am größten?', ergebnis: '10/2', einheit: m }, { frage: 'Wie groß ist sie dann?', ergebnis: '5*(10-5)', einheit: m² }]
+    loesung: [{ text: 'Fläche als Funktion von $x$ schreiben.', latex: 'A(x) = x(10 - x) = -(x - 5)^2 + 25' }, { text: 'Der Scheitel ist $(5 \mid 25)$. Das beste Rechteck ist ein Quadrat.' }]
+    irrtum: 'Wer $20 - x$ als zweite Seite nimmt, vergisst, dass jede Seite zweimal vorkommt.'
+  - { art: ordnen, grad: 2, aufgabe: 'Bringe die Umformung von $x^2 + 6x + 11$ in die Scheitelform in die richtige Reihenfolge.', teile: ['Die Hälfte der Vorzahl 6 quadrieren: $3^2 = 9$', 'Ergänzen und wieder abziehen: $x^2 + 6x + 9 - 9 + 11$', 'Binomische Formel anwenden: $(x + 3)^2 - 9 + 11$', 'Zusammenfassen: $(x + 3)^2 + 2$', 'Scheitel ablesen: $S(-3 \mid 2)$'], hinweise: ['Womit wird ergänzt? Das muss man zuerst wissen.'], loesung: [{ text: 'Ergänzung bestimmen, einfügen, zum Quadrat zusammenfassen, Zahlen verrechnen und den Scheitel ablesen.', latex: 'x^2 + 6x + 11 = (x + 3)^2 + 2' }] }
+verbindungen: [{ zu: quadratische-gleichungen, warum: 'Die Nullstellen einer Parabel sind die Lösungen einer quadratischen Gleichung.' }, { zu: binomische-formeln, warum: 'Die quadratische Ergänzung liest die binomische Formel rückwärts.' }, { zu: kurvendiskussion, warum: 'Dort findet man Extrempunkte beliebiger Funktionen.' }]
+quellen:
+  - { titel: 'Wikipedia: Quadratische Funktion', url: 'https://de.wikipedia.org/wiki/Quadratische_Funktion' }
+  - { titel: 'OpenStax Algebra and Trigonometry 2e', url: 'https://openstax.org/details/books/algebra-and-trigonometry-2e', hinweis: 'Englisch, frei zugänglich.' }

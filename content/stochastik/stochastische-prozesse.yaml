@@ -1,0 +1,94 @@
+id: stochastische-prozesse
+titel: Stochastische Prozesse
+fach: stochastik
+stufe: 5
+grad: 2
+teaser: Ein Betrunkener findet sicher nach Hause, ein betrunkener Vogel vielleicht nicht. Das ist ein Satz über Irrfahrten.
+umfasst: [Markow-Ketten, Übergangsmatrix, stationäre Verteilung, Irrfahrt, Rekurrenz und Transienz, Satz von Pólya, Poisson-Prozess, Brownsche Bewegung, stochastische Differentialgleichungen]
+fragen: ['Wie weit kommt man, wenn man zufällig läuft?', 'Was ist eine Markow-Kette?', 'Kehrt eine Irrfahrt zum Start zurück?', 'Wie modelliert man Aktienkurse?']
+werkzeuge: [irrfahrt, matrix]
+experimente:
+  - { titel: 'Zufällig vor und zurück', werte: { art: linie, wege: 60 }, auftrag: 'Wie breit ist das Bündel der Wege nach 100 Schritten, wie breit nach 400?', beobachtung: 'Ungefähr doppelt so breit, nicht viermal. Die Streuung wächst mit der Wurzel aus der Zeit: $\sqrt{100} = 10$ und $\sqrt{400} = 20$.' }
+  - { titel: 'In der Ebene', werte: { art: ebene, wege: 5 }, auftrag: 'Beobachte die Wege. Wird die Ebene gleichmäßig abgedeckt?', beobachtung: 'Nein. Die Wege knäueln sich, manche Gegenden werden oft besucht, andere lange gar nicht. Trotzdem kehrt die Irrfahrt auf dem Gitter mit Wahrscheinlichkeit 1 zum Start zurück.' }
+  - { titel: 'Langfristiges Gleichgewicht', werkzeug: matrix, werte: { vorlage: frei, a: 0.9, b: 0.5, c: 0.1, d: 0.5, eigen: true }, auftrag: 'Die Spalten sind Übergangswahrscheinlichkeiten. Welche Richtung bleibt beim Anwenden der Matrix ganz unverändert?', beobachtung: 'Die Richtung $(5, 1)$ hat den Eigenwert 1. Als Verteilung geschrieben ist das $\left(\frac{5}{6}, \frac{1}{6}\right)$. Der andere Eigenwert 0,4 sorgt dafür, dass Abweichungen schnell schrumpfen.' }
+ebenen:
+  einfach: |
+    Stell dir einen Frosch auf einer langen Reihe von Steinen vor. Er wirft vor jedem Sprung eine Münze: Kopf nach rechts, Zahl nach links. Wo ist er nach 100 Sprüngen? Genau weiß das niemand. Aber man weiß, wie weit er **typischerweise** kommt: etwa 10 Steine, nicht 100.
+    Solche Zufallswege heißen **Irrfahrten**. Mit ihnen beschreibt man Staubkörner im Wasser, Börsenkurse oder das Wetter. Beim Wetter gilt eine einfache Regel: Das Wetter von morgen hängt vor allem vom Wetter heute ab, kaum von dem vor drei Wochen.
+  schule: |
+    Eine **Markow-Kette** springt zwischen Zuständen. Die Wahrscheinlichkeiten hängen nur vom jetzigen Zustand ab. Beispiel: Nach Sonne kommt mit 80 Prozent wieder Sonne, nach Regen mit 40 Prozent.
+    Ist heute Sonne, so ist morgen Sonne mit 0,8 und übermorgen mit $0{,}8 \cdot 0{,}8 + 0{,}2 \cdot 0{,}4 = 0{,}72$. Rechnet man weiter, nähert sich die Zahl einem festen Wert, hier $\frac{2}{3}$. Er heißt **stationäre Verteilung** und hängt nicht davon ab, wie das Wetter heute ist.
+    Bei der Irrfahrt mit Schritten $\pm 1$ ist die Standardabweichung nach $n$ Schritten genau $\sqrt{n}$.
+  fortgeschritten: |
+    Eine Kette mit endlich vielen Zuständen beschreibt man durch eine **Übergangsmatrix** $P$ mit Einträgen $p_{ij} = P(X_{n+1} = j \mid X_n = i)$. Jede Zeile hat die Summe 1. Die Übergänge in $n$ Schritten stehen in $P^n$. Eine stationäre Verteilung $\pi$ ist ein Zeilenvektor mit $\pi P = \pi$, also ein Eigenvektor zum Eigenwert 1.
+    **Satz von Pólya**: Die einfache symmetrische Irrfahrt auf $\mathbb{Z}^d$ kehrt für $d = 1$ und $d = 2$ sicher zum Start zurück. Für $d \ge 3$ geht sie mit positiver Wahrscheinlichkeit verloren. In drei Dimensionen liegt die Rückkehrwahrscheinlichkeit bei etwa 0,34.
+    Verkleinert man Schritte und Zeitabstände passend, entsteht im Grenzfall die **Brownsche Bewegung** $W_t$. Ihre Wege sind stetig, aber nirgends differenzierbar.
+  universitaet: |
+    Ein Prozess $(X_n)$ auf einer abzählbaren Menge $E$ ist eine **homogene Markow-Kette** mit Übergangsmatrix $P$, wenn $P(X_{n+1} = j \mid X_0 = i_0, \dots, X_n = i) = p_{ij}$ gilt, sobald die Bedingung positive Wahrscheinlichkeit hat.
+    **Konvergenzsatz** (zitiert): Ist die Kette irreduzibel, aperiodisch und positiv rekurrent, so hat sie genau eine stationäre Verteilung $\pi$, und $P(X_n = j)$ konvergiert für jede Startverteilung gegen $\pi_j$. Auf endlichem $E$ folgt positive Rekurrenz schon aus Irreduzibilität. Ohne Aperiodizität ist die Konvergenz falsch: Die Kette, die zwischen zwei Zuständen sicher hin- und herspringt, pendelt ewig.
+    Eine **Brownsche Bewegung** ist ein Prozess $(W_t)_{t \ge 0}$ mit $W_0 = 0$, unabhängigen Zuwächsen, $W_t - W_s \sim \mathcal{N}(0, t - s)$ für $s < t$ und stetigen Pfaden. Existenz: Wiener, Lévy, Kolmogorow (zitiert). Fast sicher sind die Pfade nirgends differenzierbar und haben auf jedem Intervall positiver Länge unbeschränkte Variation. Der **Satz von Donsker** beschreibt sie als Grenzwert reskalierter Irrfahrten.
+    Integrale $\int H_t \, dW_t$ kann man deshalb nicht pfadweise nach Riemann-Stieltjes für alle stetigen Integranden definieren. Das Itô-Integral leistet das im quadratischen Mittel. Die Itô-Formel enthält einen Zusatzterm: $df(W_t) = f'(W_t) \, dW_t + \frac{1}{2} f''(W_t) \, dt$ für $f \in C^2$. Ein **Poisson-Prozess** mit Rate $\lambda$ hat ebenfalls unabhängige Zuwächse, springt aber um jeweils 1, und die Zuwächse sind Poisson-verteilt.
+formeln:
+  - { name: Übergänge in mehreren Schritten, latex: 'P(X_{n+m} = j \mid X_n = i) = (P^m)_{ij}', aussage: 'Mehrere Schritte entsprechen einer Potenz der Übergangsmatrix.', gilt: 'Für homogene Markow-Ketten.' }
+  - { name: Stationäre Verteilung, latex: '\pi P = \pi, \qquad \sum_i \pi_i = 1, \quad \pi_i \ge 0', aussage: 'Eine Verteilung, die ein weiterer Schritt nicht verändert.', gilt: 'Bei endlich vielen Zuständen existiert mindestens eine. Bei irreduziblen Ketten ist sie eindeutig.' }
+  - { name: Streuung der Irrfahrt, latex: 'E[S_n] = 0, \qquad \operatorname{Var}(S_n) = n', aussage: 'Der typische Abstand vom Start wächst wie $\sqrt{n}$.', gilt: 'Für unabhängige Schritte $\pm 1$ mit Wahrscheinlichkeit je $\frac{1}{2}$, $S_0 = 0$.' }
+  - { name: Zuwächse der Brownschen Bewegung, latex: 'W_t - W_s \sim \mathcal{N}(0, \, t - s)', aussage: 'Die Änderung ist normalverteilt, ihre Varianz ist die verstrichene Zeit.', gilt: 'Für $0 \le s < t$. Zuwächse über getrennte Zeiträume sind unabhängig.' }
+beispiele:
+  - titel: Das Wetter auf lange Sicht
+    gegeben: 'Nach Sonne folgt Sonne mit 0,8 und Regen mit 0,2. Nach Regen folgt Sonne mit 0,4 und Regen mit 0,6.'
+    gesucht: 'der Anteil sonniger Tage auf lange Sicht'
+    methode: 'Gleichung $\pi P = \pi$ lösen'
+    warum: 'Die Kette ist irreduzibel und aperiodisch, alle Übergänge haben positive Wahrscheinlichkeit. Deshalb nähert sich die Verteilung der stationären, egal wie sie startet.'
+    schritte:
+      - { text: 'Gleichgewicht für den Zustand Sonne mit dem Anteil $s$.', latex: 's = 0{,}8 \, s + 0{,}4 \, (1 - s)' }
+      - { text: 'Auflösen.', latex: '0{,}6 \, s = 0{,}4 \;\Rightarrow\; s = \frac{2}{3}' }
+      - { text: 'Probe mit einem weiteren Schritt.', latex: '0{,}8 \cdot \frac{2}{3} + 0{,}4 \cdot \frac{1}{3} = \frac{1{,}6 + 0{,}4}{3} = \frac{2}{3}' }
+    ergebnis: 'Zwei Drittel der Tage sind sonnig. Das passt: Von Regen zu Sonne wechselt es doppelt so leicht wie umgekehrt, also ist Sonne doppelt so häufig.'
+beweise:
+  - id: zwei-zustands-kette
+    titel: Konvergenz einer Kette mit zwei Zuständen
+    satz: 'Eine Kette wechselt von A nach B mit Wahrscheinlichkeit $p$ und von B nach A mit $q$, wobei $0 < p + q < 2$. Dann konvergiert $P(X_n = A)$ für jeden Start gegen $\frac{q}{p + q}$, und der Abstand wird in jedem Schritt mit $1 - p - q$ multipliziert.'
+    voraussetzungen: ['$p, q \in [0, 1]$ mit $0 < p + q < 2$.', 'Die Übergänge hängen nur vom aktuellen Zustand ab.']
+    idee: 'Eine lineare Rekursion aufstellen und den Fixpunkt abziehen.'
+    schritte:
+      - { aussage: 'Sei $a_n = P(X_n = A)$. Zerlege nach dem vorigen Zustand.', latex: 'a_{n+1} = (1 - p) \, a_n + q \, (1 - a_n) = q + (1 - p - q) \, a_n', grund: Satz von der totalen Wahrscheinlichkeit, warum: 'Vorher ist die Kette in A oder in B, andere Zustände gibt es nicht.' }
+      - { aussage: 'Der Fixpunkt der Rekursion ist $a^*$.', latex: 'a^* = q + (1 - p - q) \, a^* \;\Rightarrow\; a^* = \frac{q}{p + q}', grund: Lineare Gleichung, warum: 'Man darf durch $p + q > 0$ teilen.' }
+      - { aussage: 'Subtrahiere beide Gleichungen.', latex: 'a_{n+1} - a^* = (1 - p - q) \, (a_n - a^*)', grund: Subtraktion, warum: 'Die Konstante $q$ fällt weg.' }
+      - { aussage: 'Durch Induktion folgt eine geschlossene Formel.', latex: 'a_n - a^* = (1 - p - q)^n \, (a_0 - a^*) \to 0', grund: Vollständige Induktion und Grenzwert der geometrischen Folge, warum: 'Aus $0 < p + q < 2$ folgt $|1 - p - q| < 1$.' }
+    schluss: 'Für $p = q = 1$ ist der Faktor $-1$ und die Kette pendelt. Für $p = q = 0$ bleibt sie stehen. Beide Fälle sind zu Recht ausgeschlossen.'
+  - id: irrfahrt-rekurrent
+    titel: Die Irrfahrt auf der Zahlengeraden kehrt sicher zurück
+    satz: 'Die symmetrische Irrfahrt $S_n$ auf $\mathbb{Z}$ mit $S_0 = 0$ kehrt mit Wahrscheinlichkeit 1 zu 0 zurück.'
+    voraussetzungen: ['Die Schritte sind unabhängig und gleich $\pm 1$ mit Wahrscheinlichkeit je $\frac{1}{2}$.']
+    idee: 'Wäre eine Rückkehr nicht sicher, gäbe es im Mittel nur endlich viele. Es sind aber im Mittel unendlich viele.'
+    schritte:
+      - { aussage: 'Zur 0 kommt man nur nach einer geraden Zahl von Schritten.', latex: 'u_n := P(S_{2n} = 0) = \binom{2n}{n} \frac{1}{4^n}', grund: Binomialverteilung, warum: 'Von $2n$ Schritten müssen genau $n$ nach rechts gehen.' }
+      - { aussage: 'Diese Wahrscheinlichkeiten sind nicht zu klein.', latex: 'u_n \ge \frac{1}{2\sqrt{n}} \quad (n \ge 1)', grund: 'Vollständige Induktion mit $u_{n+1} = u_n \cdot \frac{2n+1}{2n+2}$', warum: 'Es ist $u_1 = \frac{1}{2}$. Der Schritt braucht $\frac{2n+1}{2n+2} \ge \sqrt{\frac{n}{n+1}}$. Quadriert heißt das $(2n+1)^2 \ge 4n(n+1)$, also $1 \ge 0$.' }
+      - { aussage: 'Die erwartete Zahl $V$ der Rückkehren ist unendlich.', latex: 'E[V] = \sum_{n=1}^{\infty} u_n \ge \sum_{n=1}^{\infty} \frac{1}{2\sqrt{n}} = \infty', grund: Monotone Konvergenz und Vergleich mit der harmonischen Reihe, warum: '$V$ ist die Summe der Indikatoren von $\{S_{2n} = 0\}$, und es ist $\frac{1}{\sqrt{n}} \ge \frac{1}{n}$.' }
+      - { aussage: 'Sei $r$ die Wahrscheinlichkeit für mindestens eine Rückkehr. Wäre $r < 1$, so wäre $E[V]$ endlich.', latex: 'P(V \ge k) = r^k \;\Rightarrow\; E[V] = \sum_{k=1}^{\infty} r^k = \frac{r}{1 - r} < \infty', grund: Starke Markow-Eigenschaft, warum: 'Nach jeder Rückkehr beginnt die Irrfahrt unabhängig von der Vergangenheit neu.' }
+    schluss: 'Das widerspricht $E[V] = \infty$, also ist $r = 1$. Die mittlere Wartezeit bis zur Rückkehr ist trotzdem unendlich.'
+fehler:
+  - { falsch: 'Nach 400 Schritten ist man typischerweise viermal so weit weg wie nach 100.', richtig: 'Die Streuung wächst mit der Wurzel, also nur doppelt so weit.' }
+  - { falsch: 'Die Markow-Eigenschaft bedeutet, dass Zustände unabhängig voneinander sind.', richtig: 'Die Zukunft hängt sehr wohl vom jetzigen Zustand ab. Sie hängt nur nicht zusätzlich davon ab, wie man dorthin kam.' }
+  - { falsch: 'Im Gleichgewicht bleibt die Kette stehen.', richtig: 'Sie springt weiter. Unverändert bleibt nur die Verteilung.' }
+aufgaben:
+  - art: schritte
+    grad: 1
+    aufgabe: 'Eine Maschine läuft (A) oder steht (B). Sie wechselt täglich von A nach B mit Wahrscheinlichkeit 0,1 und von B nach A mit 0,3. Heute läuft sie.'
+    hinweise: ['Nach einem Tag läuft sie, wenn sie nicht wechselt.', 'Für zwei Tage summierst du über den Zustand von morgen.', 'Der Gleichgewichtswert ist $\frac{q}{p+q}$.']
+    teile: [{ frage: 'Mit welcher Wahrscheinlichkeit läuft sie morgen?', ergebnis: '1-0,1' }, { frage: 'Mit welcher Wahrscheinlichkeit läuft sie übermorgen?', ergebnis: '0,9*0,9+0,1*0,3' }, { frage: 'Mit welcher Wahrscheinlichkeit läuft sie an einem Tag in ferner Zukunft (Grenzwert)?', ergebnis: '0,3/(0,1+0,3)' }]
+    loesung: [{ text: 'Zwei Schritte.', latex: '0{,}9 \cdot 0{,}9 + 0{,}1 \cdot 0{,}3 = 0{,}84' }, { text: 'Stationärer Wert.', latex: '\frac{0{,}3}{0{,}1 + 0{,}3} = 0{,}75' }]
+  - { art: zahl, grad: 1, aufgabe: 'Wie groß ist die Standardabweichung der symmetrischen Irrfahrt mit Schritten $\pm 1$ nach 400 Schritten?', ergebnis: 'sqrt(400)', hinweise: ['Die Varianz nach $n$ Schritten ist $n$.'], loesung: [{ text: 'Wurzel aus der Varianz.', latex: '\sqrt{400} = 20' }], irrtum: '400 ist die Varianz.' }
+  - { art: zahl, grad: 2, aufgabe: 'Mit welcher Wahrscheinlichkeit ist die symmetrische Irrfahrt nach 4 Schritten wieder am Start?', ergebnis: '6/16', hinweise: ['Es müssen genau zwei Schritte nach rechts gehen.', 'Dafür gibt es $\binom{4}{2}$ Möglichkeiten von insgesamt $2^4$.'], loesung: [{ text: 'Günstige durch mögliche Wege.', latex: '\binom{4}{2} \cdot \frac{1}{2^4} = \frac{6}{16} = \frac{3}{8}' }], irrtum: '$\frac{1}{2}$ ist die Wahrscheinlichkeit nach 2 Schritten.' }
+  - art: wahl
+    grad: 2
+    aufgabe: Welche Aussage gilt für die Brownsche Bewegung?
+    hinweise: ['Denke an die Definition über Zuwächse.', 'Die Varianz eines Zuwachses ist die Länge des Zeitraums.']
+    antworten: [{ t: '$W_5 - W_3$ ist normalverteilt mit Varianz 2.', richtig: true, weil: 'Die Varianz ist die verstrichene Zeit $5 - 3$.' }, { t: 'Die Pfade sind überall differenzierbar.', weil: 'Fast sicher sind sie an keiner Stelle differenzierbar, obwohl sie stetig sind.' }, { t: '$W_5$ und $W_3$ sind unabhängig.', weil: 'Unabhängig sind Zuwächse über getrennte Zeiträume. $W_5 = W_3 + (W_5 - W_3)$ enthält $W_3$.' }]
+    loesung: [{ text: 'Nach Definition gilt $W_t - W_s \sim \mathcal{N}(0, t - s)$, hier mit $t - s = 2$.' }]
+  - { art: zahl, grad: 3, aufgabe: 'Kunden kommen als Poisson-Prozess mit durchschnittlich 3 pro Stunde. Mit welcher Wahrscheinlichkeit kommt 20 Minuten lang niemand?', ergebnis: 'e^(-1)', toleranz: 0.005, hinweise: ['20 Minuten sind $\frac{1}{3}$ Stunde. Der Erwartungswert in dieser Zeit ist 1.', 'Die Wahrscheinlichkeit für 0 Ereignisse ist $e^{-\lambda t}$.'], loesung: [{ text: 'Parameter bestimmen und einsetzen.', latex: 'e^{-3 \cdot \frac{1}{3}} = e^{-1} \approx 0{,}368' }], irrtum: 'Wer in Minuten rechnet, muss auch die Rate umrechnen: $\lambda = \frac{1}{20}$ pro Minute.' }
+  - { art: ordnen, grad: 3, aufgabe: 'Ordne den Beweis, dass die Irrfahrt auf $\mathbb{Z}$ sicher zurückkehrt.', teile: ['Berechne $P(S_{2n} = 0) = \binom{2n}{n} 4^{-n}$.', 'Zeige durch Induktion $P(S_{2n} = 0) \ge \frac{1}{2\sqrt{n}}$.', 'Folgere, dass die erwartete Zahl der Rückkehren unendlich ist.', 'Wäre die Rückkehrwahrscheinlichkeit $r < 1$, wäre diese Zahl $\frac{r}{1 - r}$.', 'Das ist ein Widerspruch, also gilt $r = 1$.'], hinweise: ['Man beginnt mit einer exakten Wahrscheinlichkeit.', 'Am Ende steht ein Widerspruch.'], loesung: [{ text: 'Exakte Formel, Abschätzung, Divergenz, geometrische Verteilung, Widerspruch.' }] }
+verbindungen: [{ zu: masstheoretische-stochastik, warum: 'Martingale und Stoppzeiten sind die wichtigsten Hilfsmittel.' }, { zu: eigenwerte, warum: 'Die stationäre Verteilung ist ein Eigenvektor zum Eigenwert 1.' }, { zu: binomialverteilung, warum: 'Die Position der Irrfahrt ist eine verschobene Binomialverteilung.' }, { zu: partielle-dgl, warum: 'Die Dichte der Brownschen Bewegung löst die Wärmeleitungsgleichung.' }]
+quellen:
+  - { titel: 'Wikipedia: Markow-Kette', url: 'https://de.wikipedia.org/wiki/Markow-Kette' }
+  - { titel: 'Wikipedia: Random Walk', url: 'https://de.wikipedia.org/wiki/Random_Walk' }

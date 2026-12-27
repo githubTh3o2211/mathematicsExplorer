@@ -1,0 +1,95 @@
+id: masstheorie
+titel: Maß und Lebesgue-Integral
+fach: vertiefung
+stufe: 5
+grad: 2
+teaser: Wie lang ist die Menge aller Brüche zwischen 0 und 1? Die Antwort ist 0, obwohl sie überall dicht liegen.
+umfasst: [Sigma-Algebra, Maß, Lebesgue-Maß, Nullmengen, messbare Funktionen, Lebesgue-Integral, monotone Konvergenz, majorisierte Konvergenz, Satz von Fubini, Cantor-Menge]
+fragen: ['Was ist der Unterschied zwischen Riemann- und Lebesgue-Integral?', 'Warum haben die rationalen Zahlen die Länge 0?', 'Wann darf man Grenzwert und Integral vertauschen?', 'Was ist eine Nullmenge?']
+werkzeuge: [lebesgue, integral]
+experimente:
+  - { titel: 'Senkrecht schneiden', werte: { n: 10, art: riemann }, auftrag: 'Wonach wird die Fläche hier zerlegt?', beobachtung: 'Nach den x-Werten. Jeder Streifen steht senkrecht und hat eine feste Breite. Innerhalb eines Streifens darf die Funktion nur wenig schwanken, sonst ist die Näherung schlecht.' }
+  - { titel: 'Waagrecht schneiden', werte: { n: 10, art: lebesgue }, auftrag: 'Dieselbe Fläche, andere Zerlegung. Was wird jetzt zusammengefasst?', beobachtung: 'Alle Stellen, an denen die Funktion ähnlich große Werte hat. Diese Stellen dürfen weit verstreut liegen. Gebraucht wird nur ihre Gesamtlänge.' }
+  - { titel: 'Eine Stelle zählt nicht', werkzeug: integral, werte: { f: 'wenn(x<1; 1; 3)', von: 0, bis: 2, n: 6, regel: mitte }, auftrag: 'Die Funktion springt bei 1. Hängt die Fläche davon ab, welchen Wert sie genau an der Stelle 1 hat?', beobachtung: 'Nein. Die Fläche ist $1 \cdot 1 + 3 \cdot 1 = 4$. Ein einzelner Punkt hat die Länge 0 und trägt nichts bei.' }
+ebenen:
+  einfach: |
+    Du willst den Wert vieler Münzen auf einem Tisch bestimmen. Du kannst sie der Reihe nach zusammenzählen, so wie sie liegen. Oder du **sortierst** zuerst: alle Einer, alle Zweier, alle Fünfer. Dann zählst du jeden Stapel und rechnest Anzahl mal Wert.
+    Das gewöhnliche Integral arbeitet nach der ersten Art, es geht von links nach rechts. Das **Lebesgue-Integral** sortiert nach der Höhe. Dafür muss man wissen, wie groß eine verstreute Menge ist. Genau das leistet ein **Maß**: Es verallgemeinert Länge, Fläche und Volumen auf sehr zerstückelte Mengen.
+  schule: |
+    Beim Integral aus der Schule zerlegst du die x-Achse in schmale Streifen. Bei der Funktion, die auf Brüchen den Wert 1 und sonst den Wert 0 hat, scheitert das: In jedem noch so schmalen Streifen kommen beide Werte vor.
+    Lebesgue fragt anders: Auf welcher Menge ist der Wert 1, und **wie lang** ist sie? Die Brüche zwischen 0 und 1 lassen sich nummerieren. Um den ersten legst du ein Intervall der Länge $\frac{\varepsilon}{2}$, um den zweiten eines der Länge $\frac{\varepsilon}{4}$ und so weiter. Alle zusammen haben höchstens die Länge $\varepsilon$, und $\varepsilon$ darf beliebig klein sein. Die Menge hat also die Länge 0, und das Integral ist $1 \cdot 0 + 0 \cdot 1 = 0$.
+  fortgeschritten: |
+    Ein Maß soll jeder Menge eine Größe zuordnen und bei abzählbar vielen disjunkten Teilen additiv sein. Für die Länge auf $\mathbb{R}$ geht das nicht für alle Teilmengen, wenn sie verschiebungsinvariant sein soll. Deshalb legt man zuerst fest, welche Mengen **messbar** sind.
+    Das Integral entsteht in drei Stufen: für Funktionen mit endlich vielen Werten als Summe „Wert mal Maß“, für nichtnegative messbare Funktionen als Supremum solcher Summen, für beliebige Funktionen als Differenz aus positivem und negativem Teil.
+    Der Gewinn sind **Grenzwertsätze**. Unter klaren Voraussetzungen gilt $\lim \int f_n = \int \lim f_n$. Ohne Voraussetzung ist das falsch: Die Funktionen $f_n = n \cdot \mathbf{1}_{(0, 1/n)}$ haben alle das Integral 1, konvergieren aber in jedem Punkt gegen 0.
+  universitaet: |
+    Eine **σ-Algebra** $\mathcal{A}$ auf $X$ enthält $X$ und ist abgeschlossen unter Komplementen und abzählbaren Vereinigungen. Ein **Maß** ist eine Abbildung $\mu: \mathcal{A} \to [0, \infty]$ mit $\mu(\emptyset) = 0$, die σ-additiv ist. Auf den Borelmengen von $\mathbb{R}^n$ gibt es genau ein Maß, das jedem Quader sein Volumen zuordnet, das **Lebesgue-Maß** $\lambda^n$ (Existenz und Eindeutigkeit nach Carathéodory, hier zitiert).
+    Für messbares $f: X \to [0, \infty]$ ist $\int f \, d\mu$ das Supremum aller $\int s \, d\mu$ über einfache Funktionen $0 \le s \le f$. Eine messbare Funktion heißt **integrierbar**, wenn $\int |f| \, d\mu < \infty$ ist. Funktionen, die sich nur auf einer Nullmenge unterscheiden, haben dasselbe Integral.
+    Zentrale Sätze sind die [monotone Konvergenz](beweis:monotone-konvergenz), das Lemma von Fatou, die majorisierte Konvergenz und der Satz von Fubini-Tonelli für σ-endliche Maße. Jede auf $[a,b]$ Riemann-integrierbare Funktion ist Lebesgue-integrierbar mit gleichem Wert. Eine beschränkte Funktion ist genau dann Riemann-integrierbar, wenn ihre Unstetigkeitsstellen eine Lebesgue-Nullmenge bilden.
+    Gegenbeispiel zu „Nullmengen sind abzählbar“: Die Cantor-Menge hat das Maß 0 und ist überabzählbar. Uneigentliche Riemann-Integrale wie $\int_0^\infty \frac{\sin x}{x} \, dx$ existieren, obwohl die Funktion nicht Lebesgue-integrierbar ist.
+formeln:
+  - { name: σ-Additivität, latex: '\mu\left(\bigcup_{k=1}^{\infty} A_k\right) = \sum_{k=1}^{\infty} \mu(A_k)', aussage: 'Das Maß einer Vereinigung ist die Summe der Maße ihrer Teile.', gilt: 'Für messbare, paarweise disjunkte Mengen $A_1, A_2, \dots$' }
+  - { name: Integral einfacher Funktionen, latex: '\int \sum_{j=1}^{m} a_j \mathbf{1}_{A_j} \, d\mu = \sum_{j=1}^{m} a_j \, \mu(A_j)', aussage: 'Jeder Wert wird mit der Größe der Menge multipliziert, auf der er angenommen wird.', gilt: 'Für messbare $A_j$ und $0 \le a_j < \infty$, mit der Vereinbarung $0 \cdot \infty = 0$.' }
+  - { name: Monotone Konvergenz, latex: '0 \le f_1 \le f_2 \le \dots, \; f_n \to f \;\Rightarrow\; \int f_n \, d\mu \to \int f \, d\mu', aussage: 'Bei wachsenden nichtnegativen Funktionen darf man Grenzwert und Integral vertauschen.', gilt: 'Für messbare $f_n$. Der Wert $\infty$ ist erlaubt.' }
+  - { name: Majorisierte Konvergenz, latex: '|f_n| \le g, \; f_n \to f \;\Rightarrow\; \int f_n \, d\mu \to \int f \, d\mu', aussage: 'Liegt über allen Funktionen eine gemeinsame integrierbare Schranke, darf man vertauschen.', gilt: 'Für messbare $f_n$ und integrierbares $g$. Konvergenz fast überall genügt.' }
+beispiele:
+  - titel: Grenzwert unter dem Integral
+    gegeben: '$f_n(x) = \dfrac{n \sin(x/n)}{x \, (1 + x^2)}$ auf $(0, \infty)$'
+    gesucht: '$\lim_{n \to \infty} \int_0^\infty f_n(x) \, dx$'
+    methode: Majorisierte Konvergenz
+    warum: 'Die Integrale selbst sind nicht elementar. Der Grenzwert der Funktionen ist dagegen einfach, und wegen $|\sin t| \le |t|$ gibt es eine Schranke, die nicht von $n$ abhängt.'
+    schritte:
+      - { text: 'Punktweiser Grenzwert, denn $\frac{\sin t}{t} \to 1$ für $t = \frac{x}{n} \to 0$.', latex: 'f_n(x) = \frac{\sin(x/n)}{x/n} \cdot \frac{1}{1+x^2} \to \frac{1}{1+x^2}' }
+      - { text: 'Gemeinsame Schranke aus $|\sin t| \le |t|$.', latex: '|f_n(x)| \le \frac{1}{1+x^2} =: g(x)' }
+      - { text: 'Die Schranke ist integrierbar.', latex: '\int_0^\infty \frac{dx}{1+x^2} = \frac{\pi}{2} < \infty' }
+      - { text: 'Grenzwert und Integral vertauschen.', latex: '\lim_{n \to \infty} \int_0^\infty f_n(x) \, dx = \int_0^\infty \frac{dx}{1+x^2} = \frac{\pi}{2}' }
+    ergebnis: '$\frac{\pi}{2} \approx 1{,}571$. Plausibel, denn jedes einzelne Integral ist wegen der Schranke höchstens $\frac{\pi}{2}$.'
+beweise:
+  - id: abzaehlbar-nullmenge
+    titel: Abzählbare Mengen haben die Länge 0
+    satz: 'Jede abzählbare Menge $A \subset \mathbb{R}$ ist eine Lebesgue-Nullmenge.'
+    voraussetzungen: ['$A = \{a_1, a_2, a_3, \dots\}$ ist abzählbar.', 'Eine Menge ist eine Nullmenge, wenn sie sich zu jedem $\varepsilon > 0$ durch abzählbar viele Intervalle mit Gesamtlänge höchstens $\varepsilon$ überdecken lässt.']
+    idee: 'Um jeden Punkt ein Intervall legen, dessen Länge so schnell schrumpft, dass die Summe klein bleibt.'
+    schritte:
+      - { aussage: 'Sei $\varepsilon > 0$. Lege um $a_k$ ein Intervall der Länge $\varepsilon / 2^k$.', latex: 'I_k = \left[a_k - \frac{\varepsilon}{2^{k+1}}, \; a_k + \frac{\varepsilon}{2^{k+1}}\right]', grund: 'Die Punkte von $A$ sind nummeriert', warum: 'Hier geht die Abzählbarkeit ein. Ohne Nummerierung gäbe es keine Zuordnung $k \mapsto I_k$.' }
+      - { aussage: 'Diese Intervalle überdecken $A$.', latex: 'A \subset \bigcup_{k=1}^{\infty} I_k', grund: '$a_k \in I_k$ für jedes $k$', warum: 'Jeder Punkt von $A$ kommt in der Nummerierung vor.' }
+      - { aussage: 'Die Gesamtlänge ist $\varepsilon$.', latex: '\sum_{k=1}^{\infty} \frac{\varepsilon}{2^k} = \varepsilon', grund: Geometrische Reihe, warum: 'Der Quotient $\frac{1}{2}$ hat einen Betrag kleiner als 1, die Reihe konvergiert.' }
+    schluss: 'Da $\varepsilon > 0$ beliebig war, ist $A$ eine Nullmenge. Insbesondere hat $\mathbb{Q}$ die Länge 0, und $[0,1]$ kann nicht abzählbar sein, weil es die Länge 1 hat.'
+  - id: monotone-konvergenz
+    titel: Satz von der monotonen Konvergenz
+    satz: 'Seien $0 \le f_1 \le f_2 \le \dots$ messbare Funktionen auf einem Maßraum $(X, \mathcal{A}, \mu)$ und $f = \lim_{n} f_n$ punktweise. Dann gilt $\lim_{n} \int f_n \, d\mu = \int f \, d\mu$.'
+    voraussetzungen: ['Alle $f_n$ sind messbar mit Werten in $[0, \infty]$.', 'Die Folge ist in jedem Punkt monoton wachsend.', 'Das Integral einer nichtnegativen messbaren Funktion ist das Supremum über einfache Funktionen darunter.']
+    idee: 'Die Ungleichung „≤“ folgt aus der Monotonie. Für „≥“ vergleicht man $f_n$ mit einer leicht verkleinerten einfachen Funktion $c \cdot s$.'
+    schritte:
+      - { aussage: 'Der Grenzwert $L$ der Integrale existiert und ist höchstens $\int f \, d\mu$.', latex: 'L := \lim_{n \to \infty} \int f_n \, d\mu \le \int f \, d\mu', grund: Monotonie des Integrals, warum: 'Aus $f_n \le f_{n+1} \le f$ folgt dieselbe Ordnung der Integrale. $f$ ist als Supremum abzählbar vieler messbarer Funktionen messbar.' }
+      - { aussage: 'Wähle eine einfache Funktion $s$ mit $0 \le s \le f$ und eine Zahl $c$ mit $0 < c < 1$. Die Mengen $E_n$ wachsen und schöpfen $X$ aus.', latex: 'E_n = \{x : f_n(x) \ge c \, s(x)\}, \qquad \bigcup_{n} E_n = X', grund: 'Konvergenz $f_n \to f$', warum: 'Ist $s(x) = 0$, liegt $x$ in jedem $E_n$. Ist $s(x) > 0$, gilt $c \, s(x) < s(x) \le f(x)$, also $f_n(x) \ge c \, s(x)$ ab einem Index. Dafür braucht man $c < 1$.' }
+      - { aussage: 'Auf $E_n$ liegt $f_n$ über $c \, s$.', latex: '\int f_n \, d\mu \ge \int_{E_n} f_n \, d\mu \ge c \int_{E_n} s \, d\mu', grund: Monotonie und Homogenität des Integrals, warum: '$f_n$ ist nichtnegativ, daher verkleinert das Einschränken auf $E_n$ das Integral höchstens.' }
+      - { aussage: 'Für $n \to \infty$ konvergiert das rechte Integral. Schreibe dazu $s = \sum_j a_j \mathbf{1}_{A_j}$.', latex: '\int_{E_n} s \, d\mu = \sum_{j} a_j \, \mu(A_j \cap E_n) \to \sum_j a_j \, \mu(A_j) = \int s \, d\mu', grund: Stetigkeit des Maßes von unten, warum: 'Die Mengen $A_j \cap E_n$ wachsen mit $n$ gegen $A_j$. Die Summe hat nur endlich viele Summanden.' }
+      - { aussage: 'Also gilt $L \ge c \int s \, d\mu$ für alle $c < 1$ und alle solchen $s$.', latex: 'L \ge \sup_{s} \int s \, d\mu = \int f \, d\mu', grund: 'Grenzübergang $c \to 1$, dann Definition des Integrals', warum: '$L$ hängt weder von $c$ noch von $s$ ab.' }
+    schluss: 'Beide Ungleichungen zusammen ergeben $L = \int f \, d\mu$.'
+fehler:
+  - { falsch: 'Eine Menge, die überall dicht liegt, muss eine positive Länge haben.', richtig: 'Die rationalen Zahlen liegen dicht in $\mathbb{R}$ und haben trotzdem die Länge 0. Dichtheit und Größe sind verschiedene Begriffe.' }
+  - { falsch: 'Konvergiert $f_n$ in jedem Punkt gegen $f$, dann konvergieren auch die Integrale.', richtig: 'Bei $f_n = n \cdot \mathbf{1}_{(0,1/n)}$ sind alle Integrale 1, das Integral der Grenzfunktion ist 0. Man braucht Monotonie oder eine integrierbare Schranke.' }
+  - { falsch: 'Fast überall bedeutet überall bis auf endlich viele Punkte.', richtig: 'Die Ausnahmemenge muss das Maß 0 haben. Sie kann unendlich und sogar überabzählbar sein.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Die Funktion $f$ hat auf $[0, 1)$ den Wert 2, auf $[1, 3]$ den Wert 5 und sonst den Wert 0. Berechne $\int f \, d\lambda$.', ergebnis: '2*1+5*2', hinweise: ['Es kommen nur endlich viele Werte vor.', 'Rechne Wert mal Länge für jeden Wert.'], loesung: [{ text: 'Die Längen sind 1 und 2.', latex: '2 \cdot 1 + 5 \cdot 2 = 12' }], irrtum: '7 entsteht, wenn man nur die Werte addiert und die Längen vergisst.' }
+  - { art: zahl, grad: 2, aufgabe: 'Bestimme das Lebesgue-Maß von $[0, 2] \cup \{5\} \cup ([7, 8] \setminus \mathbb{Q})$.', ergebnis: '2+0+1', hinweise: ['Die drei Teile sind disjunkt, also darfst du addieren.', 'Ein Punkt hat das Maß 0. Welches Maß haben die rationalen Zahlen in $[7, 8]$?'], loesung: [{ text: 'Das Intervall $[0,2]$ hat die Länge 2, der Punkt die Länge 0.' }, { text: 'Aus $[7,8]$ wird eine Nullmenge entfernt, die Länge bleibt 1.', latex: '2 + 0 + 1 = 3' }], irrtum: 'Wer den dritten Teil mit 0 zählt, verwechselt die irrationalen mit den rationalen Zahlen.' }
+  - art: wahl
+    grad: 2
+    aufgabe: 'Es ist $f_n = n \cdot \mathbf{1}_{(0, 1/n)}$ auf $(0, 1)$. Warum ist der Satz von der majorisierten Konvergenz nicht anwendbar?'
+    hinweise: ['Eine Schranke $g$ muss über allen $f_n$ gleichzeitig liegen.', 'Auf $[\frac{1}{n+1}, \frac{1}{n})$ gilt $g \ge n$. Wie groß ist das Integral von $g$ dann mindestens?']
+    antworten: [{ t: 'Es gibt keine integrierbare gemeinsame Schranke.', richtig: true, weil: 'Eine Schranke hätte auf $[\frac{1}{n+1}, \frac{1}{n})$ mindestens den Wert $n$. Ihr Integral wäre mindestens $\sum \frac{1}{n+1} = \infty$.' }, { t: 'Die Funktionen sind nicht messbar.', weil: 'Sie sind Vielfache von Indikatorfunktionen offener Intervalle, also messbar.' }, { t: 'Die Folge konvergiert nicht punktweise.', weil: 'Für jedes $x > 0$ ist $f_n(x) = 0$, sobald $\frac{1}{n} \le x$ ist.' }]
+    loesung: [{ text: 'Eine gemeinsame Schranke $g$ erfüllt auf jedem Streifen $g \ge n$.', latex: '\int g \, d\lambda \ge \sum_{n=1}^{\infty} n \left(\frac{1}{n} - \frac{1}{n+1}\right) = \sum_{n=1}^{\infty} \frac{1}{n+1} = \infty' }]
+  - art: schritte
+    grad: 2
+    aufgabe: 'Für die Cantor-Menge entfernt man aus $[0, 1]$ das offene mittlere Drittel, dann aus jedem Rest wieder das mittlere Drittel und so weiter.'
+    hinweise: ['In jedem Schritt bleiben zwei Drittel der Länge übrig.', 'Nach $n$ Schritten ist die Länge $(2/3)^n$.']
+    teile: [{ frage: 'Welche Länge bleibt nach einem Schritt?', ergebnis: '2/3' }, { frage: 'Welche Länge bleibt nach drei Schritten?', ergebnis: '(2/3)^3' }, { frage: 'Welches Maß hat die Menge, die am Ende übrig bleibt?', ergebnis: '0' }]
+    loesung: [{ text: 'Jeder Schritt multipliziert die Länge mit $\frac{2}{3}$.', latex: '\left(\frac{2}{3}\right)^3 = \frac{8}{27}' }, { text: 'Die Cantor-Menge liegt in jeder dieser Mengen, ihr Maß ist also höchstens $(2/3)^n$ für jedes $n$.', latex: '\lim_{n \to \infty} \left(\frac{2}{3}\right)^n = 0' }]
+    irrtum: 'Aus dem Maß 0 folgt nicht, dass die Menge leer oder abzählbar ist.'
+  - { art: zahl, grad: 3, aufgabe: 'Berechne $\int_0^1 \sum_{k=0}^{\infty} \left(\frac{x}{2}\right)^k dx$.', ergebnis: '2*ln(2)', toleranz: 0.005, hinweise: ['Alle Summanden sind nichtnegativ, Summe und Integral dürfen vertauscht werden. Hier geht es aber noch einfacher.', 'Die Summe ist eine geometrische Reihe mit dem Wert $\frac{1}{1 - x/2}$.', 'Eine Stammfunktion ist $-2 \ln(1 - \frac{x}{2})$.'], loesung: [{ text: 'Die Reihe ist geometrisch.', latex: '\sum_{k=0}^{\infty} \left(\frac{x}{2}\right)^k = \frac{1}{1 - x/2}' }, { text: 'Integrieren.', latex: '\left[-2 \ln\left(1 - \frac{x}{2}\right)\right]_0^1 = -2 \ln \frac{1}{2} = 2 \ln 2 \approx 1{,}386' }], irrtum: '$\ln 2$ ohne den Faktor 2 entsteht, wenn man die innere Ableitung vergisst.' }
+  - { art: ordnen, grad: 3, aufgabe: 'Ordne den Beweis des Satzes von der monotonen Konvergenz.', teile: ['Aus $f_n \le f$ folgt $L := \lim \int f_n \le \int f$.', 'Wähle eine einfache Funktion $0 \le s \le f$ und $0 < c < 1$.', 'Die Mengen $E_n = \{f_n \ge c \, s\}$ wachsen gegen den ganzen Raum.', 'Es gilt $\int f_n \ge c \int_{E_n} s$.', 'Für $n \to \infty$ folgt $L \ge c \int s$ aus der Stetigkeit des Maßes von unten.', 'Mit $c \to 1$ und dem Supremum über $s$ folgt $L \ge \int f$.'], hinweise: ['Beginne mit der leichten Ungleichung.', 'Die Mengen $E_n$ kann man erst bilden, wenn $s$ und $c$ gewählt sind.'], loesung: [{ text: 'Erst die Ungleichung aus der Monotonie, dann die Wahl von $s$ und $c$, dann die Mengen $E_n$, die Abschätzung und zuletzt zwei Grenzübergänge.' }] }
+verbindungen: [{ zu: integral, warum: 'Das Lebesgue-Integral erweitert das Integral aus der Oberstufe.' }, { zu: masstheoretische-stochastik, warum: 'Wahrscheinlichkeiten sind Maße mit Gesamtmasse 1, Erwartungswerte sind Integrale.' }, { zu: funktionalanalysis, warum: 'Die Räume $L^p$ sind erst mit dem Lebesgue-Integral vollständig.' }, { zu: mengen-relationen, warum: 'Abzählbarkeit entscheidet, welche Vereinigungen ein Maß verträgt.' }]
+quellen:
+  - { titel: 'Wikipedia: Lebesgue-Integral', url: 'https://de.wikipedia.org/wiki/Lebesgue-Integral' }
+  - { titel: 'Wikipedia: Maßtheorie', url: 'https://de.wikipedia.org/wiki/Ma%C3%9Ftheorie' }

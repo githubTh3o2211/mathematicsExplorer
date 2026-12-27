@@ -1,0 +1,109 @@
+id: zahlentheorie
+titel: Zahlentheorie
+fach: diskret
+stufe: 4
+grad: 2
+teaser: Rechnen mit Resten galt lange als nutzlos schön. Heute sichert es Nachrichten im Internet.
+umfasst: [Kongruenz, Restklassen, größter gemeinsamer Teiler, euklidischer Algorithmus, Lemma von Bézout, modulares Inverses, kleiner Satz von Fermat, Satz von Euler, Eulersche Phi-Funktion, chinesischer Restsatz, RSA]
+fragen: ['Welche Endziffer hat eine riesige Potenz?', 'Wie findet man den ggT ohne Primfaktoren?', 'Wie funktioniert RSA-Verschlüsselung?', 'Kann man modulo einer Zahl dividieren?']
+werkzeuge: [euklid, modulo]
+experimente:
+  - { titel: 'Rechteck mit Quadraten füllen', werte: { a: 48, b: 18 }, auftrag: 'Lege immer das größtmögliche Quadrat hinein. Welche Seitenlänge hat das kleinste?', beobachtung: 'Zwei Quadrate mit Seite 18, eines mit 12, zwei mit 6. Die letzte Seitenlänge 6 ist der ggT. Mit Quadraten dieser Größe lässt sich das ganze Rechteck auslegen.' }
+  - { titel: 'Der langsamste Fall', werte: { a: 144, b: 89 }, auftrag: 'Zwei benachbarte Fibonacci-Zahlen. Wie viele verschiedene Quadratgrößen kommen vor?', beobachtung: 'Es passt fast immer nur ein Quadrat hinein: 89, 55, 34, 21, 13, 8, 5, 3, 2, 1. Fibonacci-Zahlen brauchen die meisten Schritte. Der ggT ist 1.' }
+  - { titel: 'Malnehmen im Kreis', werkzeug: modulo, werte: { m: 11, k: 3, ansicht: multiplikation }, auftrag: 'Jede Zahl x wird mit 3x verbunden, gerechnet modulo 11. Trifft jeder Punkt genau einen anderen?', beobachtung: 'Ja. Weil 11 eine Primzahl ist, werden die Punkte 1 bis 10 nur umgeordnet. Kein Ziel kommt doppelt vor. Genau das steckt im Beweis des kleinen Fermat.' }
+  - { titel: 'Wenn es schiefgeht', werkzeug: modulo, werte: { m: 12, k: 4, ansicht: multiplikation }, auftrag: 'Jetzt m = 12 und k = 4. Welche Punkte werden getroffen?', beobachtung: 'Nur 0, 4 und 8. Weil 4 und 12 gemeinsame Teiler haben, fallen Produkte zusammen, zum Beispiel 4 · 1 und 4 · 4. Durch 4 kann man modulo 12 nicht teilen.' }
+ebenen:
+  einfach: |
+    Es ist 10 Uhr. In 5 Stunden ist es 3 Uhr, nicht 15 Uhr, jedenfalls auf einer Uhr mit zwölf Zahlen. Du rechnest im Kreis und behältst nur den **Rest**.
+    Mit Wochentagen geht es genauso: In 100 Tagen sind 14 volle Wochen und 2 Tage vergangen. Aus Montag wird Mittwoch.
+  schule: |
+    $a \equiv b \pmod m$ heißt: $a$ und $b$ lassen beim Teilen durch $m$ denselben Rest. Mit solchen **Kongruenzen** darf man addieren und multiplizieren wie mit Gleichungen.
+    Beispiel: Die Endziffer von $7^{100}$ ist der Rest modulo 10. Aus $7^2 = 49 \equiv -1$ folgt $7^{4} \equiv 1$, also $7^{100} = (7^4)^{25} \equiv 1$.
+    Der **euklidische Algorithmus** findet den ggT durch wiederholtes Teilen mit Rest: Ersetze $(a, b)$ durch $(b, \text{Rest von } a : b)$, bis der Rest 0 ist. Der letzte Teiler ist der ggT.
+  fortgeschritten: |
+    Rechnet man den euklidischen Algorithmus rückwärts, erhält man das **Lemma von Bézout**: Es gibt ganze Zahlen $s, t$ mit $\operatorname{ggT}(a, b) = sa + tb$. Daraus folgt: $a$ hat modulo $m$ genau dann ein **Inverses**, wenn $\operatorname{ggT}(a, m) = 1$ ist.
+    **Kleiner Fermat**: Für eine Primzahl $p$ und $p \nmid a$ gilt $a^{p-1} \equiv 1 \pmod p$. Riesige Exponenten darf man also modulo $p - 1$ verkleinern.
+    **RSA** beruht auf einem Ungleichgewicht: Zwei große Primzahlen zu multiplizieren ist leicht, das Produkt zu zerlegen ist nach heutigem Wissen für klassische Computer praktisch unmöglich. Bewiesen ist das nicht. Ein großer, fehlerkorrigierter Quantencomputer könnte es mit dem Algorithmus von Shor.
+  universitaet: |
+    Für $m \ge 1$ ist $\mathbb{Z}/m\mathbb{Z}$ ein kommutativer Ring, seine Einheitengruppe $(\mathbb{Z}/m\mathbb{Z})^\times = \{[a] : \operatorname{ggT}(a, m) = 1\}$ hat die Ordnung $\varphi(m)$. Mit dem Satz von [Lagrange](thema:gruppen) folgt der **Satz von Euler**: $a^{\varphi(m)} \equiv 1 \pmod m$ für $\operatorname{ggT}(a, m) = 1$. Fermat ist der Fall $m = p$.
+    **Chinesischer Restsatz**: Sind $m_1, \dots, m_r$ paarweise teilerfremd und $m = m_1 \cdots m_r$, so ist $\mathbb{Z}/m\mathbb{Z} \cong \prod_i \mathbb{Z}/m_i\mathbb{Z}$ als Ring. Daraus folgt $\varphi(mn) = \varphi(m)\varphi(n)$ für teilerfremde $m, n$.
+    Die Umkehrung des kleinen Fermat ist falsch: $561 = 3 \cdot 11 \cdot 17$ erfüllt $a^{560} \equiv 1 \pmod{561}$ für alle zu 561 teilerfremden $a$. Solche Zahlen heißen **Carmichael-Zahlen**, es gibt unendlich viele. Primzahltests wie der von Miller und Rabin prüfen deshalb zusätzlich Quadratwurzeln von 1.
+    $(\mathbb{Z}/p\mathbb{Z})^\times$ ist zyklisch. Ein Erzeuger heißt **Primitivwurzel**. Auf der Schwierigkeit, dort Logarithmen zu berechnen, beruht der Schlüsselaustausch von Diffie und Hellman.
+formeln:
+  - { name: Kongruenz, latex: 'a \equiv b \pmod m \;\Leftrightarrow\; m \mid a - b', aussage: 'Gleicher Rest beim Teilen durch $m$.', gilt: 'Für ganze Zahlen $a, b$ und $m \ge 1$.' }
+  - { name: Euklidischer Schritt, latex: '\operatorname{ggT}(a, b) = \operatorname{ggT}(b,\, a \bmod b)', aussage: 'Teilen mit Rest ändert den ggT nicht.', gilt: 'Für ganze Zahlen $a \ge 0$ und $b \ge 1$.' }
+  - { name: Kleiner Satz von Fermat, latex: 'a^{p-1} \equiv 1 \pmod p', aussage: 'Potenzen wiederholen sich modulo einer Primzahl spätestens nach $p - 1$ Schritten.', gilt: 'Für Primzahlen $p$ und ganze Zahlen $a$, die nicht durch $p$ teilbar sind.' }
+  - { name: RSA, latex: 'c \equiv x^e \pmod n, \qquad x \equiv c^d \pmod n', aussage: 'Verschlüsseln mit dem öffentlichen Exponenten $e$, entschlüsseln mit dem geheimen $d$.', gilt: 'Für $n = pq$ mit verschiedenen Primzahlen, $ed \equiv 1 \pmod{(p-1)(q-1)}$ und $0 \le x < n$.' }
+beispiele:
+  - titel: Ein modulares Inverses finden
+    gegeben: '$a = 7$ und $m = 40$'
+    gesucht: 'die Zahl $d$ mit $7d \equiv 1 \pmod{40}$ und $0 < d < 40$'
+    methode: Erweiterter euklidischer Algorithmus
+    warum: 'Er liefert die Darstellung $1 = s \cdot 7 + t \cdot 40$. Modulo 40 verschwindet der zweite Summand, und $s$ ist das Inverse.'
+    schritte:
+      - { text: 'Vorwärts teilen.', latex: '40 = 5 \cdot 7 + 5, \qquad 7 = 1 \cdot 5 + 2, \qquad 5 = 2 \cdot 2 + 1' }
+      - { text: 'Rückwärts einsetzen, beginnend mit der letzten Zeile.', latex: '1 = 5 - 2 \cdot 2 = 5 - 2(7 - 5) = 3 \cdot 5 - 2 \cdot 7' }
+      - { text: 'Auch die 5 ersetzen.', latex: '1 = 3(40 - 5 \cdot 7) - 2 \cdot 7 = 3 \cdot 40 - 17 \cdot 7' }
+      - { text: 'Modulo 40 lesen und in den gewünschten Bereich bringen.', latex: '-17 \equiv 23 \pmod{40}' }
+    ergebnis: '$d = 23$. Probe: $7 \cdot 23 = 161 = 4 \cdot 40 + 1$.'
+  - titel: Eine kleine RSA-Rechnung
+    gegeben: '$p = 5$, $q = 11$, öffentlicher Exponent $e = 3$, Nachricht $x = 2$'
+    gesucht: 'Geheimer Schlüssel $d$, Geheimtext $c$ und Entschlüsselung'
+    methode: RSA-Verfahren
+    warum: 'Mit kleinen Zahlen sieht man jeden Schritt. In der Praxis haben $p$ und $q$ jeweils mehr als 300 Dezimalstellen.'
+    schritte:
+      - { text: 'Modul und Hilfszahl.', latex: 'n = 55, \qquad (p-1)(q-1) = 40' }
+      - { text: 'Geheimer Exponent.', latex: '3 \cdot 27 = 81 = 2 \cdot 40 + 1 \;\Rightarrow\; d = 27' }
+      - { text: 'Verschlüsseln.', latex: 'c = 2^3 = 8' }
+      - { text: 'Entschlüsseln: $8^{27} = 2^{81}$. Modulo 5 ist $2^4 \equiv 1$, modulo 11 ist $2^{10} \equiv 1$.', latex: '2^{81} = (2^{4})^{20} \cdot 2 \equiv 2 \pmod 5, \qquad 2^{81} = (2^{10})^{8} \cdot 2 \equiv 2 \pmod{11}' }
+    ergebnis: '$8^{27} \equiv 2 \pmod{55}$, die Nachricht ist wieder da. 5 und 11 teilen beide $2^{81} - 2$, also teilt auch 55 diese Zahl.'
+beweise:
+  - id: kleiner-fermat
+    titel: Kleiner Satz von Fermat
+    satz: 'Ist $p$ eine Primzahl und $a$ eine ganze Zahl mit $p \nmid a$, so gilt $a^{p-1} \equiv 1 \pmod p$.'
+    voraussetzungen: ['$p$ ist eine Primzahl.', '$p$ teilt $a$ nicht.', 'Benutzt wird das Lemma von Euklid: Teilt eine Primzahl ein Produkt, so teilt sie mindestens einen Faktor.']
+    idee: 'Multiplizieren mit $a$ ordnet die Reste $1, \dots, p-1$ nur um. Das Produkt aller Reste bleibt daher gleich.'
+    schritte:
+      - { aussage: 'Betrachte die Zahlen $a, 2a, \dots, (p-1)a$. Keine ist durch $p$ teilbar.', latex: 'p \nmid ja \quad (1 \le j \le p-1)', grund: 'Lemma von Euklid', warum: '$p$ teilt weder $a$ (Voraussetzung) noch $j$ (weil $0 < j < p$).' }
+      - { aussage: 'Ihre Reste modulo $p$ sind paarweise verschieden.', latex: 'ia \equiv ja \;\Rightarrow\; p \mid (i-j)a \;\Rightarrow\; p \mid i - j \;\Rightarrow\; i = j', grund: 'Lemma von Euklid', warum: '$p \nmid a$, also muss $p$ die Differenz teilen. Wegen $|i - j| < p$ ist sie 0.' }
+      - { aussage: 'Also sind es genau die Reste $1, \dots, p-1$ in anderer Reihenfolge.', latex: 'a \cdot 2a \cdots (p-1)a \equiv 1 \cdot 2 \cdots (p-1) \pmod p', grund: 'Schubfachprinzip', warum: '$p - 1$ verschiedene Reste in einer Menge mit $p - 1$ Elementen treffen jedes Element genau einmal.' }
+      - { aussage: 'Links die Faktoren $a$ sammeln.', latex: 'a^{p-1}\,(p-1)! \equiv (p-1)! \pmod p \;\Rightarrow\; p \mid (p-1)!\,(a^{p-1} - 1)', grund: 'Kommutativität und Definition der Kongruenz', warum: 'Es sind genau $p - 1$ Faktoren.' }
+      - { aussage: 'Die Fakultät kürzen.', latex: 'p \mid a^{p-1} - 1', grund: 'Lemma von Euklid', warum: '$p$ teilt keinen der Faktoren $1, \dots, p-1$, also auch nicht $(p-1)!$. Dann muss $p$ den anderen Faktor teilen.' }
+    schluss: 'Multipliziert man mit $a$, folgt $a^p \equiv a \pmod p$. Diese Fassung gilt sogar für alle ganzen $a$, denn für $p \mid a$ sind beide Seiten 0.'
+  - id: rsa-korrektheit
+    titel: Warum RSA richtig entschlüsselt
+    satz: 'Seien $p \ne q$ Primzahlen, $n = pq$ und $ed \equiv 1 \pmod{(p-1)(q-1)}$ mit $e, d \ge 1$. Dann gilt $x^{ed} \equiv x \pmod n$ für jede ganze Zahl $x$.'
+    voraussetzungen: ['$p$ und $q$ sind verschiedene Primzahlen.', '$e, d$ sind positive ganze Zahlen mit $ed = 1 + k(p-1)(q-1)$ für ein ganzes $k \ge 0$.']
+    idee: 'Zeige die Behauptung einzeln modulo $p$ und modulo $q$ mit dem kleinen Fermat. Dann setze beides zusammen.'
+    schritte:
+      - { aussage: 'Modulo $p$, Fall $p \mid x$: Beide Seiten sind 0.', latex: 'x^{ed} \equiv 0 \equiv x \pmod p', grund: '$ed \ge 1$', warum: 'Eine Potenz mit positivem Exponenten bleibt durch $p$ teilbar.' }
+      - { aussage: 'Modulo $p$, Fall $p \nmid x$: Fermat anwenden.', latex: 'x^{ed} = x \cdot \left(x^{p-1}\right)^{k(q-1)} \equiv x \cdot 1 = x \pmod p', grund: 'Kleiner Satz von Fermat', warum: 'Der Exponent ist $ed = 1 + k(p-1)(q-1)$.' }
+      - { aussage: 'Genauso modulo $q$.', latex: 'x^{ed} \equiv x \pmod q', grund: 'Symmetrie der Voraussetzungen', warum: '$p$ und $q$ spielen dieselbe Rolle.' }
+      - { aussage: 'Beide Primzahlen teilen $x^{ed} - x$, also auch ihr Produkt.', latex: 'p \mid x^{ed} - x,\ q \mid x^{ed} - x \;\Rightarrow\; pq \mid x^{ed} - x', grund: 'Lemma von Euklid', warum: 'Schreibe $x^{ed} - x = p\,y$. $q$ teilt $py$, aber nicht $p$, weil beide verschiedene Primzahlen sind. Also teilt $q$ die Zahl $y$.' }
+    schluss: 'Mit $0 \le x < n$ ist $x$ durch seinen Rest modulo $n$ eindeutig bestimmt, die Nachricht kommt also exakt zurück. Über die Sicherheit sagt dieser Beweis nichts.'
+fehler:
+  - { falsch: 'In Kongruenzen darf man immer kürzen.', richtig: '$2 \cdot 3 \equiv 2 \cdot 6 \pmod 6$, aber $3 \not\equiv 6 \pmod 6$. Kürzen darf man nur Zahlen, die zum Modul teilerfremd sind.' }
+  - { falsch: 'Den Exponenten darf man modulo $m$ reduzieren.', richtig: 'Bei einer Primzahl $p$ reduziert man modulo $p - 1$. $2^5 = 32 \equiv 2 \pmod 5$, aber $2^0 = 1$.' }
+  - { falsch: 'Gilt $a^{n-1} \equiv 1 \pmod n$, dann ist $n$ prim.', richtig: '$2^{340} \equiv 1 \pmod{341}$, obwohl $341 = 11 \cdot 31$ ist.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Berechne mit dem euklidischen Algorithmus $\operatorname{ggT}(84, 30)$.', ergebnis: '6', hinweise: ['$84 = 2 \cdot 30 + 24$', '$30 = 1 \cdot 24 + 6$'], loesung: [{ text: 'Teilen mit Rest, bis der Rest 0 ist.', latex: '84 = 2 \cdot 30 + 24, \quad 30 = 1 \cdot 24 + 6, \quad 24 = 4 \cdot 6 + 0' }, { text: 'Der letzte Rest ungleich 0 ist der ggT.', latex: '\operatorname{ggT}(84, 30) = 6' }], irrtum: '24 ist nur ein Zwischenrest. 24 teilt 84 nicht.' }
+  - { art: zahl, grad: 2, aufgabe: 'Welchen Rest lässt $3^{100}$ beim Teilen durch 7?', ergebnis: '3^4-11*7', hinweise: ['Nach Fermat ist $3^6 \equiv 1 \pmod 7$.', '$100 = 16 \cdot 6 + 4$', 'Berechne den Rest von $3^4 = 81$.'], loesung: [{ text: 'Exponent verkleinern.', latex: '3^{100} = (3^6)^{16} \cdot 3^4 \equiv 3^4 = 81 \pmod 7' }, { text: 'Rest bestimmen.', latex: '81 = 11 \cdot 7 + 4' }], irrtum: 'Wer den Exponenten modulo 7 statt modulo 6 verkleinert, rechnet mit $3^2 = 9$ und erhält den falschen Rest 2.' }
+  - art: schritte
+    grad: 2
+    aufgabe: 'RSA mit $p = 3$, $q = 11$ und $e = 3$.'
+    hinweise: ['$(p-1)(q-1) = 2 \cdot 10$', 'Suche $d$ mit $3d = 1 + 20k$.', '$4^3 = 64$. Welcher Rest bleibt modulo 33?']
+    teile: [{ frage: 'Wie groß ist $(p-1)(q-1)$?', ergebnis: '2*10' }, { frage: 'Welches kleinste positive $d$ erfüllt $3d \equiv 1 \pmod{20}$?', ergebnis: '21/3' }, { frage: 'Verschlüssele $x = 4$. Wie lautet $c$?', ergebnis: '4^3-33' }]
+    loesung: [{ text: 'Schlüssel.', latex: '3 \cdot 7 = 21 \equiv 1 \pmod{20} \;\Rightarrow\; d = 7' }, { text: 'Verschlüsseln.', latex: '4^3 = 64 = 33 + 31 \;\Rightarrow\; c = 31' }, { text: 'Probe: $31 \equiv -2 \pmod{33}$.', latex: '(-2)^7 = -128 = -4 \cdot 33 + 4 \equiv 4 \pmod{33}' }]
+    irrtum: 'Für $d$ rechnet man modulo $(p-1)(q-1) = 20$, für die Nachricht modulo $n = 33$.'
+  - art: wahl
+    grad: 1
+    aufgabe: 'Welche Zahl hat modulo 15 ein multiplikatives Inverses?'
+    hinweise: ['Entscheidend ist der ggT mit 15.']
+    antworten: [{ t: '8', richtig: true, weil: '$\operatorname{ggT}(8, 15) = 1$. Es ist $8 \cdot 2 = 16 \equiv 1$.' }, { t: '6', weil: '6 und 15 haben den gemeinsamen Teiler 3. Alle Vielfachen von 6 lassen modulo 15 Reste, die durch 3 teilbar sind.' }, { t: '10', weil: 'Der gemeinsame Teiler ist 5.' }, { t: '9', weil: 'Der gemeinsame Teiler ist 3.' }]
+    loesung: [{ text: 'Kriterium.', latex: 'a \text{ invertierbar modulo } m \;\Leftrightarrow\; \operatorname{ggT}(a, m) = 1' }]
+  - { art: ordnen, grad: 3, aufgabe: 'Ordne den Beweis des kleinen Satzes von Fermat.', teile: ['Die Zahlen $a, 2a, \dots, (p-1)a$ betrachten, keine ist durch $p$ teilbar', 'Zeigen, dass ihre Reste paarweise verschieden sind', 'Schließen, dass es die Reste $1, \dots, p-1$ in anderer Reihenfolge sind', 'Alles multiplizieren: $a^{p-1}(p-1)! \equiv (p-1)! \pmod p$', '$(p-1)!$ kürzen, weil $p$ keinen Faktor teilt'], hinweise: ['Vor dem Multiplizieren muss man wissen, welche Reste vorkommen.'], loesung: [{ text: 'Vielfache, verschieden, Umordnung, Produkt, Kürzen.' }] }
+  - { art: zahl, grad: 1, aufgabe: 'Heute ist Montag. Welcher Wochentag ist in 1000 Tagen? Gib die Zahl der Tage nach Montag an (0 für Montag, 6 für Sonntag).', ergebnis: '1000-142*7', hinweise: ['Gesucht ist der Rest von 1000 beim Teilen durch 7.', '$142 \cdot 7 = 994$'], loesung: [{ text: 'Teilen mit Rest.', latex: '1000 = 142 \cdot 7 + 6' }, { text: 'Sechs Tage nach Montag ist Sonntag.' }], irrtum: 'Die 142 ganzen Wochen ändern den Wochentag nicht.' }
+verbindungen: [{ zu: teilbarkeit-primzahlen, warum: 'Teiler, Primzahlen und ggT sind die Grundlage.' }, { zu: gruppen, warum: 'Fermat und Euler sind Spezialfälle des Satzes von Lagrange.' }, { zu: ringe-koerper, warum: 'Restklassen modulo einer Primzahl bilden einen Körper.' }, { zu: analytische-zahlentheorie, warum: 'Dort geht es um die Verteilung der Primzahlen.' }]
+quellen:
+  - { titel: 'Wikipedia: Kleiner fermatscher Satz', url: 'https://de.wikipedia.org/wiki/Kleiner_fermatscher_Satz' }
+  - { titel: 'Wikipedia: RSA-Kryptosystem', url: 'https://de.wikipedia.org/wiki/RSA-Kryptosystem' }

@@ -1,0 +1,119 @@
+id: winkel-dreiecke
+titel: Winkel und Dreiecke
+fach: geometrie
+stufe: 2
+grad: 1
+teaser: Reiß die drei Ecken eines Papierdreiecks ab und lege sie aneinander. Es entsteht immer eine gerade Linie.
+umfasst: [Winkelarten, Scheitelwinkel, Nebenwinkel, Stufenwinkel, Wechselwinkel, Winkelsumme, gleichschenkliges Dreieck, Basiswinkelsatz, Kongruenzsätze, Umkreis, Inkreis, Höhen, Schwerpunkt, Konstruieren mit Zirkel und Lineal]
+fragen: ['Warum ist die Winkelsumme im Dreieck 180 Grad?', 'Wann sind zwei Dreiecke kongruent?', 'Wie konstruiere ich ein Dreieck aus drei Seiten?', 'Wie finde ich den Mittelpunkt des Umkreises?']
+werkzeuge: [dreieck, geometrie]
+experimente:
+  - { titel: Immer 180 Grad, werte: { linien: keine, winkelsumme: true }, auftrag: 'Zieh an den Ecken und mach das Dreieck so schief wie möglich. Was passiert mit der Summe der Winkel?', beobachtung: 'Sie bleibt 180°. Wird ein Winkel größer, werden die beiden anderen zusammen um genauso viel kleiner.' }
+  - { titel: Gleich weit von allen Ecken, werte: { linien: mittelsenkrechte }, auftrag: 'Wo schneiden sich die Mittelsenkrechten? Mach das Dreieck spitz, rechtwinklig und stumpf.', beobachtung: 'Sie schneiden sich immer in einem Punkt, dem Mittelpunkt des Umkreises. Im spitzwinkligen Dreieck liegt er innen, im rechtwinkligen auf der längsten Seite, im stumpfwinkligen außen.' }
+  - { titel: Der Punkt zum Balancieren, werte: { linien: seitenhalbierende }, auftrag: 'Verbinde jede Ecke mit der Mitte der gegenüberliegenden Seite. Verlässt der Schnittpunkt jemals das Dreieck?', beobachtung: 'Nein. Es ist der Schwerpunkt, er liegt immer innen und teilt jede Seitenhalbierende von der Ecke aus im Verhältnis 2 zu 1.' }
+  - { titel: Selbst konstruieren, werkzeug: geometrie, werte: { vorlage: umkreis }, auftrag: 'Zieh an einer Ecke der fertigen Konstruktion. Welche Beziehungen bleiben erhalten?', beobachtung: 'Der Kreis geht weiter durch alle drei Ecken. Eine Konstruktion legt Beziehungen fest und nicht nur ein einzelnes Bild.' }
+ebenen:
+  einfach: |
+    Ein **Winkel** sagt, wie weit etwas aufgedreht ist. Eine Viertelumdrehung ist ein rechter Winkel mit 90 Grad, eine halbe Umdrehung hat 180 Grad.
+    Ein Dreieck hat drei Winkel. Zusammen sind sie immer so groß wie eine halbe Umdrehung, egal wie das Dreieck aussieht.
+    Dreiecke sind stabil. Baust du eines aus drei Stäben, kannst du es nicht mehr verbiegen. Ein Viereck aus vier Stäben schon. Deshalb stecken in Kränen und Brücken so viele Dreiecke.
+  schule: |
+    **Winkel an Geraden**: Scheitelwinkel sind gleich groß, Nebenwinkel ergeben zusammen 180°. An parallelen Geraden sind Stufenwinkel gleich groß und Wechselwinkel auch.
+    **Winkel im Dreieck**: $\alpha + \beta + \gamma = 180^\circ$. Im **gleichschenkligen** Dreieck sind die beiden Basiswinkel gleich groß, im gleichseitigen haben alle Winkel 60°.
+    Zwei Dreiecke sind **kongruent**, also deckungsgleich, wenn sie übereinstimmen in
+    - drei Seiten (SSS),
+    - zwei Seiten und dem Winkel dazwischen (SWS),
+    - einer Seite und zwei gleichliegenden Winkeln (WSW oder SWW),
+    - zwei Seiten und dem Winkel gegenüber der größeren (SsW).
+    Aus solchen Angaben kannst du das Dreieck mit Zirkel, Lineal und Geodreieck eindeutig konstruieren. Bei drei Seiten muss jede kürzer sein als die beiden anderen zusammen.
+  fortgeschritten: |
+    Vier besondere Punkte hat jedes Dreieck: Mittelsenkrechte treffen sich im Mittelpunkt des **Umkreises**, Winkelhalbierende im Mittelpunkt des **Inkreises**, Seitenhalbierende im **Schwerpunkt**, Höhen oder ihre Verlängerungen im **Höhenschnittpunkt**. Umkreismittelpunkt, Schwerpunkt und Höhenschnittpunkt liegen auf einer Geraden, der **Eulergeraden**. Nur im gleichseitigen Dreieck fallen sie zusammen.
+    Warum treffen sich die Mittelsenkrechten? Die Mittelsenkrechte von $AB$ enthält genau die Punkte, die von $A$ und $B$ gleich weit entfernt sind. Der Schnittpunkt zweier Mittelsenkrechten ist also von allen drei Ecken gleich weit entfernt und liegt damit auch auf der dritten.
+    Ein $n$-Eck ohne Überschneidungen lässt sich in $n - 2$ Dreiecke zerlegen. Seine Winkelsumme ist deshalb $(n - 2) \cdot 180^\circ$.
+  universitaet: |
+    Die Winkelsumme von 180° ist kein Naturgesetz, sondern hängt am **Parallelenaxiom**: Durch einen Punkt außerhalb einer Geraden gibt es genau eine Parallele. In der absoluten Geometrie, also ohne dieses Axiom, lässt sich mit dem archimedischen Axiom nur zeigen, dass die Winkelsumme höchstens 180° beträgt (Satz von Saccheri und Legendre).
+    In der hyperbolischen Ebene mit Krümmung $-1$ gilt $\alpha + \beta + \gamma = \pi - A$, auf der Einheitskugel $\alpha + \beta + \gamma = \pi + A$, wobei $A$ der Flächeninhalt ist. Beides sind Spezialfälle des Satzes von Gauß-Bonnet, siehe [Differentialgeometrie](thema:differentialgeometrie).
+    Kongruenz lässt sich über **Isometrien** definieren: Zwei Figuren heißen kongruent, wenn eine abstandserhaltende Abbildung der Ebene die eine auf die andere abbildet. Jede solche Abbildung ist eine Verkettung von höchstens drei Achsenspiegelungen.
+formeln:
+  - { name: Winkelsumme im Dreieck, latex: '\alpha + \beta + \gamma = 180^\circ', aussage: 'Die drei Innenwinkel ergeben zusammen einen gestreckten Winkel.', gilt: 'Für jedes Dreieck in der Ebene. Auf einer Kugel ist die Summe größer.' }
+  - { name: Winkelsumme im Vieleck, latex: 'S_n = (n - 2) \cdot 180^\circ', aussage: 'Ein $n$-Eck zerfällt in $n - 2$ Dreiecke.', gilt: 'Für ebene Vielecke ohne Überschneidungen mit $n \ge 3$ Ecken.' }
+  - { name: Dreiecksungleichung, latex: 'c < a + b', aussage: 'Der direkte Weg ist kürzer als der Umweg über die dritte Ecke.', gilt: 'Für jede Seite eines echten Dreiecks.' }
+beispiele:
+  - titel: Winkel an einer Dachspitze
+    gegeben: 'Ein symmetrisches Dach, beide Dachflächen sind um 35° geneigt'
+    gesucht: der Winkel an der Spitze
+    methode: Winkelsumme im gleichschenkligen Dreieck
+    warum: 'Der Giebel ist ein gleichschenkliges Dreieck. Die Neigungswinkel sind seine Basiswinkel, damit sind zwei von drei Winkeln bekannt.'
+    schritte:
+      - { text: 'Beide Basiswinkel zusammenzählen.', latex: '35^\circ + 35^\circ = 70^\circ' }
+      - { text: 'Von der Winkelsumme abziehen.', latex: '180^\circ - 70^\circ = 110^\circ' }
+    ergebnis: '110°. Der Winkel ist stumpf, das passt zu einem eher flachen Dach.'
+beweise:
+  - id: winkelsumme-dreieck
+    titel: Die Winkelsumme im Dreieck ist 180 Grad
+    satz: 'In jedem Dreieck $ABC$ der Ebene gilt $\alpha + \beta + \gamma = 180^\circ$.'
+    voraussetzungen: ['$A$, $B$ und $C$ liegen nicht auf einer Geraden.', 'Es gilt das Parallelenaxiom, also die gewöhnliche ebene Geometrie.']
+    idee: 'Durch $C$ eine Parallele zu $AB$ zeichnen. Dort liegen dann alle drei Winkel nebeneinander.'
+    schritte:
+      - { aussage: 'Zeichne durch $C$ die Parallele $g$ zur Geraden $AB$.', latex: 'g \parallel AB, \quad C \in g', grund: Parallelenaxiom, warum: '$C$ liegt nicht auf $AB$, also gibt es genau eine solche Parallele.' }
+      - { aussage: 'Zwischen $g$ und der Seite $CA$ entsteht ein Winkel $\alpha''$, zwischen $g$ und der Seite $CB$ ein Winkel $\beta''$.', latex: '\alpha'' = \alpha, \qquad \beta'' = \beta', grund: Wechselwinkelsatz an parallelen Geraden, warum: 'Die Geraden $CA$ und $CB$ schneiden die beiden Parallelen, und $\alpha''$ liegt zu $\alpha$ auf der jeweils anderen Seite der schneidenden Geraden. Ebenso bei $\beta''$ und $\beta$.' }
+      - { aussage: 'Auf einer Seite von $g$ liegen bei $C$ die Winkel $\alpha''$, $\gamma$ und $\beta''$ lückenlos nebeneinander.', latex: '\alpha'' + \gamma + \beta'' = 180^\circ', grund: Gestreckter Winkel, warum: 'Zusammen füllen sie genau die Halbebene unterhalb von $g$, weil $A$ und $B$ auf derselben Seite von $g$ liegen.' }
+      - { aussage: 'Einsetzen der gleich großen Winkel.', latex: '\alpha + \gamma + \beta = 180^\circ', grund: Schritt 2, warum: 'Gleich große Winkel dürfen in einer Summe ausgetauscht werden.' }
+    schluss: 'Über das Dreieck wurde nichts Besonderes angenommen, die Aussage gilt also für alle Dreiecke der Ebene.'
+  - id: basiswinkelsatz
+    titel: Basiswinkelsatz
+    satz: 'Ist im Dreieck $ABC$ die Seite $CA$ so lang wie $CB$, so sind die Winkel bei $A$ und $B$ gleich groß.'
+    voraussetzungen: ['$ABC$ ist ein Dreieck mit $|CA| = |CB|$.', 'Der Kongruenzsatz SSS ist bekannt.']
+    idee: 'Das Dreieck in zwei Hälften teilen und zeigen, dass sie deckungsgleich sind.'
+    schritte:
+      - { aussage: 'Sei $M$ die Mitte der Strecke $AB$. Verbinde $M$ mit $C$.', latex: '|AM| = |MB|', grund: Definition des Mittelpunkts, warum: 'Jede Strecke hat genau einen Mittelpunkt. $C$ liegt nicht auf $AB$, also entstehen zwei echte Dreiecke.' }
+      - { aussage: 'Die Dreiecke $AMC$ und $BMC$ stimmen in allen drei Seiten überein.', latex: '|AM| = |BM|, \quad |CA| = |CB|, \quad |MC| = |MC|', grund: 'Schritt 1, Voraussetzung und gemeinsame Seite', warum: 'Hier wird gebraucht, dass das Dreieck gleichschenklig ist.' }
+      - { aussage: 'Die beiden Teildreiecke sind kongruent, also sind entsprechende Winkel gleich groß.', latex: '\sphericalangle MAC = \sphericalangle CBM', grund: Kongruenzsatz SSS, warum: 'Beide Winkel liegen der gemeinsamen Seite $MC$ gegenüber und entsprechen sich deshalb.' }
+    schluss: 'Der Winkel bei $M$ ist auf beiden Seiten gleich groß, also jeweils 90°. $CM$ ist damit zugleich Höhe, Seitenhalbierende und Symmetrieachse.'
+fehler:
+  - { falsch: 'Ein größeres Dreieck hat eine größere Winkelsumme.', richtig: 'Beim Vergrößern bleiben alle Winkel gleich. Die Summe ist immer 180°.' }
+  - { falsch: 'Stimmen alle drei Winkel überein, sind die Dreiecke kongruent.', richtig: 'Dann sind sie nur [ähnlich](thema:aehnlichkeit). Alle gleichseitigen Dreiecke haben dreimal 60°, sind aber verschieden groß.' }
+  - { falsch: 'Zwei Seiten und irgendein Winkel legen das Dreieck fest.', richtig: 'Der Winkel muss zwischen den Seiten liegen oder der größeren gegenüber. Sonst kann es zwei verschiedene Dreiecke geben.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Zwei Winkel eines Dreiecks sind 47° und 68° groß. Wie groß ist der dritte?', ergebnis: '180-47-68', einheit: °, hinweise: ['Was ergeben alle drei zusammen?', 'Zähle 47 und 68 zusammen und zieh das Ergebnis von 180 ab.'], loesung: [{ text: 'Winkelsumme nach $\gamma$ auflösen.', latex: '\gamma = 180^\circ - 47^\circ - 68^\circ = 65^\circ' }] }
+  - art: schritte
+    grad: 2
+    aufgabe: Ein gleichschenkliges Dreieck hat an der Spitze einen Winkel von 40°.
+    hinweise: ['Die beiden Basiswinkel sind gleich groß.', 'Für beide zusammen bleiben $180^\circ - 40^\circ$.', 'Innen- und Außenwinkel sind Nebenwinkel.']
+    teile: [{ frage: 'Wie groß ist ein Basiswinkel?', ergebnis: '(180-40)/2', einheit: ° }, { frage: 'Wie groß ist der Außenwinkel an der Basis?', ergebnis: '180-70', einheit: ° }]
+    loesung: [{ text: 'Rest der Winkelsumme halbieren.', latex: '\frac{180^\circ - 40^\circ}{2} = 70^\circ' }, { text: 'Der Außenwinkel ergänzt den Innenwinkel zu 180°.', latex: '180^\circ - 70^\circ = 110^\circ' }]
+    irrtum: '140° sind beide Basiswinkel zusammen.'
+  - art: konstruktion
+    grad: 1
+    aufgabe: 'Die Strecke $AB$ ist 6 lang. Ziehe $C$ so, dass ein Dreieck entsteht, in dem $AC$ und $BC$ beide 5 lang sind.'
+    x: [-1, 8]
+    y: [-1, 6]
+    punkte: { A: [0, 0], B: [6, 0], C: [1, 3] }
+    beweglich: [C]
+    strecken: [AB, BC, AC]
+    bedingungen: [{ text: 'AC ist 5 lang', 'null': '(x_C-x_A)^2+(y_C-y_A)^2-25' }, { text: 'BC ist 5 lang', 'null': '(x_C-x_B)^2+(y_C-y_B)^2-25' }]
+    hinweise: ['Mit dem Zirkel würdest du um $A$ und um $B$ einen Kreis mit Radius 5 ziehen.', 'Beide Seiten sind gleich lang, also liegt $C$ genau über der Mitte von $AB$.', 'Die Mitte ist bei $x = 3$. Dort ist $C$ 4 hoch.']
+    loesung: [{ text: '$C$ liegt auf der Mittelsenkrechten von $AB$, also bei $x = 3$.' }, { text: 'Die Höhe folgt aus dem rechtwinkligen Dreieck mit den Seiten 3 und 5.', latex: '3^2 + 4^2 = 5^2 \;\Rightarrow\; C(3 \mid 4)' }]
+  - art: konstruktion
+    grad: 2
+    aufgabe: 'Ziehe $U$ zum Mittelpunkt des Umkreises von $ABC$.'
+    x: [-1, 7]
+    y: [-2, 6]
+    punkte: { A: [0, 0], B: [6, 0], C: [2, 4], U: [5, 4] }
+    beweglich: [U]
+    strecken: [AB, BC, AC]
+    bedingungen: [{ text: 'U ist von A und B gleich weit entfernt', 'null': '(x_U-x_A)^2+(y_U-y_A)^2-(x_U-x_B)^2-(y_U-y_B)^2' }, { text: 'U ist von A und C gleich weit entfernt', 'null': '(x_U-x_A)^2+(y_U-y_A)^2-(x_U-x_C)^2-(y_U-y_C)^2' }]
+    hinweise: ['Welche Punkte sind von $A$ und $B$ gleich weit entfernt?', 'Die Mittelsenkrechte von $AB$ ist die senkrechte Gerade bei $x = 3$.', 'Geh auf ihr nach unten, bis auch $C$ gleich weit weg ist.']
+    loesung: [{ text: '$U$ liegt auf der Mittelsenkrechten von $AB$, also $U(3 \mid y)$.' }, { text: 'Die Abstände zu $A$ und $C$ gleichsetzen.', latex: '9 + y^2 = 1 + (y - 4)^2 \;\Rightarrow\; 8y = 8 \;\Rightarrow\; y = 1' }]
+    irrtum: 'Der Schwerpunkt $\left(\frac{8}{3} \mid \frac{4}{3}\right)$ liegt in der Nähe, ist aber nicht gleich weit von allen Ecken entfernt.'
+  - art: wahl
+    grad: 2
+    aufgabe: Welche Angaben legen ein Dreieck bis auf seine Lage eindeutig fest?
+    hinweise: ['Vergleiche mit den vier Kongruenzsätzen.', 'Zu welcher Angabe kannst du zwei verschiedene Dreiecke zeichnen?']
+    antworten: [{ t: '$b = 5$ cm, $c = 7$ cm, $\alpha = 50^\circ$', richtig: true, weil: 'Der Winkel $\alpha$ liegt zwischen $b$ und $c$. Das ist der Kongruenzsatz SWS.' }, { t: '$\alpha = 50^\circ$, $\beta = 60^\circ$, $\gamma = 70^\circ$', weil: 'Die Größe fehlt. Alle Vergrößerungen haben dieselben Winkel.' }, { t: '$a = 3$ cm, $b = 4$ cm, $c = 9$ cm', weil: 'Dieses Dreieck gibt es nicht, denn $3 + 4 < 9$.' }, { t: '$a = 4$ cm, $c = 5$ cm, $\alpha = 40^\circ$', weil: 'Der Winkel liegt der kleineren Seite gegenüber. Hier gibt es zwei verschiedene Dreiecke.' }]
+    loesung: [{ text: 'Nur bei zwei Seiten mit eingeschlossenem Winkel ist hier alles festgelegt.' }]
+  - { art: ordnen, grad: 2, aufgabe: 'Ordne den Beweis für die Winkelsumme im Dreieck.', teile: ['Zeichne durch $C$ die Parallele zu $AB$.', 'Neben $\gamma$ entstehen an der Parallelen zwei Winkel. Nach dem Wechselwinkelsatz sind sie so groß wie $\alpha$ und $\beta$.', 'Die drei Winkel bei $C$ bilden zusammen einen gestreckten Winkel.', 'Also gilt $\alpha + \beta + \gamma = 180^\circ$.'], hinweise: ['Ohne die Parallele gibt es keine Wechselwinkel.'], loesung: [{ text: 'Parallele zeichnen, Wechselwinkel benutzen, gestreckten Winkel erkennen, Schluss ziehen.' }] }
+verbindungen: [{ zu: kreis, warum: 'Der Satz des Thales folgt aus Basiswinkelsatz und Winkelsumme.' }, { zu: aehnlichkeit, warum: 'Gleiche Winkel ohne gleiche Größe führen zur Ähnlichkeit.' }, { zu: pythagoras, warum: 'Im rechtwinkligen Dreieck hängen auch die Seitenlängen zusammen.' }, { zu: riemannsche-geometrie, warum: 'Auf gekrümmten Flächen ist die Winkelsumme nicht mehr 180°.' }]
+quellen:
+  - { titel: 'Wikipedia: Dreieck', url: 'https://de.wikipedia.org/wiki/Dreieck' }
+  - { titel: 'Serlo Mathematik', url: 'https://de.serlo.org/mathe', hinweis: 'Freie Lernplattform auf Deutsch.' }

@@ -1,0 +1,76 @@
+id: groessen
+titel: Größen und Einheiten
+fach: zahlen
+stufe: 1
+grad: 2
+teaser: Warum „Ich bin 130“ erst mit Zentimetern einen Sinn ergibt.
+umfasst: [Länge, Gewicht, Masse, Volumen, Temperatur, Meter, Zentimeter, Kilometer, Gramm, Kilogramm, Tonne, Liter, Milliliter, Grad Celsius, umrechnen, messen]
+fragen: ['Wie viele Zentimeter hat ein Meter?', 'Wie rechnet man Kilogramm in Gramm um?', 'Was ist der Unterschied zwischen Gewicht und Masse?', 'Wie viele Milliliter sind ein Liter?']
+werkzeuge: [groessen]
+experimente:
+  - { titel: 'Ein Band aus Metern', werte: { groesse: laenge, wert: 2.5 }, auftrag: 'Du hast 2,5 Meter Band. Wie viele Zentimeter sind das?', beobachtung: '1 Meter hat 100 Zentimeter. 2 Meter sind 200 cm, ein halber Meter sind 50 cm. Zusammen sind es 250 cm.' }
+  - { titel: 'Auf der Waage', werte: { groesse: masse, wert: 3 }, auftrag: 'Auf der Waage liegen 3 Kilogramm Kartoffeln. Wie viele Gramm sind das?', beobachtung: '1 Kilogramm hat 1000 Gramm. 3 Kilogramm sind also 3000 Gramm.' }
+  - { titel: 'Im Messbecher', werte: { groesse: volumen, wert: 0.5 }, auftrag: 'Wie viele Milliliter sind ein halber Liter?', beobachtung: '1 Liter hat 1000 Milliliter. Die Hälfte davon sind 500 Milliliter.' }
+ebenen:
+  einfach: |
+    Zum Messen brauchst du immer zwei Dinge: eine **Zahl** und eine **Einheit**.
+    - Wie lang? Mit dem Maßband, in **Metern** und **Zentimetern**.
+    - Wie schwer? Mit der Waage, in **Kilogramm** und **Gramm**.
+    - Wie viel passt hinein? Mit dem Messbecher, in **Litern** und **Millilitern**.
+    - Wie warm? Mit dem Thermometer, in **Grad Celsius**.
+    Ein Schritt ist etwa 1 Meter lang, wenn du ihn groß machst. Eine Tafel Schokolade wiegt 100 Gramm.
+  schule: |
+    - $1$ km $= 1000$ m, $1$ m $= 100$ cm, $1$ cm $= 10$ mm
+    - $1$ t $= 1000$ kg, $1$ kg $= 1000$ g
+    - $1$ l $= 1000$ ml
+    In die **kleinere** Einheit rechnest du mit **mal**: Es werden mehr, aber kleinere Stücke. In die **größere** Einheit rechnest du mit **geteilt**.
+    Vergleichen und zusammenzählen kannst du nur in der **gleichen Einheit**.
+    Wasser gefriert bei etwa $0$ °C und kocht bei etwa $100$ °C.
+  fortgeschritten: |
+    Die Vorsilben verraten den Faktor: **Kilo** heißt tausend, **Zenti** heißt Hundertstel, **Milli** heißt Tausendstel.
+    Bei Flächen und Rauminhalten ändert sich der Faktor: $1$ m $= 10$ dm, aber $1$ m² $= 10 \cdot 10$ dm² $= 100$ dm² und $1$ m³ $= 1000$ dm³. Ein Liter ist genau ein Kubikdezimeter, also ein Würfel mit 10 cm Kante.
+    Im Alltag sagt man **Gewicht** und meint die **Masse** in Kilogramm. In der Physik ist das Gewicht eine Kraft. Auf dem Mond ist deine Masse gleich, deine Gewichtskraft aber nur etwa ein Sechstel.
+    Temperaturen verhalten sich anders: $20$ °C ist nicht „doppelt so warm“ wie $10$ °C, denn der Nullpunkt der Celsiusskala ist willkürlich gewählt.
+  universitaet: |
+    Eine Größe ist ein Produkt aus **Maßzahl** und **Einheit**. Mathematisch bilden Längen einen Größenbereich: Man kann sie addieren, vergleichen und mit positiven Zahlen vervielfachen. Nach Wahl einer Einheit $e$ gehört zu jeder Länge $\ell$ genau eine Zahl $\lambda$ mit $\ell = \lambda \cdot e$.
+    Wechselt man die Einheit durch $e = c \cdot e'$, so wird aus $\lambda \cdot e$ der Ausdruck $(c \lambda) \cdot e'$. Kleinere Einheit bedeutet also größere Maßzahl. Umrechnen ist eine **lineare** Abbildung $\lambda \mapsto c \lambda$.
+    Bei Temperaturen ist die Umrechnung zwischen Skalen nur **affin**: $T_{\mathrm{K}} = T_{\mathrm{C}} + 273{,}15$ und $T_{\mathrm{F}} = 1{,}8 \cdot T_{\mathrm{C}} + 32$ für die Maßzahlen. Verhältnisse bleiben dabei nicht erhalten. Sinnvoll sind Verhältnisse nur auf der Kelvinskala mit ihrem absoluten Nullpunkt.
+    Seit 2019 sind alle Basiseinheiten des SI über festgelegte Naturkonstanten definiert. Die Lichtgeschwindigkeit etwa hat genau den Wert $299\,792\,458$ m/s, daraus folgt das Meter.
+formeln:
+  - { name: Längen umrechnen, latex: '1 \text{ km} = 1000 \text{ m}, \quad 1 \text{ m} = 100 \text{ cm}, \quad 1 \text{ cm} = 10 \text{ mm}', aussage: 'In die kleinere Einheit rechnet man mit mal, in die größere mit geteilt.', gilt: 'Nur für Längen. Bei Flächen und Rauminhalten sind die Faktoren andere.' }
+  - { name: Massen umrechnen, latex: '1 \text{ t} = 1000 \text{ kg}, \quad 1 \text{ kg} = 1000 \text{ g}', aussage: 'Von einer Einheit zur nächsten ist der Faktor immer 1000.', gilt: 'Für Tonne, Kilogramm und Gramm.' }
+  - { name: Volumen umrechnen, latex: '1 \text{ l} = 1000 \text{ ml}', aussage: 'Ein Liter hat tausend Milliliter.', gilt: 'Für Flüssigkeiten und jeden anderen Rauminhalt.' }
+beispiele:
+  - titel: Der Schulranzen
+    gegeben: 'Der leere Ranzen wiegt 1 kg 200 g. Die Bücher wiegen 2 kg 900 g.'
+    gesucht: 'Wie schwer ist der gepackte Ranzen?'
+    methode: Alles in Gramm umrechnen, dann zusammenzählen
+    warum: In einer einzigen Einheit rechnest du mit gewöhnlichen Zahlen und vergisst keinen Übertrag.
+    schritte:
+      - { text: 'Umrechnen in Gramm.', latex: '1 \text{ kg } 200 \text{ g} = 1200 \text{ g}, \quad 2 \text{ kg } 900 \text{ g} = 2900 \text{ g}' }
+      - { text: 'Zusammenzählen.', latex: '1200 \text{ g} + 2900 \text{ g} = 4100 \text{ g}' }
+      - { text: 'Zurück in Kilogramm und Gramm.', latex: '4100 \text{ g} = 4 \text{ kg } 100 \text{ g}' }
+    ergebnis: '4 kg 100 g. Das passt zum Überschlag: etwa 1 kg und etwa 3 kg sind etwa 4 kg.'
+fehler:
+  - { falsch: '3 m 5 cm sind 35 cm.', richtig: '3 m sind schon 300 cm. Mit 5 cm dazu sind es 305 cm.' }
+  - { falsch: '900 g sind mehr als 2 kg, weil 900 größer als 2 ist.', richtig: 'Vergleiche in der gleichen Einheit: 2 kg sind 2000 g, und das ist mehr als 900 g.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Eine Schnur ist 4 m lang. Wie viele Zentimeter sind das?', ergebnis: '4*100', einheit: 'cm', hinweise: ['Zentimeter sind kleiner als Meter. Es werden also mehr.', '1 m = 100 cm.'], loesung: [{ text: 'In die kleinere Einheit mit mal rechnen.', latex: '4 \cdot 100 \text{ cm} = 400 \text{ cm}' }] }
+  - art: wahl
+    grad: 1
+    aufgabe: Wie schwer ist ungefähr ein Apfel?
+    hinweise: ['Eine Tafel Schokolade wiegt 100 g.', 'Ein Liter Milch wiegt ungefähr 1 kg. Ist ein Apfel leichter oder schwerer?']
+    antworten: [{ t: '2 g', weil: 'So leicht ist etwa eine 1-Cent-Münze.' }, { t: '200 g', richtig: true, weil: 'Ein mittelgroßer Apfel wiegt etwa so viel wie zwei Tafeln Schokolade.' }, { t: '2 kg', weil: 'Das ist schon ein ganzer Beutel Äpfel.' }]
+    loesung: [{ text: 'Vergleiche mit Dingen, deren Gewicht du kennst. Zwei Tafeln Schokolade sind ein guter Vergleich.' }]
+  - { art: ordnen, grad: 2, aufgabe: 'Ordne von kurz nach lang.', teile: ['45 mm', '30 cm', '2 m', '1 km'], hinweise: ['Rechne alles in eine Einheit um.', '45 mm sind 4 cm und 5 mm.'], loesung: [{ text: 'In Millimetern verglichen.', latex: '45 < 300 < 2000 < 1\,000\,000' }], irrtum: 'Schau nicht nur auf die Zahl. 45 ist größer als 2, aber Millimeter sind viel kleiner als Meter.' }
+  - art: schritte
+    grad: 2
+    aufgabe: 'In einem Krug sind 2 Liter Saft. Ein Glas fasst 250 ml.'
+    hinweise: ['Rechne den Saft zuerst in Milliliter um.', 'Wie oft passen 250 ml in 2000 ml?']
+    teile: [{ frage: 'Wie viele Milliliter Saft sind es?', ergebnis: '2*1000', einheit: 'ml' }, { frage: 'Wie viele Gläser kannst du füllen?', ergebnis: '2000/250' }]
+    loesung: [{ text: 'Umrechnen.', latex: '2 \text{ l} = 2000 \text{ ml}' }, { text: '4 Gläser sind 1 Liter, also sind es 8 Gläser.', latex: '2000 : 250 = 8' }]
+  - { art: zahl, grad: 3, aufgabe: 'Am Morgen sind es 8 °C. Bis zum Mittag wird es 13 Grad wärmer. Bis zum Abend wird es 9 Grad kälter. Wie warm ist es am Abend?', ergebnis: '8+13-9', einheit: '°C', hinweise: ['Rechne Schritt für Schritt: zuerst bis zum Mittag.', 'Wärmer heißt plus, kälter heißt minus.'], loesung: [{ text: 'Temperatur am Mittag.', latex: '8 + 13 = 21' }, { text: 'Temperatur am Abend.', latex: '21 - 9 = 12' }] }
+verbindungen: [{ zu: uhr-und-geld, warum: 'Auch Zeit und Geld sind Größen, die Zeit rechnet aber mit 60.' }, { zu: stellenwerte, warum: 'Die Umrechnungsfaktoren 10, 100 und 1000 sind Stellenwerte.' }, { zu: dezimalzahlen, warum: 'Mit Komma schreibt man 3 m 5 cm kurz als 3,05 m.' }, { zu: koerperberechnung, warum: 'Dort berechnet man Rauminhalte.' }]
+quellen:
+  - { titel: 'Serlo: Mathematik', url: 'https://de.serlo.org/mathe', hinweis: 'Freie Lernplattform auf Deutsch.' }
+  - { titel: 'Wikipedia: Internationales Einheitensystem', url: 'https://de.wikipedia.org/wiki/Internationales_Einheitensystem', hinweis: 'Für Lehrkräfte und Neugierige.' }

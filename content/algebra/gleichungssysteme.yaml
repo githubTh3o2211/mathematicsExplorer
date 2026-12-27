@@ -1,0 +1,98 @@
+id: gleichungssysteme
+titel: Lineare Gleichungssysteme
+fach: algebra
+stufe: 2
+grad: 2
+teaser: 35 Köpfe und 94 Beine. Wie viele Hühner und wie viele Kaninchen sind im Stall?
+umfasst: [zwei Gleichungen mit zwei Unbekannten, Einsetzungsverfahren, Gleichsetzungsverfahren, Additionsverfahren, Schnittpunkt, Lösungsfälle, Determinante, Textaufgaben]
+fragen: ['Wie löst man zwei Gleichungen mit zwei Unbekannten?', 'Welches Verfahren ist wann am besten?', 'Wann hat ein Gleichungssystem keine Lösung?', 'Was bedeutet die Lösung im Koordinatensystem?']
+werkzeuge: [lgs]
+experimente:
+  - { titel: 'Ein Punkt für beide', werte: { a1: 1, b1: 1, c1: 5, a2: 2, b2: -1, c2: 1 }, auftrag: 'Lies den Schnittpunkt ab. Prüfe ihn in beiden Gleichungen.', beobachtung: 'Der Schnittpunkt ist (2 | 3). Es stimmt 2 + 3 = 5 und 2 · 2 − 3 = 1. Nur dieser Punkt liegt auf beiden Geraden.' }
+  - { titel: 'Kein Treffpunkt', werte: { a1: 1, b1: 2, c1: 4, a2: 2, b2: 4, c2: 2 }, auftrag: 'Warum schneiden sich die Geraden nicht? Vergleiche die linken Seiten.', beobachtung: 'Die zweite linke Seite ist das Doppelte der ersten. Dann müsste rechts 8 stehen, dort steht aber 2. Die Geraden sind parallel, es gibt keine Lösung.' }
+  - { titel: 'Zweimal dasselbe', werte: { a1: 1, b1: 2, c1: 4, a2: 2, b2: 4, c2: 8 }, auftrag: 'Jetzt steht rechts 8. Wie viele Geraden siehst du?', beobachtung: 'Nur eine. Die zweite Gleichung ist die verdoppelte erste. Jeder Punkt der Geraden ist eine Lösung, es gibt unendlich viele.' }
+ebenen:
+  einfach: |
+    Zwei Äpfel und eine Birne kosten 4 €. Ein Apfel und eine Birne kosten 3 €. Was kostet ein Apfel?
+    Vergleiche beide Einkäufe: Der erste hat genau einen Apfel mehr und kostet 1 € mehr. Ein Apfel kostet also 1 €, eine Birne 2 €.
+    Mit zwei Unbekannten brauchst du **zwei Informationen**. Eine allein reicht nicht.
+  schule: |
+    Gesucht ist ein Paar $(x \mid y)$, das **beide** Gleichungen erfüllt. Alle Verfahren haben dasselbe Ziel: eine Gleichung mit nur einer Variablen.
+    - **Einsetzen**: gut, wenn eine Gleichung schon nach $x$ oder $y$ aufgelöst ist.
+    - **Gleichsetzen**: gut, wenn beide nach derselben Variablen aufgelöst sind.
+    - **Addieren**: gut, wenn eine Variable mit entgegengesetzten Faktoren vorkommt. Sonst multiplizierst du vorher passend.
+    Danach berechnest du die zweite Variable und machst die Probe in beiden Gleichungen.
+    Im Koordinatensystem ist jede Gleichung eine Gerade. Die Lösung ist der **Schnittpunkt**.
+  fortgeschritten: |
+    Es gibt genau drei Fälle: Die Geraden schneiden sich (eine Lösung), sind parallel und verschieden (keine) oder identisch (unendlich viele).
+    Welcher Fall vorliegt, sieht man an der **Determinante** $D = a_1 b_2 - a_2 b_1$. Ist $D \neq 0$, gibt es genau eine Lösung, nämlich $x = \frac{c_1 b_2 - c_2 b_1}{D}$ und $y = \frac{a_1 c_2 - a_2 c_1}{D}$. Das ist die Cramersche Regel. Der [Beweis](beweis:lgs-eindeutig-loesbar) ist das Additionsverfahren mit Buchstaben.
+    Bei unendlich vielen Lösungen gibt man die Lösungsmenge mit einem Parameter an. Für $x + 2y = 4$ ist das $\mathbb{L} = \{(4 - 2t \mid t) : t \in \mathbb{R}\}$.
+    Bei mehr als zwei Unbekannten arbeitet man mit [Matrizen](thema:matrizen) und dem Gauß-Verfahren.
+  universitaet: |
+    Ein lineares Gleichungssystem ist eine Gleichung $Ax = b$ mit $A \in K^{m \times n}$, $b \in K^m$. Die Lösungsmenge des **homogenen** Systems $Ax = 0$ ist ein Untervektorraum, nämlich $\ker A$, mit Dimension $n - \operatorname{rg} A$.
+    Ist $x_0$ eine Lösung von $Ax = b$, so ist $x_0 + \ker A$ die gesamte Lösungsmenge, ein **affiner Unterraum**. Lösbar ist das System genau dann, wenn $\operatorname{rg} A = \operatorname{rg}(A \mid b)$ gilt.
+    Über $\mathbb{R}$ gibt es daher immer null, eine oder unendlich viele Lösungen, nie genau zwei: Mit $u$ und $v$ ist auch $u + t(v - u)$ für jedes $t$ eine Lösung. Über einem endlichen Körper mit $q$ Elementen ist die Anzahl 0 oder eine Potenz von $q$.
+    Elementare Zeilenumformungen entsprechen der Multiplikation mit invertierbaren Matrizen von links. Darum ändern sie die Lösungsmenge nicht. Wie empfindlich die Lösung auf Rundungsfehler reagiert, untersucht die [numerische lineare Algebra](thema:numerische-lineare-algebra).
+formeln:
+  - { name: Lineares Gleichungssystem, latex: '\begin{aligned} a_1 x + b_1 y &= c_1 \\ a_2 x + b_2 y &= c_2 \end{aligned}', aussage: 'Gesucht sind alle Paare $(x \mid y)$, die beide Gleichungen gleichzeitig erfüllen.', gilt: 'Die Faktoren sind reelle Zahlen. Jede Gleichung beschreibt eine Gerade, wenn nicht beide Faktoren vor $x$ und $y$ 0 sind.' }
+  - { name: Cramersche Regel, latex: 'x = \frac{c_1 b_2 - c_2 b_1}{a_1 b_2 - a_2 b_1}, \qquad y = \frac{a_1 c_2 - a_2 c_1}{a_1 b_2 - a_2 b_1}', aussage: 'Die Lösung direkt aus den Koeffizienten.', gilt: 'Nur wenn $a_1 b_2 - a_2 b_1 \neq 0$ ist. Dann gibt es genau eine Lösung.' }
+beispiele:
+  - titel: Eintrittspreise
+    gegeben: 'Zwei Erwachsene und drei Kinder zahlen im Kino 43 €. Ein Erwachsener und zwei Kinder zahlen 25 €.'
+    gesucht: 'Preis $x$ für Erwachsene und Preis $y$ für Kinder'
+    methode: Einsetzungsverfahren
+    warum: In der zweiten Gleichung steht $x$ mit dem Faktor 1. Sie lässt sich ohne Brüche nach $x$ auflösen.
+    schritte:
+      - { text: 'Gleichungen aufstellen.', latex: '2x + 3y = 43, \qquad x + 2y = 25' }
+      - { text: 'Die zweite nach $x$ auflösen.', latex: 'x = 25 - 2y' }
+      - { text: 'In die erste einsetzen.', latex: '2(25 - 2y) + 3y = 43 \;\Rightarrow\; 50 - y = 43' }
+      - { text: 'Beide Preise berechnen.', latex: 'y = 7, \qquad x = 25 - 14 = 11' }
+    ergebnis: 'Erwachsene zahlen 11 €, Kinder 7 €. Probe: $2 \cdot 11 + 3 \cdot 7 = 43$ und $11 + 2 \cdot 7 = 25$.'
+  - titel: Additionsverfahren mit Vorbereitung
+    gegeben: '$3x + 4y = 10$ und $2x - 3y = 1$'
+    gesucht: '$x$ und $y$'
+    methode: Additionsverfahren
+    warum: Keine Variable hat den Faktor 1 oder $-1$, Auflösen würde Brüche erzeugen. Mit passenden Faktoren fällt $y$ beim Addieren weg.
+    schritte:
+      - { text: 'Erste Gleichung mal 3, zweite mal 4.', latex: '9x + 12y = 30, \qquad 8x - 12y = 4' }
+      - { text: 'Addieren.', latex: '17x = 34 \;\Rightarrow\; x = 2' }
+      - { text: 'In die erste Gleichung einsetzen.', latex: '6 + 4y = 10 \;\Rightarrow\; y = 1' }
+    ergebnis: '$(2 \mid 1)$. Probe in der zweiten Gleichung: $4 - 3 = 1$.'
+beweise:
+  - id: lgs-eindeutig-loesbar
+    titel: Wann es genau eine Lösung gibt
+    satz: 'Ist $D = a_1 b_2 - a_2 b_1 \neq 0$, so hat das System $a_1 x + b_1 y = c_1$, $a_2 x + b_2 y = c_2$ genau eine Lösung.'
+    voraussetzungen: ['Alle Koeffizienten sind reelle Zahlen.', 'Die Determinante $D$ ist nicht 0.']
+    idee: Mit dem Additionsverfahren jede Variable einzeln isolieren. Das zeigt, dass es höchstens eine Lösung gibt. Einsetzen zeigt, dass sie wirklich passt.
+    schritte:
+      - { aussage: 'Sei $(x \mid y)$ eine Lösung. Rechne $b_2$ mal die erste minus $b_1$ mal die zweite Gleichung.', latex: '(a_1 b_2 - a_2 b_1)\,x = c_1 b_2 - c_2 b_1', grund: 'Additionsverfahren', warum: 'Für eine Lösung sind beide Gleichungen wahr, also auch jede Kombination davon. Die Glieder $b_1 b_2 y$ heben sich auf.' }
+      - { aussage: 'Rechne ebenso $a_1$ mal die zweite minus $a_2$ mal die erste Gleichung.', latex: '(a_1 b_2 - a_2 b_1)\,y = a_1 c_2 - a_2 c_1', grund: 'Additionsverfahren', warum: 'Jetzt heben sich die Glieder $a_1 a_2 x$ auf.' }
+      - { aussage: 'Durch $D$ teilen. Es gibt höchstens eine Lösung.', latex: 'x = \frac{c_1 b_2 - c_2 b_1}{D}, \qquad y = \frac{a_1 c_2 - a_2 c_1}{D}', grund: 'Division durch eine Zahl ungleich 0', warum: 'Hier geht die Voraussetzung $D \neq 0$ ein.' }
+      - { aussage: 'Dieses Paar erfüllt die erste Gleichung.', latex: 'a_1 x + b_1 y = \frac{a_1 b_2 c_1 - a_1 b_1 c_2 + a_1 b_1 c_2 - a_2 b_1 c_1}{D} = \frac{D \, c_1}{D} = c_1', grund: 'Einsetzen und Zusammenfassen', warum: 'Die ersten Schritte zeigen nur, wie eine Lösung aussehen müsste. Erst die Probe zeigt, dass es sie gibt.' }
+      - { aussage: 'Es erfüllt auch die zweite Gleichung.', latex: 'a_2 x + b_2 y = \frac{a_2 b_2 c_1 - a_2 b_1 c_2 + a_1 b_2 c_2 - a_2 b_2 c_1}{D} = \frac{D \, c_2}{D} = c_2', grund: 'Einsetzen und Zusammenfassen', warum: 'Es ist dieselbe Rechnung mit den Koeffizienten der zweiten Gleichung.' }
+    schluss: 'Es gibt genau eine Lösung. Für $D = 0$ gibt es keine oder unendlich viele Lösungen: Beschreiben beide Gleichungen Geraden, sind diese parallel oder gleich.'
+fehler:
+  - { falsch: 'Wenn $x$ gefunden ist, ist man fertig.', richtig: 'Die Lösung ist ein Paar. Setze $x$ ein und berechne auch $y$.' }
+  - { falsch: 'Beim Multiplizieren einer Gleichung reicht es, die linke Seite zu ändern.', richtig: 'Jedes Glied auf beiden Seiten wird multipliziert. Aus $x + 2y = 4$ wird mal 3 die Gleichung $3x + 6y = 12$.' }
+  - { falsch: 'Bleibt $0 = 0$ übrig, gibt es keine Lösung.', richtig: '$0 = 0$ ist wahr, dann gibt es unendlich viele Lösungen. Keine Lösung gibt es bei einer falschen Aussage wie $0 = 3$.' }
+aufgaben:
+  - { art: punkt, grad: 1, aufgabe: 'Gezeichnet ist die Gerade $y = x + 1$. Setze den Punkt, in dem sie die Gerade $y = -x + 5$ schneidet.', x: [-2, 7], y: [-2, 7], graph: 'x+1', ziele: [[2, 3]], hinweise: ['Setze beide rechten Seiten gleich.', '$x + 1 = -x + 5$ führt auf $2x = 4$.'], loesung: [{ text: 'Gleichsetzen.', latex: 'x + 1 = -x + 5 \;\Rightarrow\; x = 2' }, { text: 'Einsetzen.', latex: 'y = 2 + 1 = 3' }] }
+  - art: schritte
+    grad: 1
+    aufgabe: 'Löse das System $y = 2x - 1$ und $3x + y = 14$.'
+    hinweise: ['Die erste Gleichung ist schon nach $y$ aufgelöst.', 'Einsetzen ergibt $3x + 2x - 1 = 14$.']
+    teile: [{ frage: 'Wie groß ist $x$?', ergebnis: '(14+1)/5' }, { frage: 'Wie groß ist $y$?', ergebnis: '2*3-1' }]
+    loesung: [{ text: 'Einsetzen.', latex: '5x - 1 = 14 \;\Rightarrow\; x = 3' }, { text: 'Zurück in die erste Gleichung.', latex: 'y = 2 \cdot 3 - 1 = 5' }, { text: 'Probe in der zweiten.', latex: '9 + 5 = 14' }]
+  - art: wahl
+    grad: 2
+    aufgabe: 'Wie viele Lösungen hat das System $2x - 4y = 6$ und $-x + 2y = -3$?'
+    hinweise: ['Multipliziere die zweite Gleichung mit $-2$.', 'Vergleiche dann beide Gleichungen.']
+    antworten: [{ t: unendlich viele, richtig: true, weil: 'Die zweite Gleichung mal $-2$ ist genau die erste. Beide beschreiben dieselbe Gerade.' }, { t: keine, weil: 'Dafür müssten die Geraden parallel und verschieden sein. Hier passt aber auch die rechte Seite.' }, { t: genau eine, weil: 'Die Determinante $2 \cdot 2 - (-1) \cdot (-4) = 0$ zeigt, dass es keinen einzelnen Schnittpunkt gibt.' }]
+    loesung: [{ text: 'Zweite Gleichung mal $-2$.', latex: '2x - 4y = 6' }, { text: 'Beide Gleichungen sind gleich, jeder Punkt der Geraden ist eine Lösung.' }]
+  - { art: zahl, grad: 2, aufgabe: 'Löse $3x + 2y = 16$ und $5x - 2y = 8$. Wie groß ist $x$?', ergebnis: '(16+8)/(3+5)', hinweise: ['Schau dir die Faktoren vor $y$ an.', 'Addiere beide Gleichungen.'], loesung: [{ text: 'Addieren, $y$ fällt weg.', latex: '8x = 24 \;\Rightarrow\; x = 3' }, { text: 'Zur Kontrolle auch $y$ bestimmen.', latex: '9 + 2y = 16 \;\Rightarrow\; y = 3{,}5' }] }
+  - { art: zahl, grad: 2, aufgabe: 'In einem Stall sind Hühner und Kaninchen, zusammen 35 Köpfe und 94 Beine. Wie viele Kaninchen sind es?', ergebnis: '(94-2*35)/2', hinweise: ['Stelle eine Gleichung für die Köpfe und eine für die Beine auf.', '$h + k = 35$ und $2h + 4k = 94$.', 'Wie viele Beine wären es, wenn alle Tiere Hühner wären?'], loesung: [{ text: 'Gleichungen.', latex: 'h + k = 35, \qquad 2h + 4k = 94' }, { text: 'Das Doppelte der ersten von der zweiten abziehen.', latex: '2k = 94 - 70 = 24 \;\Rightarrow\; k = 12' }, { text: 'Es sind 23 Hühner. Probe: $46 + 48 = 94$.' }], irrtum: '23 ist die Zahl der Hühner.' }
+  - { art: ordnen, grad: 3, aufgabe: 'Zeige, dass $a_1 x + b_1 y = c_1$, $a_2 x + b_2 y = c_2$ für $D = a_1 b_2 - a_2 b_1 \neq 0$ genau eine Lösung hat. Ordne die Schritte.', teile: ['Nimm an, $(x \mid y)$ ist eine Lösung.', 'Kombiniere beide Gleichungen so, dass $y$ wegfällt: $D \cdot x = c_1 b_2 - c_2 b_1$. Ebenso folgt $D \cdot y = a_1 c_2 - a_2 c_1$.', 'Teile durch $D$. Das geht, weil $D \neq 0$ ist. Also gibt es höchstens eine Lösung.', 'Setze das gefundene Paar in beide Gleichungen ein. Sie sind erfüllt.', 'Es gibt also genau eine Lösung.'], hinweise: ['„Genau eine“ heißt höchstens eine und mindestens eine.', 'Die Probe kommt nach der Berechnung.'], loesung: [{ text: 'Annahme, Eliminieren, Teilen durch $D$, Probe, Schluss.' }] }
+verbindungen: [{ zu: lineare-gleichungen, warum: 'Jedes Verfahren führt auf eine Gleichung mit einer Unbekannten.' }, { zu: lineare-funktionen, warum: 'Die Lösung ist der Schnittpunkt zweier Geraden.' }, { zu: matrizen, warum: 'Dort löst man große Systeme mit dem Gauß-Verfahren.' }, { zu: determinanten, warum: 'Die Zahl $a_1 b_2 - a_2 b_1$ ist das erste Beispiel einer Determinante.' }]
+quellen:
+  - { titel: 'OpenStax: Elementary Algebra 2e', url: 'https://openstax.org/details/books/elementary-algebra-2e', hinweis: 'Englisch, frei zugänglich, mit einem Kapitel zu Gleichungssystemen.' }
+  - { titel: 'Wikipedia: Lineares Gleichungssystem', url: 'https://de.wikipedia.org/wiki/Lineares_Gleichungssystem' }

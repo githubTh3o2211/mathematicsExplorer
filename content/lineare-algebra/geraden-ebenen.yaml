@@ -1,0 +1,96 @@
+id: geraden-ebenen
+titel: Geraden und Ebenen
+fach: lineare-algebra
+stufe: 3
+grad: 3
+teaser: Trifft der Laserstrahl die Wand, und wenn ja, wo? Eine einzige Zahl t beantwortet die Frage.
+umfasst: [Geradengleichung, Parameterform, Ebenengleichung, Koordinatenform, Normalenform, Lagebeziehungen, Schnittpunkt, Schnittgerade, Abstand, Schnittwinkel, windschief, Lotfußpunkt]
+fragen: ['Wie stellt man eine Ebenengleichung auf?', 'Wo schneidet eine Gerade eine Ebene?', 'Wie berechnet man den Abstand eines Punktes von einer Ebene?', 'Wann sind zwei Geraden windschief?']
+werkzeuge: [ebenen]
+experimente:
+  - { titel: 'Der Durchstoßpunkt', werte: { modus: gerade-ebene, px: 0, py: 0, pz: 3, ux: 1, uy: 1, uz: -1, nx: 1, ny: 1, nz: 1, d: 2 }, auftrag: 'Wo trifft die Gerade die Ebene, und unter welchem Winkel?', beobachtung: 'Einsetzen ergibt $3 + t = 2$, also $t = -1$. Der Schnittpunkt ist (−1|−1|4). Der Winkel ist etwa 19,5°.' }
+  - { titel: 'Kein Treffer', werte: { modus: gerade-ebene, px: 0, py: 0, pz: 3, ux: 1, uy: 1, uz: -1, nx: 1, ny: 1, nz: 2, d: 2 }, auftrag: 'Jetzt gibt es keinen Schnittpunkt. Woran erkennst du das an Richtungsvektor und Normalenvektor?', beobachtung: 'Ihr Skalarprodukt ist $1 + 1 - 2 = 0$. Die Gerade läuft parallel zur Ebene, überall im Abstand $\frac{4}{\sqrt{6}} \approx 1{,}63$.' }
+  - { titel: 'Der kürzeste Weg', werte: { modus: punkt-ebene, px: 2, py: 1, pz: 3, nx: 1, ny: 2, nz: 2, d: 1 }, auftrag: 'In welche Richtung geht der kürzeste Weg vom Punkt zur Ebene?', beobachtung: 'Senkrecht zur Ebene, also längs des Normalenvektors. Der Lotfußpunkt ist (1|−1|1), der Abstand ist 3.' }
+  - { titel: 'Zwei Ebenen', werte: { modus: zwei-ebenen, nx: 1, ny: 1, nz: 2, d: 2, mx: 1, my: -1, mz: 1, e: 0 }, auftrag: 'Worin schneiden sich zwei Ebenen, die nicht parallel sind?', beobachtung: 'In einer Geraden. Ihre Richtung ist das Kreuzprodukt der Normalenvektoren, hier (3|1|−2). Der Schnittwinkel ist etwa 61,9°.' }
+ebenen:
+  einfach: |
+    Für eine **Gerade** brauchst du einen Startpunkt und eine Richtung. Du gehst vom Startpunkt beliebig weit in diese Richtung, vorwärts oder rückwärts.
+    Eine **Ebene** ist wie eine unendlich große Tischplatte. Sie ist festgelegt, wenn du einen Punkt kennst und weißt, in welche Richtung ein Stab senkrecht herausragt.
+    Zwei Geraden im Raum müssen sich nicht treffen, auch wenn sie nicht parallel sind. Denke an eine Straße und eine Brücke darüber.
+  schule: |
+    - **Gerade**: Stützvektor plus Vielfaches des Richtungsvektors.
+    - **Ebene in Parameterform**: Stützvektor und zwei nicht parallele Spannvektoren.
+    - **Ebene in Koordinatenform**: $n_1x_1 + n_2x_2 + n_3x_3 = d$. Die Vorfaktoren bilden den **Normalenvektor**. Man erhält ihn aus dem [Kreuzprodukt](thema:skalar-kreuzprodukt) der Spannvektoren.
+    - **Schnittpunkt Gerade und Ebene**: Geradengleichung in die Koordinatenform einsetzen, $t$ berechnen, $t$ zurück in die Gerade.
+    - **Zwei Geraden**: identisch, echt parallel, schneidend oder **windschief**. Prüfe zuerst, ob die Richtungen Vielfache voneinander sind.
+  fortgeschritten: |
+    Ob eine Gerade eine Ebene schneidet, entscheidet $\vec n \cdot \vec u$. Ist es nicht 0, gibt es genau einen Schnittpunkt. Ist es 0, liegt die Gerade in der Ebene oder echt parallel dazu.
+    Zwischen Gerade und Ebene misst man den Winkel mit dem **Sinus**, weil der Normalenvektor senkrecht auf der Ebene steht. Zwischen zwei Ebenen misst man den Winkel der Normalenvektoren mit dem Kosinus.
+    Der Abstand windschiefer Geraden mit Stützpunkten $P$, $Q$ und Richtungen $\vec u$, $\vec v$ ist $\frac{|\overrightarrow{PQ} \cdot (\vec u \times \vec v)|}{|\vec u \times \vec v|}$. Man projiziert die Verbindung zweier Punkte auf die gemeinsame Senkrechte.
+  universitaet: |
+    Geraden und Ebenen sind **affine Unterräume** $p + U$ der Dimension 1 und 2, wobei $U$ ein [Untervektorraum](thema:vektorraeume) ist. Eine Hyperebene im $\mathbb{R}^n$ ist eine Menge $\{x : \langle n, x \rangle = d\}$ mit $n \neq 0$.
+    Die Lösungsmenge eines linearen Gleichungssystems $Ax = b$ ist leer oder ein affiner Unterraum $x_0 + \ker A$ der Dimension $n - \operatorname{rang} A$. Lagebeziehungen zu untersuchen heißt also, den Rang von $A$ mit dem der erweiterten Matrix $(A \mid b)$ zu vergleichen.
+    Zu jedem Punkt $q$ und jedem affinen Unterraum $p + U$ gibt es genau einen nächsten Punkt. Er ist durch $q - x \perp U$ gekennzeichnet (orthogonale Projektion).
+formeln:
+  - { name: Parameterform der Geraden, latex: 'g\colon \vec x = \vec p + t\,\vec u, \quad t \in \mathbb{R}', aussage: 'Startpunkt plus beliebiges Vielfaches der Richtung.', gilt: 'Für $\vec u \neq \vec 0$.' }
+  - { name: Normalenform und Koordinatenform, latex: 'E\colon \vec n \cdot (\vec x - \vec p) = 0 \iff n_1x_1 + n_2x_2 + n_3x_3 = d', aussage: 'Ein Punkt liegt in der Ebene, wenn seine Verbindung zum Stützpunkt senkrecht auf $\vec n$ steht.', gilt: 'Für $\vec n \neq \vec 0$ und $d = \vec n \cdot \vec p$.' }
+  - { name: Abstand Punkt und Ebene, latex: 'd(Q, E) = \frac{|\vec n \cdot \vec q - d|}{|\vec n|}', aussage: 'Koordinaten des Punktes einsetzen und durch die Länge des Normalenvektors teilen.', gilt: 'Für $E\colon \vec n \cdot \vec x = d$ mit $\vec n \neq \vec 0$.' }
+  - { name: Winkel zwischen Gerade und Ebene, latex: '\sin\alpha = \frac{|\vec u \cdot \vec n|}{|\vec u|\,|\vec n|}', aussage: 'Der Winkel zur Normalen ergänzt den gesuchten Winkel auf 90°. Deshalb steht hier der Sinus.', gilt: 'Für $0^\circ \le \alpha \le 90^\circ$.' }
+beispiele:
+  - titel: Ebene durch drei Punkte
+    gegeben: '$A(1|0|2)$, $B(2|1|1)$, $C(0|2|3)$'
+    gesucht: die Koordinatenform der Ebene
+    methode: Normalenvektor mit dem Kreuzprodukt bestimmen
+    warum: 'Die Koordinatenform braucht einen Vektor, der senkrecht auf zwei Richtungen der Ebene steht. Genau das liefert das Kreuzprodukt.'
+    schritte:
+      - { text: 'Zwei Spannvektoren.', latex: '\overrightarrow{AB} = \begin{pmatrix} 1 \\ 1 \\ -1 \end{pmatrix}, \quad \overrightarrow{AC} = \begin{pmatrix} -1 \\ 2 \\ 1 \end{pmatrix}' }
+      - { text: 'Kreuzprodukt, danach durch 3 teilen. Die Länge des Normalenvektors ist frei wählbar.', latex: '\overrightarrow{AB} \times \overrightarrow{AC} = \begin{pmatrix} 3 \\ 0 \\ 3 \end{pmatrix}, \quad \vec n = \begin{pmatrix} 1 \\ 0 \\ 1 \end{pmatrix}' }
+      - { text: 'Punkt $A$ einsetzen.', latex: 'd = 1 \cdot 1 + 0 \cdot 0 + 1 \cdot 2 = 3' }
+    ergebnis: '$E\colon x_1 + x_3 = 3$. Probe: $B$ ergibt $2 + 1 = 3$ und $C$ ergibt $0 + 3 = 3$. Beide liegen in der Ebene.'
+  - titel: Abstand windschiefer Geraden
+    gegeben: '$g\colon \vec x = \begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix} + s \begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix}$ und $h\colon \vec x = \begin{pmatrix} 2 \\ 1 \\ 5 \end{pmatrix} + t \begin{pmatrix} 0 \\ 1 \\ 1 \end{pmatrix}$'
+    gesucht: 'der Abstand von $g$ und $h$'
+    methode: Projektion auf die gemeinsame Senkrechte
+    warum: 'Die Richtungen sind nicht parallel. Der kürzeste Weg steht dann auf beiden Geraden senkrecht, und diese Richtung kennt das Kreuzprodukt.'
+    schritte:
+      - { text: 'Gemeinsame Senkrechte.', latex: '\vec n = \begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix} \times \begin{pmatrix} 0 \\ 1 \\ 1 \end{pmatrix} = \begin{pmatrix} 1 \\ -1 \\ 1 \end{pmatrix}, \quad |\vec n| = \sqrt{3}' }
+      - { text: 'Verbindung der Stützpunkte.', latex: '\overrightarrow{PQ} = \begin{pmatrix} 1 \\ 1 \\ 5 \end{pmatrix}' }
+      - { text: 'Auf $\vec n$ projizieren.', latex: 'd = \frac{|1 - 1 + 5|}{\sqrt{3}} = \frac{5}{\sqrt{3}} \approx 2{,}89' }
+    ergebnis: 'Der Abstand ist $\frac{5}{\sqrt{3}} \approx 2{,}89$. Er ist kleiner als der Abstand der Stützpunkte $\sqrt{27} \approx 5{,}20$, wie es sein muss. Weil er nicht 0 ist, schneiden sich die Geraden nicht.'
+beweise:
+  - id: abstand-punkt-ebene
+    titel: Abstand eines Punktes von einer Ebene
+    satz: 'Ist $E\colon \vec n \cdot \vec x = d$ mit $\vec n \neq \vec 0$ und $Q$ ein Punkt mit Ortsvektor $\vec q$, so ist der kleinste Abstand von $Q$ zu den Punkten von $E$ gleich $\frac{|\vec n \cdot \vec q - d|}{|\vec n|}$.'
+    voraussetzungen: ['$\vec n \neq \vec 0$.', 'Der Abstand $d(Q, E)$ ist der kleinste Abstand von $Q$ zu einem Punkt der Ebene.']
+    idee: 'Von $Q$ aus längs $\vec n$ gehen, bis man die Ebene trifft. Danach mit Pythagoras zeigen, dass kein anderer Punkt näher liegt.'
+    schritte:
+      - { aussage: 'Die Lotgerade durch $Q$ trifft $E$ in genau einem Punkt $F$.', latex: '\vec n \cdot (\vec q + t\,\vec n) = d \iff t = \frac{d - \vec n \cdot \vec q}{|\vec n|^2}', grund: 'Einsetzen der Geraden $\vec x = \vec q + t\,\vec n$ in die Ebenengleichung', warum: 'Durch $|\vec n|^2 = \vec n \cdot \vec n$ darf man teilen, weil $\vec n \neq \vec 0$ ist.' }
+      - { aussage: 'Die Länge des Lots.', latex: '|\overrightarrow{QF}| = |t|\,|\vec n| = \frac{|\vec n \cdot \vec q - d|}{|\vec n|}', grund: 'Regel $|t\,\vec n| = |t|\,|\vec n|$ und Schritt 1', warum: 'Es ist $\overrightarrow{QF} = t\,\vec n$. Ein Faktor $|\vec n|$ kürzt sich.' }
+      - { aussage: 'Für jeden Punkt $X$ in $E$ steht $\overrightarrow{FX}$ senkrecht auf $\overrightarrow{QF}$.', latex: '\vec n \cdot \overrightarrow{FX} = \vec n \cdot \vec x - \vec n \cdot \vec f = d - d = 0', grund: '$X$ und $F$ erfüllen beide die Ebenengleichung', warum: '$\overrightarrow{QF}$ ist ein Vielfaches von $\vec n$, also ist auch $\overrightarrow{QF} \cdot \overrightarrow{FX} = 0$.' }
+      - { aussage: 'Kein Punkt der Ebene liegt näher an $Q$ als $F$.', latex: '|\overrightarrow{QX}|^2 = |\overrightarrow{QF} + \overrightarrow{FX}|^2 = |\overrightarrow{QF}|^2 + |\overrightarrow{FX}|^2 \ge |\overrightarrow{QF}|^2', grund: 'Satz des Pythagoras in Vektorform', warum: 'Beim Ausmultiplizieren fällt der gemischte Term $2\,\overrightarrow{QF} \cdot \overrightarrow{FX}$ nach Schritt 3 weg.' }
+    schluss: 'Der Lotfußpunkt $F$ ist der nächste Punkt. Gleichheit gilt nur für $X = F$, er ist also auch der einzige.'
+fehler:
+  - { falsch: 'Zwei Geraden im Raum, die sich nicht schneiden, sind parallel.', richtig: 'Das gilt nur in der Ebene. Im Raum können sie auch windschief sein.' }
+  - { falsch: 'Den Winkel zwischen Gerade und Ebene berechnet man mit dem Kosinus aus Richtungs- und Normalenvektor.', richtig: 'So erhält man den Winkel zur Normalen. Der Winkel zur Ebene ist die Ergänzung zu 90°, deshalb nimmt man den Sinus.' }
+aufgaben:
+  - art: schritte
+    grad: 2
+    aufgabe: 'Die Gerade $\vec x = \begin{pmatrix} 1 \\ 2 \\ 0 \end{pmatrix} + t \begin{pmatrix} 2 \\ -1 \\ 1 \end{pmatrix}$ schneidet die Ebene $x_1 + x_2 + 2x_3 = 9$ im Punkt $S$.'
+    hinweise: ['Schreibe $x_1$, $x_2$ und $x_3$ mit $t$ und setze sie ein.', 'Es entsteht $(1 + 2t) + (2 - t) + 2t = 9$.', 'Setze $t$ in die Geradengleichung ein.']
+    teile: [{ frage: 'Welchen Wert hat $t$?', ergebnis: '(9-3)/3' }, { frage: 'Erste Koordinate von $S$?', ergebnis: '1+2*2' }, { frage: 'Zweite Koordinate von $S$?', ergebnis: '2-2' }, { frage: 'Dritte Koordinate von $S$?', ergebnis: '0+2' }]
+    loesung: [{ text: 'Einsetzen und zusammenfassen.', latex: '3 + 3t = 9 \;\Rightarrow\; t = 2' }, { text: 'In die Gerade einsetzen.', latex: 'S(5|0|2)' }, { text: 'Probe in der Ebene.', latex: '5 + 0 + 4 = 9' }]
+    irrtum: 'Der Wert $t = 2$ ist noch nicht der Schnittpunkt, sondern nur die Stelle auf der Geraden.'
+  - { art: zahl, grad: 1, aufgabe: 'Welchen Abstand hat $P(3|1|4)$ von der Ebene $2x_1 - x_2 + 2x_3 = 4$?', ergebnis: '|2*3-1+2*4-4|/sqrt(2^2+1+2^2)', hinweise: ['Setze den Punkt in die linke Seite ein.', 'Teile durch die Länge des Normalenvektors. Sie ist 3.'], loesung: [{ text: 'Einsetzen in die Abstandsformel.', latex: 'd = \frac{|6 - 1 + 8 - 4|}{\sqrt{4 + 1 + 4}} = \frac{9}{3} = 3' }], irrtum: 'Wer das Teilen durch $|\vec n|$ vergisst, erhält 9.' }
+  - art: wahl
+    grad: 2
+    aufgabe: 'Wie liegen $g\colon \vec x = \begin{pmatrix} 1 \\ 0 \\ 2 \end{pmatrix} + s \begin{pmatrix} 1 \\ 2 \\ -1 \end{pmatrix}$ und $h\colon \vec x = \begin{pmatrix} 2 \\ 1 \\ 1 \end{pmatrix} + t \begin{pmatrix} -2 \\ -4 \\ 2 \end{pmatrix}$ zueinander?'
+    hinweise: ['Vergleiche zuerst die Richtungsvektoren.', 'Liegt der Stützpunkt von $h$ auf $g$?']
+    antworten: [{ t: 'echt parallel', richtig: true, weil: 'Die Richtungen sind Vielfache, und $(2|1|1)$ liegt nicht auf $g$.' }, { t: 'identisch', weil: 'Dann müsste $(2|1|1)$ auf $g$ liegen. Aus $1 + s = 2$ folgt $s = 1$, aber $2s = 2 \neq 1$.' }, { t: 'windschief', weil: 'Windschiefe Geraden haben keine parallelen Richtungen.' }, { t: 'sie schneiden sich', weil: 'Parallele Geraden haben entweder keinen oder alle Punkte gemeinsam.' }]
+    loesung: [{ text: 'Der Faktor $-2$ passt für alle Koordinaten der Richtungsvektoren.' }, { text: 'Die Punktprobe scheitert.', latex: '\begin{pmatrix} 1 + s \\ 2s \\ 2 - s \end{pmatrix} = \begin{pmatrix} 2 \\ 1 \\ 1 \end{pmatrix} \text{ hat keine Lösung.}' }]
+  - { art: zahl, grad: 2, aufgabe: 'Unter welchem Winkel schneidet eine Gerade mit Richtung $\begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix}$ die Ebene $x_1 + x_3 = 7$?', ergebnis: 'asin(1/2)*180/pi', einheit: '°', toleranz: 0.1, hinweise: ['Der Normalenvektor ist $(1|0|1)$.', 'Verwende den Sinus.', '$\sin\alpha = \frac{1}{\sqrt{2} \cdot \sqrt{2}}$'], loesung: [{ text: 'Formel für Gerade und Ebene.', latex: '\sin\alpha = \frac{|1 \cdot 1 + 1 \cdot 0 + 0 \cdot 1|}{\sqrt{2} \cdot \sqrt{2}} = \frac{1}{2}' }, { text: 'Winkel bestimmen.', latex: '\alpha = 30^\circ' }], irrtum: '60° ist der Winkel zur Normalen, nicht zur Ebene.' }
+  - { art: text, grad: 1, aufgabe: 'Zwei Geraden im Raum haben keinen gemeinsamen Punkt und sind nicht parallel. Wie nennt man ihre Lage?', akzeptiert: [windschief, windschiefe Lage, windschiefe Geraden], hinweise: ['Es gibt diese Lage nur im Raum.', 'Das Wort setzt sich aus Wind und schief zusammen.'], loesung: [{ text: 'Solche Geraden heißen windschief. Sie liegen in keiner gemeinsamen Ebene.' }] }
+  - { art: ordnen, grad: 3, aufgabe: 'Ordne den Beweis der Abstandsformel für einen Punkt $Q$ und die Ebene $E\colon \vec n \cdot \vec x = d$.', teile: ['Lege durch $Q$ die Gerade in Richtung des Normalenvektors $\vec n$.', 'Berechne ihren Schnittpunkt $F$ mit $E$.', 'Bestimme die Länge des Lots $\overrightarrow{QF}$.', 'Zeige für jeden Punkt $X$ in $E$, dass $\overrightarrow{FX}$ senkrecht auf diesem Lot steht.', 'Mit Pythagoras folgt $|\overrightarrow{QX}| \ge |\overrightarrow{QF}|$, also ist $F$ der nächste Punkt.'], hinweise: ['Zuerst wird der Lotfußpunkt konstruiert.', 'Dass er der nächste Punkt ist, kommt ganz am Schluss.'], loesung: [{ text: 'Lotgerade, Fußpunkt, Länge, rechter Winkel, Vergleich mit Pythagoras.' }] }
+verbindungen: [{ zu: skalar-kreuzprodukt, warum: 'Normalenvektoren, Winkel und Abstände werden damit berechnet.' }, { zu: gleichungssysteme, warum: 'Schnitte zu bestimmen heißt Gleichungssysteme zu lösen.' }, { zu: matrizen, warum: 'Das Gauß-Verfahren löst auch größere Schnittprobleme.' }, { zu: vektorraeume, warum: 'Geraden und Ebenen sind verschobene Untervektorräume.' }]
+quellen:
+  - { titel: 'Wikibooks: Mathematik', url: 'https://de.wikibooks.org/wiki/Regal:Mathematik', hinweis: 'Freie Lehrbücher auf Deutsch.' }
+  - { titel: 'Serlo Mathematik', url: 'https://de.serlo.org/mathe', hinweis: 'Freie Lernplattform mit Aufgaben zur analytischen Geometrie.' }

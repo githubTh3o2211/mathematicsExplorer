@@ -1,0 +1,105 @@
+id: dgl-systeme
+titel: Systeme von Differentialgleichungen
+fach: vertiefung
+stufe: 4
+grad: 2
+teaser: Räuber und Beute, Pendel und Stromkreise haben eines gemeinsam. Ihr Verhalten liest man an einem Bild aus Pfeilen ab.
+umfasst: [System erster Ordnung, Phasenporträt, Ruhepunkt, Matrixexponential, Eigenwerte, Stabilität, Knoten, Sattel, Strudel, Zentrum, Linearisierung, Lotka-Volterra, Pendel]
+fragen: ['Warum schwanken Räuber und Beute im Wechsel?', 'Was verraten Eigenwerte über eine Schwingung?', 'Was ist ein Phasenporträt?', 'Wann ist ein Gleichgewicht stabil?']
+werkzeuge: [dgl-system, matrix]
+experimente:
+  - { titel: 'Eine gedämpfte Schwingung', werte: { modell: linear, a: 0, b: 1, c: -1, d: -0.3, x0: 3, y0: 0 }, auftrag: 'Lass die Bewegung laufen. Setze dann d auf 0 und danach auf 0,3. Wie ändert sich die Bahn?', beobachtung: 'Bei d = −0,3 läuft sie als Spirale nach innen, bei d = 0 bleibt sie auf einem Kreis, bei d = 0,3 läuft sie nach außen. Entscheidend ist das Vorzeichen des Realteils der Eigenwerte, hier d/2.' }
+  - { titel: 'Der Sattel', werte: { modell: linear, a: 1, b: 0, c: 0, d: -1, x0: 0.1, y0: 4 }, auftrag: 'Die Eigenwerte sind 1 und −1. Der Start liegt fast auf der senkrechten Achse. Was passiert auf lange Sicht?', beobachtung: 'Zuerst nähert sich der Punkt dem Nullpunkt, dann wird er nach rechts weggetragen. Nur genau auf der senkrechten Achse käme er dort an. Eine winzige Abweichung entscheidet.' }
+  - { titel: 'Räuber und Beute', werte: { modell: raeuber, x0: 3, y0: 1 }, auftrag: 'Vergleiche die beiden Zeitkurven. Welche erreicht ihr Maximum zuerst?', beobachtung: 'Zuerst die Beute, dann die Räuber. Die Bahn ist geschlossen und umläuft den Ruhepunkt (2, 2), alles wiederholt sich.' }
+  - { titel: 'Fast ganz oben', werte: { modell: pendel, x0: 3, y0: 0 }, auftrag: 'Der Startwinkel 3 liegt knapp unter π, also fast bei der aufrechten Lage. Beobachte das Tempo am Anfang.', beobachtung: 'Das Pendel löst sich zunächst sehr langsam, denn bei π ist ein Ruhepunkt. Er ist instabil: Jede kleine Auslenkung wächst. Der Ruhepunkt bei 0 ist mit Reibung stabil, dort endet die Bewegung.' }
+ebenen:
+  einfach: |
+    Gibt es viele Hasen, haben die Füchse genug zu fressen und werden mehr. Viele Füchse fressen viele Hasen, also werden die Hasen weniger. Dann hungern die Füchse, und die Hasen erholen sich.
+    Zwei Größen ändern sich, und jede hängt von der anderen ab. Man kann sie nur **gemeinsam** verstehen.
+  schule: |
+    Zwei Größen $x(t)$ und $y(t)$ beschreibt man durch zwei Gleichungen, etwa $x' = y$ und $y' = -x$. Zeichnet man den Punkt $(x \mid y)$ über die Zeit, entsteht eine Bahn im **Phasenporträt**. Die Zeit selbst sieht man darin nicht, nur die Richtung.
+    - **Ruhepunkte** sind Stellen, an denen beide Änderungen 0 sind.
+    - Geschlossene Bahnen bedeuten periodische Vorgänge.
+    - Durch jeden Punkt geht bei glatten rechten Seiten nur eine Bahn. Bahnen kreuzen sich nicht.
+    Auch eine Gleichung zweiter Ordnung passt in dieses Schema: Aus $x'' = -x$ wird mit der Geschwindigkeit $y = x'$ ein System.
+  fortgeschritten: |
+    Ein **lineares System** $x' = Ax$ löst man mit Eigenvektoren: Ist $Av = \lambda v$, so ist $e^{\lambda t}v$ eine Lösung. Bei einer Basis aus Eigenvektoren sind alle Lösungen Linearkombinationen davon.
+    Für $2 \times 2$-Matrizen mit $\det A \ne 0$ bestimmen die Eigenwerte das Bild:
+    - beide negativ: **stabiler Knoten**, beide positiv: instabiler Knoten
+    - verschiedene Vorzeichen: **Sattel**, immer instabil
+    - $\alpha \pm i\beta$ mit $\alpha < 0$: **Strudel** nach innen, mit $\alpha > 0$ nach außen
+    - $\pm i\beta$: **Zentrum**, geschlossene Bahnen
+    Nichtlineare Systeme ersetzt man nahe einem Ruhepunkt durch ihre Jacobi-Matrix. Das klappt, wenn kein Eigenwert den Realteil 0 hat.
+  universitaet: |
+    Für $A \in \mathbb{R}^{n \times n}$ ist $e^{tA} = \sum_{k=0}^\infty \frac{t^k}{k!}A^k$ absolut konvergent, und $x(t) = e^{tA}v$ ist die einzige Lösung von $x' = Ax$, $x(0) = v$. Die Lösungen bilden einen $n$-dimensionalen Vektorraum. Ist $A = SJS^{-1}$ mit der [Jordan-Normalform](thema:jordan-normalform) $J$, so ist $e^{tA} = Se^{tJ}S^{-1}$. Jordanblöcke der Größe $m$ erzeugen Faktoren bis $t^{m-1}e^{\lambda t}$.
+    Vorsicht: $e^{A+B} = e^Ae^B$ gilt, wenn $AB = BA$ ist, im Allgemeinen aber nicht.
+    Ein Ruhepunkt $p$ von $x' = F(x)$ heißt **stabil** (nach Ljapunow), wenn zu jeder Umgebung $U$ von $p$ eine Umgebung $V$ existiert, aus der alle Lösungen für $t \ge 0$ in $U$ bleiben, und **asymptotisch stabil**, wenn sie zusätzlich gegen $p$ streben.
+    **Prinzip der linearisierten Stabilität** (zitiert): Ist $F \in C^1$ und haben alle Eigenwerte von $DF(p)$ negativen Realteil, so ist $p$ asymptotisch stabil. Hat ein Eigenwert positiven Realteil, ist $p$ instabil. Bei Realteil 0 entscheidet die Linearisierung nichts: $x' = -y - x(x^2+y^2)$, $y' = x - y(x^2+y^2)$ hat die Linearisierung eines Zentrums, aber mit $r^2 = x^2+y^2$ ist $r' = -r^3$, alle Bahnen laufen nach innen.
+    In der Ebene schließt der **Satz von Poincaré und Bendixson** chaotisches Verhalten aus. Ab Dimension 3 ist es möglich, wie das Lorenz-System zeigt.
+formeln:
+  - { name: Lösung linearer Systeme, latex: 'x'' = Ax,\ x(0) = v \;\Rightarrow\; x(t) = e^{tA} v, \qquad e^{tA} = \sum_{k=0}^{\infty} \frac{t^k}{k!} A^k', aussage: 'Die Exponentialfunktion funktioniert auch mit Matrizen.', gilt: 'Für jede konstante quadratische Matrix $A$ und alle $t \in \mathbb{R}$.' }
+  - { name: Lösung mit Eigenvektoren, latex: 'x(t) = \sum_{j=1}^{n} c_j\, e^{\lambda_j t}\, v_j, \qquad v = \sum_{j=1}^{n} c_j v_j', aussage: 'Jeder Eigenanteil entwickelt sich für sich allein.', gilt: 'Wenn $v_1, \dots, v_n$ eine Basis aus Eigenvektoren von $A$ mit Eigenwerten $\lambda_j$ ist.' }
+  - { name: Eigenwerte aus Spur und Determinante, latex: '\lambda_{1,2} = \frac{T}{2} \pm \sqrt{\frac{T^2}{4} - D}, \qquad T = a + d,\ D = ad - bc', aussage: 'Spur und Determinante genügen, um das Phasenporträt einzuordnen.', gilt: 'Für die Matrix $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$.' }
+beispiele:
+  - titel: Ein System mit zwei Eigenrichtungen
+    gegeben: '$x'' = x + 2y$, $y'' = 2x + y$ mit $x(0) = 3$, $y(0) = 1$'
+    gesucht: '$x(t)$ und $y(t)$'
+    methode: Zerlegung in Eigenvektoren
+    warum: 'Die Matrix ist symmetrisch, es gibt also eine Basis aus Eigenvektoren. In ihr zerfällt das System in zwei einzelne Gleichungen.'
+    schritte:
+      - { text: 'Eigenwerte aus Spur 2 und Determinante $-3$.', latex: '\lambda = 1 \pm \sqrt{1 + 3} \;\Rightarrow\; \lambda_1 = 3,\ \lambda_2 = -1' }
+      - { text: 'Eigenvektoren.', latex: 'v_1 = \begin{pmatrix} 1 \\ 1 \end{pmatrix}, \qquad v_2 = \begin{pmatrix} 1 \\ -1 \end{pmatrix}' }
+      - { text: 'Anfangswert zerlegen.', latex: '\begin{pmatrix} 3 \\ 1 \end{pmatrix} = 2 v_1 + 1 v_2' }
+      - { text: 'Lösung aufschreiben.', latex: 'x(t) = 2e^{3t} + e^{-t}, \qquad y(t) = 2e^{3t} - e^{-t}' }
+    ergebnis: 'Probe: $x'' = 6e^{3t} - e^{-t}$ und $x + 2y = 6e^{3t} - e^{-t}$. Der Nullpunkt ist ein Sattel. Auf lange Sicht läuft die Bahn in Richtung $(1, 1)$ davon.'
+beweise:
+  - id: matrixexponential-loesung
+    titel: Das Matrixexponential liefert genau eine Lösung
+    satz: 'Für $A \in \mathbb{R}^{n \times n}$ und $v \in \mathbb{R}^n$ ist $x(t) = e^{tA}v$ die einzige Lösung von $x'' = Ax$, $x(0) = v$ auf $\mathbb{R}$.'
+    voraussetzungen: ['$A$ ist eine konstante reelle $n \times n$-Matrix.', '$\|\cdot\|$ ist eine induzierte Matrixnorm, also $\|AB\| \le \|A\|\,\|B\|$.', 'Benutzt wird der Satz über gliedweises Differenzieren von Potenzreihen, angewandt auf jeden Matrixeintrag.']
+    idee: 'Die Reihe konvergiert wie die gewöhnliche Exponentialreihe und darf gliedweise abgeleitet werden. Für die Eindeutigkeit multipliziert man eine beliebige Lösung mit $e^{-tA}$ und zeigt, dass das Produkt konstant ist.'
+    schritte:
+      - { aussage: 'Die Reihe konvergiert für jedes $t$ absolut.', latex: '\sum_{k=0}^{\infty} \left\| \frac{t^k}{k!} A^k \right\| \le \sum_{k=0}^{\infty} \frac{(|t|\,\|A\|)^k}{k!} = e^{|t|\,\|A\|} < \infty', grund: 'Majorantenkriterium', warum: 'Es ist $\|A^k\| \le \|A\|^k$. Jeder Matrixeintrag ist also eine überall konvergente Potenzreihe in $t$.' }
+      - { aussage: 'Gliedweise ableiten.', latex: '\frac{d}{dt} e^{tA} = \sum_{k=1}^{\infty} \frac{t^{k-1}}{(k-1)!} A^k = A\,e^{tA} = e^{tA} A', grund: 'Satz über die Ableitung von Potenzreihen', warum: '$A$ lässt sich nach links oder rechts aus der Reihe ziehen, weil jede Potenz von $A$ mit $A$ vertauscht.' }
+      - { aussage: 'Also ist $e^{tA}v$ eine Lösung.', latex: '\frac{d}{dt}\left(e^{tA}v\right) = A\,e^{tA}v, \qquad e^{0 \cdot A}v = Iv = v', grund: 'Schritt 2', warum: 'Für $t = 0$ bleibt nur der Summand $k = 0$, die Einheitsmatrix.' }
+      - { aussage: '$e^{tA}$ ist invertierbar mit Inverser $e^{-tA}$.', latex: '\frac{d}{dt}\left(e^{tA} e^{-tA}\right) = e^{tA}A\,e^{-tA} - e^{tA}A\,e^{-tA} = 0 \;\Rightarrow\; e^{tA}e^{-tA} = I', grund: 'Produktregel und Schritt 2', warum: 'Eine Funktion mit Ableitung 0 auf $\mathbb{R}$ ist konstant, und für $t = 0$ ist der Wert $I$.' }
+      - { aussage: 'Sei $y$ irgendeine Lösung. Dann ist $e^{-tA}y(t)$ konstant.', latex: '\frac{d}{dt}\left(e^{-tA}y\right) = -e^{-tA}A\,y + e^{-tA}\,y'' = -e^{-tA}Ay + e^{-tA}Ay = 0', grund: 'Produktregel und $y'' = Ay$', warum: 'Der Wert der Konstanten ist $y(0) = v$.' }
+      - { aussage: 'Mit $e^{tA}$ multiplizieren.', latex: 'e^{-tA}y(t) = v \;\Rightarrow\; y(t) = e^{tA}v', grund: 'Schritt 4', warum: '$e^{tA}$ ist die Inverse von $e^{-tA}$. Jede Lösung ist also gleich $e^{tA}v$.' }
+    schluss: 'Die Abbildung $v \mapsto e^{tA}v$ ist linear und umkehrbar. Der Lösungsraum hat deshalb die Dimension $n$.'
+  - id: stabilitaet-lineare-systeme
+    titel: Stabilität und Realteile der Eigenwerte
+    satz: 'Sei $A \in \mathbb{R}^{n \times n}$ über $\mathbb{C}$ diagonalisierbar. Dann streben alle Lösungen von $x'' = Ax$ für $t \to \infty$ genau dann gegen 0, wenn alle Eigenwerte von $A$ negativen Realteil haben.'
+    voraussetzungen: ['$v_1, \dots, v_n \in \mathbb{C}^n$ ist eine Basis aus Eigenvektoren mit $Av_j = \lambda_j v_j$.', 'Die Lösungen sind $e^{tA}v$ nach dem vorigen Beweis.']
+    idee: 'Der Betrag von $e^{\lambda t}$ hängt nur vom Realteil von $\lambda$ ab.'
+    schritte:
+      - { aussage: 'Betrag der komplexen Exponentialfunktion.', latex: '|e^{(\alpha + i\beta)t}| = e^{\alpha t}\,|e^{i\beta t}| = e^{\alpha t}', grund: 'Eulersche Formel', warum: '$|\cos\beta t + i\sin\beta t| = 1$.' }
+      - { aussage: 'Seien alle Realteile negativ, $-\alpha$ sei der größte. Abschätzen mit der Dreiecksungleichung.', latex: '\|x(t)\| = \left\| \sum_{j} c_j e^{\lambda_j t} v_j \right\| \le e^{-\alpha t} \sum_{j} |c_j|\,\|v_j\| \to 0 \quad (t \ge 0)', grund: 'Darstellung in der Eigenbasis', warum: 'Es sind endlich viele Eigenwerte, also ist $\alpha > 0$.' }
+      - { aussage: 'Umgekehrt habe ein Eigenwert $\lambda$ mit Eigenvektor $v$ den Realteil $\alpha \ge 0$.', latex: '\|e^{\lambda t} v\| = e^{\alpha t}\,\|v\| \ge \|v\| > 0 \quad (t \ge 0)', grund: 'Schritt 1', warum: 'Eigenvektoren sind nicht 0. Diese komplexe Lösung geht also nicht gegen 0.' }
+      - { aussage: 'Dann gibt es auch eine reelle Lösung, die nicht gegen 0 geht.', latex: 'e^{\lambda t}v = x_1(t) + i\,x_2(t)', grund: '$A$ ist reell', warum: 'Vergleicht man Real- und Imaginärteile in $x'' = Ax$, sind $x_1$ und $x_2$ selbst Lösungen. Gingen beide gegen 0, ginge auch ihre Summe gegen 0, im Widerspruch zu Schritt 3.' }
+    schluss: 'Der Satz gilt auch ohne Diagonalisierbarkeit. Dann treten Faktoren $t^m e^{\lambda t}$ auf, und die Exponentialfunktion gewinnt gegen jede Potenz.'
+fehler:
+  - { falsch: 'Eine Bahn im Phasenporträt ist der Graph von $x$ über der Zeit.', richtig: 'Aufgetragen ist $y$ gegen $x$. Die Zeit steckt nur im Durchlaufen der Bahn.' }
+  - { falsch: 'Ein negativer Eigenwert genügt für Stabilität.', richtig: 'Alle Eigenwerte müssen negativen Realteil haben. Beim Sattel ist einer negativ, trotzdem laufen fast alle Bahnen weg.' }
+  - { falsch: '$e^{A}$ berechnet man, indem man jeden Eintrag von $A$ in die Exponentialfunktion einsetzt.', richtig: 'Das geht nur auf der Diagonalen von Diagonalmatrizen. Für die Nullmatrix ist $e^0 = I$ und nicht die Matrix aus lauter Einsen.' }
+aufgaben:
+  - { art: punkt, grad: 1, aufgabe: 'Markiere den Ruhepunkt von $x'' = x + y - 3$, $y'' = x - y - 1$.', x: [-1, 5], y: [-1, 5], ziele: [[2, 1]], hinweise: ['In einem Ruhepunkt sind beide Ableitungen 0.', 'Löse $x + y = 3$ und $x - y = 1$.'], loesung: [{ text: 'Gleichungen addieren.', latex: '2x = 4 \;\Rightarrow\; x = 2,\ y = 1' }], irrtum: 'Der Nullpunkt ist nur bei Systemen ohne konstante Glieder sicher ein Ruhepunkt.' }
+  - art: wahl
+    grad: 2
+    aufgabe: 'Welches Bild gehört zu $x'' = y$, $y'' = -2x - 3y$?'
+    hinweise: ['Die Matrix ist $\begin{pmatrix} 0 & 1 \\ -2 & -3 \end{pmatrix}$.', 'Spur $-3$, Determinante 2: $\lambda^2 + 3\lambda + 2 = 0$.']
+    antworten: [{ t: 'Stabiler Knoten', richtig: true, weil: 'Die Eigenwerte sind $-1$ und $-2$, beide reell und negativ.' }, { t: 'Stabiler Strudel', weil: 'Dafür müssten die Eigenwerte nicht reell sein.' }, { t: 'Sattel', weil: 'Dafür müsste die Determinante negativ sein.' }, { t: 'Zentrum', weil: 'Dafür müsste die Spur 0 sein.' }]
+    loesung: [{ text: 'Eigenwerte berechnen.', latex: '\lambda^2 + 3\lambda + 2 = (\lambda + 1)(\lambda + 2)' }]
+  - art: schritte
+    grad: 2
+    aufgabe: 'Löse $x'' = 4x + y$, $y'' = 2x + 3y$ mit $x(0) = 2$, $y(0) = -1$. Eigenvektoren sind $(1, 1)$ und $(1, -2)$.'
+    hinweise: ['Wende die Matrix auf die Eigenvektoren an.', 'Zerlege $(2, -1) = c_1(1, 1) + c_2(1, -2)$.']
+    teile: [{ frage: 'Welcher Eigenwert gehört zu $(1, 1)$?', ergebnis: '4+1' }, { frage: 'Welcher Eigenwert gehört zu $(1, -2)$?', ergebnis: '4-2' }, { frage: 'Wie groß ist $c_1$?', ergebnis: '1' }, { frage: 'Wie groß ist $c_2$?', ergebnis: '1' }]
+    loesung: [{ text: 'Eigenwerte ablesen.', latex: 'A\begin{pmatrix} 1 \\ 1 \end{pmatrix} = \begin{pmatrix} 5 \\ 5 \end{pmatrix}, \qquad A\begin{pmatrix} 1 \\ -2 \end{pmatrix} = \begin{pmatrix} 2 \\ -4 \end{pmatrix}' }, { text: 'Anfangswert: $c_1 + c_2 = 2$ und $c_1 - 2c_2 = -1$.', latex: 'c_1 = c_2 = 1' }, { text: 'Lösung.', latex: 'x = e^{5t} + e^{2t}, \qquad y = e^{5t} - 2e^{2t}' }]
+    irrtum: 'Die Koeffizienten $c_1, c_2$ sind nicht die Anfangswerte selbst, sondern ihre Koordinaten in der Eigenbasis.'
+  - { art: formel, grad: 2, aufgabe: 'Für $A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$ ist $e^{tA}$ eine Matrix. Welcher Ausdruck steht oben rechts?', ergebnis: 't', hinweise: ['Berechne $A^2$.', 'Weil $A^2 = 0$ ist, bricht die Reihe nach zwei Gliedern ab.'], loesung: [{ text: 'Reihe aufschreiben.', latex: 'e^{tA} = I + tA = \begin{pmatrix} 1 & t \\ 0 & 1 \end{pmatrix}' }], irrtum: '$e^t$ entsteht, wenn man die Exponentialfunktion auf den Eintrag anwendet. Das ist nicht das Matrixexponential.' }
+  - { art: zahl, grad: 3, aufgabe: 'Bei Räuber und Beute mit $x'' = x(1 - \frac{y}{2})$, $y'' = y(\frac{x}{2} - 1)$ ist $V = \frac{x}{2} - \ln x + \frac{y}{2} - \ln y$ längs jeder Bahn konstant. Eine Bahn geht durch $(1, 2)$ und trifft die Gerade $y = 2$ noch an einer zweiten Stelle $x > 2$. Berechne $\frac{x}{2} - \ln x$ an dieser Stelle.', ergebnis: '1/2', hinweise: ['An beiden Stellen ist $y = 2$.', 'Dann muss auch $\frac{x}{2} - \ln x$ übereinstimmen. Setze $x = 1$ ein.'], loesung: [{ text: '$V$ ist an beiden Stellen gleich und $y$ auch.', latex: '\frac{x}{2} - \ln x = \frac12 - \ln 1 = \frac12' }, { text: 'Die zweite Lösung ist nur numerisch zu finden.', latex: 'x \approx 3{,}51' }], irrtum: 'Die Stellen liegen nicht symmetrisch um 2. Die Bahn ist kein Kreis.' }
+  - { art: ordnen, grad: 3, aufgabe: 'Ordne den Beweis, dass $x'' = Ax$, $x(0) = v$ nur die Lösung $e^{tA}v$ hat.', teile: ['Absolute Konvergenz der Reihe $e^{tA}$ zeigen', 'Gliedweise ableiten: $\frac{d}{dt}e^{tA} = Ae^{tA}$', 'Daraus $e^{tA}e^{-tA} = I$ folgern', 'Für eine beliebige Lösung $y$ zeigen, dass $e^{-tA}y(t)$ konstant gleich $v$ ist', 'Mit $e^{tA}$ multiplizieren: $y(t) = e^{tA}v$'], hinweise: ['Ohne Konvergenz darf man nicht ableiten.', 'Der letzte Schritt braucht die Inverse von $e^{-tA}$.'], loesung: [{ text: 'Konvergenz, Ableitung, Inverse, konstantes Produkt, Auflösen.' }] }
+verbindungen: [{ zu: differentialgleichungen, warum: 'Dort stehen die Grundlagen für eine einzelne Gleichung.' }, { zu: eigenwerte, warum: 'Sie bestimmen das Verhalten linearer Systeme.' }, { zu: jordan-normalform, warum: 'Mit ihr berechnet man das Matrixexponential auch ohne Eigenbasis.' }, { zu: mathematische-physik, warum: 'Mechanische Systeme sind Bewegungen im Phasenraum.' }]
+quellen:
+  - { titel: 'Wikipedia: Matrixexponential', url: 'https://de.wikipedia.org/wiki/Matrixexponential' }
+  - { titel: 'Wikipedia: Lotka-Volterra-Gleichungen', url: 'https://de.wikipedia.org/wiki/Lotka-Volterra-Gleichungen' }

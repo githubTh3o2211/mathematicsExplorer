@@ -1,0 +1,72 @@
+id: einmaleins
+titel: Mal und Geteilt
+fach: zahlen
+stufe: 1
+grad: 2
+teaser: Wer eine Reihe kennt, kennt die halbe nächste schon mit.
+umfasst: [Multiplikation, Division, Einmaleins, malnehmen, teilen, Tauschaufgabe, Umkehraufgabe, Teilen mit Rest, Rechengesetze, Quadratzahlen, Produkt, Quotient]
+fragen: ['Wie lerne ich das Einmaleins leichter?', 'Was bedeutet Teilen mit Rest?', 'Warum ist 4 mal 6 gleich 6 mal 4?', 'Warum darf man nicht durch null teilen?']
+werkzeuge: [einmaleins]
+experimente:
+  - { titel: 'Reihen und Spalten', werte: { modus: mal, a: 4, b: 6, getauscht: false }, auftrag: 'Zähle 4 Reihen mit je 6 Punkten. Schalte dann die Tauschaufgabe ein. Was ändert sich?', beobachtung: 'Aus 4 Reihen mit 6 werden 6 Reihen mit 4. Das Feld ist nur gedreht. Es bleiben 24 Punkte.' }
+  - { titel: 'Verdoppeln hilft', werte: { modus: mal, a: 8, b: 7 }, auftrag: 'Du weißt vielleicht, dass 4 · 7 = 28 ist. Wie hilft das bei 8 · 7?', beobachtung: '8 Reihen sind doppelt so viele wie 4 Reihen. Also ist 8 · 7 = 28 + 28 = 56.' }
+  - { titel: 'Es geht nicht auf', werte: { modus: geteilt, zahl: 26, b: 6 }, auftrag: 'Verteile 26 Punkte in Reihen zu je 6. Wie viele volle Reihen gibt es, und was bleibt übrig?', beobachtung: 'Es gibt 4 volle Reihen, das sind 24 Punkte. 2 Punkte bleiben übrig. Man schreibt 26 : 6 = 4 Rest 2.' }
+ebenen:
+  einfach: |
+    **Mal** heißt: immer gleich viele, mehrmals. 3 Teller mit je 4 Keksen sind $4 + 4 + 4 = 12$ Kekse. Kurz: $3 \cdot 4 = 12$.
+    **Geteilt** heißt: gerecht verteilen. 12 Kekse für 3 Kinder. Jedes Kind bekommt 4.
+    Manchmal bleibt etwas übrig. Das ist der **Rest**.
+  schule: |
+    Merke dir zuerst die **Kernaufgaben**: mal 1, mal 2, mal 5 und mal 10. Alle anderen baust du daraus:
+    - $6 \cdot 7 = 5 \cdot 7 + 1 \cdot 7 = 35 + 7 = 42$
+    - $9 \cdot 7 = 10 \cdot 7 - 1 \cdot 7 = 70 - 7 = 63$
+    Die **Tauschaufgabe** hat das gleiche Ergebnis: $3 \cdot 8 = 8 \cdot 3$. So musst du nur die Hälfte lernen.
+    **Teilen** ist die Umkehrung: $42 : 6 = 7$, weil $7 \cdot 6 = 42$.
+    Der **Rest** ist immer kleiner als die Zahl, durch die du teilst.
+  fortgeschritten: |
+    Das Zerlegen einer Aufgabe nennt man **Distributivgesetz**: $(a + b) \cdot c = a \cdot c + b \cdot c$. Im Punktefeld schneidest du dafür einfach zwischen zwei Reihen durch.
+    Teilen hat zwei Bedeutungen. **Verteilen**: 12 Kekse auf 3 Kinder, wie viele bekommt jedes? **Aufteilen**: 12 Kekse in Tüten zu je 3, wie viele Tüten? Beide Male rechnest du $12 : 3 = 4$.
+    **Durch 0 teilen** geht nicht. $6 : 0 = x$ würde bedeuten $x \cdot 0 = 6$. Aber mal 0 ergibt immer 0. Bei $0 : 0$ würde jede Zahl passen, es gäbe also kein eindeutiges Ergebnis.
+  universitaet: |
+    Rekursiv definiert man $a \cdot 0 := 0$ und $a \cdot S(b) := a \cdot b + a$. Kommutativ-, Assoziativ- und Distributivgesetz folgen daraus durch Induktion.
+    **Satz (Division mit Rest).** Zu $a \in \mathbb{Z}$ und $b \in \mathbb{N}$, $b > 0$, gibt es eindeutig bestimmte $q, r \in \mathbb{Z}$ mit $a = q \cdot b + r$ und $0 \le r < b$.
+    Die Bedingung an $r$ sorgt für die Eindeutigkeit. Ohne sie wäre auch $26 = 3 \cdot 6 + 8$ erlaubt.
+    Rechnet man nur mit den Resten, entstehen die **Restklassen** modulo $b$. Man schreibt $26 \equiv 2 \pmod 6$. Reste darf man addieren und multiplizieren, das führt zum Ring $\mathbb{Z}/b\mathbb{Z}$. Dort kann ein Produkt null werden, ohne dass ein Faktor null ist: $2 \cdot 3 \equiv 0 \pmod 6$. Mehr dazu in der [Zahlentheorie](thema:zahlentheorie).
+formeln:
+  - { name: Tauschaufgabe beim Malnehmen, latex: 'a \cdot b = b \cdot a', aussage: 'Beim Malnehmen darfst du die Zahlen vertauschen.', gilt: 'Für alle Zahlen. Beim Teilen gilt es nicht.' }
+  - { name: Zerlegen beim Malnehmen, latex: '(a + b) \cdot c = a \cdot c + b \cdot c', aussage: 'Eine schwere Malaufgabe darfst du in zwei leichte zerlegen.', gilt: 'Für alle Zahlen.' }
+  - { name: Teilen mit Rest, latex: 'a = q \cdot b + r, \quad 0 \le r < b', aussage: 'Ergebnis mal Teiler plus Rest ergibt wieder die Ausgangszahl.', gilt: 'Für natürliche Zahlen $a$ und $b$ mit $b > 0$.' }
+beispiele:
+  - titel: Eier verpacken
+    gegeben: '50 Eier, in jede Schachtel passen 6'
+    gesucht: 'Wie viele Schachteln werden voll, und wie viele Eier bleiben übrig?'
+    methode: Teilen mit Rest über die passende Malaufgabe
+    warum: Teilen ist die Umkehrung von Mal. Du suchst in der Sechserreihe die größte Zahl, die noch in 50 passt.
+    schritte:
+      - { text: 'Gehe die Sechserreihe durch: 42, 48, 54. Die 54 ist schon zu groß.', latex: '8 \cdot 6 = 48' }
+      - { text: 'Berechne, was übrig bleibt.', latex: '50 - 48 = 2' }
+      - { text: 'Schreibe das Ergebnis mit Rest.', latex: '50 : 6 = 8 \text{ Rest } 2' }
+    ergebnis: '8 volle Schachteln, 2 Eier bleiben übrig. Probe: $8 \cdot 6 + 2 = 50$. Der Rest 2 ist kleiner als 6, eine weitere Schachtel wird also nicht voll.'
+fehler:
+  - { falsch: '7 · 0 = 7, weil nichts passiert.', richtig: '7 Teller mit je 0 Keksen sind 0 Kekse. Mal 0 ergibt immer 0. Bei plus 0 bleibt die Zahl gleich.' }
+  - { falsch: '29 : 4 = 6 Rest 5', richtig: 'In 5 passt noch eine 4. Der Rest muss kleiner als 4 sein, also 29 : 4 = 7 Rest 1.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Ein Auto hat 4 Räder. Wie viele Räder haben 7 Autos?', ergebnis: '7*4', hinweise: ['Es sind 7-mal gleich viele.', 'Du kennst 5 · 4 = 20. Wie viele Vierer fehlen noch?'], loesung: [{ text: '5 Autos und 2 Autos.', latex: '7 \cdot 4 = 5 \cdot 4 + 2 \cdot 4 = 20 + 8 = 28' }], irrtum: 'Wer 11 bekommt, hat plus statt mal gerechnet.' }
+  - art: wahl
+    grad: 2
+    aufgabe: 'Mit welchem Weg findest du $9 \cdot 6$ richtig?'
+    hinweise: ['9 Reihen sind eine Reihe weniger als 10 Reihen.', 'In jeder Reihe liegen 6 Punkte.']
+    antworten: [{ t: '$10 \cdot 6 - 6$', richtig: true, weil: 'Von 10 Sechsern nimmst du einen Sechser weg: 60 − 6 = 54.' }, { t: '$10 \cdot 6 - 1$', weil: 'Du musst einen ganzen Sechser wegnehmen, nicht nur 1.' }, { t: '$10 \cdot 6 - 9$', weil: 'Das wären 51. Weggenommen wird eine Reihe, und die hat 6 Punkte.' }]
+    loesung: [{ text: 'Eine Reihe mit 6 Punkten zu viel.', latex: '9 \cdot 6 = 60 - 6 = 54' }]
+  - art: schritte
+    grad: 2
+    aufgabe: '31 Kinder bilden Gruppen zu je 4 Kindern.'
+    hinweise: ['Welche Zahl aus der Viererreihe liegt knapp unter 31?', '$7 \cdot 4 = 28$ und $8 \cdot 4 = 32$.']
+    teile: [{ frage: 'Wie viele volle Gruppen gibt es?', ergebnis: '(31-3)/4' }, { frage: 'Wie viele Kinder bleiben übrig?', ergebnis: '31-7*4' }]
+    loesung: [{ text: '28 ist die größte Viererzahl bis 31.', latex: '7 \cdot 4 = 28' }, { text: 'Der Rest.', latex: '31 - 28 = 3' }, { text: 'Zusammen.', latex: '31 : 4 = 7 \text{ Rest } 3' }]
+  - { art: ordnen, grad: 2, aufgabe: 'Du willst $8 \cdot 12$ im Kopf rechnen. Bringe die Schritte in die richtige Reihenfolge.', teile: ['Die 12 in 10 und 2 zerlegen', '$8 \cdot 10 = 80$ und $8 \cdot 2 = 16$ rechnen', 'Beide Ergebnisse zusammenzählen', '$8 \cdot 12 = 96$ aufschreiben'], hinweise: ['Bevor du rechnest, machst du die Aufgabe leichter.'], loesung: [{ text: 'Zerlegen, einzeln malnehmen, zusammenzählen.', latex: '8 \cdot 12 = 8 \cdot 10 + 8 \cdot 2 = 80 + 16 = 96' }] }
+  - { art: zahl, grad: 3, aufgabe: 'Eine Zahl geteilt durch 7 ergibt 5 Rest 4. Wie heißt die Zahl?', ergebnis: '5*7+4', hinweise: ['Rechne rückwärts mit der Umkehraufgabe.', '5 volle Siebener und noch der Rest.'], loesung: [{ text: 'Malnehmen und den Rest dazuzählen.', latex: '5 \cdot 7 + 4 = 39' }], irrtum: 'Bei 35 fehlt der Rest.' }
+verbindungen: [{ zu: plus-und-minus, warum: 'Malnehmen ist wiederholtes Plusrechnen.' }, { zu: schriftlich-rechnen, warum: 'Schriftliches Malnehmen und Teilen braucht das Einmaleins in jedem Schritt.' }, { zu: teilbarkeit-primzahlen, warum: 'Dort geht es um Zahlen, die ohne Rest teilbar sind.' }, { zu: zahlentheorie, warum: 'Aus dem Rechnen mit Resten wird eine ganze Theorie.' }]
+quellen:
+  - { titel: 'Serlo: Mathematik', url: 'https://de.serlo.org/mathe', hinweis: 'Freie Lernplattform auf Deutsch.' }
+  - { titel: 'Wikipedia: Division mit Rest', url: 'https://de.wikipedia.org/wiki/Division_mit_Rest', hinweis: 'Für Lehrkräfte und Neugierige.' }

@@ -1,0 +1,90 @@
+id: winkelfunktionen
+titel: Winkelfunktionen
+fach: funktionen
+stufe: 3
+grad: 2
+teaser: Ein Punkt läuft im Kreis, und seine Höhe zeichnet eine Welle. So hängen Kreis und Schwingung zusammen.
+umfasst: [Einheitskreis, Bogenmaß, Sinusfunktion, Kosinusfunktion, Tangensfunktion, Periode, Amplitude, Phasenverschiebung, Additionstheoreme, trigonometrische Gleichungen]
+fragen: ['Was ist das Bogenmaß?', 'Wie kann der Sinus von 200 Grad etwas bedeuten?', 'Was bewirken Amplitude und Periode?', 'Warum ist $\sin(a + b)$ nicht $\sin a + \sin b$?']
+werkzeuge: [einheitskreis, funktionen]
+experimente:
+  - { titel: Vom Kreis zur Welle, werte: { winkel: 150, zeige: sin }, auftrag: 'Lies den Sinus bei 150° ab. Bei welchem kleineren Winkel ist er gleich groß?', beobachtung: 'Bei 30°. Beide Punkte liegen auf gleicher Höhe, nämlich 0,5. Allgemein gilt $\sin(180^\circ - \alpha) = \sin \alpha$.' }
+  - { titel: 'Höher, schneller, verschoben', werte: { f: 'a*sin(b*x+c)', g: 'sin(x)', a: 2, b: 2, c: 0, pi: true, punkte: false }, werkzeug: funktionen, auftrag: 'Verändere $a$, $b$ und $c$ einzeln. Welcher Regler ändert die Höhe, welcher die Länge einer Welle, welcher die Lage?', beobachtung: '$a$ ist für die Höhe zuständig. $b = 2$ halbiert die Periode von $2\pi$ auf $\pi$. $c$ schiebt die Kurve waagerecht, bei positivem $b$ und $c$ nach links, und zwar um $\frac{c}{b}$.' }
+  - { titel: Zwei Wellen werden eine, werkzeug: funktionen, werte: { f: 'sin(x)+cos(x)', g: 'sin(x)', h: 'cos(x)', pi: true, punkte: true }, auftrag: 'Die gelbe Kurve ist die Summe der beiden anderen. Welche Form hat sie, und wie hoch wird sie?', beobachtung: 'Sie ist wieder eine reine Sinuswelle mit gleicher Periode. Ihre Amplitude ist nicht 2, sondern $\sqrt{2} \approx 1{,}41$, denn Sinus und Kosinus erreichen ihre Höchstwerte an verschiedenen Stellen.' }
+ebenen:
+  einfach: |
+    Stell dir ein Riesenrad vor. Deine Gondel fährt hoch, wird oben langsamer, kommt wieder herunter und fängt von vorn an. Schreibst du die Höhe über die Zeit auf, entsteht eine **Welle**.
+    Diese Welle heißt Sinuskurve. Man findet sie bei Schaukeln, Tönen, Ebbe und Flut und beim Wechselstrom.
+  schule: |
+    Der **Einheitskreis** hat den Radius 1. Drehst du dich vom Punkt $(1 \mid 0)$ aus um den Winkel $\alpha$ gegen den Uhrzeigersinn, landest du bei $(\cos \alpha \mid \sin \alpha)$. Das klappt für jeden Winkel, auch über 90° und auch negativ.
+    Das **Bogenmaß** misst den Winkel als Länge des Bogens am Einheitskreis: $180^\circ$ entspricht $\pi$. Umrechnung: $x = \frac{\pi}{180^\circ} \cdot \alpha$.
+    Bei $f(x) = a \sin(bx + c) + d$ mit $a, b > 0$ bedeutet
+    - $a$ die **Amplitude**, also den größten Ausschlag,
+    - $\frac{2\pi}{b}$ die **Periode**, also die Länge einer Welle,
+    - $-\frac{c}{b}$ die Verschiebung in $x$-Richtung,
+    - $d$ die Höhe der Mittellinie.
+    Gleichungen wie $\sin x = 0{,}5$ haben unendlich viele Lösungen. Der Taschenrechner nennt nur eine davon.
+  fortgeschritten: |
+    Die **Additionstheoreme** beschreiben, was bei zwei Drehungen hintereinander passiert. Aus ihnen folgen viele Regeln, zum Beispiel $\sin(2x) = 2 \sin x \cos x$ und $\cos(2x) = \cos^2 x - \sin^2 x$. Hier steht der [Beweis](beweis:additionstheoreme).
+    Jede Summe $A \sin x + B \cos x$ ist wieder eine einzige Schwingung $R \sin(x + \varphi)$ mit $R = \sqrt{A^2 + B^2}$.
+    Im Bogenmaß gilt $\lim_{x \to 0} \frac{\sin x}{x} = 1$. Nur deshalb ist $(\sin x)' = \cos x$ ohne Zusatzfaktor. Für kleine Winkel ist $\sin x \approx x$, bei $x = 0{,}1$ beträgt der Fehler weniger als $0{,}0002$.
+    Der Tangens $\tan x = \frac{\sin x}{\cos x}$ hat die Periode $\pi$ und Polstellen bei $\frac{\pi}{2} + k\pi$ mit $k \in \mathbb{Z}$.
+  universitaet: |
+    Man definiert $\cos x := \sum_{k=0}^{\infty} \frac{(-1)^k x^{2k}}{(2k)!}$ und $\sin x := \sum_{k=0}^{\infty} \frac{(-1)^k x^{2k+1}}{(2k+1)!}$. Damit gilt die **eulersche Formel** $e^{ix} = \cos x + i \sin x$, und die Additionstheoreme sind Real- und Imaginärteil von $e^{i(x+y)} = e^{ix} e^{iy}$.
+    Der Kosinus hat eine kleinste positive Nullstelle. Nennt man sie $\frac{\pi}{2}$, folgt $e^{i\pi/2} = i$ und daraus die Periode $2\pi$. Die Abbildung $x \mapsto e^{ix}$ ist ein surjektiver [Homomorphismus](thema:homomorphismen) von $(\mathbb{R}, +)$ auf die Kreisgruppe $S^1$ mit Kern $2\pi\mathbb{Z}$.
+    Die Funktionen $1, \cos(nx), \sin(nx)$ mit $n \ge 1$ sind bezüglich $\int_{-\pi}^{\pi} f g\, dx$ paarweise orthogonal. Normiert bilden sie eine Orthonormalbasis von $L^2([-\pi, \pi])$. Das ist die Grundlage der [Fourier-Reihen](thema:fourier-laplace).
+formeln:
+  - { name: Bogenmaß, latex: 'x = \frac{\pi}{180^\circ} \cdot \alpha', aussage: 'Der Winkel als Länge des Bogens auf dem Einheitskreis.', gilt: 'Für jeden Winkel $\alpha$ in Grad.' }
+  - { name: Allgemeine Sinusfunktion, latex: 'f(x) = a \sin(bx + c) + d, \qquad T = \frac{2\pi}{b}', aussage: '$a$ streckt in der Höhe, $b$ bestimmt die Periode $T$, $c$ verschiebt waagerecht, $d$ senkrecht.', gilt: 'Für $a > 0$, $b > 0$ und $x$ im Bogenmaß.' }
+  - { name: Additionstheorem für den Sinus, latex: '\sin(\alpha + \beta) = \sin \alpha \cos \beta + \cos \alpha \sin \beta', aussage: 'So entsteht der Sinus einer Summe aus den einzelnen Werten.', gilt: 'Für alle reellen $\alpha$ und $\beta$.' }
+  - { name: Additionstheorem für den Kosinus, latex: '\cos(\alpha + \beta) = \cos \alpha \cos \beta - \sin \alpha \sin \beta', aussage: 'Beim Kosinus steht ein Minus.', gilt: 'Für alle reellen $\alpha$ und $\beta$.' }
+beispiele:
+  - titel: Alle Lösungen einer Sinusgleichung
+    gegeben: '$2 \sin x = 1$ mit $0 \le x < 2\pi$'
+    gesucht: alle Lösungen
+    methode: 'Erste Lösung bestimmen, dann die Symmetrie am Einheitskreis nutzen'
+    warum: 'Die Umkehrfunktion liefert nur eine Lösung. Auf gleicher Höhe liegt am Kreis aber noch ein zweiter Punkt.'
+    schritte:
+      - { text: 'Durch 2 teilen.', latex: '\sin x = \frac{1}{2}' }
+      - { text: 'Bekannter Wert: 30° im Bogenmaß.', latex: 'x_1 = \frac{\pi}{6}' }
+      - { text: 'Spiegeln an der senkrechten Achse.', latex: 'x_2 = \pi - \frac{\pi}{6} = \frac{5\pi}{6}' }
+    ergebnis: '$x_1 = \frac{\pi}{6}$ und $x_2 = \frac{5\pi}{6}$. Beide liegen in der oberen Kreishälfte, dort ist der Sinus positiv.'
+beweise:
+  - id: additionstheoreme
+    titel: Additionstheoreme für Sinus und Kosinus
+    satz: 'Für alle $\alpha, \beta \in \mathbb{R}$ gilt $\cos(\alpha + \beta) = \cos \alpha \cos \beta - \sin \alpha \sin \beta$ und $\sin(\alpha + \beta) = \sin \alpha \cos \beta + \cos \alpha \sin \beta$.'
+    voraussetzungen: ['$(\cos \varphi \mid \sin \varphi)$ ist der Punkt, der durch Drehung von $(1 \mid 0)$ um den Winkel $\varphi$ entsteht.', 'Eine Drehung $D_\alpha$ um den Ursprung ist linear: $D_\alpha(s\,u + t\,v) = s\,D_\alpha(u) + t\,D_\alpha(v)$.']
+    idee: 'Den Punkt zum Winkel $\beta$ noch einmal um $\alpha$ drehen und das Ergebnis auf zwei Arten schreiben.'
+    schritte:
+      - { aussage: 'Zerlege den Punkt zum Winkel $\beta$ in seine Koordinaten.', latex: 'P_\beta = \cos \beta \cdot e_1 + \sin \beta \cdot e_2, \qquad e_1 = \begin{pmatrix} 1 \\ 0 \end{pmatrix},\; e_2 = \begin{pmatrix} 0 \\ 1 \end{pmatrix}', grund: Definition von Sinus und Kosinus, warum: 'Das gilt für jeden reellen Winkel, nicht nur für spitze.' }
+      - { aussage: 'Bestimme die Bilder von $e_1$ und $e_2$ unter der Drehung um $\alpha$.', latex: 'D_\alpha(e_1) = \begin{pmatrix} \cos \alpha \\ \sin \alpha \end{pmatrix}, \qquad D_\alpha(e_2) = \begin{pmatrix} -\sin \alpha \\ \cos \alpha \end{pmatrix}', grund: 'Definition von Sinus und Kosinus, Vierteldrehung', warum: '$e_2$ entsteht aus $e_1$ durch eine Vierteldrehung. Diese bildet $(x \mid y)$ auf $(-y \mid x)$ ab, und die Reihenfolge von Drehungen um denselben Punkt ist egal.' }
+      - { aussage: 'Drehe $P_\beta$ um $\alpha$ und nutze die Linearität.', latex: 'D_\alpha(P_\beta) = \cos \beta \begin{pmatrix} \cos \alpha \\ \sin \alpha \end{pmatrix} + \sin \beta \begin{pmatrix} -\sin \alpha \\ \cos \alpha \end{pmatrix}', grund: Linearität der Drehung, warum: 'Eine Drehung bildet Parallelogramme auf Parallelogramme ab, daher gilt die zweite Voraussetzung.' }
+      - { aussage: 'Zusammen wurde $(1 \mid 0)$ um $\beta$ und um $\alpha$ gedreht, also um $\alpha + \beta$.', latex: 'D_\alpha(P_\beta) = \begin{pmatrix} \cos(\alpha + \beta) \\ \sin(\alpha + \beta) \end{pmatrix}', grund: 'Drehwinkel addieren sich, Definition von Sinus und Kosinus', warum: 'Beide Drehungen haben dasselbe Zentrum.' }
+      - { aussage: 'Vergleiche beide Darstellungen Koordinate für Koordinate.', latex: '\cos(\alpha + \beta) = \cos \alpha \cos \beta - \sin \alpha \sin \beta, \quad \sin(\alpha + \beta) = \sin \alpha \cos \beta + \cos \alpha \sin \beta', grund: Gleichheit von Vektoren, warum: 'Zwei Vektoren sind genau dann gleich, wenn alle Koordinaten übereinstimmen.' }
+    schluss: 'Mit $\beta = \alpha$ folgen die Formeln für den doppelten Winkel, mit $-\beta$ statt $\beta$ die für Differenzen.'
+fehler:
+  - { falsch: '$\sin(\alpha + \beta) = \sin \alpha + \sin \beta$', richtig: 'Mit $\alpha = \beta = \frac{\pi}{2}$ wäre $\sin \pi = 2$. Tatsächlich ist $\sin \pi = 0$.' }
+  - { falsch: 'Bei $\sin(3x)$ ist die Periode 3-mal so lang.', richtig: 'Das Argument läuft dreimal so schnell, die Periode ist nur ein Drittel: $\frac{2\pi}{3}$.' }
+  - { falsch: 'Grad und Bogenmaß sind beim Taschenrechner egal.', richtig: '$\sin(30)$ ist im Gradmodus 0,5 und im Bogenmaß etwa $-0{,}988$. Prüfe immer die Einstellung.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Rechne 150° ins Bogenmaß um. Gib den exakten Wert an, für $\pi$ kannst du pi schreiben.', ergebnis: '150*pi/180', hinweise: ['180° entsprechen $\pi$.', 'Kürze $\frac{150}{180}$.'], loesung: [{ text: 'Umrechnen und kürzen.', latex: 'x = \frac{\pi}{180^\circ} \cdot 150^\circ = \frac{5\pi}{6}' }] }
+  - art: schritte
+    grad: 2
+    aufgabe: 'Gegeben ist $f(x) = 3 \sin(2x) + 1$.'
+    hinweise: ['Der Faktor vor dem Sinus ist die Amplitude.', 'Die Periode ist $\frac{2\pi}{b}$.', 'Der Sinus wird höchstens 1.']
+    teile: [{ frage: 'Wie groß ist die Amplitude?', ergebnis: '3' }, { frage: 'Wie groß ist die Periode? Schreibe $\pi$ als pi.', ergebnis: '2*pi/2' }, { frage: 'Was ist der größte Funktionswert?', ergebnis: '3*1+1' }]
+    loesung: [{ text: 'Amplitude ablesen, Periode berechnen.', latex: 'a = 3, \qquad T = \frac{2\pi}{2} = \pi' }, { text: 'Größter Wert bei $\sin(2x) = 1$.', latex: '3 \cdot 1 + 1 = 4' }]
+    irrtum: 'Die Periode ist nicht $4\pi$. Der Faktor 2 staucht die Welle.'
+  - art: wahl
+    grad: 2
+    aufgabe: 'Welcher Ausdruck ist für alle $x$ gleich $\cos x$?'
+    hinweise: ['Setze $x = 0$ ein. Es muss 1 herauskommen.', 'Die Kosinuskurve ist eine verschobene Sinuskurve. In welche Richtung?']
+    antworten: [{ t: '$\sin\left(x + \frac{\pi}{2}\right)$', richtig: true, weil: 'Die Sinuskurve wird um $\frac{\pi}{2}$ nach links geschoben. Das folgt auch aus dem Additionstheorem.' }, { t: '$\sin\left(x - \frac{\pi}{2}\right)$', weil: 'Das ist $-\cos x$. Bei $x = 0$ steht dort $-1$.' }, { t: '$1 - \sin x$', weil: 'Bei $x = \frac{\pi}{6}$ ergibt das 0,5, der Kosinus ist dort aber etwa 0,866.' }, { t: '$-\sin x$', weil: 'Bei $x = 0$ steht dort 0 statt 1.' }]
+    loesung: [{ text: 'Mit dem Additionstheorem prüfen.', latex: '\sin\left(x + \frac{\pi}{2}\right) = \sin x \cdot 0 + \cos x \cdot 1 = \cos x' }]
+  - { art: formel, grad: 3, aufgabe: 'Der Wasserstand in einem Hafen schwankt mit der Periode 12 Stunden zwischen 1 m und 5 m. Zur Zeit $t = 0$ ist Hochwasser. Modelliere ihn mit einer Kosinusfunktion in $t$ (Stunden, Bogenmaß).', ergebnis: '3+2cos(pi*t/6)', hinweise: ['Wo liegt die Mittellinie, wie groß ist der Ausschlag?', 'Mittellinie 3 m, Amplitude 2 m.', 'Der Faktor vor $t$ ist $\frac{2\pi}{12}$.'], loesung: [{ text: 'Mitte und Amplitude.', latex: 'd = \frac{5 + 1}{2} = 3, \qquad a = \frac{5 - 1}{2} = 2' }, { text: 'Periode 12.', latex: 'b = \frac{2\pi}{12} = \frac{\pi}{6}' }, { text: 'Bei Hochwasser zur Zeit 0 passt der Kosinus ohne Verschiebung.', latex: 'h(t) = 3 + 2 \cos\left(\frac{\pi}{6} t\right)' }] }
+  - { art: punkt, grad: 2, aufgabe: 'Der Graph zeigt $f(x) = 2 \sin\left(\frac{\pi}{2} x\right)$. Markiere alle Hochpunkte im Bereich $-4 \le x \le 4$.', x: [-4, 4], y: [-3, 3], graph: '2sin(pi*x/2)', ziele: [[1, 2], [-3, 2]], hinweise: ['Der größte Wert ist 2. Wann ist der Sinus gleich 1?', 'Die Periode ist 4. Von einem Hochpunkt zum nächsten sind es 4 Einheiten.'], loesung: [{ text: 'Der Sinus ist 1, wenn das Argument $\frac{\pi}{2}$ ist, also bei $x = 1$.' }, { text: 'Eine Periode davor liegt der zweite Hochpunkt.', latex: '1 - 4 = -3' }] }
+  - { art: ordnen, grad: 3, aufgabe: 'Leite $\cos(2x) = 1 - 2\sin^2 x$ her. Ordne die Schritte.', teile: ['Schreibe $2x$ als Summe: $\cos(2x) = \cos(x + x)$', 'Additionstheorem anwenden: $\cos x \cos x - \sin x \sin x$', 'Als Quadrate schreiben: $\cos^2 x - \sin^2 x$', '$\cos^2 x$ durch $1 - \sin^2 x$ ersetzen: $1 - \sin^2 x - \sin^2 x$', 'Zusammenfassen: $1 - 2 \sin^2 x$'], hinweise: ['Für das Additionstheorem brauchst du eine Summe im Argument.'], loesung: [{ text: 'Summe bilden, Additionstheorem, Quadrate, trigonometrischer Pythagoras, zusammenfassen.', latex: '\cos(2x) = \cos^2 x - \sin^2 x = 1 - 2 \sin^2 x' }] }
+verbindungen: [{ zu: trigonometrie, warum: 'Dort sind Sinus und Kosinus Seitenverhältnisse im rechtwinkligen Dreieck.' }, { zu: komplexe-zahlen, warum: 'Mit $e^{ix} = \cos x + i \sin x$ werden die Additionstheoreme zu einer Potenzregel.' }, { zu: fourier-laplace, warum: 'Jede brauchbare Schwingung lässt sich aus Sinuswellen zusammensetzen.' }, { zu: matrizen, warum: 'Die Drehmatrix besteht aus Sinus und Kosinus.' }]
+quellen:
+  - { titel: 'Wikipedia: Trigonometrische Funktion', url: 'https://de.wikipedia.org/wiki/Trigonometrische_Funktion' }
+  - { titel: 'OpenStax Precalculus 2e', url: 'https://openstax.org/details/books/precalculus-2e', hinweis: 'Englisch, frei zugänglich.' }

@@ -1,0 +1,72 @@
+id: uhr-und-geld
+titel: Uhrzeit und Geld
+fach: zahlen
+stufe: 1
+grad: 2
+teaser: Warum nach 59 nicht 60 kommt, wenigstens auf der Uhr.
+umfasst: [Uhr lesen, Stunden, Minuten, Sekunden, halb und Viertel, Zeitspannen, Euro, Cent, bezahlen, Rückgeld, Tagesablauf]
+fragen: ['Wie liest man die Uhr?', 'Was bedeutet Viertel nach drei?', 'Wie berechnet man, wie lange etwas dauert?', 'Wie rechnet man das Rückgeld aus?']
+werkzeuge: [uhr, geld]
+experimente:
+  - { titel: 'Viertel nach acht', werte: { stunde: 8, minute: 15, sprechweise: hochdeutsch }, auftrag: 'Wo steht der große Zeiger? Steht der kleine Zeiger noch genau auf der 8?', beobachtung: 'Der große Zeiger steht auf der 3, das sind 15 Minuten. Der kleine Zeiger ist schon ein kleines Stück hinter der 8. Er wandert mit.' }
+  - { titel: 'Wie lange bis zur Pause?', werte: { stunde: 8, minute: 45, spanne: 50 }, auftrag: 'Um 8:45 Uhr beginnt der Film. Er dauert 50 Minuten. Wann ist er zu Ende?', beobachtung: 'Bis 9:00 Uhr sind es 15 Minuten. Es fehlen noch 35. Der Film endet um 9:35 Uhr.' }
+  - { titel: 'An der Kasse', werkzeug: geld, werte: { betrag: 7.35, gezahlt: 10 }, auftrag: 'Du bezahlst 7,35 € mit einem 10-Euro-Schein. Mit welchen Münzen bekommst du das Rückgeld?', beobachtung: 'Ergänze: 5 Cent bis 7,40 €, 60 Cent bis 8 €, 2 € bis 10 €. Es sind 2,65 €. Mit wenigen Münzen: 2 €, 50 ct, 10 ct und 5 ct.' }
+ebenen:
+  einfach: |
+    Der **kleine** Zeiger zeigt die Stunde. Der **große** Zeiger zeigt die Minuten.
+    Steht der große Zeiger oben auf der 12, ist die Stunde voll.
+    Steht er unten auf der 6, ist es **halb**. „Halb vier“ ist 3:30 Uhr. Die vierte Stunde ist erst halb vorbei.
+    1 **Euro** ist genauso viel wert wie 100 **Cent**.
+  schule: |
+    - 1 Tag hat 24 Stunden, 1 Stunde hat **60** Minuten, 1 Minute hat **60** Sekunden.
+    - „Viertel nach drei“ ist 3:15 Uhr, „Viertel vor vier“ ist 3:45 Uhr. In manchen Gegenden sagt man dafür „viertel vier“ und „drei viertel vier“.
+    - Nachmittags zählst du 12 Stunden dazu: 3 Uhr nachmittags ist 15 Uhr.
+    **Zeitspannen** berechnest du mit einem Halt bei der vollen Stunde: Von 9:40 bis 11:10 sind es 20 Minuten, dann 1 Stunde, dann 10 Minuten. Zusammen 1 Stunde 30 Minuten.
+    **Rückgeld** findest du durch Ergänzen: Du zählst vom Preis hoch bis zum bezahlten Betrag.
+  fortgeschritten: |
+    Geld passt gut zum Zehnersystem, weil 1 € gleich 100 ct ist. Deshalb funktioniert die Schreibweise mit Komma: 3 € 5 ct sind 3,05 €.
+    Bei der Zeit geht das nicht so einfach. 1,5 Stunden sind 1 Stunde und **30** Minuten, nicht 1 Stunde 50. Umrechnen heißt hier mal 60: $0{,}25$ h $= 0{,}25 \cdot 60$ min $= 15$ min.
+    Die 60 ist sehr alt, sie stammt aus Mesopotamien. Sie hat viele Teiler: Eine Stunde lässt sich ohne Rest in 2, 3, 4, 5, 6, 10, 12, 15, 20 und 30 gleiche Teile zerlegen.
+  universitaet: |
+    Eine Uhr rechnet in **Restklassen**. Nach 24 Stunden steht sie wieder am Anfang, zwei Zeitangaben sind gleich, wenn sie sich um ein Vielfaches von 24 unterscheiden: $22 + 5 = 27 \equiv 3 \pmod{24}$. Die Stunden bilden die zyklische Gruppe $\mathbb{Z}/24\mathbb{Z}$, die Minuten $\mathbb{Z}/60\mathbb{Z}$. Mehr dazu unter [Zahlentheorie](thema:zahlentheorie).
+    Uhrzeiten und Zeitspannen sind verschiedene Dinge. Zeitspannen kann man addieren. Zwei Uhrzeiten zu addieren ergibt keinen Sinn, ihre Differenz schon. Solche Mengen von Punkten, auf denen eine Gruppe von Verschiebungen wirkt, nennt man **affin** oder Torsor.
+    Rückgeld mit möglichst wenigen Münzen ist ein **Optimierungsproblem**. Bei Euromünzen führt das gierige Verfahren immer zum Ziel: Nimm stets die größte Münze, die noch passt. Bei anderen Münzsystemen kann es scheitern. Mit Münzen zu 1, 3 und 4 zahlt es 6 als $4 + 1 + 1$, besser ist $3 + 3$.
+formeln:
+  - { name: Zeiteinheiten, latex: '1 \text{ Tag} = 24 \text{ h}, \quad 1 \text{ h} = 60 \text{ min}, \quad 1 \text{ min} = 60 \text{ s}', aussage: 'Bei Minuten und Sekunden ist erst bei 60 ein Bündel voll, nicht bei 100.', gilt: 'Für Zeitspannen.' }
+  - { name: Rückgeld, latex: '\text{Rückgeld} = \text{gezahlt} - \text{Preis}', aussage: 'Das Rückgeld ist der Unterschied zwischen dem Geld, das du gibst, und dem Preis.', gilt: 'Wenn du mindestens den Preis bezahlst.' }
+beispiele:
+  - titel: Die Zugfahrt
+    gegeben: 'Der Zug fährt um 13:48 Uhr ab und kommt um 16:05 Uhr an.'
+    gesucht: 'Wie lange dauert die Fahrt?'
+    methode: In Schritten zur vollen Stunde ergänzen
+    warum: Beim schriftlichen Minusrechnen stört, dass eine Stunde 60 Minuten hat. Mit vollen Stunden als Zwischenhalt brauchst du keinen Übertrag.
+    schritte:
+      - { text: 'Von 13:48 bis 14:00.', latex: '60 - 48 = 12 \text{ min}' }
+      - { text: 'Von 14:00 bis 16:00.', latex: '2 \text{ h}' }
+      - { text: 'Von 16:00 bis 16:05.', latex: '5 \text{ min}' }
+      - { text: 'Zusammenzählen.', latex: '2 \text{ h} + 12 \text{ min} + 5 \text{ min} = 2 \text{ h } 17 \text{ min}' }
+    ergebnis: '2 Stunden 17 Minuten. Das passt: Von Viertel vor zwei bis kurz nach vier sind es etwas mehr als 2 Stunden.'
+fehler:
+  - { falsch: 'Halb acht ist 8:30 Uhr.', richtig: 'Halb acht heißt: Die achte Stunde ist zur Hälfte vorbei. Es ist 7:30 Uhr.' }
+  - { falsch: 'Von 8:50 bis 9:10 sind es 60 Minuten, weil 910 − 850 = 60 ist.', richtig: 'Eine Stunde hat 60 Minuten, nicht 100. Bis 9:00 sind es 10 Minuten, dann noch 10. Zusammen 20 Minuten.' }
+  - { falsch: '4 € 7 ct schreibt man 4,7 €.', richtig: '4,7 € sind 4 € und 70 ct. Richtig ist 4,07 €.' }
+aufgaben:
+  - art: wahl
+    grad: 1
+    aufgabe: 'Der kleine Zeiger steht zwischen 4 und 5, der große auf der 6. Es ist Nachmittag. Wie spät ist es?'
+    hinweise: ['Der große Zeiger auf der 6 heißt: halbe Stunde.', 'Der kleine Zeiger ist an der 4 schon vorbei.']
+    antworten: [{ t: '16:30 Uhr', richtig: true, weil: 'Es ist nach 4 Uhr nachmittags, und 30 Minuten sind vorbei.' }, { t: '17:30 Uhr', weil: 'Dann stünde der kleine Zeiger zwischen 5 und 6.' }, { t: '16:06 Uhr', weil: 'Die 6 bedeutet beim großen Zeiger 30 Minuten, nicht 6.' }]
+    loesung: [{ text: '4 Uhr nachmittags ist 16 Uhr. Dazu kommen 30 Minuten: 16:30 Uhr, also halb fünf.' }]
+  - { art: zahl, grad: 1, aufgabe: 'Ein Eis kostet 1,80 €. Du bezahlst mit einer 2-Euro-Münze. Wie viel Cent bekommst du zurück?', ergebnis: '200-180', einheit: 'ct', hinweise: ['Rechne in Cent.', 'Ergänze von 180 bis 200.'], loesung: [{ text: '2 € sind 200 ct, 1,80 € sind 180 ct.', latex: '200 - 180 = 20' }] }
+  - { art: text, grad: 2, aufgabe: 'Es ist 9:45 Uhr. Wie sagt man dazu? Ergänze ein Wort: Viertel ___ zehn.', akzeptiert: [vor], hinweise: ['Wie viele Minuten fehlen noch bis 10 Uhr?', 'Es ist noch nicht zehn Uhr.'], loesung: [{ text: 'Bis 10 Uhr fehlen 15 Minuten, das ist eine Viertelstunde. Man sagt: Viertel vor zehn.' }], irrtum: 'Viertel nach zehn wäre 10:15 Uhr.' }
+  - art: schritte
+    grad: 2
+    aufgabe: 'Das Training beginnt um 16:35 Uhr und dauert 75 Minuten.'
+    hinweise: ['Wie weit ist es bis 17:00 Uhr?', 'Ziehe diese Minuten von 75 ab.']
+    teile: [{ frage: 'Wie viele Minuten sind es bis 17:00 Uhr?', ergebnis: '60-35', einheit: 'min' }, { frage: 'Wie viele Minuten Training bleiben danach noch?', ergebnis: '75-25', einheit: 'min' }]
+    loesung: [{ text: 'Bis zur vollen Stunde.', latex: '60 - 35 = 25' }, { text: 'Der Rest.', latex: '75 - 25 = 50' }, { text: 'Das Training endet um 17:50 Uhr.' }]
+  - { art: zahl, grad: 3, aufgabe: 'Tim kauft 3 Hefte zu je 0,85 € und einen Stift für 1,20 €. Er bezahlt mit einem 5-Euro-Schein. Wie viel Euro bekommt er zurück?', ergebnis: '5-3*0,85-1,2', einheit: '€', hinweise: ['Was kosten die drei Hefte zusammen?', '3 · 85 ct = 255 ct.', 'Zähle den Stift dazu und ergänze bis 5 €.'], loesung: [{ text: 'Preis der Hefte.', latex: '3 \cdot 0{,}85\,€ = 2{,}55\,€' }, { text: 'Preis zusammen.', latex: '2{,}55\,€ + 1{,}20\,€ = 3{,}75\,€' }, { text: 'Rückgeld.', latex: '5{,}00\,€ - 3{,}75\,€ = 1{,}25\,€' }] }
+verbindungen: [{ zu: groessen, warum: 'Längen und Massen rechnet man genauso um, aber mit 10, 100 und 1000.' }, { zu: erste-brueche, warum: 'Viertelstunde und halbe Stunde sind Brüche einer Stunde.' }, { zu: zahlentheorie, warum: 'Das Rechnen im Kreis wird dort zur Rechnung mit Resten.' }]
+quellen:
+  - { titel: 'Serlo: Mathematik', url: 'https://de.serlo.org/mathe', hinweis: 'Freie Lernplattform auf Deutsch.' }
+  - { titel: 'Wikipedia: Uhrzeit', url: 'https://de.wikipedia.org/wiki/Uhrzeit', hinweis: 'Für Lehrkräfte und Neugierige.' }

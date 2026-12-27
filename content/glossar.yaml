@@ -1,0 +1,125 @@
+- { begriff: Abbildung, erklaerung: 'Eine Vorschrift, die jedem Element einer Menge genau ein Element einer anderen Menge zuordnet. Funktionen sind Abbildungen.', thema: mengen-relationen }
+- { begriff: Ableitung, erklaerung: 'Die Steigung eines Graphen in einem Punkt. Sie sagt, wie schnell sich eine Größe dort gerade ändert.', thema: ableitung }
+- { begriff: Achsensymmetrie, erklaerung: 'Eine Figur ist achsensymmetrisch, wenn sie beim Spiegeln an einer Geraden auf sich selbst fällt.', thema: formen }
+- { begriff: Additionstheorem, erklaerung: 'Eine Formel für Sinus oder Kosinus einer Summe, zum Beispiel $\sin(x+y) = \sin x \cos y + \cos x \sin y$.', thema: winkelfunktionen }
+- { begriff: Algorithmus, erklaerung: 'Eine eindeutige Folge von Rechenschritten, die eine Aufgabe löst. Schon das schriftliche Addieren ist ein Algorithmus.', thema: rekursion-komplexitaet }
+- { begriff: Antiproportional, erklaerung: 'Zwei Größen sind antiproportional, wenn ihr Produkt immer gleich ist. Verdoppelt sich die eine, halbiert sich die andere.', thema: proportionalitaet }
+- { begriff: Äquivalenzrelation, erklaerung: 'Eine Beziehung, die reflexiv, symmetrisch und transitiv ist. Sie teilt eine Menge in getrennte Klassen ein.', thema: mengen-relationen }
+- { begriff: Banachraum, erklaerung: 'Ein vollständiger normierter Raum: Jede Cauchy-Folge hat darin einen Grenzwert.', thema: funktionalanalysis }
+- { begriff: Basis, erklaerung: 'Linear unabhängige Vektoren, aus denen sich jeder Vektor des Raums auf genau eine Weise zusammensetzen lässt. Bei einer Potenz heißt die Zahl unten ebenfalls Basis.', thema: vektorraeume }
+- { begriff: Bedingte Wahrscheinlichkeit, erklaerung: 'Die Wahrscheinlichkeit von $A$, wenn man schon weiß, dass $B$ eingetreten ist: $P(A \mid B) = \frac{P(A \cap B)}{P(B)}$ für $P(B) > 0$.', thema: wahrscheinlichkeitsraeume }
+- { begriff: Betrag, erklaerung: 'Der Abstand einer Zahl von 0. Er ist nie negativ, zum Beispiel $|-5| = 5$.', thema: ganze-zahlen }
+- { begriff: Beweis, erklaerung: 'Eine lückenlose Begründung aus Voraussetzungen und schon bewiesenen Sätzen. Beispiele allein sind kein Beweis.', thema: logik }
+- { begriff: Binomialkoeffizient, erklaerung: 'Die Zahl $\binom{n}{k}$ sagt, auf wie viele Arten man $k$ aus $n$ Dingen auswählen kann, wenn die Reihenfolge egal ist.', thema: kombinatorik }
+- { begriff: Binomialverteilung, erklaerung: 'Sie gibt an, wie wahrscheinlich $k$ Treffer bei $n$ unabhängigen Versuchen mit gleicher Trefferwahrscheinlichkeit sind.', thema: binomialverteilung }
+- { begriff: Bogenmaß, erklaerung: 'Ein Winkelmaß, das die Länge des Bogens am Einheitskreis angibt. $180°$ entsprechen $\pi$.', thema: winkelfunktionen }
+- { begriff: Bruch, erklaerung: 'Eine Zahl der Form $\frac{a}{b}$ mit $b \ne 0$. Sie beschreibt Teile eines Ganzen oder das Ergebnis einer Division.', thema: bruchrechnung }
+- { begriff: Definitionsbereich, erklaerung: 'Alle Werte, die man in eine Funktion einsetzen darf.', thema: lineare-funktionen }
+- { begriff: Determinante, erklaerung: 'Eine Zahl zu einer quadratischen Matrix. Ihr Betrag ist der Faktor, um den die Abbildung Flächen oder Volumen ändert. Ist sie 0, gibt es keine Umkehrung.', thema: determinanten }
+- { begriff: Differentialgleichung, erklaerung: 'Eine Gleichung, in der eine gesuchte Funktion zusammen mit ihren Ableitungen vorkommt.', thema: differentialgleichungen }
+- { begriff: Differenz, erklaerung: 'Das Ergebnis einer Subtraktion. Die Differenz von 9 und 4 ist 5.', thema: plus-und-minus }
+- { begriff: Dimension, erklaerung: 'Die Anzahl der Vektoren in einer Basis. Anschaulich: wie viele unabhängige Richtungen es gibt.', thema: vektorraeume }
+- { begriff: Diskriminante, erklaerung: 'Der Term unter der Wurzel in der Lösungsformel einer quadratischen Gleichung. Sein Vorzeichen verrät, ob es zwei, eine oder keine reelle Lösung gibt.', thema: quadratische-gleichungen }
+- { begriff: Dreisatz, erklaerung: 'Ein Rechenweg für proportionale oder antiproportionale Größen: erst auf eine Einheit schließen, dann auf die gesuchte Anzahl.', thema: proportionalitaet }
+- { begriff: Durchmesser, erklaerung: 'Eine Strecke durch den Mittelpunkt von Kreisrand zu Kreisrand. Sie ist doppelt so lang wie der Radius.', thema: kreis }
+- { begriff: Eigenvektor, erklaerung: 'Ein Vektor ungleich 0, den eine lineare Abbildung nur streckt, staucht oder umkehrt. Der Streckfaktor heißt Eigenwert.', thema: eigenwerte }
+- { begriff: Entropie, erklaerung: 'Die durchschnittliche Überraschung einer Nachrichtenquelle, gemessen in Bit. Sie begrenzt, wie weit man Daten verlustfrei zusammenpressen kann.', thema: informationstheorie }
+- { begriff: Ereignis, erklaerung: 'Eine Menge möglicher Ergebnisse eines Zufallsexperiments, zum Beispiel „gerade Zahl“ beim Würfeln.', thema: wahrscheinlichkeit }
+- { begriff: Erwartungswert, erklaerung: 'Der Mittelwert, den man bei sehr vielen Wiederholungen auf lange Sicht erwartet. Jeder Wert wird mit seiner Wahrscheinlichkeit gewichtet.', thema: binomialverteilung }
+- { begriff: Euler-Charakteristik, erklaerung: 'Ecken minus Kanten plus Flächen eines Netzes auf einer Fläche. Der Wert hängt nur von der Fläche ab, bei der Kugel ist er 2.', thema: algebraische-topologie }
+- { begriff: Eulersche Zahl, erklaerung: 'Die Zahl $e \approx 2{,}71828$. Die Funktion $e^x$ ist gleich ihrer eigenen Ableitung.', thema: exponential-logarithmus }
+- { begriff: Exponent, erklaerung: 'Die Hochzahl einer Potenz. In $2^5$ ist 5 der Exponent.', thema: potenzen-wurzeln }
+- { begriff: Extrempunkt, erklaerung: 'Ein Hochpunkt oder Tiefpunkt eines Graphen. In seiner Umgebung ist der Funktionswert am größten oder am kleinsten.', thema: kurvendiskussion }
+- { begriff: Faktor, erklaerung: 'Eine Zahl oder ein Term, der multipliziert wird. In $3 \cdot 7$ sind 3 und 7 die Faktoren.', thema: einmaleins }
+- { begriff: Fakultät, erklaerung: 'Das Produkt aller ganzen Zahlen von 1 bis $n$, geschrieben $n!$. Man setzt $0! = 1$.', thema: kombinatorik }
+- { begriff: Fixpunkt, erklaerung: 'Eine Stelle, die eine Abbildung nicht verändert: $f(x) = x$.', thema: fraktale }
+- { begriff: Folge, erklaerung: 'Eine nummerierte Liste von Zahlen $a_1, a_2, a_3, \dots$, die nicht aufhört.', thema: folgen-grenzwerte }
+- { begriff: Fourier-Reihe, erklaerung: 'Die Zerlegung eines periodischen Signals in eine Konstante und Sinus- und Kosinusschwingungen mit ganzzahlig vervielfachter Frequenz.', thema: fourier-laplace }
+- { begriff: Fraktal, erklaerung: 'Eine Figur, die auch bei starker Vergrößerung neue Einzelheiten zeigt. Oft ähneln ihre Teile dem Ganzen.', thema: fraktale }
+- { begriff: Funktion, erklaerung: 'Eine Zuordnung, die zu jedem erlaubten Eingabewert genau einen Ausgabewert liefert.', thema: lineare-funktionen }
+- { begriff: Geodätische, erklaerung: 'Eine Kurve, die auf einer gekrümmten Fläche so gerade wie möglich verläuft. Auf der Kugel sind es Stücke von Großkreisen.', thema: riemannsche-geometrie }
+- { begriff: ggT, erklaerung: 'Der größte gemeinsame Teiler zweier Zahlen. Der ggT von 12 und 18 ist 6.', thema: teilbarkeit-primzahlen }
+- { begriff: Gleichung, erklaerung: 'Zwei Terme mit einem Gleichheitszeichen dazwischen. Eine Lösung ist ein Wert, mit dem beide Seiten übereinstimmen.', thema: lineare-gleichungen }
+- { begriff: Goldener Schnitt, erklaerung: 'Das Verhältnis $\frac{1 + \sqrt{5}}{2} \approx 1{,}618$. Dabei verhält sich das Ganze zum größeren Teil wie der größere zum kleineren.', thema: fibonacci-goldener-schnitt }
+- { begriff: Gradient, erklaerung: 'Der Vektor aller partiellen Ableitungen. Ist er nicht 0, zeigt er in die Richtung des steilsten Anstiegs.', thema: mehrdimensionale-ableitung }
+- { begriff: Graph, erklaerung: 'Das Bild einer Funktion im Koordinatensystem. In der Graphentheorie dagegen ein Netz aus Knoten und Kanten.', thema: graphentheorie }
+- { begriff: Grenzwert, erklaerung: 'Eine Zahl, der sich eine Folge oder Funktion beliebig genau nähert und in deren Nähe sie bleibt.', thema: folgen-grenzwerte }
+- { begriff: Gruppe, erklaerung: 'Eine Menge mit einer assoziativen Verknüpfung, einem neutralen Element und einem Inversen zu jedem Element. Die Drehungen eines Quadrats bilden eine Gruppe.', thema: gruppen }
+- { begriff: Hilbertraum, erklaerung: 'Ein vollständiger Raum mit Skalarprodukt. Längen, Winkel und Projektionen funktionieren dort auch in unendlich vielen Dimensionen.', thema: funktionalanalysis }
+- { begriff: Holomorph, erklaerung: 'Eine Funktion heißt holomorph, wenn sie in jedem Punkt einer offenen Menge komplexer Zahlen komplex differenzierbar ist.', thema: komplexe-analysis }
+- { begriff: Homomorphismus, erklaerung: 'Eine Abbildung zwischen algebraischen Strukturen, die mit den Verknüpfungen verträglich ist, zum Beispiel $f(ab) = f(a) f(b)$ bei Gruppen.', thema: homomorphismen }
+- { begriff: Homöomorphismus, erklaerung: 'Eine umkehrbare Abbildung, die in beide Richtungen stetig ist. Räume, zwischen denen es sie gibt, gelten in der Topologie als gleich.', thema: kompaktheit-zusammenhang }
+- { begriff: Hypotenuse, erklaerung: 'Die längste Seite im rechtwinkligen Dreieck. Sie liegt dem rechten Winkel gegenüber.', thema: pythagoras }
+- { begriff: Hypothesentest, erklaerung: 'Ein Verfahren, das anhand von Daten entscheidet, ob man eine Annahme verwirft. Die Irrtumswahrscheinlichkeit legt man vorher fest.', thema: hypothesentest }
+- { begriff: Induktion, erklaerung: 'Ein Beweisverfahren für alle natürlichen Zahlen: Die Aussage gilt am Anfang, und aus jedem Fall folgt der nächste.', thema: reelle-zahlen-induktion }
+- { begriff: Integral, erklaerung: 'Der Grenzwert von Summen immer schmalerer Streifen. Flächen über der x-Achse zählen positiv, Flächen darunter negativ.', thema: integral }
+- { begriff: Interpolation, erklaerung: 'Eine Funktion so bestimmen, dass sie genau durch vorgegebene Punkte geht.', thema: interpolation }
+- { begriff: Irrationale Zahl, erklaerung: 'Eine reelle Zahl, die kein Bruch ganzer Zahlen ist, zum Beispiel $\sqrt{2}$ oder $\pi$.', thema: potenzen-wurzeln }
+- { begriff: Kathete, erklaerung: 'Eine der beiden Seiten am rechten Winkel eines rechtwinkligen Dreiecks.', thema: pythagoras }
+- { begriff: Kehrwert, erklaerung: 'Der Bruch mit vertauschtem Zähler und Nenner. Eine Zahl mal ihren Kehrwert ergibt 1, die 0 hat keinen.', thema: bruchrechnung }
+- { begriff: Kern, erklaerung: 'Alle Vektoren, die eine lineare Abbildung auf den Nullvektor abbildet.', thema: lineare-abbildungen }
+- { begriff: kgV, erklaerung: 'Das kleinste gemeinsame Vielfache zweier Zahlen. Das kgV von 4 und 6 ist 12.', thema: teilbarkeit-primzahlen }
+- { begriff: Kompakt, erklaerung: 'Eine Menge heißt kompakt, wenn jede offene Überdeckung eine endliche Teilüberdeckung hat. Im $\mathbb{R}^n$ sind das genau die abgeschlossenen und beschränkten Mengen.', thema: kompaktheit-zusammenhang }
+- { begriff: Komplexe Zahl, erklaerung: 'Eine Zahl der Form $a + bi$ mit reellen $a$, $b$ und $i^2 = -1$. Man stellt sie als Punkt in der Ebene dar.', thema: komplexe-zahlen }
+- { begriff: Kongruenz, erklaerung: 'Zwei Figuren sind kongruent, wenn sie sich genau zur Deckung bringen lassen. In der Zahlentheorie heißt es, dass zwei Zahlen beim Teilen denselben Rest lassen.', thema: winkel-dreiecke }
+- { begriff: Konvergenz, erklaerung: 'Eine Folge konvergiert, wenn sie einen Grenzwert hat. Sonst divergiert sie.', thema: konvergenz }
+- { begriff: Konvex, erklaerung: 'Eine Menge ist konvex, wenn sie zu je zwei Punkten auch deren Verbindungsstrecke enthält. Eine Funktion ist konvex, wenn keine Sehne unter ihrem Graphen liegt.', thema: optimierung }
+- { begriff: Koordinatensystem, erklaerung: 'Zwei Zahlenachsen, die sich meist im rechten Winkel schneiden. Damit beschreibt man jeden Punkt der Ebene durch zwei Zahlen.', thema: proportionalitaet }
+- { begriff: Körper (Algebra), erklaerung: 'Ein Zahlenbereich, in dem man wie bei den Brüchen addieren, subtrahieren, multiplizieren und durch alles außer 0 teilen kann.', thema: ringe-koerper }
+- { begriff: Körper (Geometrie), erklaerung: 'Eine räumliche Figur wie Würfel, Kugel oder Zylinder.', thema: koerper }
+- { begriff: Korrelation, erklaerung: 'Ein Maß zwischen $-1$ und 1 dafür, wie gut ein linearer Zusammenhang zwei Größen beschreibt. Sie beweist keine Ursache.', thema: regression-korrelation }
+- { begriff: Kreiszahl Pi, erklaerung: 'Das Verhältnis von Umfang zu Durchmesser, bei jedem Kreis gleich: $\pi \approx 3{,}14159$.', thema: kreis }
+- { begriff: Kreuzprodukt, erklaerung: 'Ein Vektor, der auf zwei Vektoren im Raum senkrecht steht. Seine Länge ist die Fläche des aufgespannten Parallelogramms.', thema: skalar-kreuzprodukt }
+- { begriff: Krümmung, erklaerung: 'Wie stark sich die Richtung einer Kurve pro Weglänge ändert. Ein Kreis mit Radius $r$ hat die Krümmung $\frac{1}{r}$.', thema: differentialgeometrie }
+- { begriff: Lineare Unabhängigkeit, erklaerung: 'Vektoren sind linear unabhängig, wenn sich keiner aus den anderen zusammensetzen lässt.', thema: vektorraeume }
+- { begriff: Logarithmus, erklaerung: 'Die Umkehrung des Potenzierens. $\log_2 8 = 3$, weil $2^3 = 8$ ist.', thema: exponential-logarithmus }
+- { begriff: Mannigfaltigkeit, erklaerung: 'Ein Raum, der im Kleinen wie der $\mathbb{R}^n$ aussieht. Die Erdoberfläche ist ein Beispiel: In der Nähe wirkt sie flach.', thema: riemannsche-geometrie }
+- { begriff: Markow-Kette, erklaerung: 'Ein Zufallsprozess, bei dem der nächste Schritt nur vom jetzigen Zustand abhängt, nicht vom Weg dorthin.', thema: stochastische-prozesse }
+- { begriff: Martingal, erklaerung: 'Ein Zufallsprozess wie ein faires Spiel: Die beste Vorhersage für den nächsten Wert ist der jetzige.', thema: masstheoretische-stochastik }
+- { begriff: Maß, erklaerung: 'Eine Zuordnung, die Mengen eine Größe gibt und bei abzählbar vielen getrennten Teilen die Größen addiert. Länge, Fläche und Wahrscheinlichkeit sind Maße.', thema: masstheorie }
+- { begriff: Matrix, erklaerung: 'Eine rechteckige Tabelle aus Zahlen. Sie beschreibt eine lineare Abbildung oder ein lineares Gleichungssystem.', thema: matrizen }
+- { begriff: Median, erklaerung: 'Der Wert in der Mitte einer sortierten Liste. Bei gerader Anzahl nimmt man das Mittel der beiden mittleren Werte.', thema: kennwerte }
+- { begriff: Menge, erklaerung: 'Eine Zusammenfassung verschiedener Dinge, ihrer Elemente. Die Reihenfolge spielt keine Rolle.', thema: mengen-relationen }
+- { begriff: Metrik, erklaerung: 'Eine Vorschrift für den Abstand zweier Punkte. Sie ist nie negativ, symmetrisch und erfüllt die Dreiecksungleichung, und nur gleiche Punkte haben den Abstand 0.', thema: metrische-raeume }
+- { begriff: Mittelwert, erklaerung: 'Die Summe aller Werte geteilt durch ihre Anzahl.', thema: kennwerte }
+- { begriff: Nash-Gleichgewicht, erklaerung: 'Eine Wahl von Strategien, bei der sich kein Spieler durch alleiniges Ändern verbessern kann.', thema: spieltheorie }
+- { begriff: Nenner, erklaerung: 'Die Zahl unter dem Bruchstrich. Sie sagt, in wie viele gleich große Teile das Ganze geteilt ist.', thema: erste-brueche }
+- { begriff: Normalverteilung, erklaerung: 'Eine Verteilung mit der Form einer Glocke. Mittelwert $\mu$ und Standardabweichung $\sigma$ legen sie fest.', thema: normalverteilung }
+- { begriff: Nullstelle, erklaerung: 'Eine Stelle $x$ mit $f(x) = 0$. Dort trifft der Graph die x-Achse.', thema: quadratische-funktionen }
+- { begriff: Parabel, erklaerung: 'Der Graph einer quadratischen Funktion. Er hat einen Scheitelpunkt und eine Symmetrieachse.', thema: quadratische-funktionen }
+- { begriff: Parallel, erklaerung: 'Zwei Geraden der Ebene sind parallel, wenn sie überall denselben Abstand haben.', thema: formen }
+- { begriff: Partielle Ableitung, erklaerung: 'Die Ableitung einer Funktion mit mehreren Variablen nach einer davon. Die übrigen hält man fest.', thema: mehrdimensionale-ableitung }
+- { begriff: Permutation, erklaerung: 'Eine Anordnung von Dingen in einer bestimmten Reihenfolge. Für $n$ verschiedene Dinge gibt es $n!$ davon.', thema: kombinatorik }
+- { begriff: Potenz, erklaerung: 'Die Kurzschreibweise für wiederholtes Malnehmen: $2^3 = 2 \cdot 2 \cdot 2 = 8$.', thema: potenzen-wurzeln }
+- { begriff: Primzahl, erklaerung: 'Eine natürliche Zahl mit genau zwei Teilern, 1 und sich selbst. Die kleinste ist 2.', thema: teilbarkeit-primzahlen }
+- { begriff: Produkt, erklaerung: 'Das Ergebnis einer Multiplikation. Das Produkt von 4 und 6 ist 24.', thema: einmaleins }
+- { begriff: Proportional, erklaerung: 'Zwei Größen sind proportional, wenn ihr Quotient immer gleich ist. Verdoppelt sich die eine, verdoppelt sich auch die andere.', thema: proportionalitaet }
+- { begriff: Prozent, erklaerung: 'Ein Anteil von hundert. $25\,\%$ bedeutet $\frac{25}{100}$, also ein Viertel.', thema: prozent-zins }
+- { begriff: Quotient, erklaerung: 'Das Ergebnis einer Division. Der Quotient von 20 und 4 ist 5.', thema: einmaleins }
+- { begriff: Radius, erklaerung: 'Der Abstand vom Mittelpunkt eines Kreises zu seinem Rand.', thema: kreis }
+- { begriff: Reihe, erklaerung: 'Die fortgesetzte Summe der Glieder einer Folge. Sie konvergiert, wenn die Teilsummen einen Grenzwert haben.', thema: konvergenz }
+- { begriff: Rekursion, erklaerung: 'Eine Beschreibung, die auf sich selbst zurückgreift. Jede Fibonacci-Zahl ab der dritten ist die Summe der beiden vorigen.', thema: rekursion-komplexitaet }
+- { begriff: Rest, erklaerung: 'Was beim Teilen übrig bleibt. 17 geteilt durch 5 ist 3 Rest 2.', thema: einmaleins }
+- { begriff: Satz des Pythagoras, erklaerung: 'Im rechtwinkligen Dreieck ist die Summe der Kathetenquadrate gleich dem Hypotenusenquadrat: $a^2 + b^2 = c^2$.', thema: pythagoras }
+- { begriff: Sinus, erklaerung: 'Im rechtwinkligen Dreieck Gegenkathete durch Hypotenuse. Am Einheitskreis die y-Koordinate des Punkts zum Winkel.', thema: trigonometrie }
+- { begriff: Skalarprodukt, erklaerung: 'Eine Zahl, die man aus zwei Vektoren berechnet. Sie ist genau dann 0, wenn die Vektoren senkrecht aufeinander stehen.', thema: skalar-kreuzprodukt }
+- { begriff: Stammfunktion, erklaerung: 'Eine Funktion, deren Ableitung die gegebene Funktion ist. Auf einem Intervall unterscheiden sich zwei davon nur um eine Konstante.', thema: integral }
+- { begriff: Standardabweichung, erklaerung: 'Ein Maß für die Streuung um den Mittelwert. Sie ist die Wurzel aus der Varianz.', thema: binomialverteilung }
+- { begriff: Steigung, erklaerung: 'Wie viel eine Gerade nach oben oder unten geht, wenn man eine Einheit nach rechts geht.', thema: lineare-funktionen }
+- { begriff: Stellenwert, erklaerung: 'Der Wert, den eine Ziffer durch ihren Platz bekommt. In 352 steht die 5 für fünf Zehner.', thema: stellenwerte }
+- { begriff: Stetigkeit, erklaerung: 'Eine Funktion ist an einer Stelle stetig, wenn kleine Änderungen dort nur kleine Änderungen des Werts bewirken.', thema: stetigkeit }
+- { begriff: Summe, erklaerung: 'Das Ergebnis einer Addition. Die Summe von 8 und 5 ist 13.', thema: plus-und-minus }
+- { begriff: Tangente, erklaerung: 'Eine Gerade, die eine Kurve in einem Punkt berührt und dort dieselbe Richtung hat.', thema: ableitung }
+- { begriff: Teiler, erklaerung: 'Eine Zahl, durch die sich eine andere ohne Rest teilen lässt. Die Teiler von 10 sind 1, 2, 5 und 10.', thema: teilbarkeit-primzahlen }
+- { begriff: Tensor, erklaerung: 'Eine multilineare Abbildung auf Vektoren und Linearformen. Vektoren und Matrizen lassen sich als einfache Tensoren auffassen.', thema: dualraum-tensoren }
+- { begriff: Term, erklaerung: 'Ein sinnvoller Rechenausdruck aus Zahlen, Variablen und Rechenzeichen, zum Beispiel $3x + 2$. Ein Gleichheitszeichen enthält er nicht.', thema: terme }
+- { begriff: Umfang, erklaerung: 'Die Länge des Randes einer Figur.', thema: vierecke-flaechen }
+- { begriff: Unabhängigkeit, erklaerung: 'Zwei Ereignisse sind unabhängig, wenn $P(A \cap B) = P(A) \cdot P(B)$ gilt. Das eine zu kennen, ändert die Wahrscheinlichkeit des anderen nicht.', thema: wahrscheinlichkeitsraeume }
+- { begriff: Variable, erklaerung: 'Ein Buchstabe als Platzhalter für eine Zahl oder ein anderes Objekt.', thema: terme }
+- { begriff: Varianz, erklaerung: 'Die mittlere quadratische Abweichung vom Erwartungswert.', thema: wahrscheinlichkeitsraeume }
+- { begriff: Vektor, erklaerung: 'Eine Größe mit Länge und Richtung, oft als Pfeil gezeichnet. Allgemein ein Element eines Vektorraums.', thema: vektoren }
+- { begriff: Volumen, erklaerung: 'Der Rauminhalt eines Körpers, gemessen zum Beispiel in Litern oder Kubikzentimetern.', thema: koerperberechnung }
+- { begriff: Wahrscheinlichkeit, erklaerung: 'Eine Zahl zwischen 0 und 1, die angibt, wie sicher ein Ereignis eintritt.', thema: wahrscheinlichkeit }
+- { begriff: Wendepunkt, erklaerung: 'Ein Punkt, in dem ein Graph von einer Linkskurve in eine Rechtskurve wechselt oder umgekehrt.', thema: kurvendiskussion }
+- { begriff: Wurzel, erklaerung: 'Die Quadratwurzel von $a \ge 0$ ist die nichtnegative Zahl, deren Quadrat $a$ ist: $\sqrt{49} = 7$.', thema: potenzen-wurzeln }
+- { begriff: Zähler, erklaerung: 'Die Zahl über dem Bruchstrich. Sie sagt, wie viele Teile gemeint sind.', thema: erste-brueche }

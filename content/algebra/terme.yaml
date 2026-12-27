@@ -1,0 +1,87 @@
+id: terme
+titel: Terme und Variablen
+fach: algebra
+stufe: 2
+grad: 1
+teaser: Ein Buchstabe, der für jede Zahl stehen darf, spart dir unendlich viele Rechnungen.
+umfasst: [Variablen, Terme, Term aufstellen, Termwert, gleichartige Glieder zusammenfassen, Klammern auflösen, Ausmultiplizieren, Ausklammern, Faktorisieren, Distributivgesetz]
+fragen: ['Was ist eine Variable?', 'Wie löst man eine Klammer auf?', 'Was bedeutet ausklammern?', 'Darf man 2x und 3 zusammenrechnen?']
+werkzeuge: [funktionen, gleichung, einmaleins]
+experimente:
+  - { titel: 'Zwei Terme, ein Graph', werte: { modus: funktion, f: '2(x+3)', g: '2x+6', h: '2x+3' }, auftrag: 'Drei Terme sind gezeichnet. Warum siehst du nur zwei Geraden?', beobachtung: '2(x+3) und 2x+6 liefern für jede Zahl x denselben Wert, ihre Geraden liegen aufeinander. 2x+3 ist überall um 3 kleiner. Der Faktor muss auf beide Summanden wirken.' }
+  - { titel: 'Durchschneiden statt auswendig lernen', werkzeug: einmaleins, werte: { modus: mal, a: 7, b: 12 }, auftrag: 'Zerlege die 12 in 10 und 2. Aus welchen zwei Feldern besteht das Punktefeld dann?', beobachtung: 'Aus 7 · 10 = 70 und 7 · 2 = 14 Punkten, zusammen 84. Genau das sagt 7(10 + 2) = 7 · 10 + 7 · 2.' }
+  - { titel: 'Immer wahr', werkzeug: gleichung, werte: { gleichung: '3(x + 2) = 3x + 6' }, auftrag: 'Löse die Gleichung. Welche Zahlen passen?', beobachtung: 'Jede Zahl passt, die Variable fällt heraus. Beide Seiten sind gleichwertige Terme.' }
+ebenen:
+  einfach: |
+    Eine **Variable** ist ein Platzhalter für eine Zahl, zum Beispiel $x$.
+    Ein Heft kostet 2 €. Für $x$ Hefte zahlst du $2 \cdot x$ Euro. Setzt du für $x$ die 5 ein, sind es 10 €.
+    Ein **Term** ist ein Rechenausdruck wie $2x + 3$. Er hat kein Gleichheitszeichen.
+    Gleiche Dinge darfst du zusammenzählen: 3 Äpfel und 2 Äpfel sind 5 Äpfel, also $3a + 2a = 5a$. Äpfel und Birnen bleiben getrennt.
+  schule: |
+    - **Zusammenfassen**: nur gleichartige Glieder, etwa $5x + 3 - 2x = 3x + 3$. Aber $x$ und $x^2$ sind verschieden.
+    - **Ausmultiplizieren**: $a(b + c) = ab + ac$. Der Faktor wirkt auf jeden Summanden.
+    - **Minusklammer**: $a - (b - c) = a - b + c$. Alle Vorzeichen in der Klammer kehren sich um.
+    - **Zwei Klammern**: $(a + b)(c + d) = ac + ad + bc + bd$. Jedes mit jedem.
+    - **Ausklammern** ist die Umkehrung: $6x + 9 = 3(2x + 3)$. Man sucht den größten gemeinsamen Faktor.
+    Punkt vor Strich gilt auch mit Variablen, Potenzen kommen noch davor.
+  fortgeschritten: |
+    Zwei Terme heißen **äquivalent**, wenn sie bei jeder erlaubten Einsetzung denselben Wert haben. Ein einziges Gegenbeispiel widerlegt die Äquivalenz: $(x + 1)^2$ und $x^2 + 1$ stimmen für $x = 0$ überein, aber für $x = 1$ ergibt sich $4$ und $2$.
+    Umgekehrt beweisen Beispiele keine Äquivalenz. Dafür braucht man Umformungen mit den Rechengesetzen.
+    **Faktorisieren** heißt, eine Summe als Produkt zu schreiben. Das hilft beim Kürzen und beim Lösen von Gleichungen, denn ein Produkt ist genau dann 0, wenn ein Faktor 0 ist.
+    Beim Kürzen ändert sich manchmal die Definitionsmenge: $\frac{x^2 - x}{x}$ ist gleich $x - 1$, aber nur für $x \neq 0$.
+  universitaet: |
+    Ein Term ist zunächst nur eine Zeichenkette, die nach festen Regeln aus Variablen, Konstanten und Verknüpfungen gebildet wird. Umformen heißt, die Axiome eines kommutativen Rings anzuwenden.
+    Polynome mit Koeffizienten in einem Ring $R$ bilden den **Polynomring** $R[X]$. Dort ist $X$ keine unbekannte Zahl, sondern ein eigenes Element. Zwei Polynome sind gleich, wenn alle Koeffizienten übereinstimmen.
+    Zu jedem Polynom gehört die Funktion $R \to R$, die durch Einsetzen entsteht. Ist $R$ ein unendlicher Integritätsring, etwa $\mathbb{Z}$ oder $\mathbb{R}$, so bestimmt die Funktion das Polynom eindeutig, denn ein Polynom vom Grad $n \geq 0$ hat höchstens $n$ Nullstellen.
+    Über endlichen Körpern ist das falsch: In $\mathbb{F}_2[X]$ ist $X^2 + X$ nicht das Nullpolynom, nimmt aber bei 0 und bei 1 den Wert 0 an. Mehr dazu unter [Ringe und Körper](thema:ringe-koerper).
+formeln:
+  - { name: Distributivgesetz, latex: 'a(b + c) = ab + ac', aussage: 'Von links nach rechts gelesen ist es Ausmultiplizieren, von rechts nach links Ausklammern.', gilt: 'Für alle reellen Zahlen.' }
+  - { name: Produkt zweier Klammern, latex: '(a + b)(c + d) = ac + ad + bc + bd', aussage: 'Jeder Summand der ersten Klammer wird mit jedem der zweiten multipliziert.', gilt: 'Für alle reellen Zahlen.' }
+  - { name: Minusklammer, latex: '-(a + b) = -a - b, \qquad -(a - b) = -a + b', aussage: 'Ein Minus vor der Klammer kehrt jedes Vorzeichen in der Klammer um.', gilt: 'Für alle reellen Zahlen. Es ist das Distributivgesetz mit dem Faktor $-1$.' }
+beispiele:
+  - titel: Einen Term vereinfachen
+    gegeben: '$3(2x - 5) - (x - 4)$'
+    gesucht: ein möglichst kurzer äquivalenter Term
+    methode: Klammern auflösen, dann gleichartige Glieder zusammenfassen
+    warum: Zusammenfassen geht erst, wenn keine Klammer mehr im Weg steht. Die Klammern selbst lassen sich nicht vereinfachen, weil $2x$ und 5 verschiedenartig sind.
+    schritte:
+      - { text: 'Erste Klammer ausmultiplizieren.', latex: '3(2x - 5) = 6x - 15' }
+      - { text: 'Minusklammer auflösen, beide Vorzeichen kehren sich um.', latex: '-(x - 4) = -x + 4' }
+      - { text: 'Zusammenfassen.', latex: '6x - 15 - x + 4 = 5x - 11' }
+    ergebnis: '$5x - 11$. Probe mit $x = 2$: Der Ausgangsterm ergibt $3 \cdot (-1) - (-2) = -1$, das Ergebnis $10 - 11 = -1$.'
+  - titel: Vollständig ausklammern
+    gegeben: '$12x^2y - 18xy^2$'
+    gesucht: der Term als Produkt
+    methode: Größten gemeinsamen Faktor suchen
+    warum: Beide Glieder haben gemeinsame Zahlen und Variablen. Klammert man alles Gemeinsame auf einmal aus, bleibt in der Klammer nichts mehr übrig, was man ausklammern könnte.
+    schritte:
+      - { text: 'Gemeinsamer Faktor der Zahlen.', latex: '\operatorname{ggT}(12, 18) = 6' }
+      - { text: 'Gemeinsame Variablen mit dem kleinsten Exponenten.', latex: 'x \cdot y' }
+      - { text: 'Jedes Glied durch $6xy$ teilen.', latex: '12x^2y - 18xy^2 = 6xy(2x - 3y)' }
+    ergebnis: '$6xy(2x - 3y)$. Ausmultiplizieren führt zurück zum Ausgangsterm.'
+fehler:
+  - { falsch: '$2x + 3 = 5x$', richtig: 'Verschiedenartige Glieder bleiben getrennt. Für $x = 2$ ist $2x + 3 = 7$, aber $5x = 10$.' }
+  - { falsch: '$4(x + 2) = 4x + 2$', richtig: 'Die 4 muss auf beide Summanden wirken: $4x + 8$. Vier Tüten mit je $x$ Nüssen und 2 Bonbons enthalten 8 Bonbons.' }
+  - { falsch: '$7 - (x - 2) = 7 - x - 2$', richtig: 'Das Minus kehrt beide Vorzeichen um: $7 - x + 2 = 9 - x$.' }
+aufgaben:
+  - { art: formel, grad: 1, aufgabe: 'Fasse zusammen: $3x + 5 - x + 2$.', ergebnis: '2x+7', hinweise: ['Ordne zuerst: Glieder mit $x$ und reine Zahlen.', '$3x - x$ sind zwei $x$.'], loesung: [{ text: 'Gleichartiges zusammenfassen.', latex: '3x - x + 5 + 2 = 2x + 7' }], irrtum: 'Bei $9x$ wurden Zahlen und $x$ vermischt.' }
+  - { art: zahl, grad: 1, aufgabe: 'Welchen Wert hat $2x^2 - 3x$ für $x = -2$?', ergebnis: '2*(-2)^2-3*(-2)', hinweise: ['Setze die negative Zahl in Klammern ein.', '$(-2)^2 = 4$ und $-3 \cdot (-2) = 6$.'], loesung: [{ text: 'Einsetzen und Punkt vor Strich beachten.', latex: '2 \cdot (-2)^2 - 3 \cdot (-2) = 8 + 6 = 14' }], irrtum: '2 entsteht durch einen Vorzeichenfehler bei $-3 \cdot (-2)$.' }
+  - art: schritte
+    grad: 2
+    aufgabe: 'Aus Streichhölzern legst du Quadrate in eine Reihe. Benachbarte Quadrate teilen sich ein Hölzchen.'
+    hinweise: ['Das erste Quadrat braucht 4 Hölzchen. Wie viele braucht jedes weitere?', 'Für $n$ Quadrate sind es $1 + 3n$ Hölzchen.']
+    teile: [{ frage: 'Wie viele Hölzchen brauchst du für 4 Quadrate?', ergebnis: '1+3*4' }, { frage: 'Wie viele brauchst du für 100 Quadrate?', ergebnis: '1+3*100' }]
+    loesung: [{ text: 'Ein Hölzchen am Anfang, dann für jedes Quadrat drei.', latex: 'T(n) = 1 + 3n' }, { text: 'Einsetzen.', latex: 'T(4) = 13, \quad T(100) = 301' }]
+    irrtum: '$4n$ zählt die gemeinsamen Hölzchen doppelt.'
+  - { art: formel, grad: 2, aufgabe: 'Vereinfache $2(x - 3) - (x - 5)$ so weit wie möglich.', ergebnis: 'x-1', hinweise: ['Löse zuerst beide Klammern auf.', 'Aus $-(x - 5)$ wird $-x + 5$.'], loesung: [{ text: 'Klammern auflösen.', latex: '2x - 6 - x + 5' }, { text: 'Zusammenfassen.', latex: '= x - 1' }], irrtum: 'Bei $x - 11$ wurde das zweite Vorzeichen in der Minusklammer nicht umgekehrt.' }
+  - art: wahl
+    grad: 2
+    aufgabe: 'Welcher Term ist $12x^2 - 8x$ vollständig ausgeklammert?'
+    hinweise: ['Suche den größten gemeinsamen Faktor der Zahlen und der Variablen.', 'Prüfe durch Ausmultiplizieren.']
+    antworten: [{ t: '$4x(3x - 2)$', richtig: true, weil: 'Ausmultipliziert ergibt sich $12x^2 - 8x$, und $3x$ und 2 haben keinen gemeinsamen Faktor.' }, { t: '$2x(6x - 4)$', weil: 'Der Term stimmt, aber in der Klammer steckt noch der Faktor 2.' }, { t: '$4x(3x - 8)$', weil: 'Ausmultipliziert ergibt das $12x^2 - 32x$.' }]
+    loesung: [{ text: 'Gemeinsamer Faktor ist $4x$.', latex: '12x^2 - 8x = 4x \cdot 3x - 4x \cdot 2 = 4x(3x - 2)' }]
+  - { art: ordnen, grad: 3, aufgabe: 'Zeige: Die Summe von drei aufeinanderfolgenden ganzen Zahlen ist durch 3 teilbar. Bringe die Schritte in die richtige Reihenfolge.', teile: ['Nenne die mittlere Zahl $n$. Die Nachbarn sind $n - 1$ und $n + 1$.', 'Die Summe ist $(n - 1) + n + (n + 1)$.', 'Zusammengefasst ergibt das $3n$.', 'Weil $n$ eine ganze Zahl ist, ist $3n$ durch 3 teilbar.'], hinweise: ['Bevor du rechnest, brauchst du eine Variable.', 'Die Teilbarkeit siehst du erst am vereinfachten Term.'], loesung: [{ text: 'Variable festlegen, Term aufstellen, vereinfachen, deuten.', latex: '(n-1) + n + (n+1) = 3n' }] }
+verbindungen: [{ zu: ganze-zahlen, warum: 'Die Vorzeichenregeln brauchst du bei jeder Minusklammer.' }, { zu: lineare-gleichungen, warum: 'Aus zwei Termen und einem Gleichheitszeichen wird eine Gleichung.' }, { zu: binomische-formeln, warum: 'Sie sind Abkürzungen für das Produkt zweier Klammern.' }, { zu: ringe-koerper, warum: 'Dort wird das Rechnen mit Variablen zum Polynomring.' }]
+quellen:
+  - { titel: 'OpenStax: Elementary Algebra 2e', url: 'https://openstax.org/details/books/elementary-algebra-2e', hinweis: 'Englisch, frei zugänglich.' }
+  - { titel: 'Serlo: Mathematik', url: 'https://de.serlo.org/mathe', hinweis: 'Freie Lernplattform auf Deutsch.' }

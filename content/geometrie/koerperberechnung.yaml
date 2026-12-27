@@ -1,0 +1,89 @@
+id: koerperberechnung
+titel: Volumen und Oberfläche
+fach: geometrie
+stufe: 2
+grad: 2
+teaser: In einen Zylinder passt der Inhalt eines gleich hohen Kegels genau dreimal.
+umfasst: [Quader, Würfel, Prisma, Zylinder, Pyramide, Kegel, Kugel, Volumen, Oberfläche, Mantelfläche, Körpernetz, Prinzip von Cavalieri, Liter]
+fragen: ['Wie berechnet man das Volumen eines Zylinders?', 'Warum steht beim Kegel ein Drittel in der Formel?', 'Wie viel Liter passen in ein Aquarium?', 'Was ist der Unterschied zwischen Mantel und Oberfläche?']
+werkzeuge: [koerper]
+experimente:
+  - { titel: Den Würfel auffalten, werte: { koerper: wuerfel, a: 2, netz: 1 }, auftrag: 'Falte das Netz auf und wieder zu. Wie viele Quadrate siehst du, und wie groß ist die Oberfläche?', beobachtung: 'Sechs Quadrate mit je 4 Flächeneinheiten, zusammen 24. Das Volumen ist $2 \cdot 2 \cdot 2 = 8$.' }
+  - { titel: Die Dose abwickeln, werte: { koerper: zylinder, a: 1.5, h: 3, netz: 1 }, auftrag: 'Der Mantel wird flach. Welche Form hat er, und wie lang ist die Seite, die am Kreis lag?', beobachtung: 'Der Mantel ist ein Rechteck. Eine Seite ist so lang wie der Umfang des Kreises, die andere wie die Höhe. Deshalb ist die Mantelfläche $2\pi r \cdot h$.' }
+  - { titel: Kegel in Scheiben, werte: { koerper: kegel, a: 2, h: 4, schnitt: true, hoehe: 0 }, auftrag: 'Schneide den Kegel in halber Höhe. Wie groß ist der Schnittkreis im Vergleich zum Grundkreis?', beobachtung: 'Der Radius ist halb so groß, die Fläche also nur ein Viertel. Nach oben schrumpfen die Schnittflächen quadratisch. Daher ist der Kegel viel kleiner als der Zylinder drum herum.' }
+ebenen:
+  einfach: |
+    Das **Volumen** sagt, wie viel hineinpasst. Du misst es mit kleinen Würfeln oder in Litern. Die **Oberfläche** sagt, wie viel Papier du zum Einpacken brauchst.
+    Ein Quader ist wie ein Haus mit gleichen Stockwerken: Zähle die Würfel auf dem Boden und nimm sie mit der Zahl der Stockwerke mal.
+    Eine Milchpackung mit 1 Liter hat genau 1000 kleine Würfel mit 1 cm Kantenlänge.
+  schule: |
+    Zuerst entscheidest du, zu welcher Familie der Körper gehört.
+    - **Gerade Säulen** wie Quader, Prisma und Zylinder: $V = G \cdot h$. Grundfläche mal Höhe.
+    - **Spitze Körper** wie Pyramide und Kegel: $V = \frac{1}{3} G \cdot h$.
+    - **Kugel**: $V = \frac{4}{3} \pi r^3$ und $O = 4 \pi r^2$.
+    Die **Oberfläche** ist die Summe aller Außenflächen. Stell dir das aufgeklappte Netz vor. Der **Mantel** ist die Oberfläche ohne Grund- und Deckfläche.
+    Umrechnen: $1\,\text{dm}^3 = 1\,\text{Liter} = 1000\,\text{cm}^3$ und $1\,\text{m}^3 = 1000\,\text{Liter}$.
+  fortgeschritten: |
+    Das **Prinzip von Cavalieri** erklärt viele Formeln: Haben zwei Körper in jeder Höhe gleich große Querschnitte, so haben sie dasselbe Volumen. Ein schiefer Münzstapel hat so viel Inhalt wie ein gerader.
+    Das Drittel sieht man am Würfel: Er zerfällt in drei kongruente schiefe Pyramiden, die eine gemeinsame Ecke als Spitze und je eine gegenüberliegende Würfelseite als Grundfläche haben.
+    Beim Kegel braucht man für den Mantel die **Mantellinie** $s = \sqrt{r^2 + h^2}$, es gilt $M = \pi r s$. Abgewickelt ist der Mantel ein Kreissektor mit Radius $s$.
+    Kleine Körper haben im Verhältnis zum Inhalt viel Oberfläche: Bei der Kugel ist $\frac{O}{V} = \frac{3}{r}$. Deshalb kühlen kleine Tiere schneller aus.
+  universitaet: |
+    Cavalieris Prinzip ist ein Spezialfall des **Satzes von Fubini**: Für eine messbare Menge $K \subseteq \mathbb{R}^3$ gilt $\operatorname{vol}(K) = \int_{\mathbb{R}} \lambda_2(K_z)\, dz$ mit den Schnitten $K_z = \{(x, y) : (x, y, z) \in K\}$. Skalieren die Schnitte eines Kegels über einer Grundfläche $G$ wie $\left(1 - \frac{z}{h}\right)^2$, ergibt das Integral $\frac{1}{3} G h$. In $\mathbb{R}^n$ wird daraus $\frac{1}{n} G h$.
+    Die $n$-dimensionale Kugel mit Radius $r$ hat das Volumen $V_n(r) = \frac{\pi^{n/2}}{\Gamma\left(\frac{n}{2} + 1\right)} r^n$, und ihre Oberfläche ist die Ableitung nach $r$. Für $r = 1$ ist $V_n$ bei $n = 5$ am größten und strebt für $n \to \infty$ gegen 0.
+    Den Oberflächeninhalt darf man nicht als Grenzwert beliebiger einbeschriebener Dreiecksflächen definieren. Das **Schwarzsche Beispiel** (Schwarz-Stiefel) liefert am Zylinder Polyeder mit beliebig großer Oberfläche, obwohl die Dreiecke immer kleiner werden. Richtig definiert man ihn über [Oberflächenintegrale](thema:mehrfachintegrale).
+formeln:
+  - { name: Säulen, latex: 'V = G \cdot h', aussage: 'Grundfläche mal Höhe, für Quader, Prisma und Zylinder.', gilt: 'Der Querschnitt ist in jeder Höhe gleich. $h$ wird senkrecht zur Grundfläche gemessen.' }
+  - { name: Spitze Körper, latex: 'V = \frac{1}{3} \cdot G \cdot h', aussage: 'Ein Drittel der Säule mit gleicher Grundfläche und Höhe.', gilt: 'Für Pyramiden und Kegel, auch für schiefe.' }
+  - { name: Kugel, latex: 'V = \frac{4}{3} \pi r^3, \qquad O = 4 \pi r^2', aussage: 'Die Oberfläche ist so groß wie vier Kreise durch die Mitte.', gilt: 'Für die Kugel mit Radius $r$.' }
+  - { name: Zylinderoberfläche, latex: 'O = 2 \pi r^2 + 2 \pi r h', aussage: 'Zwei Kreise und ein aufgerolltes Rechteck.', gilt: 'Für den geraden Zylinder mit Boden und Deckel.' }
+beispiele:
+  - titel: Eine Konservendose
+    gegeben: 'Zylinder mit 7 cm Durchmesser und 11 cm Höhe'
+    gesucht: Volumen und Blechfläche
+    methode: Grundfläche mal Höhe, danach das Netz
+    warum: 'Die Dose ist eine Säule mit Kreis als Grundfläche. Das Blech besteht aus zwei Kreisen und dem abgewickelten Mantel.'
+    schritte:
+      - { text: 'Radius bestimmen.', latex: 'r = 7 : 2 = 3{,}5' }
+      - { text: 'Volumen berechnen.', latex: 'V = \pi \cdot 3{,}5^2 \cdot 11 = 134{,}75\,\pi \approx 423{,}3' }
+      - { text: 'Oberfläche berechnen.', latex: 'O = 2\pi \cdot 3{,}5^2 + 2\pi \cdot 3{,}5 \cdot 11 = 101{,}5\,\pi \approx 318{,}9' }
+    ergebnis: 'Etwa 423 cm³, also 0,42 Liter, und etwa 319 cm² Blech ohne Falze. Eine übliche Dose dieser Größe fasst knapp einen halben Liter, das passt.'
+beweise:
+  - id: kugel-cavalieri
+    titel: Das Kugelvolumen nach Cavalieri
+    satz: 'Eine Kugel mit Radius $r$ hat das Volumen $\frac{4}{3}\pi r^3$.'
+    voraussetzungen: ['Prinzip von Cavalieri: Gleiche Querschnittsflächen in jeder Höhe bedeuten gleiches Volumen.', 'Die Volumen von Zylinder, $\pi r^2 h$, und Kegel, $\frac{1}{3} \pi r^2 h$, sind bekannt.']
+    idee: 'Die Halbkugel mit einem Zylinder vergleichen, aus dem ein Kegel herausgebohrt ist. Beide haben in jeder Höhe gleich große Schnittflächen.'
+    schritte:
+      - { aussage: 'Stelle die Halbkugel mit ihrem Schnittkreis nach unten auf den Tisch. Daneben steht ein Zylinder mit Radius $r$ und Höhe $r$. Aus ihm ist ein Kegel entfernt, dessen Spitze unten in der Mitte liegt und dessen Grundkreis oben ist.', grund: Konstruktion der Vergleichskörper, warum: 'Beide Körper reichen genau von der Höhe 0 bis zur Höhe $r$.' }
+      - { aussage: 'Schneide die Halbkugel in der Höhe $z$. Der Schnitt ist ein Kreis.', latex: '\varrho^2 = r^2 - z^2, \qquad A_1(z) = \pi (r^2 - z^2)', grund: '[Satz des Pythagoras](beweis:pythagoras)', warum: 'Höhe $z$ und Schnittradius $\varrho$ sind die Katheten, der Kugelradius $r$ ist die Hypotenuse. Es ist $0 \le z \le r$.' }
+      - { aussage: 'Schneide den ausgebohrten Zylinder in derselben Höhe. Der Schnitt ist ein Kreisring.', latex: 'A_2(z) = \pi r^2 - \pi z^2', grund: '[Strahlensatz](beweis:strahlensatz)', warum: 'Der Kegel ist so breit wie hoch: Oben hat er in Höhe $r$ den Radius $r$, also in Höhe $z$ den Radius $z$.' }
+      - { aussage: 'Beide Schnittflächen sind in jeder Höhe gleich groß.', latex: 'A_1(z) = A_2(z)', grund: 'Schritte 2 und 3', warum: 'Es ist derselbe Term, nur anders geschrieben.' }
+      - { aussage: 'Also haben beide Körper gleiches Volumen.', latex: 'V_{\text{Halbkugel}} = \pi r^2 \cdot r - \frac{1}{3} \pi r^2 \cdot r = \frac{2}{3} \pi r^3', grund: Prinzip von Cavalieri, warum: 'Die Voraussetzung gleicher Querschnitte wurde in Schritt 4 gezeigt.' }
+    schluss: 'Die ganze Kugel ist doppelt so groß: $V = \frac{4}{3}\pi r^3$. Das Prinzip von Cavalieri selbst beweist man mit der Integralrechnung.'
+fehler:
+  - { falsch: 'Bei doppelter Kantenlänge verdoppelt sich das Volumen.', richtig: 'Alle drei Richtungen verdoppeln sich, das Volumen wird $2^3 = 8$-mal so groß.' }
+  - { falsch: 'Die Höhe der Pyramide ist die Höhe der Seitenfläche.', richtig: 'Die Körperhöhe steht senkrecht auf der Grundfläche. Die Höhe der Seitenfläche ist länger, beide hängen über den Satz des Pythagoras zusammen.' }
+  - { falsch: '1 m³ sind 100 Liter.', richtig: 'In einen Kubikmeter passen 10 · 10 · 10 = 1000 Würfel mit je 1 Liter.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Ein Aquarium ist innen 80 cm lang, 35 cm breit und 40 cm hoch. Wie viele Liter passen hinein?', ergebnis: '80*35*40/1000', einheit: Liter, hinweise: ['Länge mal Breite mal Höhe.', 'Das Ergebnis ist in cm³. 1000 cm³ sind 1 Liter.'], loesung: [{ text: 'Volumen in cm³.', latex: '80 \cdot 35 \cdot 40 = 112\,000' }, { text: 'In Liter umrechnen.', latex: '112\,000 : 1000 = 112' }] }
+  - art: schritte
+    grad: 3
+    aufgabe: 'Eine gerade Pyramide hat ein Quadrat mit 6 cm Seitenlänge als Grundfläche und ist 4 cm hoch.'
+    hinweise: ['Volumen: ein Drittel mal Grundfläche mal Höhe.', 'Für die Höhe der Seitenfläche hilft ein Dreieck mit den Katheten 4 cm und 3 cm.', 'Die Oberfläche besteht aus dem Quadrat und vier Dreiecken.']
+    teile: [{ frage: 'Wie groß ist das Volumen?', ergebnis: '6^2*4/3', einheit: cm³ }, { frage: 'Wie hoch ist eine Seitenfläche?', ergebnis: 'sqrt(4^2+3^2)', einheit: cm }, { frage: 'Wie groß ist die Oberfläche?', ergebnis: '6^2+4*6*5/2', einheit: cm² }]
+    loesung: [{ text: 'Volumen.', latex: 'V = \frac{1}{3} \cdot 36 \cdot 4 = 48' }, { text: 'Höhe der Seitenfläche mit Pythagoras.', latex: 'h_s = \sqrt{4^2 + 3^2} = 5' }, { text: 'Quadrat plus vier Dreiecke.', latex: 'O = 36 + 4 \cdot \frac{6 \cdot 5}{2} = 96' }]
+    irrtum: 'Mit der Körperhöhe 4 statt der Höhe 5 der Seitenfläche käme 84 heraus.'
+  - art: wahl
+    grad: 1
+    aufgabe: Ein Kegel und ein Zylinder haben gleichen Grundkreis und gleiche Höhe. Du füllst den Kegel mit Wasser und gießt ihn in den Zylinder. Wie voll wird er?
+    hinweise: ['Vergleiche die beiden Volumenformeln.', 'Welcher Faktor steht beim Kegel?']
+    antworten: [{ t: Ein Drittel voll, richtig: true, weil: 'Das Kegelvolumen ist $\frac{1}{3} G h$, das Zylindervolumen $G h$.' }, { t: Halb voll, weil: 'Das wäre beim Dreieck und Rechteck in der Ebene so. Im Raum schrumpft der Querschnitt in zwei Richtungen.' }, { t: Zwei Drittel voll, weil: 'Zwei Drittel hat eine Kugel, die genau in den Zylinder passt.' }]
+    loesung: [{ text: 'Volumen vergleichen.', latex: '\frac{\frac{1}{3} G h}{G h} = \frac{1}{3}' }]
+  - { art: formel, grad: 2, aufgabe: 'Ein Quader hat eine quadratische Grundfläche mit der Seite $a$ und die Höhe $h$. Gib seine Oberfläche als Term an.', ergebnis: '2a^2+4a*h', hinweise: ['Wie viele Flächen sind Quadrate, wie viele Rechtecke?', 'Zwei Quadrate und vier Rechtecke mit den Seiten $a$ und $h$.'], loesung: [{ text: 'Alle sechs Flächen addieren.', latex: 'O = 2a^2 + 4ah' }], irrtum: '$a^2 h$ ist das Volumen.' }
+  - { art: zahl, grad: 2, aufgabe: 'Ein Ball hat den Radius 6 cm. Berechne sein Volumen, gerundet auf ganze cm³.', ergebnis: '4/3*pi*6^3', einheit: cm³, toleranz: 0.6, hinweise: ['Die Formel ist $\frac{4}{3}\pi r^3$.', '$6^3 = 216$, davon vier Drittel sind 288.'], loesung: [{ text: 'Einsetzen.', latex: 'V = \frac{4}{3} \pi \cdot 216 = 288\pi \approx 905' }], irrtum: 'Achte darauf, dass nur der Radius hoch 3 genommen wird und nicht $\pi$.' }
+  - { art: ordnen, grad: 3, aufgabe: 'Ordne die Herleitung des Kugelvolumens nach Cavalieri.', teile: ['Vergleichskörper wählen: Zylinder mit Radius und Höhe $r$, aus dem ein Kegel entfernt ist.', 'Schnittflächen in der Höhe $z$ berechnen: bei der Halbkugel $\pi(r^2 - z^2)$, beim Vergleichskörper $\pi r^2 - \pi z^2$.', 'Die Schnittflächen sind in jeder Höhe gleich, also sind nach Cavalieri die Volumen gleich.', 'Volumen der Halbkugel: $\pi r^3 - \frac{1}{3}\pi r^3 = \frac{2}{3}\pi r^3$', 'Verdoppeln: $V = \frac{4}{3}\pi r^3$'], hinweise: ['Bevor man Cavalieri anwenden darf, muss man die Schnitte vergleichen.'], loesung: [{ text: 'Vergleichskörper, Schnitte, Cavalieri, Volumen der Halbkugel, verdoppeln.' }] }
+verbindungen: [{ zu: koerper, warum: 'Dort lernst du die Formen und ihre Ecken, Kanten und Flächen kennen.' }, { zu: vierecke-flaechen, warum: 'Grundflächen und Netze bestehen aus ebenen Figuren.' }, { zu: rotationsvolumen, warum: 'Mit Integralen berechnet man auch gebogene Körper wie Vasen.' }, { zu: mehrfachintegrale, warum: 'Der Satz von Fubini verallgemeinert das Prinzip von Cavalieri.' }]
+quellen:
+  - { titel: 'Wikipedia: Prinzip von Cavalieri', url: 'https://de.wikipedia.org/wiki/Prinzip_von_Cavalieri' }
+  - { titel: 'OpenStax Prealgebra 2e', url: 'https://openstax.org/details/books/prealgebra-2e', hinweis: 'Englisch, frei zugänglich.' }

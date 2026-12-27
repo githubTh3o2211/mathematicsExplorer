@@ -1,0 +1,86 @@
+id: lineare-funktionen
+titel: Lineare Funktionen
+fach: funktionen
+stufe: 2
+grad: 2
+teaser: Zwei Zahlen legen eine ganze Gerade fest. Die eine kippt sie, die andere schiebt sie.
+umfasst: [Funktionsbegriff, Steigung, Steigungsdreieck, y-Achsenabschnitt, Geradengleichung, Nullstelle, Schnittpunkt, parallele Geraden, senkrechte Geraden]
+fragen: ['Was bedeutet die Steigung einer Geraden?', 'Wie finde ich die Gleichung einer Geraden durch zwei Punkte?', 'Wo schneiden sich zwei Geraden?', 'Wann stehen zwei Geraden senkrecht aufeinander?']
+werkzeuge: [funktionen]
+experimente:
+  - { titel: Drehen und schieben, werte: { f: 'a*x+b', a: 2, b: -1, punkte: true }, auftrag: 'Verändere erst nur $a$, dann nur $b$. Welcher Regler dreht die Gerade, welcher verschiebt sie?', beobachtung: '$a$ ist die Steigung und dreht die Gerade um den Punkt auf der $y$-Achse. $b$ verschiebt sie nach oben oder unten, die Steigung bleibt gleich. Bei $a = 2$ und $b = -1$ liegt die Nullstelle bei $x = 0{,}5$.' }
+  - { titel: Zwei Wege treffen sich, werte: { f: '0,5x+1', g: '-x+4', punkte: true }, auftrag: 'Lies den Schnittpunkt ab. Wie könntest du ihn ohne Zeichnung finden?', beobachtung: 'Der Schnittpunkt ist $(2 \mid 2)$. Dort haben beide Funktionen denselben Wert, also löst $x = 2$ die Gleichung $0{,}5x + 1 = -x + 4$.' }
+  - { titel: Der rechte Winkel, werte: { f: '2x-1', g: '-0,5x+4', punkte: true }, auftrag: 'In welchem Winkel schneiden sich die Geraden? Multipliziere danach ihre Steigungen.', beobachtung: 'Sie stehen im Punkt $(2 \mid 3)$ senkrecht aufeinander. Das Produkt der Steigungen ist $2 \cdot (-0{,}5) = -1$.' }
+ebenen:
+  einfach: |
+    Eine Gerade ist wie eine gleichmäßige Rampe. Gehst du einen Schritt nach rechts, geht es immer gleich viel nach oben oder nach unten. Dieses „gleich viel“ heißt **Steigung**.
+    Wo die Rampe beginnt, ist die zweite Angabe. Ein Handyvertrag mit 5 Euro Grundgebühr und 2 Euro je Gigabyte startet bei 5 und steigt mit jedem Gigabyte um 2.
+  schule: |
+    Eine **lineare Funktion** hat die Gleichung $f(x) = mx + b$.
+    - $m$ ist die **Steigung**: Gehst du 1 nach rechts, ändert sich $y$ um $m$.
+    - $b$ ist der **Achsenabschnitt** auf der $y$-Achse: Dort schneidet die Gerade die $y$-Achse.
+    - Die **Nullstelle** findest du mit $mx + b = 0$.
+    - Den **Schnittpunkt** zweier Geraden findest du, indem du ihre Terme gleichsetzt.
+    Aus zwei Punkten bekommst du die Steigung mit dem **Steigungsdreieck**: Höhenunterschied geteilt durch waagerechten Unterschied. Danach setzt du einen Punkt ein und berechnest $b$.
+  fortgeschritten: |
+    Zwei Geraden mit den Steigungen $m_1$ und $m_2$ sind **parallel**, wenn $m_1 = m_2$ ist. Sie stehen **senkrecht** aufeinander, wenn $m_1 \cdot m_2 = -1$ ist, [das lässt sich mit dem Satz des Pythagoras beweisen](beweis:senkrechte-geraden).
+    Die Steigung ist der Tangens des Winkels zur $x$-Achse, wenn beide Achsen gleich eingeteilt sind: $m = \tan \alpha$. Eine Straße mit 12 % Steigung hat also $m = 0{,}12$ und einen Winkel von etwa $6{,}8^\circ$.
+    Eine senkrechte Gerade wie $x = 3$ ist kein Funktionsgraph, denn zu einem $x$ gehörten dann unendlich viele $y$. Mit der Form $ax + by = c$ lassen sich alle Geraden beschreiben, solange $a$ und $b$ nicht beide 0 sind.
+  universitaet: |
+    In der linearen Algebra heißt $f \colon \mathbb{R} \to \mathbb{R}$, $f(x) = mx + b$ **affin**. [Linear](thema:lineare-abbildungen) im strengen Sinn, also additiv und homogen, ist $f$ genau dann, wenn $b = 0$ ist. Der Schulbegriff ist weiter.
+    Die affinen Funktionen auf $\mathbb{R}$ sind genau die Funktionen mit konstantem Differenzenquotienten: Gilt $\frac{f(x) - f(y)}{x - y} = m$ für alle $x \ne y$, so folgt mit $y = 0$ sofort $f(x) = mx + f(0)$. Sie sind auch genau die differenzierbaren Funktionen mit konstanter Ableitung, das folgt aus dem [Mittelwertsatz](thema:mittelwertsaetze).
+    Differenzierbarkeit an einer Stelle bedeutet, dass sich eine Funktion dort durch eine affine Funktion approximieren lässt und der Fehler schneller als linear verschwindet. Darauf baut die ganze Differentialrechnung auf.
+formeln:
+  - { name: Geradengleichung, latex: 'f(x) = mx + b', aussage: 'Startwert $b$ plus $x$-mal die Steigung $m$.', gilt: 'Für alle reellen $x$. Senkrechte Geraden lassen sich so nicht schreiben.' }
+  - { name: Steigung aus zwei Punkten, latex: 'm = \frac{y_2 - y_1}{x_2 - x_1}', aussage: 'Höhenunterschied geteilt durch waagerechten Unterschied.', gilt: 'Für zwei Punkte mit $x_1 \ne x_2$.' }
+  - { name: Senkrechte Geraden, latex: 'm_1 \cdot m_2 = -1', aussage: 'Das Produkt der Steigungen senkrechter Geraden ist $-1$.', gilt: 'Wenn keine der Geraden senkrecht zur $x$-Achse steht und beide Achsen gleich eingeteilt sind.' }
+beispiele:
+  - titel: Gerade durch zwei Punkte
+    gegeben: 'Die Punkte $A(2 \mid 1)$ und $B(6 \mid 3)$'
+    gesucht: die Gleichung der Geraden durch $A$ und $B$
+    methode: Steigung berechnen, dann einen Punkt einsetzen
+    warum: 'Die Gerade ist durch $m$ und $b$ festgelegt. Die Steigung hängt nur von den Unterschieden ab und lässt sich deshalb zuerst bestimmen.'
+    schritte:
+      - { text: 'Steigung aus dem Steigungsdreieck.', latex: 'm = \frac{3 - 1}{6 - 2} = \frac{2}{4} = \frac{1}{2}' }
+      - { text: 'Punkt $A$ in $y = \frac{1}{2}x + b$ einsetzen.', latex: '1 = \frac{1}{2} \cdot 2 + b' }
+      - { text: 'Nach $b$ auflösen.', latex: 'b = 0' }
+    ergebnis: '$f(x) = \frac{1}{2}x$. Probe mit $B$: $\frac{1}{2} \cdot 6 = 3$, das stimmt. Die Gerade geht durch den Ursprung.'
+beweise:
+  - id: senkrechte-geraden
+    titel: Wann zwei Geraden senkrecht stehen
+    satz: 'Zwei Geraden mit den Steigungen $m_1$ und $m_2$ stehen genau dann senkrecht aufeinander, wenn $m_1 \cdot m_2 = -1$ ist.'
+    voraussetzungen: ['Beide Geraden sind Graphen linearer Funktionen, also nicht senkrecht zur $x$-Achse.', 'Beide Achsen haben denselben Maßstab und stehen senkrecht aufeinander.']
+    idee: 'Ein Dreieck bauen, dessen Seiten auf den Geraden liegen, und den rechten Winkel mit dem Satz des Pythagoras und seiner Umkehrung prüfen.'
+    schritte:
+      - { aussage: 'Man darf annehmen, dass beide Geraden durch den Ursprung $O$ gehen.', latex: 'y = m_1 x, \qquad y = m_2 x', grund: Verschieben ändert keine Winkel, warum: 'Parallele Geraden haben dieselbe Steigung und bilden mit einer dritten Geraden gleich große Winkel.' }
+      - { aussage: 'Sind die Steigungen gleich, fallen die Geraden zusammen. Dann sind sie nicht senkrecht, und auch die Bedingung ist verletzt.', latex: 'm_1 = m_2 \;\Rightarrow\; m_1 m_2 = m_1^2 \ge 0', grund: Quadrate reeller Zahlen sind nicht negativ, warum: 'Damit stimmt die Aussage in diesem Fall. Ab jetzt sei $m_1 \ne m_2$.' }
+      - { aussage: 'Wähle auf den Geraden die Punkte mit $x = 1$ und berechne die Quadrate der Seitenlängen des Dreiecks $OAB$.', latex: 'A(1 \mid m_1),\; B(1 \mid m_2): \quad |OA|^2 = 1 + m_1^2,\; |OB|^2 = 1 + m_2^2,\; |AB|^2 = (m_1 - m_2)^2', grund: '[Satz des Pythagoras](beweis:pythagoras)', warum: 'Die Achsen stehen senkrecht aufeinander und haben denselben Maßstab. $A$ und $B$ liegen übereinander, ihr Abstand ist $|m_1 - m_2| \ne 0$.' }
+      - { aussage: 'Der Winkel bei $O$ ist genau dann ein rechter, wenn die Pythagoras-Gleichung gilt.', latex: '(1 + m_1^2) + (1 + m_2^2) = (m_1 - m_2)^2', grund: Satz des Pythagoras und seine Umkehrung, warum: 'Die Umkehrung liefert die Richtung von der Gleichung zum rechten Winkel, der Satz selbst die andere.' }
+      - { aussage: 'Ausmultiplizieren und vereinfachen.', latex: '2 + m_1^2 + m_2^2 = m_1^2 - 2 m_1 m_2 + m_2^2 \;\Leftrightarrow\; m_1 m_2 = -1', grund: Zweite binomische Formel und Äquivalenzumformungen, warum: 'Auf beiden Seiten wird dasselbe subtrahiert und dann durch $-2$ geteilt. Beides ist umkehrbar.' }
+    schluss: 'Jeder Schritt gilt in beide Richtungen, also ist die Bedingung notwendig und hinreichend.'
+fehler:
+  - { falsch: 'Bei $f(x) = 3 - 2x$ ist die Steigung 3.', richtig: 'Die Steigung ist der Faktor vor dem $x$, hier $-2$. Die Reihenfolge der Summanden spielt keine Rolle.' }
+  - { falsch: 'Die Steigung ist Unterschied in $x$ durch Unterschied in $y$.', richtig: 'Umgekehrt: Höhe durch Breite. Merkhilfe: Eine steile Gerade hat viel Höhe auf wenig Breite, also eine große Steigung.' }
+  - { falsch: 'Eine Gerade mit $m = 0$ gibt es nicht.', richtig: 'Doch, sie verläuft waagerecht. Keine Steigung hat dagegen eine senkrechte Gerade.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Berechne die Steigung der Geraden durch $A(1 \mid 2)$ und $B(4 \mid 11)$.', ergebnis: '(11-2)/(4-1)', hinweise: ['Wie viel geht es nach oben, wie viel nach rechts?', 'Nach oben sind es 9, nach rechts 3.'], loesung: [{ text: 'Höhenunterschied durch waagerechten Unterschied.', latex: 'm = \frac{11 - 2}{4 - 1} = \frac{9}{3} = 3' }], irrtum: '$\frac{1}{3}$ entsteht, wenn man Zähler und Nenner vertauscht.' }
+  - { art: punkt, grad: 1, aufgabe: 'Markiere die beiden Punkte, in denen der Graph von $f(x) = 2x - 4$ die Achsen schneidet.', x: [-5, 5], y: [-5, 5], graph: '2x-4', ziele: [[2, 0], [0, -4]], hinweise: ['Auf der $y$-Achse ist $x = 0$, auf der $x$-Achse ist $y = 0$.', 'Löse $2x - 4 = 0$.'], loesung: [{ text: 'Schnitt mit der $y$-Achse.', latex: 'f(0) = -4' }, { text: 'Schnitt mit der $x$-Achse, also die Nullstelle.', latex: '2x - 4 = 0 \;\Rightarrow\; x = 2' }] }
+  - art: wahl
+    grad: 1
+    aufgabe: 'Welche Gerade ist parallel zu $y = -2x + 3$?'
+    hinweise: ['Parallele Geraden sind gleich steil.', 'Bringe jede Gleichung auf die Form $y = mx + b$ und vergleiche $m$.']
+    antworten: [{ t: '$y = 5 - 2x$', richtig: true, weil: 'Der Faktor vor $x$ ist $-2$, die Steigung stimmt überein.' }, { t: '$y = 2x + 3$', weil: 'Diese Gerade steigt, die andere fällt. Sie schneiden sich bei $(0 \mid 3)$.' }, { t: '$y = \frac{1}{2}x - 1$', weil: 'Das Produkt der Steigungen ist $-1$, die Geraden stehen senkrecht aufeinander.' }, { t: '$y = 3 - x$', weil: 'Die Steigung ist $-1$ und nicht $-2$.' }]
+    loesung: [{ text: 'Umsortieren ergibt die Steigung.', latex: 'y = 5 - 2x = -2x + 5' }]
+  - { art: formel, grad: 2, aufgabe: 'Eine Gerade hat die Steigung 3 und geht durch den Punkt $(1 \mid 2)$. Gib den Funktionsterm $f(x)$ an.', ergebnis: '3x-1', hinweise: ['Setze $m = 3$ und den Punkt in $y = mx + b$ ein.', 'Löse $2 = 3 \cdot 1 + b$.'], loesung: [{ text: 'Punkt einsetzen.', latex: '2 = 3 \cdot 1 + b \;\Rightarrow\; b = -1' }, { text: 'Term angeben.', latex: 'f(x) = 3x - 1' }], irrtum: '$3x + 2$ entsteht, wenn man den $y$-Wert des Punktes für den Achsenabschnitt hält. Der Punkt liegt aber nicht auf der $y$-Achse.' }
+  - art: schritte
+    grad: 2
+    aufgabe: 'Tarif A kostet 10 € im Monat und 5 Cent je Minute. Tarif B kostet 4 € im Monat und 8 Cent je Minute.'
+    hinweise: ['Stelle für beide Tarife eine lineare Funktion auf.', 'Setze $10 + 0{,}05x = 4 + 0{,}08x$.']
+    teile: [{ frage: 'Bei wie vielen Minuten kosten beide gleich viel?', ergebnis: '(10-4)/(0,08-0,05)', einheit: Minuten }, { frage: 'Wie viel kosten sie dann?', ergebnis: '10+0,05*200', einheit: € }]
+    loesung: [{ text: 'Terme gleichsetzen und ordnen.', latex: '10 + 0{,}05x = 4 + 0{,}08x \;\Rightarrow\; 6 = 0{,}03x \;\Rightarrow\; x = 200' }, { text: 'Einsetzen.', latex: '10 + 0{,}05 \cdot 200 = 20' }]
+    irrtum: 'Achte auf gleiche Einheiten: 5 Cent sind 0,05 Euro.'
+  - { art: ordnen, grad: 3, aufgabe: 'Ordne den Beweis, dass zwei verschiedene Ursprungsgeraden mit $m_1 m_2 = -1$ senkrecht aufeinander stehen.', teile: ['Wähle auf den Geraden die Punkte $A(1 \mid m_1)$ und $B(1 \mid m_2)$.', 'Berechne $|OA|^2 = 1 + m_1^2$, $|OB|^2 = 1 + m_2^2$ und $|AB|^2 = m_1^2 - 2m_1m_2 + m_2^2$.', 'Setze $m_1 m_2 = -1$ in $|AB|^2$ ein und erhalte $m_1^2 + 2 + m_2^2$.', 'Vergleiche: $|OA|^2 + |OB|^2 = |AB|^2$.', 'Nach der Umkehrung des Satzes des Pythagoras ist der Winkel bei $O$ ein rechter.'], hinweise: ['Erst braucht man Punkte, dann Längen.', 'Die Umkehrung des Pythagoras steht am Ende.'], loesung: [{ text: 'Punkte wählen, Längen berechnen, Voraussetzung einsetzen, vergleichen und mit der Umkehrung des Pythagoras schließen.' }] }
+verbindungen: [{ zu: proportionalitaet, warum: 'Mit $b = 0$ wird aus der linearen Funktion eine proportionale Zuordnung.' }, { zu: gleichungssysteme, warum: 'Der Schnittpunkt zweier Geraden löst zwei Gleichungen zugleich.' }, { zu: ableitung, warum: 'Die Ableitung überträgt den Begriff der Steigung auf gekrümmte Graphen.' }, { zu: regression-korrelation, warum: 'Dort sucht man die Gerade, die am besten zu Messpunkten passt.' }]
+quellen:
+  - { titel: 'Wikipedia: Lineare Funktion', url: 'https://de.wikipedia.org/wiki/Lineare_Funktion' }
+  - { titel: 'OpenStax Elementary Algebra 2e', url: 'https://openstax.org/details/books/elementary-algebra-2e', hinweis: 'Englisch, frei zugänglich.' }

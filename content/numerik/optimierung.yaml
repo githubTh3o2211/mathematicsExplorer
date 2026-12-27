@@ -1,0 +1,96 @@
+id: optimierung
+titel: Optimierung und konvexe Analysis
+fach: numerik
+stufe: 5
+grad: 2
+teaser: Immer bergab gehen findet das tiefste Tal nur dann sicher, wenn es ein einziges gibt. Konvexität garantiert genau das.
+umfasst: [konvexe Mengen, konvexe Funktionen, Gradientenabstieg, Schrittweite, Lagrange-Multiplikatoren, KKT-Bedingungen, lineare Optimierung, Dualität, Simplexverfahren]
+fragen: ['Wie findet ein Computer das Minimum einer Funktion?', 'Wie groß darf die Schrittweite sein?', 'Was bedeutet konvex?', 'Wie lernen neuronale Netze?']
+werkzeuge: [optimierung, lineare-optimierung]
+experimente:
+  - { titel: 'Bergab', werte: { f: 'x^2+4y^2', x0: 3, y0: 2, rate: 0.1, traegheit: 0 }, auftrag: 'In welche Richtung geht der erste Schritt? Zeigt er zum Minimum?', beobachtung: 'Nein. Er läuft senkrecht zur Höhenlinie und damit fast nur in y-Richtung, von $(3, 2)$ nach $(2{,}4; \, 0{,}4)$. Danach kriecht der Weg langsam auf das Minimum im Nullpunkt zu.' }
+  - { titel: 'Genau an der Grenze', werte: { f: 'x^2+4y^2', x0: 3, y0: 2, rate: 0.25, traegheit: 0 }, auftrag: 'Was macht die y-Koordinate bei der Schrittweite 0,25?', beobachtung: 'Sie springt zwischen 2 und $-2$ hin und her. In jedem Schritt wird $y$ mit $1 - 0{,}25 \cdot 8 = -1$ multipliziert. Nur $x$ nähert sich der 0.' }
+  - { titel: 'Zu mutig', werte: { f: 'x^2+4y^2', x0: 3, y0: 2, rate: 0.3, traegheit: 0 }, auftrag: 'Und bei 0,3?', beobachtung: 'Das Verfahren fliegt davon. Der Faktor für $y$ ist $1 - 0{,}3 \cdot 8 = -1{,}4$, der Betrag wächst mit jedem Schritt.' }
+  - { titel: 'Lineare Ziele', werkzeug: lineare-optimierung, werte: { cx: 3, cy: 2, r1: 8, r2: 12 }, auftrag: 'Schiebe die Zielgerade, bis sie das Vieleck gerade noch berührt. Wo liegt der beste Punkt?', beobachtung: 'In einer Ecke. Nur wenn die Zielgerade parallel zu einer Kante liegt, sind alle Punkte dieser Kante gleich gut, und auch dann ist eine Ecke dabei.' }
+ebenen:
+  einfach: |
+    Du stehst im dichten Nebel auf einem Hang und willst ins Tal. Du siehst nichts, spürst aber, wo es **am steilsten nach unten** geht. Also machst du einen Schritt in diese Richtung und fühlst wieder.
+    Das klappt gut, wenn es nur ein Tal gibt, so wie in einer Schüssel. Gibt es mehrere, landest du vielleicht in einer kleinen Mulde. Auch die Schrittlänge zählt: Zu kleine Schritte dauern ewig, zu große springen über das Tal hinweg. Genau so lernen Computer, Bilder zu erkennen. Sie verkleinern Schritt für Schritt ihren Fehler.
+  schule: |
+    In der [Kurvendiskussion](thema:kurvendiskussion) suchst du Stellen mit $f'(x) = 0$. Oft lässt sich diese Gleichung nicht nach $x$ auflösen. Dann nähert man sich schrittweise: $x_{\text{neu}} = x - \alpha \, f'(x)$. Ist die Steigung positiv, geht man nach links, sonst nach rechts.
+    Für $f(x) = x^2$ und $\alpha = 0{,}1$ ist $x_{\text{neu}} = x - 0{,}2x = 0{,}8x$. Ab $x = 10$ entsteht die Folge 10; 8; 6,4; 5,12 und so weiter gegen 0.
+    Bei der **linearen Optimierung** sind Ziel und Grenzen Geraden. Das erlaubte Gebiet ist ein Vieleck, und ein bestes Ergebnis liegt immer in einer Ecke. Man muss also nur die Ecken vergleichen.
+  fortgeschritten: |
+    Eine Funktion heißt **konvex**, wenn jede Verbindungsstrecke zweier Punkte des Graphen nirgends unter dem Graphen liegt. Bei konvexen Funktionen ist jedes lokale Minimum ein globales, und $\nabla f(x) = 0$ genügt als Nachweis.
+    Der **Gradientenabstieg** $x_{k+1} = x_k - \alpha \nabla f(x_k)$ konvergiert für quadratische Funktionen, wenn $0 < \alpha < \frac{2}{L}$ ist. Dabei ist $L$ der größte Eigenwert der Hesse-Matrix. Sind größter und kleinster Eigenwert sehr verschieden, läuft der Weg im Zickzack und ist langsam. Trägheit (Momentum) glättet ihn.
+    Bei **Nebenbedingungen** muss der Gradient im Optimum nicht 0 sein. Er wird von den Gradienten der bindenden Bedingungen ausgeglichen. Die Faktoren dabei heißen Lagrange-Multiplikatoren. Sie sagen, wie stark sich das Optimum ändert, wenn man eine Grenze etwas lockert.
+  universitaet: |
+    Sei $C \subset \mathbb{R}^n$ konvex. $f: C \to \mathbb{R}$ ist **konvex**, wenn $f(\lambda x + (1 - \lambda) y) \le \lambda f(x) + (1 - \lambda) f(y)$ für alle $x, y \in C$, $\lambda \in [0, 1]$ gilt. Für differenzierbares $f$ auf offenem $C$ ist das gleichwertig zu $f(y) \ge f(x) + \langle \nabla f(x), y - x \rangle$, für $f \in C^2$ zu positiv semidefiniter Hesse-Matrix überall.
+    Betrachte $\min f(x)$ unter $g_i(x) \le 0$ und $h_j(x) = 0$ mit stetig differenzierbaren Funktionen. In einem lokalen Minimum, das eine Regularitätsbedingung erfüllt (etwa linear unabhängige Gradienten der aktiven Bedingungen), gelten die **Karush-Kuhn-Tucker-Bedingungen**. Ohne Regularität können sie versagen: Bei $\min x$ unter $x^2 \le 0$ ist $x = 0$ optimal, aber $1 + \mu \cdot 2x = 0$ ist dort unlösbar.
+    Für konvexe $f$, $g_i$ und affine $h_j$ sind die KKT-Bedingungen hinreichend. Mit der **Slater-Bedingung** (es gibt einen Punkt mit $g_i(x) < 0$ für alle $i$ und $h(x) = 0$) gilt starke Dualität: Primales und duales Problem haben denselben Optimalwert (zitiert).
+    Der Gradientenabstieg mit Schrittweite $\frac{1}{L}$ hat für konvexe $L$-glatte Funktionen [die Rate](beweis:gradientenabstieg-rate) $O(1/k)$. Mit Nesterovs Beschleunigung wird daraus $O(1/k^2)$, und das ist für Verfahren, die nur Gradienten benutzen, bis auf Konstanten bestmöglich. Bei nichtkonvexen Problemen wie dem Training neuronaler Netze gibt es keine allgemeine Garantie für ein globales Minimum.
+formeln:
+  - { name: Konvexität, latex: 'f(\lambda x + (1 - \lambda) y) \le \lambda f(x) + (1 - \lambda) f(y)', aussage: 'Die Sehne liegt nirgends unter dem Graphen.', gilt: 'Für alle $x, y$ einer konvexen Menge und $0 \le \lambda \le 1$.' }
+  - { name: Gradientenabstieg, latex: 'x_{k+1} = x_k - \alpha \, \nabla f(x_k)', aussage: 'Gehe ein Stück in Richtung des steilsten Abstiegs.', gilt: 'Für differenzierbares $f$. Ist $f$ konvex und $\nabla f$ Lipschitz-stetig mit Konstante $L$, ist $\alpha = \frac{1}{L}$ eine sichere Wahl.' }
+  - { name: KKT-Bedingungen, latex: '\nabla f(x) + \sum_i \mu_i \nabla g_i(x) + \sum_j \lambda_j \nabla h_j(x) = 0, \quad \mu_i \ge 0, \quad \mu_i \, g_i(x) = 0', aussage: 'Im Optimum halten sich Ziel und bindende Grenzen die Waage. Nicht bindende Grenzen haben den Faktor 0.', gilt: 'Zusammen mit $g_i(x) \le 0$, $h_j(x) = 0$. Notwendig unter einer Regularitätsbedingung, hinreichend bei konvexen Problemen.' }
+  - { name: Schwache Dualität, latex: 'c^T x \le b^T y', aussage: 'Jede zulässige Lösung des dualen Problems ist eine obere Schranke.', gilt: 'Für $Ax \le b$, $x \ge 0$ und $A^T y \ge c$, $y \ge 0$.' }
+beispiele:
+  - titel: Minimum mit Nebenbedingung
+    gegeben: '$f(x, y) = x^2 + y^2$ unter der Bedingung $x + 2y \ge 5$'
+    gesucht: 'der zulässige Punkt mit dem kleinsten Funktionswert'
+    methode: KKT-Bedingungen
+    warum: 'Zielfunktion und Bedingung sind konvex. Ein Punkt, der die KKT-Bedingungen erfüllt, ist deshalb sicher das globale Minimum.'
+    schritte:
+      - { text: 'Bedingung als $g(x, y) = 5 - x - 2y \le 0$ schreiben und die Gradientengleichung aufstellen.', latex: '(2x, \, 2y) + \mu \, (-1, -2) = (0, 0)' }
+      - { text: 'Nach $x$ und $y$ auflösen.', latex: 'x = \frac{\mu}{2}, \qquad y = \mu' }
+      - { text: 'Für $\mu = 0$ wäre $(0, 0)$ das Ergebnis, das ist nicht zulässig. Also bindet die Bedingung.', latex: '\frac{\mu}{2} + 2\mu = 5 \;\Rightarrow\; \mu = 2' }
+      - { text: 'Einsetzen.', latex: '(x, y) = (1, 2), \qquad f = 1 + 4 = 5' }
+    ergebnis: '$(1, 2)$ mit dem Wert 5. Probe: Der Abstand der Geraden $x + 2y = 5$ vom Nullpunkt ist $\frac{5}{\sqrt{5}} = \sqrt{5}$, sein Quadrat ist 5.'
+beweise:
+  - id: lokal-global-konvex
+    titel: Lokale Minima konvexer Funktionen sind global
+    satz: 'Sei $C \subset \mathbb{R}^n$ konvex und $f: C \to \mathbb{R}$ konvex. Dann ist jedes lokale Minimum von $f$ ein globales.'
+    voraussetzungen: ['$C$ ist konvex.', '$f$ ist konvex.', '$x^*$ ist lokales Minimum: Es gibt $r > 0$ mit $f(x^*) \le f(x)$ für alle $x \in C$ mit $|x - x^*| < r$.']
+    idee: 'Gäbe es einen besseren Punkt, ginge es auf dem Weg dorthin sofort bergab.'
+    schritte:
+      - { aussage: 'Angenommen, es gibt $y \in C$ mit $f(y) < f(x^*)$. Betrachte Punkte auf der Strecke von $x^*$ nach $y$.', latex: 'x_\lambda = (1 - \lambda) x^* + \lambda y, \qquad 0 < \lambda \le 1', grund: Widerspruchsannahme, warum: 'Weil $C$ konvex ist, liegen alle $x_\lambda$ in $C$.' }
+      - { aussage: 'Dort ist $f$ kleiner als in $x^*$.', latex: 'f(x_\lambda) \le (1 - \lambda) f(x^*) + \lambda f(y) < f(x^*)', grund: 'Konvexität von $f$ und Annahme', warum: 'Wegen $\lambda > 0$ geht $f(y) < f(x^*)$ mit positivem Gewicht ein.' }
+      - { aussage: 'Für kleine $\lambda$ liegt $x_\lambda$ beliebig nahe bei $x^*$.', latex: '|x_\lambda - x^*| = \lambda \, |y - x^*| < r \quad \text{für } \lambda < \frac{r}{|y - x^*|}', grund: Berechnung des Abstands, warum: 'Es ist $y \ne x^*$, da die Funktionswerte verschieden sind.' }
+    schluss: 'Das widerspricht der lokalen Minimalität von $x^*$. Also gibt es keinen besseren Punkt.'
+  - id: gradientenabstieg-rate
+    titel: Konvergenzrate des Gradientenabstiegs
+    satz: 'Sei $f: \mathbb{R}^n \to \mathbb{R}$ konvex und differenzierbar, $\nabla f$ Lipschitz-stetig mit Konstante $L > 0$, und $x^*$ ein Minimum. Für $x_{k+1} = x_k - \frac{1}{L} \nabla f(x_k)$ gilt $f(x_k) - f(x^*) \le \frac{L \, |x_0 - x^*|^2}{2k}$ für $k \ge 1$.'
+    voraussetzungen: ['$f$ ist konvex und auf ganz $\mathbb{R}^n$ differenzierbar.', '$|\nabla f(x) - \nabla f(y)| \le L \, |x - y|$ für alle $x, y$.', 'Ein Minimum $x^*$ existiert.']
+    idee: 'Jeder Schritt verringert den Abstand zum Minimum mindestens so stark, wie der Funktionswert noch zu hoch ist. Aufsummieren ergibt eine Teleskopsumme.'
+    schritte:
+      - { aussage: 'Aus der Lipschitz-Bedingung folgt eine quadratische obere Schranke.', latex: 'f(y) \le f(x) + \langle \nabla f(x), y - x \rangle + \frac{L}{2} |y - x|^2', grund: 'Hauptsatz längs der Strecke von $x$ nach $y$ und Cauchy-Schwarz', warum: 'Es ist $f(y) - f(x) - \langle \nabla f(x), y - x \rangle = \int_0^1 \langle \nabla f(x + t(y - x)) - \nabla f(x), y - x \rangle \, dt \le \int_0^1 L t \, |y - x|^2 \, dt$.' }
+      - { aussage: 'Setze $x = x_k$, $y = x_{k+1}$ und schreibe $g = \nabla f(x_k)$.', latex: 'f(x_{k+1}) \le f(x_k) - \frac{1}{2L} |g|^2', grund: 'Einsetzen von $y - x = -\frac{1}{L} g$', warum: 'Es ist $-\frac{1}{L}|g|^2 + \frac{L}{2} \cdot \frac{1}{L^2} |g|^2 = -\frac{1}{2L} |g|^2$. Die Funktionswerte fallen also monoton.' }
+      - { aussage: 'Die Konvexität liefert eine Schranke gegen das Minimum.', latex: 'f(x_k) \le f(x^*) + \langle g, x_k - x^* \rangle', grund: Tangentenungleichung konvexer Funktionen, warum: 'Der Graph liegt nirgends unter seiner Tangentialebene in $x_k$. Ausgewertet wird im Punkt $x^*$.' }
+      - { aussage: 'Kombiniere beides und ergänze zum Quadrat.', latex: 'f(x_{k+1}) - f(x^*) \le \langle g, x_k - x^* \rangle - \frac{1}{2L} |g|^2 = \frac{L}{2} \left(|x_k - x^*|^2 - |x_{k+1} - x^*|^2\right)', grund: 'Ausmultiplizieren von $|x_k - x^* - \frac{1}{L} g|^2$', warum: 'Es ist $|x_{k+1} - x^*|^2 = |x_k - x^*|^2 - \frac{2}{L} \langle g, x_k - x^* \rangle + \frac{1}{L^2} |g|^2$.' }
+      - { aussage: 'Summiere über die ersten $k$ Schritte.', latex: 'k \, \big(f(x_k) - f(x^*)\big) \le \sum_{j=1}^{k} \big(f(x_j) - f(x^*)\big) \le \frac{L}{2} |x_0 - x^*|^2', grund: Teleskopsumme, warum: 'Links wird benutzt, dass $f(x_k)$ wegen der Monotonie der kleinste Wert ist. Rechts bleibt nur der erste Abstand, der letzte ist nicht negativ.' }
+    schluss: 'Division durch $k$ ergibt die Behauptung. Eine zehnmal so kleine Schranke bekommst du also erst nach zehnmal so vielen Schritten.'
+fehler:
+  - { falsch: 'Der negative Gradient zeigt zum Minimum.', richtig: 'Er zeigt in die Richtung des steilsten Abstiegs an dieser Stelle. Bei länglichen Höhenlinien ist das eine andere Richtung.' }
+  - { falsch: 'Eine größere Schrittweite ist immer schneller.', richtig: 'Oberhalb von $\frac{2}{L}$ divergiert das Verfahren schon bei quadratischen Funktionen.' }
+  - { falsch: 'Eine Stelle mit Gradient 0 ist immer ein Minimum.', richtig: 'Das stimmt bei konvexen Funktionen. Sonst kann es auch ein Maximum oder ein Sattelpunkt sein.' }
+aufgaben:
+  - art: schritte
+    grad: 1
+    aufgabe: 'Führe einen Schritt des Gradientenabstiegs für $f(x, y) = x^2 + 4y^2$ ab $(3, 2)$ mit der Schrittweite 0,1 aus.'
+    hinweise: ['Der Gradient ist $(2x, 8y)$.', 'In $(3, 2)$ ist der Gradient $(6, 16)$.']
+    teile: [{ frage: 'Wie groß ist die neue x-Koordinate?', ergebnis: '3-0,1*6' }, { frage: 'Wie groß ist die neue y-Koordinate?', ergebnis: '2-0,1*16' }]
+    loesung: [{ text: 'Gradient mal Schrittweite abziehen.', latex: '(3, 2) - 0{,}1 \cdot (6, 16) = (2{,}4; \; 0{,}4)' }, { text: 'Der Wert fällt von 25 auf $5{,}76 + 0{,}64 = 6{,}4$.' }]
+    irrtum: 'Wer addiert statt subtrahiert, geht bergauf.'
+  - art: wahl
+    grad: 1
+    aufgabe: Welche Funktion ist auf ganz $\mathbb{R}$ konvex?
+    hinweise: ['Prüfe das Vorzeichen der zweiten Ableitung.', 'Sie darf nirgends negativ sein.']
+    antworten: [{ t: '$x^4$', richtig: true, weil: 'Die zweite Ableitung $12x^2$ ist nie negativ.' }, { t: '$x^3$', weil: 'Die zweite Ableitung $6x$ ist für $x < 0$ negativ.' }, { t: '$\sin x$', weil: 'Die Krümmung wechselt ständig das Vorzeichen.' }, { t: '$-x^2$', weil: 'Die zweite Ableitung ist $-2$, die Funktion ist konkav.' }]
+    loesung: [{ text: 'Zweite Ableitungen vergleichen.', latex: '(x^4)'''' = 12x^2 \ge 0' }]
+  - { art: zahl, grad: 2, aufgabe: 'Der Gradientenabstieg für $f(x) = 5x^2$ konvergiert für alle Schrittweiten $0 < \alpha < \alpha_{\max}$. Wie groß ist $\alpha_{\max}$?', ergebnis: '2/10', hinweise: ['Es ist $x_{\text{neu}} = x - 10 \alpha x = (1 - 10\alpha) x$.', 'Der Betrag des Faktors muss kleiner als 1 sein.'], loesung: [{ text: 'Bedingung an den Faktor.', latex: '|1 - 10\alpha| < 1 \;\Leftrightarrow\; 0 < \alpha < \frac{2}{10} = 0{,}2' }], irrtum: '0,1 ist die beste Schrittweite, sie trifft das Minimum in einem Schritt. Die Grenze liegt doppelt so hoch.' }
+  - { art: punkt, grad: 2, aufgabe: 'Maximiere $3x + 2y$ unter $x \ge 0$, $y \ge 0$, $x \le 3$ und $x + y \le 4$. Setze den optimalen Punkt. Eingezeichnet ist die Gerade $x + y = 4$.', x: [0, 6], y: [0, 6], graph: '4-x', ziele: [[3, 1]], hinweise: ['Das Optimum liegt in einer Ecke.', 'Die Ecken sind $(0,0)$, $(3,0)$, $(3,1)$ und $(0,4)$. Setze sie in $3x + 2y$ ein.'], loesung: [{ text: 'Ecken vergleichen.', latex: '(0,0): 0, \quad (3,0): 9, \quad (3,1): 11, \quad (0,4): 8' }, { text: 'Der größte Wert 11 wird in $(3, 1)$ erreicht.' }], irrtum: 'In $(4, 0)$ wäre der Wert 12, der Punkt verletzt aber $x \le 3$.' }
+  - { art: ordnen, grad: 2, aufgabe: 'Ordne den Beweis: Lokale Minima konvexer Funktionen sind global.', teile: ['Angenommen, es gibt $y$ mit $f(y) < f(x^*)$.', 'Betrachte $x_\lambda = (1 - \lambda) x^* + \lambda y$ auf der Verbindungsstrecke.', 'Aus der Konvexität folgt $f(x_\lambda) < f(x^*)$ für alle $0 < \lambda \le 1$.', 'Für kleine $\lambda$ liegt $x_\lambda$ beliebig nahe bei $x^*$.', 'Das widerspricht der Annahme, dass $x^*$ ein lokales Minimum ist.'], hinweise: ['Es ist ein Widerspruchsbeweis.', 'Der bessere Punkt wird mit $x^*$ verbunden.'], loesung: [{ text: 'Annahme, Verbindungsstrecke, Konvexität, Nähe, Widerspruch.' }] }
+verbindungen: [{ zu: kurvendiskussion, warum: 'Extrempunkte einer Variablen sind der einfachste Fall.' }, { zu: mehrdimensionale-ableitung, warum: 'Gradient und Hesse-Matrix steuern das Verfahren.' }, { zu: regression-korrelation, warum: 'Kleinste Quadrate sind ein konvexes Optimierungsproblem.' }, { zu: spieltheorie, warum: 'Nullsummenspiele löst man mit linearer Optimierung.' }]
+quellen:
+  - { titel: 'Wikipedia: Konvexe Optimierung', url: 'https://de.wikipedia.org/wiki/Konvexe_Optimierung' }
+  - { titel: 'Wikipedia: Gradientenverfahren', url: 'https://de.wikipedia.org/wiki/Gradientenverfahren' }

@@ -1,0 +1,97 @@
+id: wahrscheinlichkeitsraeume
+titel: Wahrscheinlichkeitsräume
+fach: stochastik
+stufe: 4
+grad: 1
+teaser: Drei Axiome genügen, um Würfel, Krankheitstests und Börsenkurse mit derselben Theorie zu beschreiben.
+umfasst: [Wahrscheinlichkeitsraum, Kolmogorow-Axiome, Sigma-Algebra, Zufallsvariable, Verteilung, Erwartungswert, Varianz, bedingte Wahrscheinlichkeit, Unabhängigkeit, totale Wahrscheinlichkeit, Satz von Bayes]
+fragen: ['Warum ist ein positiver Test oft falscher Alarm?', 'Was ist eine Zufallsvariable?', 'Wann sind zwei Ereignisse unabhängig?', 'Was bedeutet der Satz von Bayes?']
+werkzeuge: [baumdiagramm, zufall]
+experimente:
+  - { titel: 'Positiv getestet, was nun?', werte: { modus: test, basis: 0.01, sens: 0.95, spez: 0.9 }, auftrag: 'Eine von hundert Personen ist krank. Der Test erkennt 95 % der Kranken und 90 % der Gesunden richtig. Wie wahrscheinlich ist eine positiv getestete Person krank?', beobachtung: 'Nur etwa 8,8 %. Es gibt so viele Gesunde, dass ihre falschen Alarme die wenigen echten Treffer weit übertreffen: 0,0095 gegen 0,099.' }
+  - { titel: 'Der zweite Zug', werte: { modus: urne, rot: 3, blau: 2, zurueck: false }, auftrag: 'Ziehe zweimal ohne Zurücklegen. Addiere die beiden Pfade, bei denen die zweite Kugel rot ist. Ist Rot im zweiten Zug seltener als im ersten?', beobachtung: 'Nein. 3/10 + 3/10 = 3/5, genau wie im ersten Zug. Die Züge sind abhängig, haben aber dieselbe Verteilung.' }
+  - { titel: 'Von Ergebnissen zu Werten', werkzeug: zufall, werte: { experiment: zweiwuerfel, tempo: 200 }, auftrag: 'Wirf zwei Würfel und betrachte die Augensumme. Warum sind die Summen nicht gleich wahrscheinlich, obwohl es die 36 Würfe sind?', beobachtung: 'Die Zufallsvariable fasst Ergebnisse zusammen. Zur Summe 7 gehören sechs Würfe, zur Summe 2 nur einer. Die relativen Häufigkeiten nähern sich 6/36 und 1/36.' }
+ebenen:
+  einfach: |
+    Ein Zufallsexperiment hat mögliche **Ergebnisse**. Eine Wahrscheinlichkeit verteilt die Zahl 1 auf sie: Je wahrscheinlicher, desto größer der Anteil.
+    Erfährst du etwas Neues, ändern sich die Wahrscheinlichkeiten. Wer hört, dass ein Würfel eine gerade Zahl zeigt, hat nur noch drei Möglichkeiten. Die Sechs hat dann die Wahrscheinlichkeit ein Drittel statt ein Sechstel.
+  schule: |
+    - **Bedingte Wahrscheinlichkeit**: $P(A \mid B) = \frac{P(A \cap B)}{P(B)}$ ist der Anteil von $A$ innerhalb von $B$.
+    - **Unabhängig** heißen $A$ und $B$, wenn $P(A \cap B) = P(A) \cdot P(B)$ gilt. Dann ändert die Kenntnis von $B$ nichts an $A$.
+    - Eine **Zufallsvariable** $X$ ordnet jedem Ergebnis eine Zahl zu, etwa die Augensumme.
+    - Der **Erwartungswert** ist der mit den Wahrscheinlichkeiten gewichtete Mittelwert, die **Varianz** die erwartete quadratische Abweichung davon.
+    Im [Baumdiagramm](werkzeug:baumdiagramm) stehen an den hinteren Ästen immer bedingte Wahrscheinlichkeiten.
+  fortgeschritten: |
+    Zerfällt der Ergebnisraum in Fälle $B_1, \dots, B_n$, so lässt sich $P(A)$ aus den bedingten Wahrscheinlichkeiten zusammensetzen (**totale Wahrscheinlichkeit**). Der **Satz von Bayes** dreht die Bedingung um: Aus $P(\text{positiv} \mid \text{krank})$ wird $P(\text{krank} \mid \text{positiv})$. Dafür braucht man die Grundrate $P(\text{krank})$.
+    Der Erwartungswert ist linear, auch bei abhängigen Zufallsvariablen. Die Varianz ist es nicht: $\operatorname{Var}(aX + b) = a^2 \operatorname{Var}(X)$, und $\operatorname{Var}(X+Y) = \operatorname{Var}(X) + \operatorname{Var}(Y) + 2\operatorname{Cov}(X,Y)$.
+    Aus Unabhängigkeit folgt $\operatorname{Cov}(X,Y) = 0$. Die Umkehrung ist falsch. Ist $X$ gleichverteilt auf $\{-1, 0, 1\}$ und $Y = X^2$, so ist die Kovarianz 0, obwohl $Y$ durch $X$ festgelegt ist.
+  universitaet: |
+    Ein **Wahrscheinlichkeitsraum** ist ein Tripel $(\Omega, \mathcal{F}, P)$. Dabei ist $\mathcal{F}$ eine $\sigma$-Algebra auf $\Omega \neq \emptyset$, und $P: \mathcal{F} \to [0,1]$ erfüllt $P(\Omega) = 1$ sowie $P\left(\bigcup_{i} A_i\right) = \sum_{i} P(A_i)$ für jede Folge paarweise disjunkter $A_i \in \mathcal{F}$.
+    Eine **reelle Zufallsvariable** ist eine messbare Abbildung $X: \Omega \to \mathbb{R}$, also $\{X \le t\} \in \mathcal{F}$ für alle $t$. Ihre **Verteilung** ist das Bildmaß $P_X(B) = P(X \in B)$ auf den Borelmengen. Sie ist durch die Verteilungsfunktion $F(t) = P(X \le t)$ eindeutig bestimmt.
+    Der **Erwartungswert** ist $E[X] = \int_\Omega X \, dP$, falls $E|X| < \infty$. Diskret wird daraus $\sum_x x\,P(X = x)$, bei einer Dichte $\int x f(x)\,dx$. Er muss nicht existieren: Die Cauchy-Verteilung mit $f(x) = \frac{1}{\pi(1+x^2)}$ hat keinen.
+    Ereignisse $A_1, \dots, A_n$ heißen **unabhängig**, wenn $P\left(\bigcap_{i \in J} A_i\right) = \prod_{i \in J} P(A_i)$ für jede nichtleere Teilmenge $J$ gilt. Paarweise Unabhängigkeit reicht nicht. Gegenbeispiel: zwei faire Münzwürfe mit den Ereignissen „erster Wurf Kopf“, „zweiter Wurf Kopf“, „beide Würfe gleich“. Die allgemeine Theorie steht im Thema [Maß und Lebesgue-Integral](thema:masstheorie).
+formeln:
+  - { name: Satz von Bayes, latex: 'P(B_i \mid A) = \frac{P(A \mid B_i)\,P(B_i)}{\sum_{j=1}^{n} P(A \mid B_j)\,P(B_j)}', aussage: 'Anteil des Falls $B_i$ an allen Wegen, die zu $A$ führen.', gilt: 'Die $B_j$ sind paarweise disjunkt, ihre Vereinigung ist $\Omega$, alle $P(B_j) > 0$ und $P(A) > 0$.' }
+  - { name: Erwartungswert, latex: 'E[X] = \sum_{x} x \, P(X = x)', aussage: 'Jeder Wert zählt mit seiner Wahrscheinlichkeit.', gilt: 'Für diskrete Zufallsvariablen, wenn $\sum_x |x|\,P(X = x)$ endlich ist.' }
+  - { name: Verschiebungssatz der Varianz, latex: '\operatorname{Var}(X) = E\left[(X - E[X])^2\right] = E[X^2] - E[X]^2', aussage: 'Mittelwert der Quadrate minus Quadrat des Mittelwerts.', gilt: 'Falls $E[X^2] < \infty$.' }
+  - { name: Varianz einer Summe, latex: '\operatorname{Var}(X + Y) = \operatorname{Var}(X) + \operatorname{Var}(Y)', aussage: 'Bei unabhängigen Zufallsvariablen addieren sich die Varianzen, nicht die Standardabweichungen.', gilt: 'Für unabhängige (allgemeiner: unkorrelierte) $X, Y$ mit $E[X^2], E[Y^2] < \infty$.' }
+beispiele:
+  - titel: Ein Spamfilter lernt ein Wort
+    gegeben: '40 % aller Nachrichten sind Spam. Das Wort „Gewinn“ steht in 30 % der Spam-Nachrichten und in 2 % der übrigen.'
+    gesucht: 'Wahrscheinlichkeit, dass eine Nachricht mit „Gewinn“ Spam ist'
+    methode: Satz von Bayes
+    warum: 'Bekannt ist die Wahrscheinlichkeit des Wortes unter der Bedingung Spam. Gefragt ist die umgekehrte Bedingung.'
+    schritte:
+      - { text: 'Ereignisse benennen: $S$ für Spam, $G$ für das Wort „Gewinn“.', latex: 'P(S) = 0{,}4, \quad P(G \mid S) = 0{,}3, \quad P(G \mid \overline{S}) = 0{,}02' }
+      - { text: 'Totale Wahrscheinlichkeit von $G$ über beide Fälle.', latex: 'P(G) = 0{,}3 \cdot 0{,}4 + 0{,}02 \cdot 0{,}6 = 0{,}12 + 0{,}012 = 0{,}132' }
+      - { text: 'In den Satz von Bayes einsetzen.', latex: 'P(S \mid G) = \frac{0{,}12}{0{,}132} = \frac{10}{11} \approx 0{,}909' }
+    ergebnis: 'Etwa 90,9 %. Plausibel: Das Wort ist in Spam 15-mal so häufig, und Spam ist selbst nicht selten.'
+beweise:
+  - id: satz-von-bayes
+    titel: Totale Wahrscheinlichkeit und Satz von Bayes
+    satz: 'Es gilt $P(A) = \sum_{j=1}^{n} P(A \mid B_j) P(B_j)$ und $P(B_i \mid A) = \frac{P(A \mid B_i) P(B_i)}{\sum_{j=1}^{n} P(A \mid B_j) P(B_j)}$.'
+    voraussetzungen: ['$(\Omega, \mathcal{F}, P)$ ist ein Wahrscheinlichkeitsraum und $A, B_1, \dots, B_n \in \mathcal{F}$.', 'Die $B_j$ sind paarweise disjunkt mit $B_1 \cup \dots \cup B_n = \Omega$ und $P(B_j) > 0$.', 'Für den zweiten Teil: $P(A) > 0$.']
+    idee: 'Zerlege $A$ entlang der Fälle $B_j$ und drücke $P(A \cap B_i)$ auf zwei Arten aus.'
+    schritte:
+      - { aussage: '$A$ zerfällt in die paarweise disjunkten Teile $A \cap B_j$.', latex: 'A = A \cap \Omega = \bigcup_{j=1}^{n} (A \cap B_j)', grund: 'Distributivgesetz für Mengen', warum: 'Die $B_j$ überdecken $\Omega$. Weil sie disjunkt sind, sind es auch die Teile $A \cap B_j$.' }
+      - { aussage: 'Die Wahrscheinlichkeiten der Teile addieren sich.', latex: 'P(A) = \sum_{j=1}^{n} P(A \cap B_j)', grund: 'Additivität von $P$', warum: 'Die Additivität gilt für paarweise disjunkte Ereignisse, und das wurde eben gezeigt.' }
+      - { aussage: 'Jeder Summand lässt sich mit der bedingten Wahrscheinlichkeit schreiben. Das ist der erste Teil.', latex: 'P(A \cap B_j) = P(A \mid B_j)\,P(B_j), \qquad P(A) = \sum_{j=1}^{n} P(A \mid B_j)\,P(B_j)', grund: 'Definition der bedingten Wahrscheinlichkeit', warum: '$P(A \mid B_j)$ ist definiert, weil $P(B_j) > 0$ vorausgesetzt ist.' }
+      - { aussage: 'Dieselbe Definition mit vertauschten Rollen liefert die gesuchte Größe.', latex: 'P(B_i \mid A) = \frac{P(A \cap B_i)}{P(A)} = \frac{P(A \mid B_i)\,P(B_i)}{P(A)}', grund: 'Definition der bedingten Wahrscheinlichkeit und Schritt 3', warum: 'Hier wird $P(A) > 0$ gebraucht, sonst wäre die linke Seite nicht definiert.' }
+      - { aussage: 'Im Nenner die Summe aus Schritt 3 einsetzen.', latex: 'P(B_i \mid A) = \frac{P(A \mid B_i)\,P(B_i)}{\sum_{j=1}^{n} P(A \mid B_j)\,P(B_j)}', grund: 'Schritt 3', warum: 'Beide Ausdrücke für $P(A)$ sind gleich.' }
+    schluss: 'Man kann eine Bedingung umkehren, wenn man die Grundraten $P(B_j)$ kennt. Ohne sie geht es nicht.'
+  - id: varianz-summe-unabhaengig
+    titel: Varianzen unabhängiger Zufallsvariablen addieren sich
+    satz: 'Für unabhängige diskrete Zufallsvariablen $X, Y$ mit endlichen zweiten Momenten gilt $\operatorname{Var}(X+Y) = \operatorname{Var}(X) + \operatorname{Var}(Y)$.'
+    voraussetzungen: ['$X$ und $Y$ nehmen höchstens abzählbar viele reelle Werte an.', '$X, Y$ sind unabhängig: $P(X = x, Y = y) = P(X = x) P(Y = y)$ für alle $x, y$.', '$E[X^2] < \infty$ und $E[Y^2] < \infty$.']
+    idee: 'Zeige zuerst $E[XY] = E[X]E[Y]$. Dann fällt der gemischte Term in der Varianz weg.'
+    schritte:
+      - { aussage: 'Die Erwartungswerte von $X$, $Y$ und $XY$ existieren.', latex: '|X| \le 1 + X^2, \qquad |XY| \le \tfrac{1}{2}(X^2 + Y^2)', grund: 'Monotonie des Erwartungswerts und $(|X| - |Y|)^2 \ge 0$', warum: 'Die rechten Seiten haben nach Voraussetzung endlichen Erwartungswert.' }
+      - { aussage: 'Der Erwartungswert des Produkts faktorisiert.', latex: 'E[XY] = \sum_{x} \sum_{y} x y \, P(X=x) P(Y=y) = \sum_x x P(X=x) \cdot \sum_y y P(Y=y) = E[X]\,E[Y]', grund: 'Unabhängigkeit und großer Umordnungssatz', warum: 'Wegen Schritt 1 konvergiert die Doppelreihe absolut. Deshalb darf man die Summanden beliebig ordnen und ausklammern.' }
+      - { aussage: 'Setze $\mu = E[X]$ und $\nu = E[Y]$ und multipliziere aus.', latex: '\operatorname{Var}(X+Y) = E\left[(X-\mu)^2\right] + 2\,E\left[(X-\mu)(Y-\nu)\right] + E\left[(Y-\nu)^2\right]', grund: 'Definition der Varianz und Linearität des Erwartungswerts', warum: 'Es ist $E[X+Y] = \mu + \nu$, und alle drei Erwartungswerte existieren nach Schritt 1.' }
+      - { aussage: 'Der gemischte Term ist 0.', latex: 'E\left[(X-\mu)(Y-\nu)\right] = E[XY] - \nu E[X] - \mu E[Y] + \mu\nu = \mu\nu - \mu\nu - \mu\nu + \mu\nu = 0', grund: 'Linearität und Schritt 2', warum: 'Hier geht die Unabhängigkeit ein. Es genügt sogar, dass die Kovarianz 0 ist.' }
+    schluss: 'Übrig bleibt $\operatorname{Var}(X) + \operatorname{Var}(Y)$. Per Induktion gilt die Aussage für endlich viele unabhängige Summanden.'
+fehler:
+  - { falsch: '$P(A \mid B)$ und $P(B \mid A)$ sind ungefähr gleich.', richtig: 'Sie können beliebig weit auseinander liegen. Im ersten Experiment ist $P(\text{positiv} \mid \text{krank}) = 0{,}95$, aber $P(\text{krank} \mid \text{positiv}) \approx 0{,}088$.' }
+  - { falsch: 'Disjunkte Ereignisse sind unabhängig.', richtig: 'Im Gegenteil: Tritt $A$ ein, kann $B$ nicht mehr eintreten. Disjunkte Ereignisse mit positiver Wahrscheinlichkeit sind immer abhängig, denn $0 = P(A \cap B) \neq P(A)P(B)$.' }
+  - { falsch: 'Standardabweichungen unabhängiger Größen addieren sich.', richtig: 'Es addieren sich die Varianzen. Aus $\sigma_X = 3$ und $\sigma_Y = 4$ wird $\sigma_{X+Y} = 5$, nicht 7.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Eine Maschine A liefert 60 % der Teile mit 2 % Ausschuss, Maschine B liefert 40 % mit 5 % Ausschuss. Ein Teil ist Ausschuss. Mit welcher Wahrscheinlichkeit stammt es von B? Gib einen Bruch oder eine Dezimalzahl an.', ergebnis: '0,4*0,05/(0,6*0,02+0,4*0,05)', toleranz: 0.001, hinweise: ['Welche beiden Wege führen zu einem Ausschussteil?', 'Die Wege haben die Wahrscheinlichkeiten $0{,}6 \cdot 0{,}02$ und $0{,}4 \cdot 0{,}05$.', 'Teile den Weg über B durch die Summe beider Wege.'], loesung: [{ text: 'Totale Wahrscheinlichkeit für Ausschuss.', latex: '0{,}6 \cdot 0{,}02 + 0{,}4 \cdot 0{,}05 = 0{,}012 + 0{,}02 = 0{,}032' }, { text: 'Satz von Bayes.', latex: '\frac{0{,}02}{0{,}032} = \frac{5}{8} = 0{,}625' }], irrtum: 'Wer 0,4 antwortet, ignoriert die Information, dass das Teil Ausschuss ist.' }
+  - art: schritte
+    grad: 1
+    aufgabe: 'Eine Zufallsvariable $X$ nimmt die Werte 0, 1 und 4 mit den Wahrscheinlichkeiten $\frac{1}{2}$, $\frac{1}{4}$ und $\frac{1}{4}$ an.'
+    hinweise: ['Multipliziere jeden Wert mit seiner Wahrscheinlichkeit und addiere.', 'Für die Varianz hilft $E[X^2] - E[X]^2$.']
+    teile: [{ frage: 'Wie groß ist $E[X]$?', ergebnis: '1/4+4/4' }, { frage: 'Wie groß ist $E[X^2]$?', ergebnis: '1/4+16/4' }, { frage: 'Wie groß ist $\operatorname{Var}(X)$?', ergebnis: '17/4-(5/4)^2' }]
+    loesung: [{ text: 'Erwartungswert.', latex: 'E[X] = 0 \cdot \tfrac12 + 1 \cdot \tfrac14 + 4 \cdot \tfrac14 = \tfrac54' }, { text: 'Zweites Moment.', latex: 'E[X^2] = 0 + \tfrac14 + 16 \cdot \tfrac14 = \tfrac{17}{4}' }, { text: 'Verschiebungssatz.', latex: '\operatorname{Var}(X) = \tfrac{17}{4} - \tfrac{25}{16} = \tfrac{43}{16}' }]
+    irrtum: '$E[X^2]$ ist nicht $E[X]^2$. Wären beide gleich, wäre die Varianz immer 0.'
+  - art: wahl
+    grad: 2
+    aufgabe: 'Ein fairer Würfel wird einmal geworfen. Welches Ereignis ist unabhängig von „die Zahl ist gerade“?'
+    hinweise: ['Prüfe jeweils, ob $P(A \cap B) = P(A) P(B)$ gilt.', 'Welcher Anteil der günstigen Zahlen ist gerade? Er muss die Hälfte sein.']
+    antworten: [{ t: 'Die Zahl ist höchstens 2.', richtig: true, weil: 'Von 1 und 2 ist genau die Hälfte gerade: $\frac{1}{6} = \frac{1}{2} \cdot \frac{1}{3}$.' }, { t: 'Die Zahl ist höchstens 3.', weil: 'Von 1, 2, 3 ist nur ein Drittel gerade.' }, { t: 'Die Zahl ist ungerade.', weil: 'Die Ereignisse schließen sich aus und sind daher abhängig.' }, { t: 'Die Zahl ist eine Primzahl.', weil: 'Von 2, 3, 5 ist nur ein Drittel gerade.' }]
+    loesung: [{ text: 'Für $A = \{2, 4, 6\}$ und $B = \{1, 2\}$ rechnen.', latex: 'P(A \cap B) = \tfrac16 = \tfrac12 \cdot \tfrac13 = P(A)\,P(B)' }]
+  - { art: formel, grad: 2, aufgabe: '$X$ ist 1 mit Wahrscheinlichkeit $p$ und sonst 0. Gib die Varianz von $X$ als Ausdruck in $p$ an.', ergebnis: 'p(1-p)', hinweise: ['Berechne zuerst $E[X]$.', 'Weil $X$ nur 0 oder 1 ist, gilt $X^2 = X$.'], loesung: [{ text: 'Beide Momente sind gleich.', latex: 'E[X] = E[X^2] = p' }, { text: 'Verschiebungssatz.', latex: '\operatorname{Var}(X) = p - p^2 = p(1-p)' }], irrtum: '$p^2$ ist $E[X]^2$, nicht die Varianz.' }
+  - { art: ordnen, grad: 2, aufgabe: 'Ordne den Beweis des Satzes von Bayes für eine Zerlegung $B_1, \dots, B_n$ von $\Omega$.', teile: ['$A$ in die disjunkten Teile $A \cap B_j$ zerlegen', 'Additivität anwenden: $P(A) = \sum_j P(A \cap B_j)$', 'Darin $P(A \cap B_j) = P(A \mid B_j) P(B_j)$ einsetzen, das ergibt die totale Wahrscheinlichkeit', 'Die totale Wahrscheinlichkeit als Nenner in $P(B_i \mid A) = \frac{P(A \mid B_i) P(B_i)}{P(A)}$ einsetzen'], hinweise: ['Vor der Additivität müssen die Teile disjunkt sein.', 'Der Bruch steht am Ende.'], loesung: [{ text: 'Zerlegen, addieren, umschreiben, dann die Bedingung umkehren. Jeder Schritt benutzt das Ergebnis des vorigen.' }] }
+verbindungen: [{ zu: wahrscheinlichkeit, warum: 'Dort stehen Laplace-Experimente und Pfadregeln, die hier begründet werden.' }, { zu: grenzwertsaetze, warum: 'Varianzen unabhängiger Summen sind der Schlüssel zum Gesetz der großen Zahlen.' }, { zu: bayes-statistik, warum: 'Der Satz von Bayes wird dort zum Lernverfahren.' }, { zu: masstheorie, warum: 'Wahrscheinlichkeiten sind Maße mit Gesamtmasse 1.' }]
+quellen:
+  - { titel: 'OpenStax Introductory Statistics 2e', url: 'https://openstax.org/details/books/introductory-statistics-2e', hinweis: 'Englisch, frei zugänglich.' }
+  - { titel: 'Wikipedia: Satz von Bayes', url: 'https://de.wikipedia.org/wiki/Satz_von_Bayes' }

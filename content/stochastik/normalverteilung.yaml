@@ -1,0 +1,94 @@
+id: normalverteilung
+titel: Normalverteilung
+fach: stochastik
+stufe: 3
+grad: 2
+teaser: Körpergrößen, Messfehler, Füllmengen. Warum taucht überall dieselbe Glocke auf?
+umfasst: [Glockenkurve, Dichtefunktion, Verteilungsfunktion, Erwartungswert, Standardabweichung, Standardisierung, z-Wert, Sigma-Regeln, Quantil, stetige Zufallsgröße]
+fragen: ['Was sagt die Glockenkurve aus?', 'Wie viel Prozent liegen innerhalb einer Standardabweichung?', 'Wie rechnet man mit der Normalverteilung?', 'Warum ist die Wahrscheinlichkeit für einen genauen Wert null?']
+werkzeuge: [normalverteilung, binomial, grenzwertsatz]
+experimente:
+  - { titel: 'Eine Standardabweichung', werte: { mu: 0, sigma: 1, von: -1, bis: 1 }, auftrag: 'Welcher Anteil der Fläche liegt zwischen −1 und 1? Zieh die Grenzen danach auf −2 und 2.', beobachtung: 'Zwischen −1 und 1 liegen etwa 68,3 %, zwischen −2 und 2 etwa 95,4 %.' }
+  - { titel: 'Verschoben und breiter', werte: { mu: 1, sigma: 2, von: -1, bis: 3 }, auftrag: 'Mitte 1, Standardabweichung 2. Wie groß ist die Fläche zwischen −1 und 3? Warum kennst du die Zahl schon?', beobachtung: 'Wieder etwa 68,3 %. Die Grenzen liegen genau eine Standardabweichung links und rechts der Mitte.' }
+  - { titel: 'Schmal und hoch', werte: { mu: 0, sigma: 0.5, von: -1, bis: 1 }, auftrag: 'Halbiere die Standardabweichung. Was passiert mit der Höhe, und warum?', beobachtung: 'Der Gipfel wird doppelt so hoch, etwa 0,80 statt 0,40. Die Gesamtfläche muss 1 bleiben.' }
+  - { titel: 'Säulen unter der Glocke', werkzeug: binomial, werte: { n: 100, p: 0.5, von: 45, bis: 55, normal: true }, auftrag: 'Vergleiche die Säulen der Binomialverteilung mit der Kurve.', beobachtung: 'Kurve und Säulen liegen fast aufeinander. Die Säulen von 45 bis 55 ergeben zusammen etwa 72,9 %. Das entspricht der Fläche von 44,5 bis 55,5.' }
+ebenen:
+  einfach: |
+    Miss die Körpergröße von vielen gleichaltrigen Kindern. Die meisten sind ungefähr mittelgroß. Sehr kleine und sehr große Kinder sind selten.
+    Zeichnet man das auf, entsteht oft eine **Glocke**: in der Mitte hoch, nach außen immer flacher.
+    Zwei Zahlen beschreiben die Glocke. Die eine sagt, **wo die Mitte ist**. Die andere sagt, **wie breit** sie ist.
+  schule: |
+    - $\mu$ ist der **Erwartungswert**, die Mitte der Glocke. $\sigma$ ist die **Standardabweichung**, der Abstand von der Mitte zu den Wendepunkten.
+    - Wahrscheinlichkeiten sind **Flächen** unter der Kurve, nicht Höhen. Die Gesamtfläche ist 1.
+    - **Standardisieren**: Der z-Wert $z = \frac{x - \mu}{\sigma}$ sagt, wie viele Standardabweichungen $x$ von der Mitte entfernt ist. Danach genügt eine einzige Tabelle, die Werte $\Phi(z)$.
+    - **Sigma-Regeln**: etwa 68,3 % in $\mu \pm \sigma$, etwa 95,4 % in $\mu \pm 2\sigma$, etwa 99,7 % in $\mu \pm 3\sigma$.
+    Wegen der Symmetrie gilt $\Phi(-z) = 1 - \Phi(z)$.
+  fortgeschritten: |
+    Die Dichte hat keine Stammfunktion aus elementaren Funktionen. Man berechnet Flächen deshalb numerisch oder liest sie aus Tabellen ab.
+    Eine **stetige** Zufallsgröße nimmt jeden einzelnen Wert mit Wahrscheinlichkeit 0 an. Sinnvoll sind nur Wahrscheinlichkeiten für Intervalle. Ob die Grenzen dazugehören, ist egal.
+    Nähert man eine [Binomialverteilung](thema:binomialverteilung) durch die Normalverteilung, hilft die **Stetigkeitskorrektur**: $P(a \le X \le b) \approx \Phi\!\left(\frac{b + 0{,}5 - \mu}{\sigma}\right) - \Phi\!\left(\frac{a - 0{,}5 - \mu}{\sigma}\right)$. Als Faustregel verlangt man $\sigma > 3$.
+  universitaet: |
+    $X \sim \mathcal{N}(\mu, \sigma^2)$ mit $\sigma > 0$ hat die Dichte $\varphi_{\mu,\sigma}(x) = \frac{1}{\sigma\sqrt{2\pi}} \exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)$. Dass sie das Integral 1 hat, folgt aus dem [Gaußschen Integral](beweis:gauss-integral). Die charakteristische Funktion ist $\mathbb{E}[e^{itX}] = \exp(i\mu t - \frac{1}{2}\sigma^2t^2)$.
+    Summen **unabhängiger** normalverteilter Zufallsvariablen sind normalverteilt, dabei addieren sich Erwartungswerte und Varianzen. Ohne Unabhängigkeit ist das falsch: Ist $X \sim \mathcal{N}(0,1)$ und $\varepsilon = \pm 1$ eine unabhängige faire Münze, so sind $X$ und $\varepsilon X$ standardnormalverteilt, ihre Summe hat aber mit Wahrscheinlichkeit $\frac{1}{2}$ den Wert 0.
+    Ein Zufallsvektor heißt multivariat normalverteilt, wenn jede Linearkombination seiner Komponenten normalverteilt ist (konstante zählen als Grenzfall). Die Bedeutung der Verteilung erklärt der [Zentrale Grenzwertsatz](thema:grenzwertsaetze).
+formeln:
+  - { name: Dichte der Normalverteilung, latex: '\varphi_{\mu,\sigma}(x) = \frac{1}{\sigma\sqrt{2\pi}}\, e^{-\frac{(x-\mu)^2}{2\sigma^2}}', aussage: 'Glockenkurve mit Gipfel bei $\mu$ und Wendepunkten bei $\mu \pm \sigma$.', gilt: 'Für reelles $\mu$ und $\sigma > 0$.' }
+  - { name: Standardisierung, latex: 'P(X \le x) = \Phi\!\left(\frac{x - \mu}{\sigma}\right)', aussage: 'Jede Normalverteilung lässt sich auf die mit $\mu = 0$ und $\sigma = 1$ zurückführen.', gilt: 'Für normalverteiltes $X$ mit $\sigma > 0$.' }
+  - { name: Sigma-Regeln, latex: 'P(|X - \mu| \le \sigma) \approx 0{,}683, \quad P(|X - \mu| \le 2\sigma) \approx 0{,}954, \quad P(|X - \mu| \le 3\sigma) \approx 0{,}997', aussage: 'Fast alle Werte liegen höchstens drei Standardabweichungen von der Mitte entfernt.', gilt: 'Für normalverteiltes $X$. Bei anderen Verteilungen können die Anteile stark abweichen.' }
+beispiele:
+  - titel: Zu wenig in der Flasche
+    gegeben: 'Die Füllmenge ist normalverteilt mit $\mu = 500$ ml und $\sigma = 4$ ml.'
+    gesucht: der Anteil der Flaschen mit weniger als 495 ml
+    methode: Standardisieren
+    warum: 'Für genau diese Werte von $\mu$ und $\sigma$ gibt es keine Tabelle. Nach dem Standardisieren genügt die Standardnormalverteilung.'
+    schritte:
+      - { text: 'z-Wert berechnen.', latex: 'z = \frac{495 - 500}{4} = -1{,}25' }
+      - { text: 'Symmetrie benutzen.', latex: '\Phi(-1{,}25) = 1 - \Phi(1{,}25)' }
+      - { text: 'Tabellenwert einsetzen.', latex: '\approx 1 - 0{,}8944 = 0{,}1056' }
+    ergebnis: 'Etwa 10,6 % der Flaschen. Das passt: Unter $\mu - \sigma = 496$ liegen etwa 15,9 %, unter 495 also etwas weniger.'
+  - titel: Welche Menge wird fast immer erreicht?
+    gegeben: 'dieselbe Abfüllung mit $\mu = 500$ ml und $\sigma = 4$ ml'
+    gesucht: 'die Menge $m$, die nur 2,5 % der Flaschen unterschreiten'
+    methode: Quantil der Standardnormalverteilung
+    warum: 'Diesmal ist die Wahrscheinlichkeit bekannt und die Grenze gesucht. Man liest die Tabelle rückwärts.'
+    schritte:
+      - { text: 'z-Wert zur Wahrscheinlichkeit suchen.', latex: '\Phi(z) = 0{,}025 \;\Rightarrow\; z \approx -1{,}96' }
+      - { text: 'Zurückrechnen.', latex: 'm = \mu + z\sigma \approx 500 - 1{,}96 \cdot 4 = 492{,}16' }
+    ergebnis: 'Etwa 492 ml. Das liegt knapp über $\mu - 2\sigma = 492$ ml, unter dem etwa 2,3 % liegen.'
+beweise:
+  - id: standardisierung-normalverteilung
+    titel: Standardisieren führt zur Standardnormalverteilung
+    satz: 'Ist $X$ normalverteilt mit den Parametern $\mu$ und $\sigma > 0$, so ist $Z = \frac{X - \mu}{\sigma}$ normalverteilt mit Erwartungswert 0 und Standardabweichung 1.'
+    voraussetzungen: ['$X$ hat die Dichte $\varphi_{\mu,\sigma}$, also $P(X \le x) = \int_{-\infty}^x \varphi_{\mu,\sigma}(t)\,dt$.', '$\sigma > 0$.']
+    idee: 'Die Verteilungsfunktion von $Z$ aufschreiben und im Integral genau die Substitution machen, die auch $Z$ definiert.'
+    schritte:
+      - { aussage: 'Ein Ereignis für $Z$ in ein Ereignis für $X$ übersetzen.', latex: 'P(Z \le z) = P\!\left(\tfrac{X - \mu}{\sigma} \le z\right) = P(X \le \mu + \sigma z)', grund: 'Umformen der Ungleichung', warum: 'Man multipliziert mit $\sigma$. Weil $\sigma > 0$ ist, bleibt das Ungleichheitszeichen erhalten.' }
+      - { aussage: 'Die Wahrscheinlichkeit als Integral schreiben.', latex: 'P(X \le \mu + \sigma z) = \int_{-\infty}^{\mu + \sigma z} \frac{1}{\sigma\sqrt{2\pi}}\, e^{-\frac{(t - \mu)^2}{2\sigma^2}}\, dt', grund: 'Definition der Dichte', warum: 'So ist die Normalverteilung mit den Parametern $\mu$ und $\sigma$ festgelegt.' }
+      - { aussage: 'Substituiere $u = \frac{t - \mu}{\sigma}$, also $dt = \sigma\,du$.', latex: '= \int_{-\infty}^{z} \frac{1}{\sigma\sqrt{2\pi}}\, e^{-\frac{u^2}{2}}\, \sigma\, du = \int_{-\infty}^{z} \frac{1}{\sqrt{2\pi}}\, e^{-\frac{u^2}{2}}\, du', grund: 'Substitutionsregel', warum: 'Die Substitution ist linear und streng wachsend. Die obere Grenze $\mu + \sigma z$ wird zu $z$, die untere bleibt $-\infty$.' }
+      - { aussage: 'Rechts steht $\Phi(z)$.', latex: 'P(Z \le z) = \Phi(z)', grund: 'Definition der Standardnormalverteilung', warum: 'Der Integrand ist die Dichte mit $\mu = 0$ und $\sigma = 1$. Eine Verteilungsfunktion legt die Verteilung eindeutig fest.' }
+    schluss: 'Eine einzige Tabelle für $\Phi$ genügt für alle Normalverteilungen. Zugleich erklärt der Beweis, warum die Sigma-Regeln für jedes $\mu$ und $\sigma$ gleich lauten.'
+fehler:
+  - { falsch: 'Die Höhe der Kurve bei $x$ ist die Wahrscheinlichkeit für $x$.', richtig: 'Wahrscheinlichkeiten sind Flächen. Die Höhe kann sogar größer als 1 sein, zum Beispiel für $\sigma = 0{,}3$.' }
+  - { falsch: 'Alle natürlichen Größen sind normalverteilt.', richtig: 'Einkommen, Wartezeiten oder Städtegrößen sind es nicht. Eine Glocke ist typisch, wenn sich viele kleine unabhängige Einflüsse addieren.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Ein Testergebnis ist normalverteilt mit $\mu = 100$ und $\sigma = 15$. Welchen z-Wert hat das Ergebnis 130?', ergebnis: '(130-100)/15', hinweise: ['Wie weit ist 130 von der Mitte entfernt?', 'Teile den Abstand durch $\sigma$.'], loesung: [{ text: 'Standardisieren.', latex: 'z = \frac{130 - 100}{15} = 2' }], irrtum: '30 ist nur der Abstand. Der z-Wert misst ihn in Standardabweichungen.' }
+  - { art: zahl, grad: 2, aufgabe: '$X$ ist normalverteilt mit $\mu = 20$ und $\sigma = 2$. Berechne $P(17 \le X \le 23)$ mit $\Phi(1{,}5) \approx 0{,}9332$.', ergebnis: '2*0,9332-1', toleranz: 0.002, hinweise: ['Beide Grenzen liegen gleich weit von der Mitte entfernt.', 'Gesucht ist $\Phi(1{,}5) - \Phi(-1{,}5)$.', '$\Phi(-1{,}5) = 1 - \Phi(1{,}5)$'], loesung: [{ text: 'Grenzen standardisieren.', latex: '\frac{17 - 20}{2} = -1{,}5, \quad \frac{23 - 20}{2} = 1{,}5' }, { text: 'Symmetrie nutzen.', latex: '\Phi(1{,}5) - \Phi(-1{,}5) = 2\,\Phi(1{,}5) - 1 \approx 0{,}8664' }], irrtum: '0,9332 ist die Fläche links von 23. Der Teil unter 17 muss noch weg.' }
+  - art: wahl
+    grad: 1
+    aufgabe: 'Wie ändert sich die Glockenkurve, wenn $\sigma$ größer wird und $\mu$ gleich bleibt?'
+    hinweise: ['Die Gesamtfläche bleibt 1.', 'Was muss mit der Höhe passieren, wenn die Kurve breiter wird?']
+    antworten: [{ t: 'Sie wird breiter und flacher.', richtig: true, weil: 'Die Werte streuen mehr, und die Fläche bleibt gleich. Die Höhe des Gipfels ist $\frac{1}{\sigma\sqrt{2\pi}}$.' }, { t: 'Sie wird breiter und höher.', weil: 'Dann wäre die Fläche größer als 1.' }, { t: 'Sie verschiebt sich nach rechts.', weil: 'Die Lage bestimmt $\mu$, nicht $\sigma$.' }]
+    loesung: [{ text: 'Gipfelhöhe betrachten.', latex: '\varphi_{\mu,\sigma}(\mu) = \frac{1}{\sigma\sqrt{2\pi}}' }, { text: 'Sie nimmt ab, wenn $\sigma$ wächst.' }]
+  - art: schritte
+    grad: 2
+    aufgabe: 'Die Lebensdauer einer Lampe ist normalverteilt mit $\mu = 1000$ h und $\sigma = 80$ h. Benutze die Sigma-Regel $P(|X - \mu| \le 2\sigma) \approx 0{,}954$.'
+    hinweise: ['Der Bereich reicht zwei Standardabweichungen nach links und rechts.', 'Außerhalb liegen zusammen 0,046.', 'Links und rechts liegt je die Hälfte.']
+    teile: [{ frage: 'Untere Grenze des Bereichs in Stunden?', ergebnis: '1000-2*80', einheit: h }, { frage: 'Obere Grenze in Stunden?', ergebnis: '1000+2*80', einheit: h }, { frage: 'Welcher Anteil hält länger als die obere Grenze?', ergebnis: '(1-0,954)/2', toleranz: 0.001 }]
+    loesung: [{ text: 'Bereich bestimmen.', latex: '[1000 - 160;\, 1000 + 160] = [840;\, 1160]' }, { text: 'Rest gleichmäßig aufteilen.', latex: '\frac{1 - 0{,}954}{2} = 0{,}023' }]
+    irrtum: '0,046 zählt auch die Lampen, die besonders früh ausfallen.'
+  - { art: ordnen, grad: 2, aufgabe: 'Ordne den Beweis, dass $Z = \frac{X - \mu}{\sigma}$ standardnormalverteilt ist.', teile: ['Schreibe $P(Z \le z) = P(X \le \mu + \sigma z)$.', 'Drücke diese Wahrscheinlichkeit als Integral über die Dichte von $X$ aus.', 'Substituiere $u = \frac{t - \mu}{\sigma}$ und kürze $\sigma$.', 'Erkenne im Integral die Dichte mit $\mu = 0$ und $\sigma = 1$, also $\Phi(z)$.'], hinweise: ['Zuerst muss das Ereignis für $X$ formuliert werden.', 'Substituieren kann man erst, wenn ein Integral dasteht.'], loesung: [{ text: 'Ereignis übersetzen, Integral aufstellen, substituieren, $\Phi$ erkennen.' }] }
+  - { art: text, grad: 1, aufgabe: 'Wie heißen die Punkte der Glockenkurve bei $\mu - \sigma$ und $\mu + \sigma$, an denen sich die Krümmung umkehrt?', akzeptiert: [Wendepunkte, Wendepunkt, Wendestellen, Wendestelle], hinweise: ['Man bestimmt sie mit der zweiten Ableitung.', 'Dort wird aus einer Rechtskurve eine Linkskurve oder umgekehrt.'], loesung: [{ text: 'Die zweite Ableitung ist dort null und wechselt das Vorzeichen.', latex: '\varphi''''_{\mu,\sigma}(x) = \varphi_{\mu,\sigma}(x) \cdot \frac{(x - \mu)^2 - \sigma^2}{\sigma^4}' }] }
+verbindungen: [{ zu: binomialverteilung, warum: 'Die Glockenkurve nähert die Binomialverteilung für große $n$ an.' }, { zu: grenzwertsaetze, warum: 'Der Zentrale Grenzwertsatz erklärt, warum die Glocke so oft auftaucht.' }, { zu: integral, warum: 'Wahrscheinlichkeiten sind hier Flächen unter einer Kurve.' }, { zu: schaetztheorie, warum: 'Konfidenzintervalle benutzen Quantile der Normalverteilung.' }]
+quellen:
+  - { titel: 'Wikipedia: Normalverteilung', url: 'https://de.wikipedia.org/wiki/Normalverteilung', hinweis: 'Eigenschaften, Tabelle und Geschichte.' }
+  - { titel: 'OpenStax Introductory Statistics 2e', url: 'https://openstax.org/details/books/introductory-statistics-2e', hinweis: 'Englisch, frei zugänglich.' }

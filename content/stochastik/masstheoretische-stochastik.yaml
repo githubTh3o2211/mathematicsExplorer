@@ -1,0 +1,96 @@
+id: masstheoretische-stochastik
+titel: Fortgeschrittene Wahrscheinlichkeitstheorie
+fach: stochastik
+stufe: 5
+grad: 3
+teaser: Ein faires Spiel lässt sich durch keine Strategie überlisten. Der Beweis braucht nur wenige Zeilen, aber den richtigen Begriff.
+umfasst: [Wahrscheinlichkeitsmaß, Filtration, bedingte Erwartung, Turmeigenschaft, Martingal, Stoppzeit, Satz vom optionalen Stoppen, Konvergenzarten, Martingalkonvergenz, Ruin des Spielers]
+fragen: ['Gibt es eine sichere Strategie beim Roulette?', 'Was ist ein Martingal?', 'Was bedeutet Erwartung mit Vorwissen?', 'Wie groß ist die Chance, pleitezugehen?']
+werkzeuge: [irrfahrt, baumdiagramm, grenzwertsatz]
+experimente:
+  - { titel: 'Viele faire Spiele', werte: { art: linie, wege: 60 }, auftrag: 'Jeder Weg ist das Vermögen eines Spielers, der bei fairen Münzwürfen immer einen Euro setzt. Wo liegt der Durchschnitt aller Wege?', beobachtung: 'Er bleibt nahe 0, obwohl die Wege immer weiter auseinanderlaufen. Im Mittel gewinnt und verliert niemand. Genau das ist ein Martingal.' }
+  - { titel: 'Vorhersage mit Vorwissen', werkzeug: baumdiagramm, werte: { modus: urne, rot: 3, blau: 2, zurueck: false }, auftrag: 'Wie wahrscheinlich ist Rot im zweiten Zug, wenn der erste Zug bekannt ist? Und wenn man ihn nicht kennt?', beobachtung: 'Nach Rot ist es $\frac{2}{4}$, nach Blau $\frac{3}{4}$. Gewichtet gemittelt: $\frac{3}{5} \cdot \frac{1}{2} + \frac{2}{5} \cdot \frac{3}{4} = \frac{3}{5}$. Das ist dieselbe Wahrscheinlichkeit wie im ersten Zug. Die bedingte Erwartung mittelt sich zur unbedingten.' }
+  - { titel: 'Konvergenz der Verteilung', werkzeug: grenzwertsatz, werte: { verteilung: exponential, n: 30 }, auftrag: 'Die Ausgangsverteilung ist stark schief. Welche Form haben die Mittelwerte von 30 Werten?', beobachtung: 'Fast die Form einer Glocke. Hier konvergieren nicht die Zufallszahlen selbst, nur ihre Verteilung. Das ist die schwächste der üblichen Konvergenzarten.' }
+ebenen:
+  einfach: |
+    Du wirfst eine faire Münze um Geld. Bei Kopf gewinnst du einen Euro, bei Zahl verlierst du einen. Egal wie viel du gerade hast: Im Durchschnitt hast du nach dem nächsten Wurf **genauso viel**. So ein faires Spiel heißt **Martingal**.
+    Vielleicht denkst du, man könnte klug aufhören, etwa immer dann, wenn man vorne liegt. Die Mathematik sagt: Mit begrenzter Zeit bringt das im Durchschnitt nichts. Wer oft wenig gewinnt, verliert dafür selten sehr viel.
+  schule: |
+    Der Erwartungswert ist der Durchschnitt auf lange Sicht. Mit Vorwissen ändert er sich. Beim Würfel ist er 3,5. Weißt du, dass die Zahl gerade ist, ist er $\frac{2 + 4 + 6}{3} = 4$. Weißt du, dass sie ungerade ist, ist er $\frac{1 + 3 + 5}{3} = 3$. Das Mittel aus 4 und 3 ist wieder 3,5.
+    Diese **bedingte Erwartung** ist selbst eine Zufallsgröße: Ihr Wert hängt davon ab, was man erfährt.
+    Ein Spieler mit $a$ Euro spielt fair um je einen Euro, bis er $N$ Euro hat oder pleite ist. Seine Chance auf $N$ Euro ist genau $\frac{a}{N}$. Mit 3 Euro erreicht er 10 Euro also mit 30 Prozent.
+  fortgeschritten: |
+    Die verfügbare Information zur Zeit $n$ beschreibt man durch eine wachsende Folge von Ereignissystemen $\mathcal{F}_0 \subset \mathcal{F}_1 \subset \dots$, eine **Filtration**. Ein Prozess $M_n$ ist ein **Martingal**, wenn $E[M_{n+1} \mid \mathcal{F}_n] = M_n$ gilt. Die beste Vorhersage für morgen ist der Wert von heute.
+    Eine **Stoppzeit** ist eine Regel zum Aufhören, die nur Vergangenheit und Gegenwart benutzt. „Höre beim höchsten Stand des Abends auf“ ist keine Stoppzeit, denn dafür müsste man die Zukunft kennen.
+    Die Verdopplungsstrategie zeigt, warum Voraussetzungen wichtig sind: Man verdoppelt nach jedem Verlust den Einsatz und hört beim ersten Gewinn auf. Dann gewinnt man mit Wahrscheinlichkeit 1 genau einen Einsatz. Dafür braucht man aber unbegrenzt viel Geld und Zeit.
+  universitaet: |
+    Sei $(\Omega, \mathcal{F}, P)$ ein Wahrscheinlichkeitsraum, $\mathcal{G} \subset \mathcal{F}$ eine Unter-σ-Algebra und $X \in L^1$. Die **bedingte Erwartung** $E[X \mid \mathcal{G}]$ ist die fast sicher eindeutige $\mathcal{G}$-messbare, integrierbare Zufallsvariable $Y$ mit $\int_G Y \, dP = \int_G X \, dP$ für alle $G \in \mathcal{G}$. Existenz folgt aus dem Satz von Radon-Nikodym (zitiert). Für $X \in L^2$ ist sie die orthogonale Projektion auf $L^2(\Omega, \mathcal{G}, P)$, siehe [Funktionalanalysis](thema:funktionalanalysis).
+    Ein adaptierter integrierbarer Prozess $(M_n)$ heißt **Martingal**, wenn $E[M_{n+1} \mid \mathcal{F}_n] = M_n$ fast sicher gilt, **Submartingal** bei „$\ge$“, **Supermartingal** bei „$\le$“.
+    **Martingalkonvergenzsatz** (Doob, zitiert): Ist $(M_n)$ ein Martingal mit $\sup_n E|M_n| < \infty$, so konvergiert $M_n$ fast sicher gegen ein integrierbares $M_\infty$. Konvergenz in $L^1$ gilt genau dann, wenn $(M_n)$ gleichgradig integrierbar ist.
+    Konvergenzarten: Fast sichere Konvergenz und $L^1$-Konvergenz implizieren jeweils stochastische Konvergenz, diese impliziert Konvergenz in Verteilung. Keine dieser Implikationen lässt sich allgemein umkehren.
+    Der Satz vom optionalen Stoppen gilt für [beschränkte Stoppzeiten](beweis:optional-stopping). Ohne Zusatzbedingung ist er falsch: Die einfache symmetrische Irrfahrt ab 0 erreicht fast sicher die 1. Mit $T = \min\{n : M_n = 1\}$ ist $E[M_T] = 1 \ne 0 = E[M_0]$.
+formeln:
+  - { name: Bedingte Erwartung, latex: '\int_G E[X \mid \mathcal{G}] \, dP = \int_G X \, dP \quad \text{für alle } G \in \mathcal{G}', aussage: 'Die beste Vorhersage von $X$, wenn man nur die Ereignisse aus $\mathcal{G}$ kennt.', gilt: 'Für $X \in L^1$. $E[X \mid \mathcal{G}]$ ist $\mathcal{G}$-messbar und fast sicher eindeutig.' }
+  - { name: Turmeigenschaft, latex: 'E\big[E[X \mid \mathcal{H}] \mid \mathcal{G}\big] = E[X \mid \mathcal{G}]', aussage: 'Wer erst mit viel und dann mit wenig Wissen mittelt, erhält dasselbe wie sofort mit wenig Wissen.', gilt: 'Für $\mathcal{G} \subset \mathcal{H} \subset \mathcal{F}$ und $X \in L^1$, fast sicher.' }
+  - { name: Martingaleigenschaft, latex: 'E[M_{n+1} \mid \mathcal{F}_n] = M_n', aussage: 'Ein faires Spiel: Im Mittel ändert der nächste Schritt nichts.', gilt: 'Für integrierbare, an $(\mathcal{F}_n)$ adaptierte $M_n$, fast sicher.' }
+  - { name: Optionales Stoppen, latex: 'E[M_T] = E[M_0]', aussage: 'Keine Regel zum Aufhören macht ein faires Spiel vorteilhaft.', gilt: 'Für Martingale und beschränkte Stoppzeiten $T \le N$. Für unbeschränkte Zeiten braucht man Zusatzbedingungen.' }
+beispiele:
+  - titel: Der Ruin des Spielers
+    gegeben: 'Startkapital 3 Euro, faire Münzwürfe um je 1 Euro, Schluss bei 0 oder 10 Euro'
+    gesucht: 'die Wahrscheinlichkeit $p$, mit 10 Euro aufzuhören'
+    methode: 'Optionales Stoppen, danach ein Grenzübergang'
+    warum: 'Das Kapital $M_n$ ist ein Martingal. Am Ende nimmt es nur zwei Werte an, der Erwartungswert bestimmt also $p$ direkt.'
+    schritte:
+      - { text: 'Das Spiel endet fast sicher. In je 10 Runden gibt es mit Wahrscheinlichkeit mindestens $2^{-10}$ genug Gewinne in Folge.', latex: 'P(T > 10k) \le (1 - 2^{-10})^k \to 0' }
+      - { text: 'Stoppe spätestens nach $n$ Runden. Die Stoppzeit $\min(T, n)$ ist beschränkt.', latex: 'E[M_{\min(T, n)}] = 3' }
+      - { text: 'Lass $n \to \infty$ gehen. Alle Werte liegen zwischen 0 und 10, also darf man Grenzwert und Erwartungswert vertauschen.', latex: 'E[M_T] = 3' }
+      - { text: 'Am Ende steht 10 oder 0.', latex: '10 \cdot p + 0 \cdot (1 - p) = 3 \;\Rightarrow\; p = \frac{3}{10}' }
+    ergebnis: '$p = \frac{3}{10}$. Plausibel: Bei einem Start in der Mitte mit 5 Euro ergibt dieselbe Rechnung $\frac{1}{2}$.'
+beweise:
+  - id: turmeigenschaft
+    titel: Turmeigenschaft der bedingten Erwartung
+    satz: 'Für σ-Algebren $\mathcal{G} \subset \mathcal{H} \subset \mathcal{F}$ und $X \in L^1$ gilt $E\big[E[X \mid \mathcal{H}] \mid \mathcal{G}\big] = E[X \mid \mathcal{G}]$ fast sicher.'
+    voraussetzungen: ['$X$ ist integrierbar.', '$\mathcal{G}$ enthält weniger Information als $\mathcal{H}$, also $\mathcal{G} \subset \mathcal{H}$.', 'Die bedingte Erwartung ist durch Messbarkeit und Integralgleichung fast sicher eindeutig bestimmt.']
+    idee: 'Zeigen, dass $E[X \mid \mathcal{G}]$ die Eigenschaften hat, die die linke Seite festlegen.'
+    schritte:
+      - { aussage: 'Setze $Y = E[X \mid \mathcal{H}]$ und $Z = E[X \mid \mathcal{G}]$. Zu zeigen ist $E[Y \mid \mathcal{G}] = Z$.', grund: Bezeichnungen, warum: 'Beide Variablen existieren und sind integrierbar, weil $X \in L^1$ ist.' }
+      - { aussage: 'Für jedes $G \in \mathcal{G}$ gilt die Integralgleichung für $Y$.', latex: '\int_G Y \, dP = \int_G X \, dP', grund: 'Definition von $E[X \mid \mathcal{H}]$', warum: 'Es ist $G \in \mathcal{G} \subset \mathcal{H}$. Genau hier wird die Inklusion gebraucht.' }
+      - { aussage: 'Ebenso gilt sie für $Z$.', latex: '\int_G Z \, dP = \int_G X \, dP', grund: 'Definition von $E[X \mid \mathcal{G}]$', warum: '$G$ liegt in $\mathcal{G}$.' }
+      - { aussage: 'Also erfüllt $Z$ beide Bedingungen für $E[Y \mid \mathcal{G}]$.', latex: 'Z \text{ ist } \mathcal{G}\text{-messbar}, \qquad \int_G Z \, dP = \int_G Y \, dP \text{ für alle } G \in \mathcal{G}', grund: Vergleich der beiden Gleichungen, warum: 'Die Messbarkeit von $Z$ ist Teil der Definition von $Z$.' }
+    schluss: 'Wegen der Eindeutigkeit ist $E[Y \mid \mathcal{G}] = Z$ fast sicher. Mit $\mathcal{G} = \{\emptyset, \Omega\}$ folgt $E\big[E[X \mid \mathcal{H}]\big] = E[X]$.'
+  - id: optional-stopping
+    titel: Satz vom optionalen Stoppen für beschränkte Stoppzeiten
+    satz: 'Ist $(M_n)$ ein Martingal bezüglich $(\mathcal{F}_n)$ und $T$ eine Stoppzeit mit $T \le N$ für eine feste Zahl $N$, so gilt $E[M_T] = E[M_0]$.'
+    voraussetzungen: ['$T$ ist Stoppzeit, also $\{T = n\} \in \mathcal{F}_n$ für alle $n$.', '$T$ ist durch eine Konstante $N$ beschränkt.', '$(M_n)$ ist ein Martingal, insbesondere ist jedes $M_n$ integrierbar.']
+    idee: 'Nach dem Zeitpunkt des Aufhörens zerlegen und auf jedem Teil bis $N$ weiterspielen.'
+    schritte:
+      - { aussage: 'Zerlege nach dem Wert von $T$.', latex: 'E[M_T] = \sum_{n=0}^{N} E\left[M_n \mathbf{1}_{\{T = n\}}\right]', grund: Linearität des Erwartungswerts, warum: 'Die Ereignisse $\{T = n\}$ sind disjunkt und füllen wegen $T \le N$ den ganzen Raum. Die Summe ist endlich.' }
+      - { aussage: 'Mehrfaches Anwenden der Martingaleigenschaft ergibt die Vorhersage bis $N$.', latex: 'E[M_N \mid \mathcal{F}_n] = M_n \quad (n \le N)', grund: '[Turmeigenschaft](beweis:turmeigenschaft)', warum: 'Man geht schrittweise von $N$ auf $N-1$ zurück und so weiter bis $n$.' }
+      - { aussage: 'Auf $\{T = n\}$ darf man $M_n$ durch $M_N$ ersetzen.', latex: 'E\left[M_n \mathbf{1}_{\{T = n\}}\right] = E\left[M_N \mathbf{1}_{\{T = n\}}\right]', grund: Definition der bedingten Erwartung, warum: 'Hier braucht man $\{T = n\} \in \mathcal{F}_n$. Die Entscheidung aufzuhören benutzt also keine Zukunft.' }
+      - { aussage: 'Wieder zusammensetzen.', latex: 'E[M_T] = \sum_{n=0}^{N} E\left[M_N \mathbf{1}_{\{T = n\}}\right] = E[M_N] = E[M_0]', grund: Linearität und Martingaleigenschaft, warum: 'Die Indikatoren summieren sich zu 1. Ein Martingal hat zu jeder festen Zeit denselben Erwartungswert.' }
+    schluss: 'Eine Strategie, die spätestens nach $N$ Runden endet, verändert den erwarteten Gewinn eines fairen Spiels nicht.'
+fehler:
+  - { falsch: 'Nach fünfmal Zahl ist Kopf wahrscheinlicher.', richtig: 'Die Münze hat kein Gedächtnis. Beim fairen Münzwurf ist die bedingte Wahrscheinlichkeit weiter $\frac{1}{2}$.' }
+  - { falsch: 'Mit der Verdopplungsstrategie gewinnt man sicher.', richtig: 'Nur mit unbegrenztem Kapital. Bei begrenztem Kapital steht vielen kleinen Gewinnen ein seltener sehr hoher Verlust gegenüber, der Erwartungswert bleibt 0.' }
+  - { falsch: 'Bedingte Erwartung ist immer eine feste Zahl.', richtig: '$E[X \mid \mathcal{G}]$ ist eine Zufallsvariable. Ihr Wert hängt davon ab, welche Information eintritt.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Ein fairer Würfel zeigt eine gerade Zahl. Wie groß ist der Erwartungswert der Augenzahl unter dieser Bedingung?', ergebnis: '(2+4+6)/3', hinweise: ['Es bleiben drei gleich wahrscheinliche Ergebnisse.'], loesung: [{ text: 'Mittelwert der geraden Augenzahlen.', latex: '\frac{2 + 4 + 6}{3} = 4' }], irrtum: '3,5 ist der Erwartungswert ohne Vorwissen.' }
+  - art: schritte
+    grad: 2
+    aufgabe: 'In einer Urne liegen 3 rote und 2 blaue Kugeln. Du ziehst zweimal ohne Zurücklegen. $X$ ist 1, wenn die zweite Kugel rot ist, sonst 0.'
+    hinweise: ['Nach einer roten Kugel sind noch 2 rote unter 4 Kugeln.', 'Mittle am Ende mit den Wahrscheinlichkeiten für den ersten Zug.']
+    teile: [{ frage: 'Wie groß ist die Erwartung von $X$, wenn die erste Kugel rot war?', ergebnis: '2/4' }, { frage: 'Und wenn die erste Kugel blau war?', ergebnis: '3/4' }, { frage: 'Wie groß ist $E[X]$?', ergebnis: '3/5*2/4+2/5*3/4' }]
+    loesung: [{ text: 'Bedingte Werte mit dem ersten Zug gewichten.', latex: 'E[X] = \frac{3}{5} \cdot \frac{1}{2} + \frac{2}{5} \cdot \frac{3}{4} = \frac{3}{10} + \frac{3}{10} = \frac{3}{5}' }]
+  - art: wahl
+    grad: 2
+    aufgabe: '$S_n$ ist die symmetrische Irrfahrt mit Schritten $\pm 1$ ab $S_0 = 0$. Welcher Prozess ist ein Martingal?'
+    hinweise: ['Es ist $S_{n+1}^2 = S_n^2 \pm 2 S_n + 1$.', 'Im Mittel wächst $S_n^2$ pro Schritt um 1.']
+    antworten: [{ t: '$S_n^2 - n$', richtig: true, weil: 'Der mittlere Zuwachs 1 von $S_n^2$ wird genau abgezogen.' }, { t: '$S_n^2$', weil: 'Es gilt $E[S_{n+1}^2 \mid \mathcal{F}_n] = S_n^2 + 1$. Das ist ein Submartingal.' }, { t: '$S_n + n$', weil: 'Dieser Prozess wächst im Mittel um 1 je Schritt.' }]
+    loesung: [{ text: 'Bedingte Erwartung berechnen.', latex: 'E[S_{n+1}^2 - (n+1) \mid \mathcal{F}_n] = S_n^2 + 1 - (n + 1) = S_n^2 - n' }]
+  - { art: zahl, grad: 2, aufgabe: 'Du startest mit 4 Euro und spielst fair um je 1 Euro, bis du 20 Euro hast oder pleite bist. Wie groß ist die Wahrscheinlichkeit, 20 Euro zu erreichen?', ergebnis: '4/20', hinweise: ['Das Kapital ist ein Martingal, am Ende ist der Erwartungswert also 4.', 'Löse $20p + 0 \cdot (1-p) = 4$.'], loesung: [{ text: 'Optionales Stoppen.', latex: '20 p = 4 \;\Rightarrow\; p = \frac{1}{5}' }], irrtum: '$\frac{4}{16}$ vergleicht Startkapital mit fehlendem Geld. Richtig ist Startkapital durch Ziel.' }
+  - { art: text, grad: 1, aufgabe: 'Wie heißt ein Prozess, bei dem die beste Vorhersage für den nächsten Wert immer der jetzige Wert ist?', akzeptiert: [Martingal, ein Martingal, Martingale], hinweise: ['Er beschreibt ein faires Spiel.', 'Der Name beginnt mit Mart.'], loesung: [{ text: 'Die Bedingung $E[M_{n+1} \mid \mathcal{F}_n] = M_n$ definiert ein Martingal.' }] }
+  - { art: ordnen, grad: 3, aufgabe: 'Ordne den Beweis des Satzes vom optionalen Stoppen für $T \le N$.', teile: ['Zerlege $E[M_T]$ nach den Ereignissen $\{T = n\}$.', 'Benutze $E[M_N \mid \mathcal{F}_n] = M_n$.', 'Wegen $\{T = n\} \in \mathcal{F}_n$ ist $E[M_n \mathbf{1}_{\{T=n\}}] = E[M_N \mathbf{1}_{\{T=n\}}]$.', 'Summiere über $n$ und erhalte $E[M_T] = E[M_N]$.', 'Ein Martingal hat konstanten Erwartungswert, also $E[M_T] = E[M_0]$.'], hinweise: ['Erst zerlegen, am Ende wieder zusammensetzen.'], loesung: [{ text: 'Zerlegen, Vorhersage bis $N$, Ersetzen auf jedem Teil, Summieren, Erwartungswert zur Zeit 0.' }] }
+verbindungen: [{ zu: wahrscheinlichkeitsraeume, warum: 'Bedingte Erwartung verallgemeinert die bedingte Wahrscheinlichkeit.' }, { zu: masstheorie, warum: 'Erwartungswerte sind Lebesgue-Integrale.' }, { zu: stochastische-prozesse, warum: 'Irrfahrt und Brownsche Bewegung sind Martingale.' }, { zu: grenzwertsaetze, warum: 'Die Konvergenzarten unterscheiden das Gesetz der großen Zahlen vom Zentralen Grenzwertsatz.' }]
+quellen:
+  - { titel: 'Wikipedia: Martingal', url: 'https://de.wikipedia.org/wiki/Martingal' }
+  - { titel: 'Wikipedia: Bedingter Erwartungswert', url: 'https://de.wikipedia.org/wiki/Bedingter_Erwartungswert' }

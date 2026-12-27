@@ -1,0 +1,100 @@
+id: quadratische-gleichungen
+titel: Quadratische Gleichungen
+fach: algebra
+stufe: 2
+grad: 3
+teaser: Die Lösungsformel fällt nicht vom Himmel. Du kannst sie in vier Zeilen selbst herleiten.
+umfasst: [pq-Formel, Mitternachtsformel, abc-Formel, Diskriminante, quadratische Ergänzung, Satz vom Nullprodukt, Satz von Vieta, Linearfaktoren, Normalform]
+fragen: ['Wie löst man eine quadratische Gleichung?', 'Woher kommt die pq-Formel?', 'Warum gibt es manchmal zwei, eine oder keine Lösung?', 'Was sagt der Satz von Vieta?']
+werkzeuge: [gleichung, funktionen]
+experimente:
+  - { titel: 'Zwei Lösungen', werte: { gleichung: 'x^2 - 6x + 5 = 0' }, auftrag: 'Löse die Gleichung Schritt für Schritt. Addiere und multipliziere danach die beiden Lösungen.', beobachtung: 'Die Lösungen sind 1 und 5. Ihre Summe 6 ist die Gegenzahl von −6, ihr Produkt ist 5. Das ist der Satz von Vieta.' }
+  - { titel: 'Zwei, eine, keine', werkzeug: funktionen, werte: { modus: funktion, f: 'x^2-4x+c', g: '', h: '', c: 3, punkte: true }, auftrag: 'Verändere c von 3 über 4 bis 5. Wie viele Nullstellen hat die Parabel?', beobachtung: 'Bei c = 3 sind es zwei (1 und 3), bei c = 4 genau eine (2), bei c = 5 keine. Die Diskriminante 4 − c ist erst positiv, dann null, dann negativ.' }
+  - { titel: 'Eine Lösung geht verloren', werte: { gleichung: 'x^2 = 3x' }, auftrag: 'Jemand teilt durch x und findet nur x = 3. Welche Lösung fehlt?', beobachtung: 'Die 0. Durch x darf man nur teilen, wenn x nicht 0 ist. Sicher ist der Weg über x² − 3x = x(x − 3) = 0.' }
+ebenen:
+  einfach: |
+    Welche Zahl ergibt mit sich selbst malgenommen 49? Die 7. Aber auch $-7$, denn $(-7) \cdot (-7) = 49$. Darum hat $x^2 = 49$ **zwei** Lösungen.
+    $x^2 = 0$ hat nur eine Lösung, die 0. Und $x^2 = -4$ hat gar keine, denn kein Quadrat einer reellen Zahl ist negativ.
+    Jede quadratische Gleichung führt man auf diese einfache Frage zurück.
+  schule: |
+    Zuerst auf **Normalform** bringen: $x^2 + px + q = 0$. Dann wählst du den kürzesten Weg:
+    - Kein $x$-Glied: $x^2 = 9$, Wurzel ziehen, $x = \pm 3$.
+    - Keine Zahl: $x^2 + 5x = 0$, $x$ ausklammern. Ein Produkt ist 0, wenn ein Faktor 0 ist.
+    - Sonst: **pq-Formel** $x_{1,2} = -\frac{p}{2} \pm \sqrt{\left(\frac{p}{2}\right)^2 - q}$.
+    Unter der Wurzel steht die **Diskriminante** $D$. Für $D > 0$ gibt es zwei Lösungen, für $D = 0$ eine, für $D < 0$ keine reelle.
+    Mit dem **Satz von Vieta** prüfst du: $x_1 + x_2 = -p$ und $x_1 \cdot x_2 = q$.
+  fortgeschritten: |
+    Hat die Gleichung die Form $ax^2 + bx + c = 0$ mit $a \neq 0$, teilt man durch $a$ oder nutzt $x_{1,2} = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$.
+    Mit den Lösungen zerfällt der Term in **Linearfaktoren**: $ax^2 + bx + c = a(x - x_1)(x - x_2)$.
+    Manche Gleichungen sind versteckt quadratisch. In $x^4 - 5x^2 + 4 = 0$ setzt man $z = x^2$ und erhält $z^2 - 5z + 4 = 0$ mit $z = 1$ und $z = 4$, also $x \in \{-2, -1, 1, 2\}$.
+    Bei Wurzelgleichungen quadriert man. Das ist keine Äquivalenzumformung. $\sqrt{x + 2} = x$ führt auf $x^2 - x - 2 = 0$ mit $2$ und $-1$, aber $-1$ ist eine **Scheinlösung**. Die Probe ist hier Pflicht.
+  universitaet: |
+    Sei $K$ ein Körper mit Charakteristik ungleich 2. Dann ist $x^2 + px + q = 0$ äquivalent zu $\left(x + \frac{p}{2}\right)^2 = \frac{p^2 - 4q}{4}$. Lösungen in $K$ gibt es genau dann, wenn $p^2 - 4q$ ein **Quadrat** in $K$ ist. In Charakteristik 2 versagt die Herleitung, weil man nicht durch 2 teilen darf.
+    Über $\mathbb{C}$ hat jede quadratische Gleichung mit Vielfachheit gezählt genau zwei Lösungen. Das ist ein Fall des Fundamentalsatzes der Algebra. Bei reellen Koeffizienten sind nicht reelle Lösungen zueinander konjugiert.
+    Vieta verallgemeinert sich: Die Koeffizienten eines normierten Polynoms sind bis auf das Vorzeichen die **elementarsymmetrischen Polynome** in den Nullstellen. Für Grad 3 und 4 gibt es noch Lösungsformeln mit Wurzeln, ab Grad 5 nach Abel und Ruffini keine allgemeine mehr.
+    Numerisch ist die Formel heikel. Für großes $p > 0$ und kleines $q$ löscht sich bei $-\frac{p}{2} + \sqrt{\dots}$ fast alles aus. Stabil ist: erst die betragsgrößere Lösung $x_1$ berechnen, dann $x_2 = \frac{q}{x_1}$. Mehr dazu in der [Fehleranalyse](thema:fehleranalyse).
+formeln:
+  - { name: pq-Formel, latex: 'x_{1,2} = -\frac{p}{2} \pm \sqrt{\left(\frac{p}{2}\right)^2 - q}', aussage: 'Die beiden Lösungen liegen gleich weit links und rechts von $-\frac{p}{2}$.', gilt: 'Für $x^2 + px + q = 0$. Reelle Lösungen gibt es genau für $\left(\frac{p}{2}\right)^2 - q \ge 0$.' }
+  - { name: abc-Formel (Mitternachtsformel), latex: 'x_{1,2} = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}', aussage: 'Die Lösungsformel ohne vorheriges Teilen durch $a$.', gilt: 'Für $ax^2 + bx + c = 0$ mit $a \neq 0$. Reelle Lösungen gibt es genau für $b^2 - 4ac \ge 0$.' }
+  - { name: Satz von Vieta, latex: 'x_1 + x_2 = -p, \qquad x_1 \cdot x_2 = q', aussage: 'Summe und Produkt der Lösungen stehen schon in der Gleichung.', gilt: 'Für die Lösungen von $x^2 + px + q = 0$. Bei nur einer Lösung ist $x_1 = x_2$ zu setzen.' }
+beispiele:
+  - titel: Mit der pq-Formel lösen
+    gegeben: '$2x^2 - 4x - 16 = 0$'
+    gesucht: alle reellen Lösungen
+    methode: Normalform, dann pq-Formel
+    warum: Es gibt ein $x$-Glied und eine Zahl. Wurzelziehen oder Ausklammern reichen also nicht. Die pq-Formel verlangt, dass vor $x^2$ der Faktor 1 steht.
+    schritte:
+      - { text: 'Durch 2 teilen.', latex: 'x^2 - 2x - 8 = 0, \quad p = -2, \; q = -8' }
+      - { text: 'Einsetzen.', latex: 'x_{1,2} = 1 \pm \sqrt{(-1)^2 + 8} = 1 \pm \sqrt{9}' }
+      - { text: 'Beide Fälle ausrechnen.', latex: 'x_1 = 1 + 3 = 4, \qquad x_2 = 1 - 3 = -2' }
+    ergebnis: '$\mathbb{L} = \{-2;\ 4\}$. Probe mit Vieta: $4 + (-2) = 2 = -p$ und $4 \cdot (-2) = -8 = q$.'
+beweise:
+  - id: pq-formel
+    titel: Herleitung der pq-Formel
+    satz: 'Seien $p, q$ reelle Zahlen und $D = \left(\frac{p}{2}\right)^2 - q$. Ist $D \ge 0$, so hat $x^2 + px + q = 0$ genau die reellen Lösungen $x = -\frac{p}{2} \pm \sqrt{D}$. Ist $D < 0$, gibt es keine reelle Lösung.'
+    voraussetzungen: ['$p$ und $q$ sind reelle Zahlen, vor $x^2$ steht der Faktor 1.', 'Die binomischen Formeln und der Satz vom Nullprodukt sind bekannt.']
+    idee: Mit der quadratischen Ergänzung die Variable in ein einziges Quadrat packen. Dann muss man nur noch die Wurzel ziehen.
+    schritte:
+      - { aussage: 'Bringe $q$ auf die andere Seite.', latex: 'x^2 + px = -q', grund: 'Äquivalenzumformung', warum: 'Auf beiden Seiten wird $q$ subtrahiert.' }
+      - { aussage: 'Ergänze auf beiden Seiten das Quadrat von $\frac{p}{2}$.', latex: 'x^2 + 2 \cdot \frac{p}{2} \cdot x + \left(\frac{p}{2}\right)^2 = \left(\frac{p}{2}\right)^2 - q', grund: 'Äquivalenzumformung (quadratische Ergänzung)', warum: 'Auf beiden Seiten wird dieselbe Zahl addiert. Sie ist so gewählt, dass links eine binomische Formel entsteht.' }
+      - { aussage: 'Fasse links zu einem Quadrat zusammen.', latex: '\left(x + \frac{p}{2}\right)^2 = D', grund: 'Erste binomische Formel', warum: 'Mit $a = x$ und $b = \frac{p}{2}$ passt jedes Glied. Rechts steht nach Definition $D$.' }
+      - { aussage: 'Für $D < 0$ gibt es keine reelle Lösung.', grund: 'Quadrate reeller Zahlen sind nie negativ.', warum: 'Die linke Seite ist mindestens 0, die rechte ist negativ.' }
+      - { aussage: 'Für $D \ge 0$ zerlege mit der dritten binomischen Formel.', latex: '\left(x + \frac{p}{2} - \sqrt{D}\right)\left(x + \frac{p}{2} + \sqrt{D}\right) = 0', grund: 'Dritte binomische Formel mit $D = (\sqrt{D})^2$', warum: '$\sqrt{D}$ existiert als reelle Zahl, weil $D \ge 0$ ist.' }
+      - { aussage: 'Einer der Faktoren muss 0 sein.', latex: 'x = -\frac{p}{2} + \sqrt{D} \quad \text{oder} \quad x = -\frac{p}{2} - \sqrt{D}', grund: 'Satz vom Nullprodukt', warum: 'Ein Produkt reeller Zahlen ist genau dann 0, wenn mindestens ein Faktor 0 ist.' }
+    schluss: 'Alle Schritte sind Äquivalenzen. Es gehen keine Lösungen verloren, und es kommen keine dazu. Für $D = 0$ fallen beide Lösungen zusammen.'
+  - id: satz-von-vieta
+    titel: Satz von Vieta
+    satz: 'Für reelle Zahlen $x_1, x_2, p, q$ gilt $x^2 + px + q = (x - x_1)(x - x_2)$ für alle $x$ genau dann, wenn $x_1 + x_2 = -p$ und $x_1 x_2 = q$ ist. In diesem Fall sind $x_1$ und $x_2$ die einzigen Lösungen von $x^2 + px + q = 0$.'
+    voraussetzungen: ['$x_1, x_2, p, q$ sind reelle Zahlen, $x_1 = x_2$ ist erlaubt.']
+    idee: Das Produkt ausmultiplizieren und die Koeffizienten vergleichen.
+    schritte:
+      - { aussage: 'Multipliziere die Linearfaktoren aus.', latex: '(x - x_1)(x - x_2) = x^2 - (x_1 + x_2)x + x_1 x_2', grund: Distributivgesetz, warum: 'Die Rechnung gilt für jede reelle Zahl $x$.' }
+      - { aussage: 'Gelten die beiden Bedingungen, stimmen die Terme überein.', latex: '-(x_1 + x_2) = p, \quad x_1 x_2 = q \;\Rightarrow\; (x - x_1)(x - x_2) = x^2 + px + q', grund: 'Einsetzen in Schritt 1', warum: 'Beide Koeffizienten werden durch gleiche Zahlen ersetzt.' }
+      - { aussage: 'Stimmen umgekehrt die Terme für alle $x$ überein, setze $x = 0$ und $x = 1$ ein.', latex: 'x = 0: \; q = x_1 x_2, \qquad x = 1: \; 1 + p + q = 1 - (x_1 + x_2) + x_1 x_2', grund: 'Einsetzen spezieller Werte', warum: 'Die Gleichheit gilt für alle $x$, also auch für diese beiden. Aus $q = x_1 x_2$ folgt in der zweiten Gleichung $p = -(x_1 + x_2)$.' }
+      - { aussage: 'Die Lösungen sind genau $x_1$ und $x_2$.', latex: '(x - x_1)(x - x_2) = 0 \;\Leftrightarrow\; x = x_1 \text{ oder } x = x_2', grund: 'Satz vom Nullprodukt', warum: 'Ein Produkt reeller Zahlen ist genau dann 0, wenn ein Faktor 0 ist.' }
+    schluss: 'Man kann Lösungen also erraten und sofort beweisen: Zwei Zahlen mit passender Summe und passendem Produkt sind bereits alle Lösungen.'
+fehler:
+  - { falsch: '$x^2 = 16$ hat nur die Lösung $x = 4$.', richtig: 'Auch $(-4)^2 = 16$. Aus $x^2 = 16$ folgt $x = 4$ oder $x = -4$.' }
+  - { falsch: 'Bei $x^2 - 6x + 5 = 0$ ist $-\frac{p}{2} = -3$.', richtig: 'Hier ist $p = -6$ mit Vorzeichen. Also ist $-\frac{p}{2} = 3$.' }
+  - { falsch: 'Aus $(x - 1)(x - 2) = 6$ folgt $x - 1 = 6$ oder $x - 2 = 6$.', richtig: 'Der Satz vom Nullprodukt gilt nur für 0. Hier muss man ausmultiplizieren: $x^2 - 3x - 4 = 0$ mit den Lösungen $-1$ und $4$.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Die Gleichung $x^2 - 2x - 15 = 0$ hat zwei Lösungen. Gib die größere an.', ergebnis: '1+sqrt(1+15)', hinweise: ['Lies $p$ und $q$ mit Vorzeichen ab.', '$p = -2$, $q = -15$, also $x = 1 \pm \sqrt{1 + 15}$.'], loesung: [{ text: 'pq-Formel.', latex: 'x_{1,2} = 1 \pm \sqrt{16} = 1 \pm 4' }, { text: 'Die Lösungen sind 5 und $-3$. Die größere ist 5.' }], irrtum: 'Wer 3 erhält, hat das Vorzeichen von $p$ übersehen.' }
+  - { art: punkt, grad: 1, aufgabe: 'Der Graph gehört zu $y = x^2 - 2x - 3$. Setze zwei Punkte an die Stellen, an denen $x^2 - 2x - 3 = 0$ gilt.', x: [-4, 5], y: [-5, 5], graph: 'x^2-2x-3', ziele: [[-1, 0], [3, 0]], hinweise: ['Gesucht sind die Schnittpunkte mit der $x$-Achse.', 'Zwei Zahlen mit Summe 2 und Produkt $-3$.'], loesung: [{ text: 'In Linearfaktoren zerlegen.', latex: 'x^2 - 2x - 3 = (x + 1)(x - 3)' }, { text: 'Nullstellen sind $-1$ und $3$.' }] }
+  - art: wahl
+    grad: 2
+    aufgabe: 'Wie viele reelle Lösungen hat $x^2 + 4x + 5 = 0$?'
+    hinweise: ['Berechne nur die Diskriminante.', '$\left(\frac{4}{2}\right)^2 - 5$']
+    antworten: [{ t: keine, richtig: true, weil: 'Die Diskriminante ist $4 - 5 = -1$, also negativ.' }, { t: genau eine, weil: 'Dafür müsste die Diskriminante 0 sein, etwa bei $x^2 + 4x + 4 = 0$.' }, { t: zwei, weil: 'Dafür müsste die Diskriminante positiv sein, etwa bei $x^2 + 4x + 3 = 0$.' }]
+    loesung: [{ text: 'Diskriminante bestimmen.', latex: 'D = 2^2 - 5 = -1 < 0' }, { text: 'Anschaulich: $x^2 + 4x + 5 = (x + 2)^2 + 1$ ist immer mindestens 1.' }]
+  - art: schritte
+    grad: 2
+    aufgabe: 'Ein Rechteck hat den Umfang 26 cm und die Fläche 40 cm².'
+    hinweise: ['Beide Seiten zusammen sind der halbe Umfang.', 'Gesucht sind zwei Zahlen mit Summe 13 und Produkt 40. Vieta: $x^2 - 13x + 40 = 0$.']
+    teile: [{ frage: 'Wie lang sind beide Seiten zusammen?', ergebnis: '26/2', einheit: 'cm' }, { frage: 'Wie lang ist die kürzere Seite?', ergebnis: '6,5-sqrt(6,5^2-40)', einheit: 'cm' }, { frage: 'Wie lang ist die längere Seite?', ergebnis: '6,5+sqrt(6,5^2-40)', einheit: 'cm' }]
+    loesung: [{ text: 'Gleichung aufstellen.', latex: 'x(13 - x) = 40 \;\Leftrightarrow\; x^2 - 13x + 40 = 0' }, { text: 'Lösen.', latex: 'x_{1,2} = 6{,}5 \pm \sqrt{42{,}25 - 40} = 6{,}5 \pm 1{,}5' }, { text: 'Die Seiten sind 5 cm und 8 cm.', latex: '5 \cdot 8 = 40, \quad 2(5 + 8) = 26' }]
+  - { art: formel, grad: 2, aufgabe: 'Gib einen Term der Form $x^2 + px + q$ an, der genau für $x = 2$ und $x = -5$ den Wert 0 hat.', ergebnis: 'x^2+3x-10', hinweise: ['Schreibe zuerst die Linearfaktoren hin.', '$(x - 2)(x + 5)$ ausmultiplizieren.'], loesung: [{ text: 'Vieta: $p = -(2 + (-5)) = 3$ und $q = 2 \cdot (-5) = -10$.', latex: '(x - 2)(x + 5) = x^2 + 3x - 10' }], irrtum: '$x^2 - 3x - 10$ hat die Nullstellen $-2$ und $5$.' }
+  - { art: ordnen, grad: 3, aufgabe: 'Leite die pq-Formel her. Bringe die Schritte in die richtige Reihenfolge.', teile: ['$x^2 + px + q = 0$', '$x^2 + px = -q$', '$x^2 + px + \left(\frac{p}{2}\right)^2 = \left(\frac{p}{2}\right)^2 - q$', '$\left(x + \frac{p}{2}\right)^2 = \left(\frac{p}{2}\right)^2 - q$', '$x + \frac{p}{2} = \pm\sqrt{\left(\frac{p}{2}\right)^2 - q}$, falls die rechte Seite vorher nicht negativ war', '$x = -\frac{p}{2} \pm \sqrt{\left(\frac{p}{2}\right)^2 - q}$'], hinweise: ['Die quadratische Ergänzung kommt vor der binomischen Formel.', 'Die Wurzel zieht man erst, wenn links ein einziges Quadrat steht.'], loesung: [{ text: 'Umstellen, ergänzen, zusammenfassen, Wurzel ziehen, auflösen.' }] }
+verbindungen: [{ zu: binomische-formeln, warum: 'Die Herleitung ist eine quadratische Ergänzung.' }, { zu: quadratische-funktionen, warum: 'Die Lösungen sind die Nullstellen einer Parabel.' }, { zu: potenzen-wurzeln, warum: 'Zum Lösen zieht man Wurzeln.' }, { zu: komplexe-zahlen, warum: 'Dort hat auch $x^2 = -1$ eine Lösung.' }]
+quellen:
+  - { titel: 'OpenStax: Intermediate Algebra 2e', url: 'https://openstax.org/details/books/intermediate-algebra-2e', hinweis: 'Englisch, frei zugänglich, mit einem Kapitel zu quadratischen Gleichungen.' }
+  - { titel: 'Wikipedia: Quadratische Gleichung', url: 'https://de.wikipedia.org/wiki/Quadratische_Gleichung' }

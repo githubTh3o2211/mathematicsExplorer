@@ -1,0 +1,107 @@
+id: lineare-abbildungen
+titel: Lineare Abbildungen
+fach: lineare-algebra
+stufe: 4
+grad: 2
+teaser: Wer die Bilder der Basisvektoren kennt, kennt die ganze Abbildung. Und was verschwindet, lässt sich genau zählen.
+umfasst: [lineare Abbildung, Homomorphismus, Kern, Bild, Rang, Defekt, Dimensionssatz, Rangsatz, Darstellungsmatrix, Basiswechsel, Isomorphismus, injektiv, surjektiv]
+fragen: ['Wann ist eine Abbildung linear?', 'Was sind Kern und Bild?', 'Wie stellt man die Matrix einer linearen Abbildung auf?', 'Was sagt der Dimensionssatz?']
+werkzeuge: [matrix]
+experimente:
+  - { titel: 'Was verschwindet?', werte: { vorlage: frei, a: 1, b: 0, c: 0, d: 0, t: 1 }, auftrag: 'Welche Punkte landen im Ursprung? Welche Punkte kommen als Bild vor?', beobachtung: 'Der Kern ist die y-Achse, das Bild ist die x-Achse. Beide haben die Dimension 1, zusammen 2. So groß ist die Dimension der Ebene.' }
+  - { titel: 'Ein schräger Kern', werte: { vorlage: frei, a: 1, b: 2, c: 0.5, d: 1, t: 1 }, auftrag: 'Wieder fällt die Ebene auf eine Gerade. Welche Richtung wird auf 0 abgebildet, welche Richtung hat das Bild?', beobachtung: 'Der Kern ist die Gerade durch (2|−1), denn $1 \cdot 2 + 2 \cdot (-1) = 0$ und $0{,}5 \cdot 2 - 1 = 0$. Das Bild ist die Gerade durch (2|1), denn beide Spalten sind Vielfache davon.' }
+  - { titel: 'Nichts geht verloren', werte: { vorlage: drehung, winkel: 90, t: 1 }, auftrag: 'Welche Punkte landen bei einer Drehung im Ursprung?', beobachtung: 'Nur der Ursprung selbst. Der Kern hat die Dimension 0, das Bild ist die ganze Ebene. Die Drehung lässt sich umkehren.' }
+ebenen:
+  einfach: |
+    Stell dir ein Bild auf einem Gummituch vor. Du darfst es drehen, strecken, spiegeln oder schräg ziehen. Gerade Linien bleiben gerade, die Mitte bleibt liegen, und parallele Linien bleiben parallel. Solche Bewegungen heißen **linear**.
+    Man kann das Bild auch plattdrücken, wie einen Schatten an der Wand. Dann geht etwas verloren. Alles, was auf die Mitte fällt, nennt man den **Kern**.
+  schule: |
+    Eine Abbildung $f$ heißt **linear**, wenn sie zu Summen und Vielfachen passt: $f(\vec a + \vec b) = f(\vec a) + f(\vec b)$ und $f(k\vec a) = k\,f(\vec a)$.
+    - In den **Spalten** der [Matrix](thema:matrizen) stehen die Bilder der Einheitsvektoren.
+    - Der **Kern** enthält alle Vektoren, die auf $\vec 0$ abgebildet werden. Man löst $A\vec x = \vec 0$.
+    - Das **Bild** enthält alle Vektoren, die als Ergebnis vorkommen. Es wird von den Spalten aufgespannt.
+    Verschiebungen sind nicht linear, denn sie bewegen den Ursprung.
+  fortgeschritten: |
+    Der **Dimensionssatz** sagt: Die Dimension des Ausgangsraums verteilt sich auf Kern und Bild. Was im Kern verschwindet, fehlt im Bild.
+    Daraus folgt für Abbildungen zwischen Räumen **gleicher endlicher** Dimension: injektiv, surjektiv und bijektiv sind gleichwertig.
+    Auch Ableiten ist linear. Auf den Polynomen vom Grad höchstens 2 besteht der Kern aus den Konstanten, das Bild aus den Polynomen vom Grad höchstens 1. Die Dimensionen sind $1 + 2 = 3$.
+    Wechselt man die Basis mit der invertierbaren Matrix $S$, wird aus $A$ die **ähnliche** Matrix $S^{-1}AS$. Sie beschreibt dieselbe Abbildung in anderen Koordinaten.
+  universitaet: |
+    $f: V \to W$ heißt **linear** (Homomorphismus), wenn $f(\lambda v + w) = \lambda f(v) + f(w)$ für alle $\lambda \in K$, $v, w \in V$. $\operatorname{Hom}(V, W)$ ist selbst ein Vektorraum, bei endlichen Dimensionen mit $\dim \operatorname{Hom}(V, W) = \dim V \cdot \dim W$.
+    **Prinzip der linearen Fortsetzung**: Zu einer Basis $(v_i)$ von $V$ und beliebigen $w_i \in W$ gibt es genau eine lineare Abbildung mit $f(v_i) = w_i$. Bezüglich geordneter Basen $\mathcal{B}$ und $\mathcal{C}$ gehört zu $f$ die **Darstellungsmatrix** $M^{\mathcal{B}}_{\mathcal{C}}(f)$, deren $j$-te Spalte die Koordinaten von $f(v_j)$ bezüglich $\mathcal{C}$ enthält. Verkettung wird zum Matrixprodukt.
+    **Homomorphiesatz**: $V/\ker f \cong \operatorname{im} f$. Der Dimensionssatz ist der endlichdimensionale Fall davon.
+    In unendlicher Dimension trennen sich injektiv und surjektiv: Der Rechtsshift $(x_1, x_2, \dots) \mapsto (0, x_1, x_2, \dots)$ auf dem Folgenraum ist injektiv, aber nicht surjektiv.
+formeln:
+  - { name: Linearität, latex: 'f(\lambda v + \mu w) = \lambda f(v) + \mu f(w)', aussage: 'Erst kombinieren und dann abbilden ist dasselbe wie erst abbilden und dann kombinieren.', gilt: 'Definition für Abbildungen zwischen Vektorräumen über demselben Körper, für alle $v, w$ und alle Skalare.' }
+  - { name: Kern und Bild, latex: '\ker f = \{ v \in V : f(v) = 0 \}, \qquad \operatorname{im} f = \{ f(v) : v \in V \}', aussage: 'Der Kern liegt im Ausgangsraum, das Bild im Zielraum.', gilt: 'Für lineares $f: V \to W$. Beide sind Untervektorräume.' }
+  - { name: Dimensionssatz, latex: '\dim V = \dim \ker f + \dim \operatorname{im} f', aussage: 'Was nicht im Kern verschwindet, bleibt im Bild erhalten.', gilt: 'Für lineares $f: V \to W$ mit $\dim V < \infty$. $W$ darf beliebig sein.' }
+beispiele:
+  - titel: Kern und Bild einer Matrix
+    gegeben: '$A = \begin{pmatrix} 1 & 2 & -1 \\ 2 & 4 & -2 \end{pmatrix}$ als Abbildung $\mathbb{R}^3 \to \mathbb{R}^2$'
+    gesucht: 'Basen von Kern und Bild'
+    methode: Gauß-Verfahren
+    warum: 'Zeilenumformungen ändern die Lösungsmenge von $Ax = 0$ nicht. In Stufenform liest man die freien Variablen ab.'
+    schritte:
+      - { text: 'Zweite Zeile minus 2 mal erste.', latex: '\begin{pmatrix} 1 & 2 & -1 \\ 0 & 0 & 0 \end{pmatrix}' }
+      - { text: 'Übrig bleibt eine Gleichung mit zwei freien Variablen.', latex: 'x_1 = -2x_2 + x_3' }
+      - { text: 'Basis des Kerns.', latex: '\ker A = \operatorname{span}\left( \begin{pmatrix} -2 \\ 1 \\ 0 \end{pmatrix}, \begin{pmatrix} 1 \\ 0 \\ 1 \end{pmatrix} \right)' }
+      - { text: 'Alle Spalten sind Vielfache der ersten.', latex: '\operatorname{im} A = \operatorname{span}\left( \begin{pmatrix} 1 \\ 2 \end{pmatrix} \right)' }
+    ergebnis: '$\dim \ker A = 2$ und $\dim \operatorname{im} A = 1$. Der Dimensionssatz bestätigt das: $2 + 1 = 3$.'
+  - titel: Die Matrix des Ableitens
+    gegeben: '$D: P_2 \to P_2$, $D(p) = p''$, auf den Polynomen vom Grad höchstens 2 mit der Basis $1, x, x^2$'
+    gesucht: die Darstellungsmatrix
+    methode: Bilder der Basisvektoren als Spalten
+    warum: 'Eine lineare Abbildung ist durch die Bilder einer Basis festgelegt. Mehr muss man nicht berechnen.'
+    schritte:
+      - { text: 'Basisvektoren ableiten.', latex: 'D(1) = 0, \quad D(x) = 1, \quad D(x^2) = 2x' }
+      - { text: 'Koordinaten in die Spalten schreiben.', latex: 'M = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 2 \\ 0 & 0 & 0 \end{pmatrix}' }
+    ergebnis: 'Probe mit $p = 3 + 5x + 4x^2$: $M \cdot (3, 5, 4)^T = (5, 8, 0)^T$, also $5 + 8x$. Das ist $p''$.'
+beweise:
+  - id: lineare-abbildung-kern
+    titel: Der Kern und die Injektivität
+    satz: 'Ist $f: V \to W$ linear, so ist $\ker f$ ein Untervektorraum von $V$. Außerdem ist $f$ genau dann injektiv, wenn $\ker f = \{0\}$ ist.'
+    voraussetzungen: ['$V$ und $W$ sind Vektorräume über demselben Körper $K$.', '$f$ ist linear.']
+    idee: 'Die Linearität erlaubt es, Differenzen in die Abbildung hineinzuziehen. Zwei gleiche Bilder werden so zu einem Element im Kern.'
+    schritte:
+      - { aussage: 'Der Nullvektor liegt im Kern.', latex: 'f(0) = f(0 \cdot 0) = 0 \cdot f(0) = 0', grund: 'Linearität mit dem Skalar 0', warum: 'In jedem Vektorraum ist $0 \cdot v = 0$. Der Kern ist also nicht leer.' }
+      - { aussage: 'Der Kern ist unter Summen und Vielfachen abgeschlossen.', latex: 'u, v \in \ker f,\ \lambda \in K \;\Rightarrow\; f(u + \lambda v) = f(u) + \lambda f(v) = 0 + \lambda \cdot 0 = 0', grund: 'Linearität und Unterraumkriterium', warum: 'Damit liegt $u + \lambda v$ im Kern. Zusammen mit Schritt 1 ist das Kriterium für Untervektorräume erfüllt.' }
+      - { aussage: 'Ist $f$ injektiv, so enthält der Kern nur die 0.', latex: 'v \in \ker f \;\Rightarrow\; f(v) = 0 = f(0) \;\Rightarrow\; v = 0', grund: 'Definition von injektiv', warum: 'Bei einer injektiven Abbildung haben nur gleiche Vektoren gleiche Bilder. $f(0) = 0$ steht in Schritt 1.' }
+      - { aussage: 'Enthält der Kern nur die 0, so ist $f$ injektiv.', latex: 'f(u) = f(v) \;\Rightarrow\; f(u - v) = f(u) - f(v) = 0 \;\Rightarrow\; u - v \in \ker f = \{0\} \;\Rightarrow\; u = v', grund: 'Linearität', warum: 'Aus gleichen Bildern folgen gleiche Urbilder. Genau das heißt injektiv.' }
+    schluss: 'Bei linearen Abbildungen genügt es also, ein einziges Urbild zu prüfen, nämlich das der 0. Bei beliebigen Funktionen reicht das nicht: $x \mapsto x^2$ hat nur die Nullstelle 0 und ist auf $\mathbb{R}$ nicht injektiv.'
+  - id: dimensionssatz
+    titel: Dimensionssatz
+    satz: 'Ist $f: V \to W$ linear und $\dim V < \infty$, so gilt $\dim V = \dim \ker f + \dim \operatorname{im} f$.'
+    voraussetzungen: ['$V$ und $W$ sind Vektorräume über demselben Körper, $V$ ist endlichdimensional.', '$f$ ist linear.', 'Jede linear unabhängige Familie in einem endlichdimensionalen Raum lässt sich zu einer Basis ergänzen (Basisergänzungssatz).']
+    idee: 'Eine Basis des Kerns zu einer Basis von $V$ ergänzen. Die ergänzten Vektoren liefern dann eine Basis des Bilds.'
+    schritte:
+      - { aussage: 'Wähle eine Basis des Kerns und ergänze sie zu einer Basis von $V$.', latex: 'u_1, \dots, u_k \text{ Basis von } \ker f, \qquad u_1, \dots, u_k, v_1, \dots, v_r \text{ Basis von } V', grund: '[Kern ist Untervektorraum](beweis:lineare-abbildung-kern) und Basisergänzungssatz', warum: 'Als Unterraum eines endlichdimensionalen Raums hat der Kern eine endliche Basis. Es ist $\dim V = k + r$. Zu zeigen bleibt $\dim \operatorname{im} f = r$.' }
+      - { aussage: 'Die Vektoren $f(v_1), \dots, f(v_r)$ erzeugen das Bild.', latex: 'f\Bigl( \sum_{i=1}^k \lambda_i u_i + \sum_{j=1}^r \mu_j v_j \Bigr) = \sum_{j=1}^r \mu_j f(v_j)', grund: 'Linearität und $f(u_i) = 0$', warum: 'Jedes $v \in V$ hat eine Darstellung in der Basis. Der Teil aus dem Kern verschwindet unter $f$.' }
+      - { aussage: 'Sie sind auch linear unabhängig. Sei dazu eine Linearkombination gleich 0.', latex: '\sum_{j=1}^r \mu_j f(v_j) = 0 \;\Rightarrow\; f\Bigl( \sum_{j=1}^r \mu_j v_j \Bigr) = 0 \;\Rightarrow\; \sum_{j=1}^r \mu_j v_j \in \ker f', grund: 'Linearität und Definition des Kerns', warum: 'Zu zeigen ist, dass alle $\mu_j = 0$ sind.' }
+      - { aussage: 'Dieses Element des Kerns lässt sich durch die $u_i$ ausdrücken.', latex: '\sum_{j=1}^r \mu_j v_j = \sum_{i=1}^k \lambda_i u_i \;\Rightarrow\; \sum_{j=1}^r \mu_j v_j - \sum_{i=1}^k \lambda_i u_i = 0', grund: '$u_1, \dots, u_k$ ist eine Basis des Kerns', warum: 'Jetzt steht eine Linearkombination der Basis von $V$ da, die 0 ergibt.' }
+      - { aussage: 'Alle Koeffizienten sind 0.', latex: '\mu_1 = \dots = \mu_r = 0', grund: 'Lineare Unabhängigkeit der Basis von $V$', warum: 'Also sind $f(v_1), \dots, f(v_r)$ linear unabhängig und mit Schritt 2 eine Basis des Bilds.' }
+    schluss: 'Es folgt $\dim \operatorname{im} f = r$ und $\dim V = k + r = \dim \ker f + \dim \operatorname{im} f$. Ist $\dim V = \dim W < \infty$, so ist $f$ genau dann injektiv, wenn $f$ surjektiv ist.'
+fehler:
+  - { falsch: 'Jede Funktion mit einer Geraden als Graph ist linear im Sinn der linearen Algebra.', richtig: '$f(x) = 2x + 1$ ist es nicht, denn $f(0) = 1 \neq 0$. Solche Abbildungen heißen affin.' }
+  - { falsch: 'Kern und Bild zusammen ergeben den ganzen Raum $V$.', richtig: 'Nur die Dimensionen addieren sich. Das Bild liegt in $W$. Auch für $V = W$ können Kern und Bild gleich sein, etwa bei $\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: '$f: \mathbb{R}^7 \to \mathbb{R}^4$ ist linear und surjektiv. Welche Dimension hat der Kern?', ergebnis: '7-4', hinweise: ['Surjektiv heißt: Das Bild ist der ganze Zielraum.', 'Benutze den Dimensionssatz.'], loesung: [{ text: 'Dimensionssatz mit $\dim \operatorname{im} f = 4$.', latex: '\dim \ker f = 7 - 4 = 3' }] }
+  - art: schritte
+    grad: 1
+    aufgabe: 'Es ist $f(x, y) = (2x - y,\; x + 3y)$. Bestimme die Einträge der zugehörigen Matrix $\begin{pmatrix} a & b \\ c & d \end{pmatrix}$ und ihre Determinante.'
+    hinweise: ['Die erste Spalte ist $f(1, 0)$.', 'Die zweite Spalte ist $f(0, 1)$.']
+    teile: [{ frage: 'Wie groß ist $a$?', ergebnis: '2' }, { frage: 'Wie groß ist $b$?', ergebnis: '-1' }, { frage: 'Wie groß ist $c$?', ergebnis: '1' }, { frage: 'Wie groß ist $d$?', ergebnis: '3' }, { frage: 'Wie groß ist $ad - bc$?', ergebnis: '2*3-(-1)*1' }]
+    loesung: [{ text: 'Bilder der Einheitsvektoren als Spalten.', latex: 'f(1, 0) = (2, 1), \quad f(0, 1) = (-1, 3), \quad A = \begin{pmatrix} 2 & -1 \\ 1 & 3 \end{pmatrix}' }, { text: 'Die Determinante ist $7 \neq 0$, also ist $f$ umkehrbar.' }]
+    irrtum: 'Wer die Bilder in die Zeilen schreibt, vertauscht $b$ und $c$.'
+  - art: wahl
+    grad: 2
+    aufgabe: 'Welche Abbildung $\mathbb{R}^2 \to \mathbb{R}$ ist linear?'
+    hinweise: ['Teste zuerst, ob die 0 auf 0 abgebildet wird.', 'Teste dann, was beim Verdoppeln passiert.']
+    antworten: [{ t: '$f(x, y) = 3x - 2y$', richtig: true, weil: 'Summen und Vielfache lassen sich herausziehen.' }, { t: '$f(x, y) = xy$', weil: 'Verdoppelt man $(x, y)$, vervierfacht sich der Wert.' }, { t: '$f(x, y) = x + 1$', weil: '$f(0, 0) = 1 \neq 0$.' }, { t: '$f(x, y) = |x|$', weil: '$f(-1, 0) = 1$, linear müsste es $-f(1, 0) = -1$ sein.' }]
+    loesung: [{ text: 'Lineare Abbildungen nach $\mathbb{R}$ haben immer die Form $ax + by$.' }]
+  - { art: zahl, grad: 2, aufgabe: 'Eine $5 \times 8$-Matrix (5 Zeilen, 8 Spalten) hat den Rang 3. Welche Dimension hat der Lösungsraum von $Ax = 0$?', ergebnis: '8-3', hinweise: ['Der Rang ist die Dimension des Bilds.', 'Der Ausgangsraum ist $\mathbb{R}^8$.'], loesung: [{ text: 'Dimensionssatz.', latex: '\dim \ker A = 8 - 3 = 5' }], irrtum: '$5 - 3 = 2$ benutzt die Zeilenzahl. Entscheidend ist die Zahl der Unbekannten.' }
+  - { art: text, grad: 1, aufgabe: 'Der Kern einer linearen Abbildung besteht nur aus dem Nullvektor. Welche Eigenschaft hat die Abbildung dann sicher?', akzeptiert: [injektiv, Injektivität, sie ist injektiv], hinweise: ['Verschiedene Vektoren haben dann verschiedene Bilder.'], loesung: [{ text: 'Sie ist injektiv. Surjektiv muss sie nicht sein, zum Beispiel $x \mapsto (x, 0)$ von $\mathbb{R}$ nach $\mathbb{R}^2$.' }] }
+  - { art: ordnen, grad: 3, aufgabe: 'Ordne den Beweis des Dimensionssatzes.', teile: ['Wähle eine Basis $u_1, \dots, u_k$ von $\ker f$.', 'Ergänze sie mit $v_1, \dots, v_r$ zu einer Basis von $V$.', 'Zeige, dass $f(v_1), \dots, f(v_r)$ das Bild erzeugen, weil $f(u_i) = 0$ ist.', 'Zeige, dass diese Bilder linear unabhängig sind.', 'Zähle: $\dim V = k + r = \dim \ker f + \dim \operatorname{im} f$.'], hinweise: ['Man beginnt im Kern.', 'Erzeugen kommt hier vor Unabhängigkeit. Gezählt wird zuletzt.'], loesung: [{ text: 'Basis des Kerns, ergänzen, erzeugen, unabhängig, zählen.' }] }
+verbindungen: [{ zu: vektorraeume, warum: 'Basis und Dimension sind die Grundlage.' }, { zu: matrizen, warum: 'Matrizen sind lineare Abbildungen in Koordinaten.' }, { zu: eigenwerte, warum: 'Dort sucht man Basen, in denen die Matrix besonders einfach ist.' }, { zu: homomorphismen, warum: 'Dieselben Begriffe Kern und Bild gibt es bei Gruppen.' }]
+quellen:
+  - { titel: 'Wikipedia: Lineare Abbildung', url: 'https://de.wikipedia.org/wiki/Lineare_Abbildung', hinweis: 'Definition, Kern, Bild und Matrixdarstellung.' }
+  - { titel: 'Wikipedia: Rangsatz', url: 'https://de.wikipedia.org/wiki/Rangsatz', hinweis: 'Anderer Name für den Dimensionssatz, mit Beweis.' }

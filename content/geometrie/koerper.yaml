@@ -1,0 +1,76 @@
+id: koerper
+titel: Körper entdecken
+fach: geometrie
+stufe: 1
+grad: 2
+teaser: Zähle Ecken, Kanten und Flächen. Dahinter steckt eine geheime Zahl.
+umfasst: [Würfel, Quader, Kugel, Zylinder, Kegel, Pyramide, Ecken, Kanten, Flächen, Würfelnetz, räumliches Sehen]
+fragen: ['Wie viele Kanten hat ein Würfel?', 'Was ist ein Würfelnetz?', 'Was ist der Unterschied zwischen Würfel und Quader?', 'Hat eine Kugel eine Ecke?']
+werkzeuge: [koerper]
+experimente:
+  - { titel: 'Rund um den Würfel', werte: { koerper: wuerfel, a: 2, netz: 0 }, auftrag: 'Drehe den Würfel. Zähle Ecken, Kanten und Flächen.', beobachtung: 'Es sind 8 Ecken, 12 Kanten und 6 Flächen. Jede Fläche ist ein Quadrat.' }
+  - { titel: 'Aufklappen', werte: { koerper: wuerfel, a: 2, netz: 1 }, auftrag: 'Der Würfel liegt flach ausgebreitet da. Aus wie vielen Quadraten besteht das Netz?', beobachtung: 'Aus 6 Quadraten, eins für jede Fläche. Faltest du es zusammen, entsteht wieder der Würfel.' }
+  - { titel: 'Rollt er oder steht er?', werte: { koerper: zylinder, a: 1.5, h: 3 }, auftrag: 'Welche Flächen hat eine Dose? Kann sie rollen, kann sie stehen?', beobachtung: 'Sie hat zwei Kreise und eine gebogene Fläche dazwischen. Auf dem Kreis steht sie, auf der gebogenen Fläche rollt sie.' }
+ebenen:
+  einfach: |
+    Körper kannst du anfassen und in die Hand nehmen.
+    - Ein Spielwürfel ist ein **Würfel**.
+    - Ein Schuhkarton ist ein **Quader**.
+    - Ein Ball ist eine **Kugel**.
+    - Eine Dose ist ein **Zylinder**.
+    An einer **Ecke** pikst es. Eine **Kante** ist die Linie, an der zwei Flächen zusammenstoßen. Eine **Fläche** kannst du mit der Hand streicheln.
+  schule: |
+    - **Würfel**: 8 Ecken, 12 Kanten, 6 gleich große Quadrate.
+    - **Quader**: 8 Ecken, 12 Kanten, 6 Rechtecke. Gegenüberliegende sind gleich.
+    - **Pyramide** mit quadratischem Boden: 5 Ecken, 8 Kanten, 5 Flächen.
+    - **Zylinder**: keine Ecke, 2 runde Kanten, 3 Flächen.
+    - **Kugel**: keine Ecke, keine Kante, 1 gebogene Fläche.
+    Ein **Netz** ist der aufgeschnittene und flach ausgebreitete Körper. Der Würfel hat 11 verschiedene Netze.
+  fortgeschritten: |
+    Bei Körpern mit ebenen Flächen hängen die Zahlen zusammen. Rechne Ecken minus Kanten plus Flächen:
+    - Würfel: $8 - 12 + 6 = 2$
+    - Pyramide: $5 - 8 + 5 = 2$
+    - Dreiecksprisma: $6 - 9 + 5 = 2$
+    Immer kommt 2 heraus, solange der Körper keine Einbuchtungen und keine Löcher hat. Das ist die **Eulersche Polyederformel**.
+    Der Würfel ist besonders regelmäßig. Solche Körper aus lauter gleichen regelmäßigen Vielecken, bei denen an jeder Ecke gleich viele zusammenstoßen, heißen **platonische Körper**. Es gibt genau fünf.
+  universitaet: |
+    Für jedes konvexe Polyeder mit $E$ Ecken, $K$ Kanten und $F$ Flächen gilt $E - K + F = 2$. **Beweisidee**: Man entfernt eine Fläche und breitet den Rest als ebenen Graphen aus. Dann baut man ihn Kante für Kante ab, ohne $E - K + F$ zu ändern, bis ein einziger Punkt bleibt.
+    Die Zahl $\chi = E - K + F$ heißt **Euler-Charakteristik**. Sie hängt nicht von der Zerlegung ab, sondern nur von der topologischen Gestalt der Oberfläche. Für die Kugelfläche ist $\chi = 2$, für den Torus $\chi = 0$. Ein Bilderrahmen aus Quadern liefert also 0 statt 2. Mehr dazu in der [algebraischen Topologie](thema:algebraische-topologie).
+    Mit der Formel folgt schnell, dass es höchstens fünf platonische Körper gibt. Stoßen an jeder Ecke $q$ regelmäßige $p$-Ecke zusammen, so ist $pF = 2K = qE$. Einsetzen ergibt $\frac{1}{p} + \frac{1}{q} = \frac{1}{2} + \frac{1}{K} > \frac{1}{2}$. Für $p, q \ge 3$ bleiben nur $(3,3), (4,3), (3,4), (5,3), (3,5)$, und alle fünf gibt es wirklich.
+    Beim Zylinder darf man nicht einfach $0 - 2 + 3 = 1$ rechnen. Die Formel verlangt eine Zerlegung, deren Flächen und Kanten sich zu Scheiben und Strecken verformen lassen. Schneidet man den Mantel einmal auf, erhält man $2 - 3 + 3 = 2$.
+formeln:
+  - { name: Eulersche Polyederformel, latex: 'E - K + F = 2', aussage: 'Ecken minus Kanten plus Flächen ergibt 2.', gilt: 'Für Körper mit ebenen Flächen ohne Einbuchtungen und Löcher (konvexe Polyeder). Nicht direkt für Kugel und Zylinder.' }
+  - { name: Würfel, latex: 'E = 8, \quad K = 12, \quad F = 6', aussage: 'Ein Würfel hat 8 Ecken, 12 Kanten und 6 Flächen.', gilt: 'Auch für jeden Quader.' }
+beispiele:
+  - titel: Ein Würfel aus Draht
+    gegeben: 'Du baust das Gerüst eines Würfels aus Draht. Jede Kante soll 5 cm lang sein.'
+    gesucht: 'Wie viel Draht brauchst du?'
+    methode: Kanten zählen, dann malnehmen
+    warum: Alle Kanten des Würfels sind gleich lang. Deshalb reicht eine einzige Malaufgabe.
+    schritte:
+      - { text: 'Zähle geordnet: 4 Kanten unten, 4 oben, 4 dazwischen.', latex: '4 + 4 + 4 = 12' }
+      - { text: '12 Kanten mit je 5 cm.', latex: '12 \cdot 5 \text{ cm} = 60 \text{ cm}' }
+    ergebnis: '60 cm Draht. Das passt zum Nachzählen: 10 Kanten sind 50 cm, 2 Kanten sind noch einmal 10 cm.'
+fehler:
+  - { falsch: 'Ein Würfel ist dasselbe wie ein Quadrat.', richtig: 'Ein Quadrat ist flach, du kannst es auf Papier zeichnen. Der Würfel ist ein Körper, und jede seiner 6 Flächen ist ein Quadrat.' }
+  - { falsch: 'Aus jedem Muster mit 6 Quadraten kann man einen Würfel falten.', richtig: 'Bei 6 Quadraten in einer Reihe überdecken sich Flächen, und Deckel und Boden fehlen.' }
+aufgaben:
+  - art: wahl
+    grad: 1
+    aufgabe: 'Welcher Körper kann rollen und auch fest stehen?'
+    hinweise: ['Zum Rollen braucht er eine gebogene Fläche.', 'Zum Stehen braucht er eine flache Fläche.']
+    antworten: [{ t: 'Zylinder', richtig: true, weil: 'Er steht auf dem Kreis und rollt auf der gebogenen Fläche.' }, { t: 'Kugel', weil: 'Sie rollt, hat aber keine flache Fläche zum Stehen.' }, { t: 'Quader', weil: 'Er steht, hat aber nur flache Flächen und rollt nicht.' }]
+    loesung: [{ text: 'Nur der Zylinder hat eine gebogene und zwei flache Flächen.' }]
+  - art: schritte
+    grad: 1
+    aufgabe: 'Schau dir einen Quader an, zum Beispiel einen Schuhkarton.'
+    hinweise: ['Zähle zuerst oben, dann unten.', 'Bei den Kanten kommen noch die senkrechten dazu.']
+    teile: [{ frage: 'Wie viele Ecken hat er?', ergebnis: '4+4' }, { frage: 'Wie viele Kanten hat er?', ergebnis: '4+4+4' }, { frage: 'Wie viele Flächen hat er?', ergebnis: '6' }]
+    loesung: [{ text: '4 Ecken oben und 4 unten.', latex: '4 + 4 = 8' }, { text: '4 Kanten oben, 4 unten, 4 senkrecht.', latex: '4 + 4 + 4 = 12' }, { text: 'Oben, unten, vorn, hinten, links und rechts sind 6 Flächen.' }]
+  - { art: text, grad: 2, aufgabe: 'Ich habe eine Spitze. Unten bin ich ein Kreis. Eine Eistüte sieht so aus wie ich. Wie heiße ich?', akzeptiert: [Kegel, der Kegel, ein Kegel], hinweise: ['Eine Pyramide hat unten Ecken. Ich nicht.', 'Mein Name beginnt mit K.'], loesung: [{ text: 'Ein Körper mit einem Kreis als Boden und einer Spitze heißt Kegel.' }] }
+  - { art: zahl, grad: 2, aufgabe: 'Bei einem Spielwürfel ergeben gegenüberliegende Seiten zusammen immer 7. Oben liegt die 5. Welche Zahl liegt unten?', ergebnis: '7-5', hinweise: ['Oben und unten liegen sich gegenüber.', 'Ergänze die 5 bis 7.'], loesung: [{ text: 'Die Ergänzung bis 7.', latex: '7 - 5 = 2' }] }
+  - { art: zahl, grad: 3, aufgabe: 'Ein Körper mit ebenen Flächen hat 6 Ecken und 5 Flächen. Es gilt Ecken minus Kanten plus Flächen gleich 2. Wie viele Kanten hat er?', ergebnis: '6+5-2', hinweise: ['Ecken und Flächen zusammen sind um 2 größer als die Zahl der Kanten.', '6 + 5 = 11.'], loesung: [{ text: 'Die Kanten sind 2 weniger als Ecken und Flächen zusammen.', latex: 'K = 6 + 5 - 2 = 9' }, { text: 'So ein Körper ist zum Beispiel das Dreiecksprisma, es sieht aus wie ein Zelt.' }] }
+verbindungen: [{ zu: formen, warum: 'Die Flächen der Körper sind Quadrate, Rechtecke und Kreise.' }, { zu: koerperberechnung, warum: 'Dort berechnest du, wie viel hineinpasst.' }, { zu: graphentheorie, warum: 'Die Eulersche Formel gilt auch für ebene Graphen.' }, { zu: algebraische-topologie, warum: 'Aus der Zahl 2 wird dort die Euler-Charakteristik.' }]
+quellen:
+  - { titel: 'Serlo: Mathematik', url: 'https://de.serlo.org/mathe', hinweis: 'Freie Lernplattform auf Deutsch.' }
+  - { titel: 'Wikipedia: Eulerscher Polyedersatz', url: 'https://de.wikipedia.org/wiki/Eulerscher_Polyedersatz', hinweis: 'Für Lehrkräfte und Neugierige.' }

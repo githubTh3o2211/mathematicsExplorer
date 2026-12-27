@@ -1,0 +1,14 @@
+# Aufruf im Projektordner: docker compose -f docker/compose.yaml up --build
+name: mathematics-explorer
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: mathematics-explorer:1.0.0
+    ports:
+      # Nur auf diesem Rechner erreichbar
+      - "127.0.0.1:4373:4373"
+    volumes:
+      # Lernfortschritt bleibt im Projektordner auf F:
+      - ../data:/app/data

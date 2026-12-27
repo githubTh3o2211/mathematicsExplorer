@@ -1,0 +1,88 @@
+id: kurvendiskussion
+titel: Kurvendiskussion
+fach: analysis
+stufe: 3
+grad: 2
+teaser: Die Ableitung verrät, wo eine Kurve steigt, wo sie umkehrt und wo sie ihre Biegung wechselt.
+umfasst: [Monotonie, Extrempunkte, Hochpunkt, Tiefpunkt, Sattelpunkt, Wendepunkte, Krümmung, zweite Ableitung, Vorzeichenwechsel, notwendige Bedingung, hinreichende Bedingung, Extremwertaufgaben, Symmetrie]
+fragen: ['Wie finde ich Hoch- und Tiefpunkte?', 'Warum reicht es nicht, die Ableitung gleich null zu setzen?', 'Was ist ein Wendepunkt?', 'Wie löst man Extremwertaufgaben?']
+werkzeuge: [funktionen, ableitung]
+experimente:
+  - { titel: Die Ableitung lesen, werte: { f: 'x^3-3x', ableitung: true, punkte: true }, auftrag: 'Die gestrichelte Kurve ist $f''$. Was macht $f$ dort, wo $f''$ die $x$-Achse schneidet? Was macht $f$, wo $f''$ negativ ist?', beobachtung: 'Bei den Nullstellen von $f''$ liegen der Hochpunkt $(-1 \mid 2)$ und der Tiefpunkt $(1 \mid -2)$. Dazwischen ist $f''$ negativ, und $f$ fällt. Der Wendepunkt liegt bei $x = 0$, dort ist $f''$ am kleinsten.' }
+  - { titel: Null und trotzdem kein Extrempunkt, werte: { f: 'x^3', ableitung: true, punkte: true }, auftrag: 'Die Ableitung ist bei $x = 0$ gleich null. Gibt es dort einen Hoch- oder Tiefpunkt?', beobachtung: 'Nein. Die Ableitung berührt die Achse nur und wechselt das Vorzeichen nicht. $f$ steigt davor und danach. Das ist ein Sattelpunkt.' }
+  - { titel: Aus einem Punkt werden zwei, werte: { f: 'x^3-a*x', a: 3, punkte: true }, auftrag: 'Schiebe $a$ langsam von 3 auf $-3$. Wann verschwinden die Extrempunkte?', beobachtung: 'Bei $a = 0$. Für $a > 0$ liegen die Extremstellen bei $\pm\sqrt{\frac{a}{3}}$. Sie wandern aufeinander zu, treffen sich bei 0, und für $a < 0$ steigt die Funktion überall.' }
+ebenen:
+  einfach: |
+    Stell dir eine Wanderung von links nach rechts über die Kurve vor. Geht es bergauf, **steigt** sie. Oben auf dem Gipfel ist es für einen Moment flach, danach geht es bergab. Im Tal ist es wieder flach.
+    Willst du Gipfel und Täler finden, suchst du also zuerst alle flachen Stellen. Dann prüfst du, ob es davor und danach verschieden weitergeht. Es gibt nämlich auch flache Stücke mitten in einem Anstieg.
+  schule: |
+    - **Monotonie**: Ist $f'(x) > 0$ auf einem Intervall, steigt $f$ dort streng. Ist $f'(x) < 0$, fällt $f$ streng.
+    - **Extrempunkte**: Zuerst $f'(x) = 0$ lösen, das ist die **notwendige Bedingung**. Dann prüfen: Wechselt $f'$ dort das Vorzeichen? Von Plus nach Minus ist es ein Hochpunkt, von Minus nach Plus ein Tiefpunkt. Oder mit der zweiten Ableitung: $f''(x) < 0$ bedeutet Hochpunkt, $f''(x) > 0$ Tiefpunkt.
+    - **Wendepunkte**: Hier wechselt die Krümmung. Zuerst $f''(x) = 0$ lösen, dann prüfen, ob $f''$ das Vorzeichen wechselt oder ob $f'''(x) \ne 0$ ist.
+    - **Krümmung**: $f'' > 0$ heißt Linkskurve, $f'' < 0$ heißt Rechtskurve.
+    Dazu kommen Nullstellen, Schnitt mit der $y$-Achse, Symmetrie und das Verhalten für große $|x|$. Bei **Extremwertaufgaben** stellst du zuerst eine Funktion für die gesuchte Größe auf und prüfst am Ende auch die Ränder.
+  fortgeschritten: |
+    Warum ist $f'(x_0) = 0$ nur notwendig? An einer inneren Extremstelle einer differenzierbaren Funktion [muss die Ableitung null sein](beweis:extremstelle-notwendig). Umgekehrt zeigt $x^3$, dass eine waagerechte Tangente nicht reicht.
+    Ist auch $f''(x_0) = 0$, sagt die zweite Ableitung nichts aus: $x^4$ hat bei 0 ein Minimum, $-x^4$ ein Maximum, $x^3$ keines von beiden. Dann hilft der Vorzeichenwechsel von $f'$.
+    Extrema können auch dort liegen, wo $f'$ gar nicht existiert, wie bei $|x|$, oder am Rand des Definitionsbereichs. Auf einem abgeschlossenen Intervall vergleicht man deshalb die Funktionswerte an allen kritischen Stellen und an beiden Rändern.
+    Ein **Wendepunkt** ist eine Stelle, an der die Steigung extrem ist. Beim Autofahren ist es der Moment, in dem das Lenkrad gerade steht.
+  universitaet: |
+    Der Zusammenhang zwischen dem Vorzeichen von $f'$ und der Monotonie folgt aus dem [Mittelwertsatz](thema:mittelwertsaetze) und gilt nur auf **Intervallen**. $f(x) = -\frac{1}{x}$ hat auf $\mathbb{R} \setminus \{0\}$ überall positive Ableitung, ist dort aber nicht monoton, denn $f(-1) = 1 > -1 = f(1)$.
+    Sei $f$ in $x_0$ $n$-mal differenzierbar mit $n \ge 2$, $f'(x_0) = \dots = f^{(n-1)}(x_0) = 0$ und $f^{(n)}(x_0) \ne 0$. Nach dem Satz von [Taylor](thema:taylor) mit dem Restglied von Peano hat $f$ in $x_0$ für gerades $n$ ein strenges lokales Extremum, für ungerades $n$ keines. Für $f(x) = e^{-1/x^2}$ mit $f(0) = 0$ versagt der Test, denn alle Ableitungen in 0 verschwinden. Trotzdem liegt dort ein strenges Minimum.
+    Eine zweimal differenzierbare Funktion ist auf einem Intervall genau dann **konvex**, wenn $f'' \ge 0$ gilt. Bei konvexen Funktionen ist jedes lokale Minimum ein globales, darauf beruht ein großer Teil der [Optimierung](thema:optimierung).
+formeln:
+  - { name: Notwendige Bedingung für Extremstellen, latex: 'x_0 \text{ Extremstelle} \;\Rightarrow\; f''(x_0) = 0', aussage: 'An Gipfeln und Tälern ist die Tangente waagerecht.', gilt: 'Für innere Punkte $x_0$, in denen $f$ differenzierbar ist. Die Umkehrung ist falsch.' }
+  - { name: Hinreichende Bedingung mit der zweiten Ableitung, latex: 'f''(x_0) = 0,\; f''''(x_0) < 0 \;\Rightarrow\; \text{Hochpunkt}, \qquad f''(x_0) = 0,\; f''''(x_0) > 0 \;\Rightarrow\; \text{Tiefpunkt}', aussage: 'Rechtskurve heißt Gipfel, Linkskurve heißt Tal.', gilt: 'Wenn $f$ in $x_0$ zweimal differenzierbar ist. Bei $f''''(x_0) = 0$ ist keine Aussage möglich.' }
+  - { name: Hinreichende Bedingung für Wendestellen, latex: 'f''''(x_0) = 0,\; f''''''(x_0) \ne 0 \;\Rightarrow\; \text{Wendestelle}', aussage: 'Die Krümmung wechselt das Vorzeichen.', gilt: 'Wenn $f$ in $x_0$ dreimal differenzierbar ist.' }
+beispiele:
+  - titel: Eine vollständige Untersuchung
+    gegeben: '$f(x) = x^3 - 6x^2 + 9x$'
+    gesucht: 'Nullstellen, Extrempunkte und Wendepunkt'
+    methode: 'Ableitungen bilden, Nullstellen suchen, hinreichende Bedingungen prüfen'
+    warum: 'Extrem- und Wendestellen einer differenzierbaren Funktion können nur dort liegen, wo $f''$ oder $f''''$ null ist. So bleiben wenige Kandidaten übrig.'
+    schritte:
+      - { text: 'Nullstellen durch Ausklammern und binomische Formel.', latex: 'f(x) = x(x - 3)^2 \;\Rightarrow\; x = 0 \text{ und } x = 3' }
+      - { text: 'Ableitungen.', latex: 'f''(x) = 3x^2 - 12x + 9 = 3(x - 1)(x - 3), \qquad f''''(x) = 6x - 12, \qquad f''''''(x) = 6' }
+      - { text: 'Extremstellen: Kandidaten sind 1 und 3.', latex: 'f''''(1) = -6 < 0, \qquad f''''(3) = 6 > 0' }
+      - { text: 'Funktionswerte berechnen.', latex: 'H(1 \mid 4), \qquad T(3 \mid 0)' }
+      - { text: 'Wendestelle: $f''''(x) = 0$ bei $x = 2$, und $f''''''(2) = 6 \ne 0$.', latex: 'W(2 \mid 2)' }
+    ergebnis: '$H(1 \mid 4)$, $T(3 \mid 0)$ und $W(2 \mid 2)$. Der Wendepunkt liegt genau in der Mitte zwischen Hoch- und Tiefpunkt, das ist bei jeder Funktion dritten Grades mit zwei Extrempunkten so.'
+beweise:
+  - id: extremstelle-notwendig
+    titel: An inneren Extremstellen ist die Ableitung null
+    satz: 'Hat $f \colon (a, b) \to \mathbb{R}$ in $x_0 \in (a, b)$ ein lokales Extremum und ist $f$ in $x_0$ differenzierbar, so gilt $f''(x_0) = 0$.'
+    voraussetzungen: ['$x_0$ liegt im Inneren, es gibt also links und rechts davon Punkte des Definitionsbereichs.', '$f$ ist in $x_0$ differenzierbar.', '$x_0$ ist lokale Extremstelle: In einer Umgebung von $x_0$ gibt es keinen größeren oder keinen kleineren Funktionswert.']
+    idee: 'Beim Maximum steigen Sekanten von links an und fallen nach rechts ab. Der gemeinsame Grenzwert kann nur 0 sein.'
+    schritte:
+      - { aussage: 'Sei $x_0$ eine lokale Maximalstelle.', latex: 'f(x_0 + h) - f(x_0) \le 0 \quad \text{für alle } h \text{ mit } |h| < \delta', grund: Definition des lokalen Maximums, warum: 'Für ein Minimum betrachtet man $-f$. Weil $x_0$ innen liegt, darf $h$ beide Vorzeichen haben.' }
+      - { aussage: 'Für $h > 0$ ist der Differenzenquotient nicht positiv.', latex: '\frac{f(x_0 + h) - f(x_0)}{h} \le 0 \;\Rightarrow\; f''(x_0) \le 0', grund: Grenzwerte erhalten schwache Ungleichungen, warum: 'Der Zähler ist $\le 0$, der Nenner positiv. Der Grenzwert existiert, weil $f$ in $x_0$ differenzierbar ist.' }
+      - { aussage: 'Für $h < 0$ ist der Differenzenquotient nicht negativ.', latex: '\frac{f(x_0 + h) - f(x_0)}{h} \ge 0 \;\Rightarrow\; f''(x_0) \ge 0', grund: Grenzwerte erhalten schwache Ungleichungen, warum: 'Zähler $\le 0$ und Nenner negativ. Wegen der Differenzierbarkeit ist der linksseitige Grenzwert derselbe wie der rechtsseitige.' }
+      - { aussage: 'Beide Ungleichungen zusammen lassen nur einen Wert zu.', latex: 'f''(x_0) \le 0 \text{ und } f''(x_0) \ge 0 \;\Rightarrow\; f''(x_0) = 0', grund: Ordnung der reellen Zahlen, warum: 'Nur die 0 ist zugleich nicht positiv und nicht negativ.' }
+    schluss: 'Der Beweis zeigt, wo die Voraussetzungen gebraucht werden: Am Rand fehlt eine Seite, bei einem Knick fehlt der gemeinsame Grenzwert.'
+fehler:
+  - { falsch: 'Wo $f''(x) = 0$ ist, liegt ein Extrempunkt.', richtig: 'Das ist nur ein Kandidat. $f(x) = x^3$ hat bei 0 eine waagerechte Tangente, aber keinen Extrempunkt.' }
+  - { falsch: 'Ist $f''''(x_0) = 0$, gibt es dort keinen Extrempunkt.', richtig: 'Dann sagt der Test nichts aus. $f(x) = x^4$ hat bei 0 einen Tiefpunkt, obwohl $f''''(0) = 0$ ist.' }
+  - { falsch: 'Der größte Wert liegt immer an einem Hochpunkt.', richtig: 'Er kann auch am Rand liegen. $f(x) = x^2$ hat auf $[0, 3]$ den größten Wert 9 bei $x = 3$.' }
+aufgaben:
+  - { art: punkt, grad: 2, aufgabe: 'Der Graph zeigt $f(x) = -x^3 + 3x^2$. Markiere den Hochpunkt und den Wendepunkt.', x: [-2, 4], y: [-2, 6], graph: '-x^3+3x^2', ziele: [[2, 4], [1, 2]], hinweise: ['$f''(x) = -3x^2 + 6x$ und $f''''(x) = -6x + 6$', 'Für den Wendepunkt löst du $-6x + 6 = 0$.', '$f''(x) = 0$ hat die Lösungen 0 und 2. Bei welcher ist $f''''$ negativ?'], loesung: [{ text: 'Hochpunkt bei $x = 2$.', latex: 'f''(2) = 0, \quad f''''(2) = -6 < 0, \quad f(2) = 4' }, { text: 'Wendepunkt bei $x = 1$.', latex: 'f''''(1) = 0, \quad f''''''(1) = -6 \ne 0, \quad f(1) = 2' }], irrtum: 'Der Ursprung ist der Tiefpunkt.' }
+  - { art: zahl, grad: 1, aufgabe: 'An welcher Stelle $x$ hat $f(x) = x^3 - 9x^2 + 4$ ihren Wendepunkt?', ergebnis: '18/6', hinweise: ['Leite zweimal ab.', '$f''''(x) = 6x - 18$'], loesung: [{ text: 'Zweite Ableitung gleich null setzen.', latex: '6x - 18 = 0 \;\Rightarrow\; x = 3' }, { text: 'Hinreichende Bedingung.', latex: 'f''''''(3) = 6 \ne 0' }], irrtum: '6 ist eine Extremstelle, denn $f''(x) = 3x(x - 6)$.' }
+  - art: schritte
+    grad: 3
+    aufgabe: 'Aus einem quadratischen Karton mit 12 cm Seitenlänge schneidest du an jeder Ecke ein Quadrat mit der Seite $x$ aus und faltest eine offene Schachtel. Ihr Volumen soll möglichst groß werden.'
+    hinweise: ['Der Boden hat die Seitenlänge $12 - 2x$, die Höhe ist $x$.', '$V(x) = x(12 - 2x)^2$ mit $0 < x < 6$', '$V''(x) = (12 - 2x)(12 - 6x)$']
+    teile: [{ frage: 'Für welches $x$ ist das Volumen am größten?', ergebnis: '12/6', einheit: cm }, { frage: 'Wie groß ist das Volumen dann?', ergebnis: '2*(12-2*2)^2', einheit: cm³ }]
+    loesung: [{ text: 'Produkt- und Kettenregel, dann ausklammern.', latex: 'V''(x) = (12 - 2x)^2 - 4x(12 - 2x) = (12 - 2x)(12 - 6x)' }, { text: 'Im Bereich $0 < x < 6$ gibt es nur die Nullstelle 2. Dort wechselt $V''$ von Plus nach Minus.', latex: 'x = 2' }, { text: 'Einsetzen. An den Rändern ist das Volumen 0.', latex: 'V(2) = 2 \cdot 8^2 = 128' }]
+    irrtum: 'Auch $x = 6$ löst $V''(x) = 0$. Dann bleibt aber kein Boden übrig.'
+  - art: wahl
+    grad: 2
+    aufgabe: 'Es gilt $f''(3) = 0$, und $f''$ wechselt bei $x = 3$ das Vorzeichen von Minus nach Plus. Was liegt vor?'
+    hinweise: ['Was macht $f$, wo $f''$ negativ ist?', 'Erst bergab, dann bergauf.']
+    antworten: [{ t: Ein Tiefpunkt, richtig: true, weil: '$f$ fällt links von 3 und steigt rechts davon.' }, { t: Ein Hochpunkt, weil: 'Dazu müsste $f''$ von Plus nach Minus wechseln.' }, { t: Ein Sattelpunkt, weil: 'Beim Sattelpunkt wechselt $f''$ das Vorzeichen nicht.' }, { t: Das lässt sich ohne die zweite Ableitung nicht sagen, weil: 'Der Vorzeichenwechsel ist schon eine hinreichende Bedingung.' }]
+    loesung: [{ text: 'Links von 3 fällt $f$, rechts steigt $f$. Also ist bei 3 ein Tiefpunkt.' }]
+  - { art: text, grad: 1, aufgabe: 'Wie heißt ein Wendepunkt mit waagerechter Tangente?', akzeptiert: [Sattelpunkt, Terrassenpunkt], hinweise: ['Man könnte darauf reiten.'], loesung: [{ text: 'Er heißt Sattelpunkt oder Terrassenpunkt. Ein Beispiel ist $(0 \mid 0)$ bei $f(x) = x^3$.' }] }
+  - { art: formel, grad: 3, aufgabe: 'Berechne die zweite Ableitung von $f(x) = x \cdot e^x$.', ergebnis: '(x+2)*e^x', hinweise: ['Produktregel: $f''(x) = e^x + x e^x = (x + 1)e^x$', 'Wende die Produktregel noch einmal an.'], loesung: [{ text: 'Erste Ableitung.', latex: 'f''(x) = (x + 1)e^x' }, { text: 'Zweite Ableitung.', latex: 'f''''(x) = e^x + (x + 1)e^x = (x + 2)e^x' }] }
+  - { art: ordnen, grad: 3, aufgabe: 'Ordne den Beweis, dass an einer inneren Maximalstelle $x_0$ einer differenzierbaren Funktion $f''(x_0) = 0$ gilt.', teile: ['In der Nähe von $x_0$ gilt $f(x_0 + h) - f(x_0) \le 0$, weil dort ein Maximum liegt.', 'Teile durch $h$: Für $h > 0$ ist der Differenzenquotient $\le 0$, für $h < 0$ ist er $\ge 0$.', 'Gehe zum Grenzwert $h \to 0$ über: $f''(x_0) \le 0$ und $f''(x_0) \ge 0$.', 'Also ist $f''(x_0) = 0$.'], hinweise: ['Was weißt du über ein Maximum, ganz ohne Ableitung?'], loesung: [{ text: 'Eigenschaft des Maximums, Vorzeichen des Differenzenquotienten, Grenzwert, Schluss.' }] }
+verbindungen: [{ zu: ableitung, warum: 'Ohne Ableitungsregeln keine Kurvendiskussion.' }, { zu: quadratische-funktionen, warum: 'Der Scheitelpunkt ist der einfachste Extrempunkt.' }, { zu: mittelwertsaetze, warum: 'Sie begründen, warum das Vorzeichen von $f''$ die Monotonie bestimmt.' }, { zu: optimierung, warum: 'Dort sucht man Extremwerte in vielen Variablen.' }]
+quellen:
+  - { titel: 'Wikipedia: Kurvendiskussion', url: 'https://de.wikipedia.org/wiki/Kurvendiskussion' }
+  - { titel: 'OpenStax Calculus Volume 1', url: 'https://openstax.org/details/books/calculus-volume-1', hinweis: 'Englisch, Kapitel über Anwendungen der Ableitung.' }

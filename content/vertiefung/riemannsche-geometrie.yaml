@@ -1,0 +1,97 @@
+id: riemannsche-geometrie
+titel: Riemannsche Geometrie
+fach: vertiefung
+stufe: 5
+grad: 3
+teaser: Ein Dreieck mit drei rechten Winkeln. Auf der Kugel ist das ganz normal.
+umfasst: [Mannigfaltigkeit, Tangentialraum, Riemannsche Metrik, Geodätische, Levi-Civita-Zusammenhang, Christoffel-Symbole, Krümmungstensor, Schnittkrümmung, Kugelgeometrie, hyperbolische Geometrie]
+fragen: ['Was ist eine Gerade auf einer gekrümmten Fläche?', 'Warum fliegen Flugzeuge scheinbar einen Bogen?', 'Was ist eine Mannigfaltigkeit?', 'Wie misst man Krümmung, ohne von außen zu schauen?']
+werkzeuge: [kugeldreieck, topologie]
+experimente:
+  - { titel: 'Drei rechte Winkel', werte: { a: 90, b: 90, c: 90 }, auftrag: 'Laufe vom Nordpol zum Äquator, ein Viertel um die Erde und zurück. Wie groß ist die Winkelsumme?', beobachtung: 'Sie beträgt 270°. Das Dreieck bedeckt ein Achtel der Kugel.' }
+  - { titel: 'Kleines Dreieck', werte: { a: 10, b: 10, c: 10 }, auftrag: 'Verkleinere das Dreieck. Was passiert mit der Winkelsumme?', beobachtung: 'Sie liegt nur noch bei etwa 180,2°. Im Kleinen sieht die Kugel fast flach aus. Der Überschuss über 180° ist proportional zur Fläche.' }
+  - { titel: 'Krümmung auf dem Ring', werkzeug: topologie, werte: { flaeche: torus, netz: true, t: 1 }, auftrag: 'Suche auf dem Torus Stellen, die wie eine Kugel gekrümmt sind, und Stellen, die wie ein Sattel gekrümmt sind.', beobachtung: 'Außen ist er kugelartig gekrümmt, innen am Loch sattelartig. Beides hebt sich in der Summe genau auf. Die Euler-Charakteristik ist 0, also ist nach Gauß-Bonnet auch die Gesamtkrümmung 0.' }
+ebenen:
+  einfach: |
+    Spanne auf einem Globus einen Faden von Berlin nach Tokio. Er läuft weit nach Norden. Auf einer flachen Karte sieht der Weg krumm aus, auf der Kugel ist er der **kürzeste**.
+    Solche geradesten Wege heißen **Geodätische**. Sie verhalten sich anders als Geraden auf Papier: Zwei Reisende starten am Äquator nebeneinander genau nach Norden, also parallel. Am Nordpol treffen sie sich trotzdem.
+    An solchen Wegen erkennt man, dass ein Raum gekrümmt ist, ohne ihn je von außen zu sehen.
+  schule: |
+    In der Ebene hat jedes Dreieck die Winkelsumme $180°$, also $\pi$. Auf einer Kugel mit dem Radius $R$ nimmt man als Seiten Stücke von **Großkreisen**, das sind Kreise mit dem Kugelmittelpunkt als Zentrum. Dann ist die Winkelsumme größer, und der Überschuss verrät die Fläche: $F = R^2 (\alpha + \beta + \gamma - \pi)$ mit Winkeln im Bogenmaß.
+    Für das Dreieck mit drei rechten Winkeln ist der Überschuss $\frac{3\pi}{2} - \pi = \frac{\pi}{2}$. Die ganze Kugel hat die Fläche $4\pi R^2$, das ist genau achtmal so viel.
+    In der **hyperbolischen Geometrie** ist es umgekehrt: Dort ist die Winkelsumme kleiner als $180°$.
+  fortgeschritten: |
+    Eine **Mannigfaltigkeit** sieht im Kleinen aus wie der $\mathbb{R}^n$, so wie die Erde im Kleinen eben wirkt. Man beschreibt sie mit Karten, wie in einem Atlas.
+    Eine **Riemannsche Metrik** legt in jedem Punkt ein Skalarprodukt auf den Tangentialvektoren fest. In Koordinaten schreibt man $ds^2 = \sum g_{ij} \, dx^i dx^j$. Damit misst man Längen, Winkel und Flächen. Für die Kugel ist $ds^2 = R^2 (d\theta^2 + \sin^2 \theta \, d\varphi^2)$, für die hyperbolische Halbebene $ds^2 = \frac{dx^2 + dy^2}{y^2}$.
+    Geodätische sind Kurven ohne seitliche Beschleunigung. Sie sind lokal kürzeste Wege, aber nicht immer global: Auch der lange Bogen eines Großkreises ist geodätisch.
+    Verschiebt man einen Vektor längs einer geschlossenen Kurve „ohne ihn zu drehen“, kommt er bei Krümmung verdreht zurück. Beim Dreieck mit drei rechten Winkeln dreht er sich um $90°$.
+  universitaet: |
+    Eine **Riemannsche Mannigfaltigkeit** $(M, g)$ ist eine glatte Mannigfaltigkeit mit einem glatten Feld $g$ positiv definiter Skalarprodukte $g_p$ auf $T_pM$. Auf ihr gibt es genau einen Zusammenhang $\nabla$, der torsionsfrei ist, $\nabla_X Y - \nabla_Y X = [X, Y]$, und mit der Metrik verträglich ist, $X g(Y, Z) = g(\nabla_X Y, Z) + g(Y, \nabla_X Z)$. Das ist der **Levi-Civita-Zusammenhang** (Hauptsatz der Riemannschen Geometrie, zitiert).
+    Eine Kurve $\gamma$ heißt **Geodätische**, wenn $\nabla_{\gamma'} \gamma' = 0$ gilt. Als gewöhnliche Differentialgleichung zweiter Ordnung hat das zu Startpunkt und Startvektor lokal genau eine Lösung.
+    Der **Krümmungstensor** ist $R(X, Y)Z = \nabla_X \nabla_Y Z - \nabla_Y \nabla_X Z - \nabla_{[X,Y]} Z$. Er verschwindet genau dann identisch, wenn $M$ lokal isometrisch zum euklidischen Raum ist. Für eine Ebene $\sigma \subset T_pM$ mit Orthonormalbasis $u, v$ ist $K(\sigma) = g(R(u, v)v, u)$ die **Schnittkrümmung**.
+    **Satz von Hopf-Rinow** (zitiert): Für zusammenhängendes $M$ sind metrische und geodätische Vollständigkeit äquivalent, und dann sind je zwei Punkte durch eine kürzeste Geodätische verbunden. Ohne Vollständigkeit ist das falsch: In $\mathbb{R}^2 \setminus \{0\}$ gibt es von $(-1, 0)$ nach $(1, 0)$ keinen kürzesten Weg.
+    In der allgemeinen Relativitätstheorie ist die Metrik nicht positiv definit, sondern hat Signatur $(1, 3)$. Man spricht von Lorentz-Mannigfaltigkeiten.
+formeln:
+  - { name: Länge einer Kurve, latex: 'L(\gamma) = \int_a^b \sqrt{g_{\gamma(t)}(\gamma''(t), \gamma''(t))} \, dt', aussage: 'Das Tempo wird mit der Metrik am jeweiligen Ort gemessen und aufsummiert.', gilt: 'Für stückweise stetig differenzierbare Kurven auf $(M, g)$.' }
+  - { name: Christoffel-Symbole, latex: '\Gamma^k_{ij} = \frac{1}{2} \sum_{l} g^{kl} \left(\partial_i g_{jl} + \partial_j g_{il} - \partial_l g_{ij}\right)', aussage: 'Sie beschreiben, wie sich die Koordinatenrichtungen von Ort zu Ort drehen.', gilt: 'Für den Levi-Civita-Zusammenhang in lokalen Koordinaten. $g^{kl}$ ist die inverse Matrix.' }
+  - { name: Geodätengleichung, latex: '\ddot{x}^k + \sum_{i,j} \Gamma^k_{ij} \, \dot{x}^i \dot{x}^j = 0', aussage: 'Längs einer Geodätischen gibt es keine Beschleunigung innerhalb des Raumes.', gilt: 'In lokalen Koordinaten für $k = 1, \dots, n$.' }
+  - { name: Satz von Girard, latex: 'F = R^2 (\alpha + \beta + \gamma - \pi)', aussage: 'Der Winkelüberschuss eines Kugeldreiecks bestimmt seine Fläche.', gilt: 'Für Dreiecke aus Großkreisbögen auf einer Kugel mit Radius $R$, alle Winkel kleiner als $\pi$.' }
+beispiele:
+  - titel: Länge und Krümmung in der hyperbolischen Halbebene
+    gegeben: 'die Halbebene $y > 0$ mit $ds^2 = \frac{dx^2 + dy^2}{y^2}$'
+    gesucht: 'die Länge der senkrechten Strecke von $(0, 1)$ nach $(0, b)$ mit $b > 1$ und die Gauß-Krümmung'
+    methode: 'Länge direkt integrieren, Krümmung mit der Formel für konforme Metriken'
+    warum: 'Die Metrik ist ein Vielfaches der euklidischen, $ds^2 = e^{2\lambda}(dx^2 + dy^2)$. Dafür gilt die kurze Formel $K = -e^{-2\lambda} \Delta \lambda$.'
+    schritte:
+      - { text: 'Kurve $\gamma(t) = (0, t)$ mit euklidischem Tempo 1, also hyperbolischem Tempo $\frac{1}{t}$.', latex: 'L = \int_1^b \frac{dt}{t} = \ln b' }
+      - { text: 'Konformer Faktor.', latex: 'e^{2\lambda} = \frac{1}{y^2} \;\Rightarrow\; \lambda = -\ln y' }
+      - { text: 'Laplace-Operator anwenden.', latex: '\Delta \lambda = \frac{\partial^2}{\partial y^2}(-\ln y) = \frac{1}{y^2}' }
+      - { text: 'Einsetzen.', latex: 'K = -y^2 \cdot \frac{1}{y^2} = -1' }
+    ergebnis: '$L = \ln b$ und $K = -1$ überall. Für $b \to \infty$ wächst die Länge unbegrenzt, und auch der Weg zum Rand $y = 0$ ist unendlich lang.'
+beweise:
+  - id: satz-von-girard
+    titel: Fläche eines Kugeldreiecks
+    satz: 'Ein Dreieck $\Delta$ aus Großkreisbögen auf einer Kugel mit Radius $R$ mit den Winkeln $\alpha, \beta, \gamma < \pi$ hat den Flächeninhalt $F = R^2(\alpha + \beta + \gamma - \pi)$.'
+    voraussetzungen: ['Die Seiten liegen auf drei verschiedenen Großkreisen ohne gemeinsamen Punkt.', 'Die Kugel hat die Oberfläche $4\pi R^2$.', '$\Delta$ ist der Durchschnitt dreier Halbkugeln.']
+    idee: 'Die Kugel mit drei Paaren von Zweiecken überdecken und zählen, was mehrfach vorkommt.'
+    schritte:
+      - { aussage: 'Zwei Großkreise, die sich unter dem Winkel $\alpha$ schneiden, begrenzen zwei gegenüberliegende Zweiecke. Zusammen haben sie die Fläche $4\alpha R^2$.', latex: 'Z_\alpha = 2 \cdot \frac{\alpha}{2\pi} \cdot 4\pi R^2 = 4\alpha R^2', grund: Drehsymmetrie der Kugel, warum: 'Der Flächeninhalt eines Zweiecks ist proportional zu seinem Winkel, bei $2\pi$ ist es die ganze Kugel.' }
+      - { aussage: 'Beschreibe $\Delta$ durch drei Vorzeichen: $\Delta$ ist die Menge, auf der $\langle x, n_1 \rangle$, $\langle x, n_2 \rangle$ und $\langle x, n_3 \rangle$ alle positiv sind.', latex: '\Delta = \{+ + +\}, \qquad -\Delta = \{- - -\}', grund: 'Jeder Großkreis zerlegt die Kugel in zwei Halbkugeln', warum: 'Die Normalen $n_1, n_2, n_3$ werden so orientiert, dass sie zur Seite von $\Delta$ zeigen.' }
+      - { aussage: 'Das Zweieckspaar an der Ecke, in der sich zwei der Großkreise schneiden, besteht aus den Punkten, bei denen die zwei zugehörigen Vorzeichen gleich sind.', latex: 'Z_{ij} = \{x : \langle x, n_i \rangle \, \langle x, n_j \rangle > 0\}', grund: 'Definition des Zweiecks, das $\Delta$ enthält', warum: 'Zum Zweieck mit $\Delta$ gehört das Paar $(+,+)$, zum gegenüberliegenden das Paar $(-,-)$.' }
+      - { aussage: 'Punkte in $\Delta$ und $-\Delta$ liegen in allen drei Paaren, alle übrigen Punkte außerhalb der Großkreise in genau einem.', grund: Abzählen, warum: 'Sind drei Vorzeichen nicht alle gleich, stimmen genau zwei von ihnen überein.' }
+      - { aussage: 'Flächen addieren. $\Delta$ und $-\Delta$ werden je zweimal zu viel gezählt.', latex: '4R^2(\alpha + \beta + \gamma) = 4\pi R^2 + 2F + 2F', grund: Additivität des Flächeninhalts, warum: 'Die Punktspiegelung am Mittelpunkt ist eine Isometrie, daher hat $-\Delta$ ebenfalls die Fläche $F$. Die Großkreise selbst haben die Fläche 0.' }
+    schluss: 'Auflösen nach $F$ ergibt $F = R^2(\alpha + \beta + \gamma - \pi)$. Weil $F > 0$ ist, ist die Winkelsumme immer größer als $\pi$.'
+  - id: geodaete-konstantes-tempo
+    titel: Geodätische haben konstantes Tempo
+    satz: 'Ist $\gamma$ eine Geodätische auf einer Riemannschen Mannigfaltigkeit $(M, g)$, so ist $|\gamma''| = \sqrt{g(\gamma'', \gamma'')}$ konstant.'
+    voraussetzungen: ['$\nabla$ ist der Levi-Civita-Zusammenhang.', 'Es gilt $\nabla_{\gamma''} \gamma'' = 0$ auf einem Intervall.']
+    idee: 'Das Quadrat des Tempos ableiten.'
+    schritte:
+      - { aussage: 'Leite $g(\gamma'', \gamma'')$ längs der Kurve ab.', latex: '\frac{d}{dt} g(\gamma'', \gamma'') = g(\nabla_{\gamma''} \gamma'', \gamma'') + g(\gamma'', \nabla_{\gamma''} \gamma'')', grund: Verträglichkeit des Zusammenhangs mit der Metrik, warum: 'Diese Produktregel gehört zur Definition des Levi-Civita-Zusammenhangs.' }
+      - { aussage: 'Beide Summanden sind 0.', latex: '\frac{d}{dt} g(\gamma'', \gamma'') = 2 \, g(\nabla_{\gamma''} \gamma'', \gamma'') = 0', grund: 'Definition einer Geodätischen und Symmetrie von $g$', warum: 'Nach Voraussetzung ist $\nabla_{\gamma''} \gamma'' = 0$.' }
+    schluss: 'Eine differenzierbare Funktion mit Ableitung 0 auf einem Intervall ist konstant. Geodätische sind also proportional zur Bogenlänge parametrisiert.'
+fehler:
+  - { falsch: 'Breitenkreise sind die geraden Wege auf der Kugel, weil sie auf der Karte gerade aussehen.', richtig: 'Nur der Äquator ist ein Großkreis. Auf jedem anderen Breitenkreis muss man ständig zum Pol hin gegenlenken.' }
+  - { falsch: 'Eine Geodätische ist immer der kürzeste Weg.', richtig: 'Sie ist es nur zwischen genügend nahen Punkten. Auf der Kugel ist ein Großkreisbogen, der länger als der halbe Umfang ist, nicht mehr der kürzeste Weg.' }
+  - { falsch: 'Ein gekrümmter Raum muss in einem höheren Raum liegen.', richtig: 'Die Krümmung ist allein durch die Metrik festgelegt. Ein umgebender Raum ist dafür nicht nötig.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Ein Dreieck auf der Einheitskugel hat die Winkel $90°$, $90°$ und $60°$. Wie groß ist seine Fläche?', ergebnis: 'pi/3', toleranz: 0.005, hinweise: ['Rechne die Winkel ins Bogenmaß um.', 'Die Fläche ist Winkelsumme minus $\pi$.'], loesung: [{ text: 'Winkel im Bogenmaß addieren und $\pi$ abziehen.', latex: 'F = \frac{\pi}{2} + \frac{\pi}{2} + \frac{\pi}{3} - \pi = \frac{\pi}{3} \approx 1{,}047' }], irrtum: '60 entsteht, wenn man mit Grad statt mit Bogenmaß rechnet.' }
+  - art: wahl
+    grad: 1
+    aufgabe: Welche Kurve auf der Kugel ist eine Geodätische?
+    hinweise: ['Gesucht ist ein Großkreis.', 'Der Mittelpunkt eines Großkreises ist der Kugelmittelpunkt.']
+    antworten: [{ t: ein Längenkreis, richtig: true, weil: 'Er läuft durch beide Pole und hat den Kugelmittelpunkt als Zentrum.' }, { t: der Polarkreis, weil: 'Sein Mittelpunkt liegt auf der Erdachse, aber nicht im Kugelmittelpunkt.' }, { t: eine Kurve mit festem Kompasskurs Nordost, weil: 'Diese Loxodrome windet sich zum Pol. Auf der Mercatorkarte ist sie gerade, auf der Kugel nicht.' }]
+    loesung: [{ text: 'Geodätische der Kugel sind genau die Großkreisbögen. Längenkreise gehören dazu.' }]
+  - { art: zahl, grad: 2, aufgabe: 'Wie lang ist die senkrechte Strecke von $(0, 2)$ nach $(0, 10)$ in der hyperbolischen Halbebene mit $ds^2 = \frac{dx^2 + dy^2}{y^2}$?', ergebnis: 'ln(5)', toleranz: 0.005, hinweise: ['Auf der Strecke ist $dx = 0$, also $ds = \frac{dy}{y}$.', 'Integriere von 2 bis 10.'], loesung: [{ text: 'Integrieren.', latex: 'L = \int_2^{10} \frac{dy}{y} = \ln 10 - \ln 2 = \ln 5 \approx 1{,}609' }], irrtum: '8 ist die euklidische Länge.' }
+  - art: schritte
+    grad: 2
+    aufgabe: 'Eine Fläche ohne Rand hat zwei Löcher wie eine Brezel mit zwei Ringen (Geschlecht 2). Benutze Gauß-Bonnet.'
+    hinweise: ['Für orientierbare geschlossene Flächen ist $\chi = 2 - 2g$.', 'Die Gesamtkrümmung ist $2\pi \chi$.']
+    teile: [{ frage: 'Wie groß ist die Euler-Charakteristik?', ergebnis: '2-2*2' }, { frage: 'Wie groß ist $\int K \, dA$?', ergebnis: '2*pi*(2-2*2)', toleranz: 0.02 }]
+    loesung: [{ text: 'Geschlecht einsetzen.', latex: '\chi = 2 - 2 \cdot 2 = -2' }, { text: 'Satz von Gauß-Bonnet.', latex: '\int K \, dA = 2\pi \cdot (-2) = -4\pi \approx -12{,}57' }]
+    irrtum: 'Die Gesamtkrümmung ist negativ. Eine solche Fläche kann also nicht überall kugelartig gekrümmt sein.'
+  - { art: ordnen, grad: 3, aufgabe: 'Ordne den Beweis der Flächenformel für Kugeldreiecke.', teile: ['Ein Zweieckspaar mit Winkel $\alpha$ hat die Fläche $4\alpha R^2$.', 'Zu jeder Ecke des Dreiecks gehört ein solches Paar.', 'Das Dreieck und sein Gegenstück liegen in allen drei Paaren, der Rest in genau einem.', 'Also gilt $4R^2(\alpha + \beta + \gamma) = 4\pi R^2 + 4F$.', 'Auflösen ergibt $F = R^2(\alpha + \beta + \gamma - \pi)$.'], hinweise: ['Beginne mit der einfachsten Figur, dem Zweieck.', 'Vor dem Addieren muss klar sein, was mehrfach gezählt wird.'], loesung: [{ text: 'Zweiecke berechnen, den Ecken zuordnen, Überdeckung zählen, Flächen addieren, auflösen.' }] }
+verbindungen: [{ zu: differentialgeometrie, warum: 'Flächen im Raum sind die ersten Beispiele gekrümmter Räume.' }, { zu: winkel-dreiecke, warum: 'Die Winkelsumme von 180° gilt nur in der flachen Ebene.' }, { zu: dualraum-tensoren, warum: 'Metrik und Krümmung sind Tensoren.' }, { zu: mathematische-physik, warum: 'Die allgemeine Relativitätstheorie beschreibt Schwerkraft als Krümmung der Raumzeit.' }]
+quellen:
+  - { titel: 'Wikipedia: Riemannsche Mannigfaltigkeit', url: 'https://de.wikipedia.org/wiki/Riemannsche_Mannigfaltigkeit' }
+  - { titel: 'Wikipedia: Kugeldreieck', url: 'https://de.wikipedia.org/wiki/Kugeldreieck' }

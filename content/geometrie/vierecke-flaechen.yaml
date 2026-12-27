@@ -1,0 +1,97 @@
+id: vierecke-flaechen
+titel: Vierecke, Umfang und Fläche
+fach: geometrie
+stufe: 2
+grad: 1
+teaser: Ein schiefes Parallelogramm hat genauso viel Fläche wie ein gerades Rechteck. Ein Schnitt zeigt, warum.
+umfasst: [Rechteck, Quadrat, Parallelogramm, Raute, Trapez, Drachenviereck, Umfang, Flächeninhalt, Höhe, Dreiecksfläche, Flächeneinheiten, Haus der Vierecke]
+fragen: ['Was ist der Unterschied zwischen Umfang und Fläche?', 'Wie berechnet man die Fläche eines Dreiecks?', 'Warum ist die Fläche eines Parallelogramms Grundseite mal Höhe?', 'Ist jedes Quadrat auch ein Rechteck?']
+werkzeuge: [viereck, geometrie]
+experimente:
+  - { titel: Aus schief wird gerade, werte: { art: parallelogramm, a: 5, h: 3, zerlegen: true }, auftrag: 'Schiebe die obere Seite zur Seite, ohne die Höhe zu ändern. Was passiert mit der Fläche, was mit dem Umfang?', beobachtung: 'Die Fläche bleibt bei 5 · 3 = 15. Das abgeschnittene Dreieck passt auf der anderen Seite genau in die Lücke. Der Umfang wächst, je schiefer das Parallelogramm wird.' }
+  - { titel: Zweimal die 16, werte: { art: quadrat, a: 4 }, auftrag: 'Ein Quadrat hat die Seitenlänge 4 cm. Vergleiche Umfang und Fläche. Sind sie gleich?', beobachtung: 'Der Umfang ist 16 cm, die Fläche 16 cm². Die Zahlen sind zufällig gleich, die Größen nicht: Das eine ist eine Länge, das andere eine Fläche.' }
+  - { titel: Trapez verdoppeln, werte: { art: trapez, zerlegen: true }, auftrag: 'Stell dir eine zweite Kopie des Trapezes vor, auf den Kopf gedreht und daneben gelegt. Welche Form entsteht?', beobachtung: 'Ein Parallelogramm. Seine Grundseite ist so lang wie beide parallelen Seiten zusammen. Das Trapez ist die Hälfte davon.' }
+ebenen:
+  einfach: |
+    Der **Umfang** ist der Weg einmal außen herum. Den brauchst du für einen Zaun. Die **Fläche** ist der Platz innen. Den brauchst du für den Rasen.
+    Beim Rechteck zählst du kleine Quadrate: 5 in einer Reihe und 3 Reihen sind 15 Quadrate.
+    Vierecke haben eine Familie: Ein Quadrat ist ein besonderes Rechteck. Ein Rechteck ist ein besonderes Parallelogramm.
+  schule: |
+    - **Rechteck**: $A = a \cdot b$ und $U = 2a + 2b$
+    - **Parallelogramm**: $A = g \cdot h$. Die Höhe $h$ steht senkrecht auf der Grundseite $g$, sie ist nicht die schräge Seite.
+    - **Dreieck**: $A = \frac{1}{2} g \cdot h$, denn zwei gleiche Dreiecke ergeben ein Parallelogramm.
+    - **Trapez**: $A = \frac{1}{2}(a + c) \cdot h$, also mittlere Breite mal Höhe.
+    - **Raute und Drachen**: $A = \frac{1}{2} e \cdot f$ mit den Diagonalen $e$ und $f$.
+    Beim Umrechnen aufpassen: $1\,\text{m} = 100\,\text{cm}$, aber $1\,\text{m}^2 = 10\,000\,\text{cm}^2$, denn beide Richtungen zählen.
+  fortgeschritten: |
+    Viele Formeln beruhen auf **Zerlegen und Ergänzen**: Figuren aus gleichen Teilen haben gleichen Flächeninhalt. Umgekehrt lassen sich zwei beliebige Vielecke mit gleichem Flächeninhalt immer in endlich viele paarweise kongruente Teile zerlegen (Satz von Wallace, Bolyai und Gerwien).
+    Umfang und Fläche hängen nur lose zusammen. Bei festem Umfang hat unter allen Rechtecken das Quadrat die größte Fläche. Lässt man alle Formen zu, gewinnt der Kreis.
+    Für ein Vieleck mit den Ecken $(x_1 \mid y_1), \dots, (x_n \mid y_n)$ liefert die **Gaußsche Trapezformel** die Fläche direkt aus den Koordinaten: $A = \frac{1}{2} \left| \sum_{i=1}^{n} (x_i y_{i+1} - x_{i+1} y_i) \right|$, wobei nach dem letzten Punkt wieder der erste kommt.
+  universitaet: |
+    Den Flächeninhalt legt man durch Eigenschaften fest: Er ist nichtnegativ, invariant unter Bewegungen, additiv bei disjunkten Teilen und für das Einheitsquadrat gleich 1. Für Vielecke gibt es genau eine solche Funktion. Die weitreichendste Fassung ist das [Lebesgue-Maß](thema:masstheorie).
+    Sind $u, v \in \mathbb{R}^2$ die Seitenvektoren eines Parallelogramms, so ist sein Flächeninhalt $|\det(u, v)|$. Scherungen haben [Determinante](thema:determinanten) 1 und ändern den Flächeninhalt deshalb nicht. Das ist die Aussage des Verschiebeversuchs in der Sprache der linearen Algebra.
+    In drei Dimensionen versagt der Zerlegungsgedanke: Ein Würfel und ein regelmäßiges Tetraeder mit gleichem Volumen sind nicht zerlegungsgleich. Max Dehn zeigte das 1900 mit einer Invarianten aus Kantenlängen und Flächenwinkeln.
+formeln:
+  - { name: Fläche des Parallelogramms, latex: 'A = g \cdot h', aussage: 'Grundseite mal zugehörige Höhe.', gilt: 'Die Höhe steht senkrecht auf der Grundseite. Gilt auch für Rechteck, Quadrat und Raute.' }
+  - { name: Fläche des Dreiecks, latex: 'A = \frac{1}{2} \cdot g \cdot h', aussage: 'Halb so viel wie das Parallelogramm mit gleicher Grundseite und Höhe.', gilt: 'Jede Seite darf Grundseite sein, wenn man ihre eigene Höhe nimmt.' }
+  - { name: Fläche des Trapezes, latex: 'A = \frac{a + c}{2} \cdot h', aussage: 'Mittelwert der parallelen Seiten mal Höhe.', gilt: '$a$ und $c$ sind die parallelen Seiten, $h$ ist ihr Abstand.' }
+  - { name: Umfang des Rechtecks, latex: 'U = 2a + 2b', aussage: 'Alle vier Seiten zusammengezählt.', gilt: 'Für Seiten $a$ und $b$ in derselben Einheit.' }
+beispiele:
+  - titel: Ein Grundstück als Trapez
+    gegeben: 'Zwei parallele Seiten mit 9 m und 5 m, ihr Abstand ist 4 m'
+    gesucht: die Fläche des Grundstücks
+    methode: Trapezformel
+    warum: 'Genau zwei Seiten sind parallel, und ihr Abstand ist bekannt. Die schrägen Seiten braucht man für die Fläche nicht.'
+    schritte:
+      - { text: 'Mittlere Breite berechnen.', latex: '\frac{9 + 5}{2} = 7' }
+      - { text: 'Mit der Höhe malnehmen.', latex: 'A = 7 \cdot 4 = 28' }
+    ergebnis: '28 m². Das liegt zwischen den Rechtecken mit 5 · 4 = 20 m² und 9 · 4 = 36 m².'
+beweise:
+  - id: flaeche-parallelogramm
+    titel: Parallelogrammfläche ist Grundseite mal Höhe
+    satz: 'Ein Parallelogramm mit Grundseite $g$ und zugehöriger Höhe $h$ hat den Flächeninhalt $g \cdot h$.'
+    voraussetzungen: ['$ABCD$ ist ein Parallelogramm mit $|AB| = g$, und $h$ ist der Abstand der Geraden $AB$ und $DC$.', 'Der Flächeninhalt eines Rechtecks ist Länge mal Breite. Kongruente Figuren haben gleichen Flächeninhalt, und Teilflächen darf man addieren.']
+    idee: 'Dieselbe große Figur auf zwei Arten zerlegen: einmal in Parallelogramm und Dreieck, einmal in Rechteck und Dreieck. Die Dreiecke sind gleich, also auch der Rest.'
+    schritte:
+      - { aussage: 'Lege $AB$ waagerecht. $F$ und $E$ seien die Fußpunkte der Lote von $D$ und $C$ auf die Gerade $AB$.', latex: '|DF| = |CE| = h, \qquad |FE| = |DC| = g', grund: '$FECD$ ist ein Rechteck', warum: '$DC$ ist parallel zu $AB$ und beide Lote stehen senkrecht darauf. Gegenüberliegende Seiten im Parallelogramm sind gleich lang, also $|DC| = |AB| = g$.' }
+      - { aussage: 'Man darf annehmen, dass $D$ nicht links von $A$ liegt, also $F$ gleich $A$ ist oder rechts davon.', grund: Spiegelung, warum: 'Sonst spiegelt man die Figur an einer senkrechten Achse und vertauscht die Bezeichnungen. Flächeninhalte ändern sich dabei nicht. Ist $F = A$, liegt schon ein Rechteck vor.' }
+      - { aussage: 'Die rechtwinkligen Dreiecke $AFD$ und $BEC$ sind kongruent.', latex: '|AD| = |BC|, \quad |DF| = |CE|, \quad \sphericalangle F = \sphericalangle E = 90^\circ', grund: Kongruenzsatz SsW, warum: 'Der rechte Winkel liegt jeweils der größten Seite $AD$ oder $BC$ gegenüber. Diese sind als Gegenseiten im Parallelogramm gleich lang.' }
+      - { aussage: 'Das Viereck $AECD$ lässt sich auf zwei Arten zerlegen.', latex: 'A_{AECD} = A_{ABCD} + A_{BEC} = A_{FECD} + A_{AFD}', grund: Additivität des Flächeninhalts, warum: '$B$ liegt zwischen $A$ und $E$, und $F$ liegt zwischen $A$ und $E$. Die Teile überdecken das Viereck ohne Lücke und ohne Überlappung.' }
+      - { aussage: 'Die gleich großen Dreiecke auf beiden Seiten abziehen.', latex: 'A_{ABCD} = A_{FECD} = g \cdot h', grund: 'Schritt 3 und Flächeninhalt des Rechtecks', warum: 'Kongruente Dreiecke haben denselben Flächeninhalt.' }
+    schluss: 'Eine Diagonale teilt das Parallelogramm in zwei kongruente Dreiecke. Daraus folgt sofort die Dreiecksformel $A = \frac{1}{2} g h$.'
+fehler:
+  - { falsch: 'Beim Parallelogramm rechnet man Seite mal Seite.', richtig: 'Das gilt nur beim Rechteck. Drückt man ein Parallelogramm flach, bleiben die Seiten gleich lang, die Fläche geht aber gegen 0. Es zählt die Höhe.' }
+  - { falsch: 'Größerer Umfang bedeutet größere Fläche.', richtig: 'Ein Streifen von 9 m mal 1 m hat 20 m Umfang und 9 m² Fläche. Ein Quadrat mit 4 m Seite hat nur 16 m Umfang, aber 16 m² Fläche.' }
+  - { falsch: '1 m² sind 100 cm².', richtig: 'Es passen 100 Reihen mit je 100 Quadraten hinein, also 10 000 cm².' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Ein Dreieck hat die Grundseite 8 cm und die Höhe 5,5 cm. Berechne die Fläche.', ergebnis: '8*5,5/2', einheit: cm², hinweise: ['Zwei solche Dreiecke ergeben ein Parallelogramm.', 'Rechne 8 · 5,5 und halbiere.'], loesung: [{ text: 'Formel für die Dreiecksfläche.', latex: 'A = \frac{1}{2} \cdot 8 \cdot 5{,}5 = 22' }], irrtum: '44 ist die Fläche des ganzen Parallelogramms.' }
+  - { art: formel, grad: 2, aufgabe: 'Ein Rechteck ist $x$ cm breit und 3 cm länger als breit. Gib den Umfang in cm als Term in $x$ an.', ergebnis: '4x+6', hinweise: ['Wie lang ist die längere Seite?', 'Die Seiten sind $x$ und $x + 3$. Jede kommt zweimal vor.'], loesung: [{ text: 'Umfang aufstellen und zusammenfassen.', latex: 'U = 2x + 2(x + 3) = 4x + 6' }], irrtum: '$2x + 3$ zählt jede Seite nur einmal.' }
+  - art: wahl
+    grad: 1
+    aufgabe: Ein Rechteck misst 2 cm mal 8 cm, ein Quadrat 4 cm mal 4 cm. Was stimmt?
+    hinweise: ['Berechne für beide Umfang und Fläche.', 'Der Umfang des Rechtecks ist 20 cm.']
+    antworten: [{ t: 'Gleiche Fläche, aber das Rechteck hat den größeren Umfang', richtig: true, weil: 'Beide haben 16 cm². Die Umfänge sind 20 cm und 16 cm.' }, { t: 'Gleicher Umfang, aber verschiedene Flächen', weil: 'Es ist umgekehrt: Die Flächen sind gleich.' }, { t: 'Umfang und Fläche sind gleich', weil: 'Die Umfänge unterscheiden sich um 4 cm.' }]
+    loesung: [{ text: 'Flächen vergleichen.', latex: '2 \cdot 8 = 16 = 4 \cdot 4' }, { text: 'Umfänge vergleichen.', latex: '2 \cdot (2 + 8) = 20, \qquad 4 \cdot 4 = 16' }]
+  - art: konstruktion
+    grad: 2
+    aufgabe: 'Ziehe $D$ so, dass $ABCD$ ein Parallelogramm wird.'
+    x: [-1, 9]
+    y: [-1, 6]
+    punkte: { A: [0, 0], B: [5, 1], C: [7, 4], D: [1, 5] }
+    beweglich: [D]
+    strecken: [AB, BC, CD, AD]
+    bedingungen: [{ text: 'DC ist parallel zu AB', 'null': '(x_C-x_D)*(y_B-y_A)-(y_C-y_D)*(x_B-x_A)' }, { text: 'AD ist parallel zu BC', 'null': '(x_D-x_A)*(y_C-y_B)-(y_D-y_A)*(x_C-x_B)' }]
+    hinweise: ['Wie kommst du von $B$ nach $C$?', 'Von $B$ nach $C$ geht es 2 nach rechts und 3 nach oben. Mach denselben Weg von $A$ aus.']
+    loesung: [{ text: 'Gegenüberliegende Seiten sind parallel und gleich lang. Der Weg von $B$ nach $C$ wird an $A$ angetragen.', latex: 'D = (0 + 2 \mid 0 + 3) = (2 \mid 3)' }]
+  - art: schritte
+    grad: 2
+    aufgabe: 'Ein Boden ist 4,5 m lang und 3 m breit. Er wird mit quadratischen Fliesen von 30 cm Seitenlänge ausgelegt.'
+    hinweise: ['Rechne zuerst alles in Meter um.', 'Eine Fliese hat 0,3 · 0,3 = 0,09 m².']
+    teile: [{ frage: 'Wie groß ist der Boden?', ergebnis: '4,5*3', einheit: m² }, { frage: 'Wie viele Fliesen braucht man, wenn die Fugen nicht zählen?', ergebnis: '4,5*3/(0,3*0,3)', einheit: Fliesen }]
+    loesung: [{ text: 'Fläche des Bodens.', latex: '4{,}5 \cdot 3 = 13{,}5' }, { text: 'Durch die Fläche einer Fliese teilen.', latex: '13{,}5 : 0{,}09 = 150' }, { text: 'Probe über Reihen: 15 Fliesen in der Länge und 10 in der Breite.', latex: '15 \cdot 10 = 150' }]
+    irrtum: '45 entsteht, wenn man durch 0,3 statt durch 0,09 teilt.'
+  - { art: text, grad: 1, aufgabe: 'Wie heißt ein Viereck mit vier gleich langen Seiten, dessen Winkel nicht 90° sein müssen?', akzeptiert: [Raute, Rhombus], hinweise: ['Es sieht aus wie ein schief gedrücktes Quadrat.', 'Es gibt zwei Namen, einer beginnt mit R und endet auf e.'], loesung: [{ text: 'Es ist eine Raute, auch Rhombus genannt. Jedes Quadrat ist eine besondere Raute.' }] }
+verbindungen: [{ zu: winkel-dreiecke, warum: 'Jedes Viereck lässt sich in zwei Dreiecke zerlegen.' }, { zu: kreis, warum: 'Die Kreisfläche entsteht aus Sektoren, die fast ein Parallelogramm bilden.' }, { zu: koerperberechnung, warum: 'Grundflächen und Oberflächen bestehen aus diesen Figuren.' }, { zu: determinanten, warum: 'Die Determinante misst die Fläche eines Parallelogramms.' }]
+quellen:
+  - { titel: 'Wikipedia: Parallelogramm', url: 'https://de.wikipedia.org/wiki/Parallelogramm' }
+  - { titel: 'OpenStax Prealgebra 2e', url: 'https://openstax.org/details/books/prealgebra-2e', hinweis: 'Englisch, frei zugänglich.' }

@@ -1,0 +1,74 @@
+id: schriftlich-rechnen
+titel: Schriftlich rechnen und überschlagen
+fach: zahlen
+stufe: 1
+grad: 3
+teaser: Vier Verfahren, mit denen du auch riesige Zahlen sicher berechnest.
+umfasst: [schriftliche Addition, schriftliche Subtraktion, schriftliche Multiplikation, schriftliche Division, Übertrag, Überschlag, Probe, halbschriftlich rechnen]
+fragen: ['Wie rechnet man schriftlich minus?', 'Was ist ein Übertrag?', 'Wie geht schriftliches Teilen?', 'Wozu braucht man einen Überschlag?']
+werkzeuge: [schriftlich, rechenbrett]
+experimente:
+  - { titel: 'Der Übertrag', werte: { op: plus, a: 3847, b: 586 }, auftrag: 'Gehe Schritt für Schritt. An welchen Stellen entsteht ein Übertrag?', beobachtung: 'Bei den Einern (13), den Zehnern (13) und den Hundertern (14). Aus 10 Einern wird jedes Mal ein Zehner und so weiter. Das Ergebnis ist 4433.' }
+  - { titel: 'Minus über die Null', werte: { op: minus, a: 5003, b: 1467 }, auftrag: 'Schätze zuerst: Liegt das Ergebnis näher bei 3000 oder bei 4000? Rechne dann nach.', beobachtung: 'Der Überschlag 5000 − 1500 = 3500 liegt in der Mitte. Genau sind es 3536, also etwas näher bei 4000.' }
+  - { titel: 'Zwei Zeilen', werte: { op: mal, a: 214, b: 23 }, auftrag: 'Warum rückt die Zeile für die 2 um eine Stelle nach links?', beobachtung: 'Die 2 steht für 20. 214 · 20 = 4280 und 214 · 3 = 642. Zusammen sind es 4922.' }
+  - { titel: 'Teilen von links', werte: { op: geteilt, a: 936, b: 4 }, auftrag: 'Teile zuerst die Hunderter. Was passiert mit dem einen Hunderter, der übrig bleibt?', beobachtung: '9 Hunderter durch 4 sind 2, einer bleibt übrig. Er wird in 10 Zehner getauscht und kommt zu den 3 Zehnern. Das Ergebnis ist 234.' }
+ebenen:
+  einfach: |
+    Große Zahlen rechnest du **Stelle für Stelle**. Schreibe Einer unter Einer, Zehner unter Zehner.
+    Fange beim Plusrechnen rechts an. Kommt mehr als 9 heraus, tauschst du 10 Einer in 1 Zehner. Dieser Zehner ist der **Übertrag**.
+    Schätze vorher, was ungefähr herauskommt. Dann merkst du, wenn etwas nicht stimmt.
+  schule: |
+    - **Plus**: von rechts nach links, den Übertrag zur nächsten Stelle dazuzählen.
+    - **Minus**: von rechts nach links. Reicht eine Stelle nicht, tauschst du 1 aus der nächsten Stelle in 10.
+    - **Mal**: mit jeder Ziffer einzeln malnehmen, die Zeilen richtig einrücken, dann zusammenzählen.
+    - **Geteilt**: von links nach rechts. Teilen, malnehmen, abziehen, nächste Ziffer herunterholen.
+    Der **Überschlag** rechnet mit runden Zahlen: $389 \cdot 21 \approx 400 \cdot 20 = 8\,000$. Die **Probe** nutzt die Umkehraufgabe.
+  fortgeschritten: |
+    Alle Verfahren sind geschickte Buchhaltung mit Stellenwerten. Beim Malnehmen steckt das **Distributivgesetz** dahinter: $214 \cdot 23 = 214 \cdot 20 + 214 \cdot 3$.
+    Beim Teilen wird die Zahl von links her in teilbare Stücke zerlegt: $936 : 4 = (800 + 120 + 16) : 4 = 200 + 30 + 4$.
+    Bei Minus gibt es zwei übliche Schreibweisen: **Entbündeln** (oben 1 wegnehmen) und **Ergänzen** (unten 1 dazugeben). Beide liefern dasselbe, weil sich die Differenz nicht ändert, wenn man oben und unten gleich viel dazuzählt.
+    Ein Überschlag ist nur eine **Näherung**. Er findet grobe Fehler, etwa eine vergessene Null, aber keine kleinen Rechenfehler.
+  universitaet: |
+    Schriftliches Rechnen ist ein **Algorithmus** auf Ziffernfolgen. Für $x = \sum x_i b^i$ und $y = \sum y_i b^i$ berechnet die Addition mit $c_0 = 0$ nacheinander $x_i + y_i + c_i = c_{i+1} \cdot b + s_i$ mit $0 \le s_i < b$. Der Übertrag $c_{i+1}$ ist bei zwei Summanden immer 0 oder 1, denn $x_i + y_i + c_i \le 2(b-1) + 1 < 2b$.
+    Für zwei $n$-stellige Zahlen braucht die Addition $O(n)$ Ziffernoperationen, die Schulmultiplikation $O(n^2)$. Lange glaubte man, das sei beim Multiplizieren unvermeidlich. Karatsuba zeigte 1960 ein Verfahren mit $O(n^{\log_2 3})$, also etwa $O(n^{1{,}585})$. Es spart eines von vier Teilprodukten durch $x_1 y_0 + x_0 y_1 = (x_1 + x_0)(y_1 + y_0) - x_1 y_1 - x_0 y_0$.
+    Mehr über solche Laufzeiten steht unter [Rekursion und Komplexität](thema:rekursion-komplexitaet).
+formeln:
+  - { name: Übertrag, latex: '10 \text{ E} = 1 \text{ Z}, \quad 10 \text{ Z} = 1 \text{ H}', aussage: 'Sind an einer Stelle 10 oder mehr zusammen, wandert ein Bündel zur nächsten Stelle.', gilt: 'Beim Plusrechnen und Malnehmen an jeder Stelle.' }
+  - { name: Malnehmen in Teilen, latex: 'a \cdot (b + c) = a \cdot b + a \cdot c', aussage: 'Man darf mit Zehnern und Einern einzeln malnehmen und dann zusammenzählen.', gilt: 'Für alle Zahlen.' }
+  - { name: Probe beim Teilen, latex: '\text{Ergebnis} \cdot \text{Teiler} + \text{Rest} = \text{Ausgangszahl}', aussage: 'Malnehmen macht das Teilen rückgängig. Der Rest kommt dazu.', gilt: 'Für Teilen mit und ohne Rest.' }
+beispiele:
+  - titel: Schriftlich teilen
+    gegeben: '$852 : 6$'
+    gesucht: das Ergebnis
+    methode: Schriftliche Division von links nach rechts
+    warum: Links stehen die großen Einheiten. Was dort übrig bleibt, kann man in kleinere tauschen und weiter verteilen.
+    schritte:
+      - { text: 'Hunderter: 6 passt 1-mal in 8, es bleiben 2 Hunderter.', latex: '8 - 1 \cdot 6 = 2' }
+      - { text: 'Hole die 5 herunter. Es sind 25 Zehner, 6 passt 4-mal, 1 bleibt.', latex: '25 - 4 \cdot 6 = 1' }
+      - { text: 'Hole die 2 herunter. Es sind 12 Einer, 6 passt genau 2-mal.', latex: '12 - 2 \cdot 6 = 0' }
+      - { text: 'Die Ziffern des Ergebnisses sind 1, 4 und 2.', latex: '852 : 6 = 142' }
+    ergebnis: '142. Der Überschlag $900 : 6 = 150$ passt. Probe: $142 \cdot 6 = 852$.'
+fehler:
+  - { falsch: 'Bei 52 − 27 rechne ich unten 7 − 2 = 5 und bekomme 35.', richtig: 'Du musst von oben nach unten abziehen. 2 − 7 geht nicht, also tauschst du einen Zehner: 12 − 7 = 5 und 4 − 2 = 2. Das Ergebnis ist 25.' }
+  - { falsch: 'Bei 408 : 4 kommt 12 heraus.', richtig: 'Die 0 in der Mitte braucht auch eine Stelle im Ergebnis: 4 durch 4 ist 1, 0 durch 4 ist 0, 8 durch 4 ist 2. Es sind 102. Der Überschlag 400 : 4 = 100 warnt dich.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Rechne schriftlich: $2\,768 + 1\,457$.', ergebnis: '2768+1457', hinweise: ['Schreibe Einer unter Einer und beginne rechts.', '8 + 7 = 15. Schreibe 5 und merke 1.'], loesung: [{ text: 'Einer: 8 + 7 = 15, schreibe 5, übertrage 1.' }, { text: 'Zehner: 6 + 5 + 1 = 12, schreibe 2, übertrage 1.' }, { text: 'Hunderter: 7 + 4 + 1 = 12, schreibe 2, übertrage 1.' }, { text: 'Tausender: 2 + 1 + 1 = 4.', latex: '2\,768 + 1\,457 = 4\,225' }], irrtum: 'Wer 3115 erhält, hat alle Überträge vergessen.' }
+  - art: wahl
+    grad: 1
+    aufgabe: 'Welcher Überschlag passt am besten zu $612 \cdot 38$?'
+    hinweise: ['Runde jede Zahl so, dass du leicht im Kopf rechnen kannst.', '612 liegt nah bei 600. Wohin rundest du 38?']
+    antworten: [{ t: '$600 \cdot 40 = 24\,000$', richtig: true, weil: 'Beide Zahlen sind passend gerundet. Genau sind es 23 256.' }, { t: '$600 \cdot 30 = 18\,000$', weil: '38 liegt näher an 40 als an 30.' }, { t: '$600 \cdot 40 = 2\,400$', weil: 'Hier fehlt eine Null. 6 · 4 = 24, und dazu kommen drei Nullen.' }]
+    loesung: [{ text: 'Auf 600 und 40 runden.', latex: '600 \cdot 40 = 24\,000' }]
+  - { art: ordnen, grad: 2, aufgabe: 'Bringe die Schritte von $435 : 3$ in die richtige Reihenfolge.', teile: ['4 Hunderter durch 3 ist 1, Rest 1', 'Die 3 herunterholen: 13 Zehner', '13 Zehner durch 3 ist 4, Rest 1', 'Die 5 herunterholen: 15 Einer', '15 Einer durch 3 ist 5, Rest 0'], hinweise: ['Beim Teilen beginnst du links bei den Hundertern.', 'Erst teilen, dann die nächste Ziffer herunterholen.'], loesung: [{ text: 'Von links nach rechts: Teilen, Rest bestimmen, nächste Ziffer herunterholen.', latex: '435 : 3 = 145' }] }
+  - art: schritte
+    grad: 2
+    aufgabe: 'Berechne $326 \cdot 24$ in Teilen.'
+    hinweise: ['24 besteht aus 2 Zehnern und 4 Einern.', 'Mal 20 heißt: mal 2 und eine Null anhängen.']
+    teile: [{ frage: 'Wie viel ist $326 \cdot 20$?', ergebnis: '326*20' }, { frage: 'Wie viel ist $326 \cdot 4$?', ergebnis: '326*4' }, { frage: 'Und zusammen?', ergebnis: '326*24' }]
+    loesung: [{ text: 'Mit den Zehnern malnehmen.', latex: '326 \cdot 20 = 6\,520' }, { text: 'Mit den Einern malnehmen.', latex: '326 \cdot 4 = 1\,304' }, { text: 'Zusammenzählen.', latex: '6\,520 + 1\,304 = 7\,824' }]
+    irrtum: 'Wer die Zeile für die Zehner nicht einrückt, rechnet 652 + 1304 = 1956. Der Überschlag 300 · 24 = 7200 zeigt den Fehler.'
+  - { art: zahl, grad: 3, aufgabe: 'Eine Schule hat 1 200 € für Bücher. Sie kauft 47 Bücher zu je 18 €. Wie viel Geld bleibt übrig?', ergebnis: '1200-47*18', einheit: '€', hinweise: ['Berechne zuerst, was alle Bücher kosten.', '$47 \cdot 18 = 47 \cdot 20 - 47 \cdot 2$.', 'Ziehe die Kosten von 1200 ab.'], loesung: [{ text: 'Kosten der Bücher.', latex: '47 \cdot 18 = 846' }, { text: 'Vom Geld abziehen.', latex: '1\,200 - 846 = 354' }] }
+verbindungen: [{ zu: stellenwerte, warum: 'Der Übertrag ist nichts anderes als Bündeln.' }, { zu: einmaleins, warum: 'Jeder kleine Schritt beim Malnehmen und Teilen ist eine Einmaleinsaufgabe.' }, { zu: dezimalzahlen, warum: 'Dieselben Verfahren funktionieren mit Komma.' }, { zu: rekursion-komplexitaet, warum: 'Dort zählt man, wie viele Schritte ein Verfahren braucht.' }]
+quellen:
+  - { titel: 'Serlo: Mathematik', url: 'https://de.serlo.org/mathe', hinweis: 'Freie Lernplattform auf Deutsch.' }
+  - { titel: 'Wikipedia: Schriftliche Division', url: 'https://de.wikipedia.org/wiki/Schriftliche_Division', hinweis: 'Für Lehrkräfte und Neugierige.' }

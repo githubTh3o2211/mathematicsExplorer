@@ -1,0 +1,93 @@
+id: dualraum-tensoren
+titel: Dualräume, Tensoren und Operatoren
+fach: lineare-algebra
+stufe: 4
+grad: 3
+teaser: Ein Messgerät macht aus einem Vektor eine Zahl. Auch Messgeräte kann man addieren, und sie bilden selbst einen Vektorraum.
+umfasst: [Linearform, Dualraum, Dualbasis, duale Abbildung, Bidualraum, Annihilator, Tensorprodukt, elementarer Tensor, Tensorrang, adjungierter Operator, selbstadjungiert, unitär, Operatornorm]
+fragen: ['Was ist eine Linearform?', 'Wozu braucht man den Dualraum?', 'Was ist ein Tensor?', 'Was ist ein adjungierter Operator?']
+werkzeuge: [flaeche3d, matrix, vektor2d]
+experimente:
+  - { titel: 'Eine Linearform als schiefe Ebene', werte: { f: '2x+y', x0: 1, y0: 1, tangential: false, hoehenlinien: true }, auftrag: 'Die Funktion ordnet jedem Vektor eine Zahl zu. Wie sehen die Höhenlinien aus, und wo ist der Wert 0?', beobachtung: 'Es sind parallele Geraden in gleichen Abständen. Die Höhenlinie 0 geht durch den Ursprung und ist der Kern. In (1|1) ist der Wert 3, der Gradient ist überall (2|1).' }
+  - { titel: 'Messen mit dem Skalarprodukt', werkzeug: vektor2d, werte: { op: skalarprodukt, ax: 2, ay: 1, bx: 1, by: -2 }, auftrag: 'Halte a = (2|1) fest und bewege b. Für welche b ist das Ergebnis 0?', beobachtung: 'Für (1|−2) und alle seine Vielfachen. Das feste a macht aus jedem b die Zahl $2b_1 + b_2$. Das ist dieselbe Linearform wie im ersten Experiment.' }
+  - { titel: 'Ein Tensor mit Rang 1', werkzeug: matrix, werte: { vorlage: frei, a: 1, b: 2, c: 0.5, d: 1, t: 1 }, auftrag: 'Die Matrix ist das Produkt der Spalte (2|1) mit der Zeile (0,5|1). Was macht sie mit der Ebene?', beobachtung: 'Alles landet auf der Geraden durch (2|1). Die Zeile misst zuerst eine Zahl, die Spalte gibt die Richtung vor. Die Determinante ist 0.' }
+ebenen:
+  einfach: |
+    Du kaufst Äpfel und Brötchen. Dein Einkauf sind zwei Zahlen: wie viele Äpfel, wie viele Brötchen.
+    Die **Preisliste** macht daraus eine einzige Zahl, den Betrag an der Kasse. Doppelter Einkauf, doppelter Betrag.
+    Preislisten kann man auch vergleichen und zusammenzählen. Einkäufe und Preislisten sind also zwei verschiedene Arten von Listen, die zueinander passen.
+  schule: |
+    Eine **Linearform** ordnet jedem Vektor eine Zahl zu und verträgt sich mit Summen und Vielfachen. Auf $\mathbb{R}^2$ hat sie immer die Form $\varphi(x, y) = ax + by$. Man schreibt sie als **Zeile** $(a \;\; b)$, Vektoren dagegen als Spalte.
+    Beispiel: Kostet ein Apfel 0,50 Euro und ein Brötchen 0,80 Euro, ist $\varphi(x, y) = 0{,}5x + 0{,}8y$ der Preis des Einkaufs.
+    Alle Linearformen auf einem Vektorraum $V$ bilden zusammen wieder einen Vektorraum, den **Dualraum** $V^\ast$.
+    Zeile mal Spalte ergibt eine Zahl. Spalte mal Zeile ergibt eine ganze Matrix. Sie ist das einfachste Beispiel für einen **Tensor**.
+  fortgeschritten: |
+    Zu jeder Basis $b_1, \dots, b_n$ gehört die **Dualbasis** $\varphi_1, \dots, \varphi_n$ mit $\varphi_i(b_j) = 1$ für $i = j$ und sonst 0. $\varphi_i$ liest die $i$-te Koordinate ab. Schreibt man die $b_j$ in die Spalten von $B$, stehen die $\varphi_i$ in den Zeilen von $B^{-1}$.
+    Ein **Tensor** ist eine Größe, die in mehreren Argumenten linear ist. Skalarprodukt und Determinante sind Beispiele. In Koordinaten ist er ein Zahlenfeld mit mehreren Indizes, das sich beim Basiswechsel auf festgelegte Weise ändert.
+    Der **adjungierte Operator** $A^\ast$ schiebt eine Abbildung im Skalarprodukt auf die andere Seite: $\langle Ax, y \rangle = \langle x, A^\ast y \rangle$. Für reelle Matrizen und das Standardskalarprodukt ist $A^\ast = A^T$, für komplexe $A^\ast = \overline{A}^T$.
+  universitaet: |
+    $V^\ast = \operatorname{Hom}(V, K)$. Für $\dim V < \infty$ ist $V \cong V^\ast$, aber nur nach Wahl einer Basis oder einer nicht ausgearteten Bilinearform. **Kanonisch** ist dagegen $V \to V^{\ast\ast}$, $v \mapsto (\varphi \mapsto \varphi(v))$. Diese Abbildung ist immer injektiv und genau für endlichdimensionales $V$ ein Isomorphismus.
+    Die **duale Abbildung** $f^\ast: W^\ast \to V^\ast$, $\psi \mapsto \psi \circ f$ hat bezüglich der Dualbasen die transponierte Matrix. Für endliche Dimensionen folgt daraus: Zeilenrang gleich Spaltenrang.
+    Das **Tensorprodukt** $V \otimes W$ ist durch eine universelle Eigenschaft bestimmt: Jede bilineare Abbildung $V \times W \to X$ faktorisiert eindeutig über $(v, w) \mapsto v \otimes w$. Für endliche Dimensionen gilt $\dim(V \otimes W) = \dim V \cdot \dim W$ und $V^\ast \otimes W \cong \operatorname{Hom}(V, W)$. Nicht jeder Tensor ist elementar: $e_1 \otimes e_1 + e_2 \otimes e_2$ entspricht der Einheitsmatrix und hat Rang 2.
+    Ein linearer Operator $T$ zwischen normierten Räumen ist genau dann stetig, wenn die **Operatornorm** $\|T\| = \sup_{\|x\| \le 1} \|Tx\|$ endlich ist. In endlicher Dimension ist das immer der Fall. Auf Hilberträumen existiert zu jedem beschränkten $T$ genau ein beschränkter adjungierter Operator (Darstellungssatz von [Riesz](thema:funktionalanalysis)). $T$ heißt selbstadjungiert für $T^\ast = T$, unitär für $T^\ast T = TT^\ast = \mathrm{id}$ und normal für $T^\ast T = TT^\ast$.
+formeln:
+  - { name: Dualbasis, latex: '\varphi_i(b_j) = \delta_{ij} = \begin{cases} 1 & i = j \\ 0 & i \neq j \end{cases}', aussage: 'Jede Linearform der Dualbasis liest genau eine Koordinate ab.', gilt: 'Für eine Basis $b_1, \dots, b_n$ eines endlichdimensionalen Vektorraums. Die $\varphi_i$ sind dadurch eindeutig bestimmt.' }
+  - { name: Adjungierter Operator, latex: '\langle Ax, y \rangle = \langle x, A^\ast y \rangle \quad \text{für alle } x, y', aussage: 'Der Operator wechselt im Skalarprodukt die Seite.', gilt: 'Für lineare Abbildungen zwischen endlichdimensionalen Räumen mit Skalarprodukt, allgemeiner für beschränkte Operatoren auf Hilberträumen.' }
+  - { name: Elementarer Tensor in Koordinaten, latex: 'v \otimes w \;\leftrightarrow\; v\,w^T = \begin{pmatrix} v_1w_1 & v_1w_2 \\ v_2w_1 & v_2w_2 \end{pmatrix}', aussage: 'Alle Produkte der Koordinaten in einem Feld. Die Matrix hat Rang 1, wenn beide Vektoren nicht 0 sind.', gilt: 'Hier für $v, w \in \mathbb{R}^2$. Allgemein hat $v \otimes w$ die Koordinaten $v_iw_j$.' }
+beispiele:
+  - titel: Eine Dualbasis berechnen
+    gegeben: 'die Basis $b_1 = (2, 1)$, $b_2 = (1, 1)$ des $\mathbb{R}^2$'
+    gesucht: 'die Dualbasis $\varphi_1, \varphi_2$'
+    methode: Inverse Matrix
+    warum: 'Die Bedingungen $\varphi_i(b_j) = \delta_{ij}$ bedeuten in Matrixform: Zeilenmatrix der $\varphi_i$ mal Spaltenmatrix der $b_j$ ergibt $E$.'
+    schritte:
+      - { text: 'Basisvektoren in die Spalten schreiben.', latex: 'B = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}, \qquad \det B = 1' }
+      - { text: 'Inverse berechnen.', latex: 'B^{-1} = \begin{pmatrix} 1 & -1 \\ -1 & 2 \end{pmatrix}' }
+      - { text: 'Zeilen ablesen.', latex: '\varphi_1(x, y) = x - y, \qquad \varphi_2(x, y) = -x + 2y' }
+    ergebnis: 'Probe: $\varphi_1(2, 1) = 1$, $\varphi_1(1, 1) = 0$, $\varphi_2(2, 1) = 0$, $\varphi_2(1, 1) = 1$. Der Vektor $(5, 3)$ hat also die Koordinaten $\varphi_1 = 2$ und $\varphi_2 = 1$, und wirklich ist $2b_1 + b_2 = (5, 3)$.'
+  - titel: Der adjungierte Operator in Zahlen
+    gegeben: '$A = \begin{pmatrix} 1 & 2 \\ 0 & 3 \end{pmatrix}$, $x = (1, 1)$, $y = (2, -1)$ mit dem Standardskalarprodukt'
+    gesucht: 'die Probe von $\langle Ax, y \rangle = \langle x, A^Ty \rangle$'
+    methode: Beide Seiten getrennt berechnen
+    warum: 'So sieht man an Zahlen, was es heißt, dass die Matrix die Seite wechselt.'
+    schritte:
+      - { text: 'Linke Seite.', latex: 'Ax = \begin{pmatrix} 3 \\ 3 \end{pmatrix}, \qquad \langle Ax, y \rangle = 6 - 3 = 3' }
+      - { text: 'Rechte Seite.', latex: 'A^Ty = \begin{pmatrix} 1 & 0 \\ 2 & 3 \end{pmatrix} \begin{pmatrix} 2 \\ -1 \end{pmatrix} = \begin{pmatrix} 2 \\ 1 \end{pmatrix}, \qquad \langle x, A^Ty \rangle = 2 + 1 = 3' }
+    ergebnis: 'Beide Seiten sind 3. Allgemein folgt es aus $(Ax)^Ty = x^TA^Ty$.'
+beweise:
+  - id: dualbasis
+    titel: Die Dualbasis ist eine Basis des Dualraums
+    satz: 'Ist $b_1, \dots, b_n$ eine Basis von $V$, so gibt es genau ein System $\varphi_1, \dots, \varphi_n \in V^\ast$ mit $\varphi_i(b_j) = \delta_{ij}$, und dieses ist eine Basis von $V^\ast$. Insbesondere ist $\dim V^\ast = \dim V$.'
+    voraussetzungen: ['$V$ ist ein Vektorraum der endlichen Dimension $n$ über einem Körper $K$.', 'Prinzip der linearen Fortsetzung: Eine lineare Abbildung ist durch beliebig vorgegebene Werte auf einer Basis eindeutig festgelegt.']
+    idee: 'Lineare Abbildungen vergleicht man auf einer Basis. Setzt man $b_j$ ein, bleibt von einer Summe der $\varphi_i$ nur ein Koeffizient übrig.'
+    schritte:
+      - { aussage: 'Die $\varphi_i$ existieren und sind eindeutig bestimmt.', latex: '\varphi_i(b_j) = \delta_{ij} \quad (j = 1, \dots, n)', grund: 'Prinzip der linearen Fortsetzung', warum: 'Für jedes feste $i$ sind die Werte auf allen Basisvektoren vorgegeben.' }
+      - { aussage: 'Sie sind linear unabhängig. Sei dazu eine Linearkombination die Nullabbildung.', latex: '\sum_{i=1}^n c_i\varphi_i = 0 \;\Rightarrow\; 0 = \sum_{i=1}^n c_i\varphi_i(b_j) = c_j', grund: 'Einsetzen von $b_j$', warum: 'Die Nullabbildung hat auf jedem Vektor den Wert 0. Das geht für jedes $j$, also sind alle Koeffizienten 0.' }
+      - { aussage: 'Sie erzeugen $V^\ast$. Zu $\varphi \in V^\ast$ betrachte die folgende Linearform.', latex: '\psi = \sum_{i=1}^n \varphi(b_i)\,\varphi_i', grund: 'Definition', warum: 'Die Koeffizienten $\varphi(b_i)$ sind Elemente von $K$, also ist $\psi$ eine Linearkombination der $\varphi_i$.' }
+      - { aussage: '$\psi$ und $\varphi$ stimmen auf der Basis überein.', latex: '\psi(b_j) = \sum_{i=1}^n \varphi(b_i)\,\delta_{ij} = \varphi(b_j)', grund: 'Schritt 1', warum: 'Von der Summe bleibt nur der Summand mit $i = j$.' }
+      - { aussage: 'Also ist $\varphi = \psi$.', latex: '\varphi = \sum_{i=1}^n \varphi(b_i)\,\varphi_i', grund: 'Prinzip der linearen Fortsetzung (Eindeutigkeit)', warum: 'Zwei lineare Abbildungen, die auf einer Basis gleich sind, sind überall gleich.' }
+    schluss: '$\varphi_1, \dots, \varphi_n$ ist eine Basis mit $n$ Elementen. In unendlicher Dimension klappt Schritt 3 nicht, weil die Summe unendlich viele Summanden haben könnte. Dort ist $V^\ast$ echt größer als $V$.'
+fehler:
+  - { falsch: '$\varphi_1$ hängt nur von $b_1$ ab.', richtig: '$\varphi_1$ muss auf allen anderen Basisvektoren 0 sein. Ändert man $b_2$, ändert sich im Allgemeinen auch $\varphi_1$.' }
+  - { falsch: 'Jeder Tensor in $V \otimes W$ hat die Form $v \otimes w$.', richtig: 'Das sind nur die elementaren Tensoren. Im Allgemeinen braucht man Summen davon. Bei Matrizen: Nur solche mit Rang höchstens 1 sind ein Produkt Spalte mal Zeile.' }
+aufgaben:
+  - { art: formel, grad: 1, aufgabe: 'Die Linearform $\varphi$ auf $\mathbb{R}^2$ erfüllt $\varphi(1, 0) = 4$ und $\varphi(0, 1) = -3$. Gib $\varphi(x, y)$ an.', ergebnis: '4x-3y', hinweise: ['Zerlege $(x, y) = x\,(1, 0) + y\,(0, 1)$.', 'Benutze die Linearität.'], loesung: [{ text: 'Lineare Fortsetzung.', latex: '\varphi(x, y) = x\,\varphi(1, 0) + y\,\varphi(0, 1) = 4x - 3y' }] }
+  - { art: formel, grad: 2, aufgabe: 'Bestimme $\varphi_1(x, y)$ aus der Dualbasis zu $b_1 = (1, 1)$, $b_2 = (1, -1)$.', ergebnis: '(x+y)/2', hinweise: ['Setze $\varphi_1(x, y) = ax + by$ an.', 'Es muss $a + b = 1$ und $a - b = 0$ gelten.'], loesung: [{ text: 'Gleichungen lösen.', latex: 'a = b = \tfrac{1}{2} \;\Rightarrow\; \varphi_1(x, y) = \frac{x + y}{2}' }], irrtum: '$x + y$ ergibt auf $b_1$ den Wert 2 statt 1.' }
+  - { art: zahl, grad: 1, aufgabe: 'Welche Dimension hat $\mathbb{R}^3 \otimes \mathbb{R}^4$?', ergebnis: '3*4', hinweise: ['Eine Basis sind alle $e_i \otimes f_j$.', 'Wie viele Paare $(i, j)$ gibt es?'], loesung: [{ text: 'Paare zählen.', latex: '3 \cdot 4 = 12' }], irrtum: '7 ist die Dimension der direkten Summe $\mathbb{R}^3 \oplus \mathbb{R}^4$.' }
+  - art: schritte
+    grad: 2
+    aufgabe: 'Berechne für $v = (2, 1)$ und $w = (3, 4)$ die Matrix $M = v\,w^T$.'
+    hinweise: ['In Zeile $i$ und Spalte $j$ steht $v_iw_j$.', '$M = \begin{pmatrix} 6 & 8 \\ 3 & 4 \end{pmatrix}$']
+    teile: [{ frage: 'Welcher Eintrag steht rechts oben?', ergebnis: '2*4' }, { frage: 'Wie groß ist die Spur von $M$?', ergebnis: '2*3+1*4' }, { frage: 'Wie groß ist $\det M$?', ergebnis: '6*4-8*3' }]
+    loesung: [{ text: 'Alle Produkte bilden.', latex: 'M = \begin{pmatrix} 6 & 8 \\ 3 & 4 \end{pmatrix}' }, { text: 'Die Spur ist das Skalarprodukt $\langle v, w \rangle = 10$. Die Determinante ist 0, weil beide Zeilen Vielfache von $w$ sind.' }]
+  - art: wahl
+    grad: 3
+    aufgabe: '$V$ ist endlichdimensional. Welcher Isomorphismus braucht keine Wahl einer Basis oder eines Skalarprodukts?'
+    hinweise: ['Kannst du die Abbildung hinschreiben, ohne Koordinaten zu benutzen?', 'Ein Vektor kann Linearformen auswerten.']
+    antworten: [{ t: '$V \to V^{\ast\ast}$ mit $v \mapsto (\varphi \mapsto \varphi(v))$', richtig: true, weil: 'Die Vorschrift benutzt nur das Auswerten. Sie ist injektiv, und die Dimensionen stimmen überein.' }, { t: '$V \to V^\ast$ mit $b_i \mapsto \varphi_i$', weil: 'Die Dualbasis hängt von der gewählten Basis ab. Eine andere Basis liefert im Allgemeinen eine andere Abbildung.' }, { t: '$V \to K^n$ mit $v \mapsto$ Koordinaten von $v$', weil: 'Koordinaten gibt es erst nach Wahl einer Basis.' }]
+    loesung: [{ text: 'Nur die Abbildung in den Bidualraum ist kanonisch.' }]
+  - { art: ordnen, grad: 2, aufgabe: 'Ordne den Beweis, dass die Dualbasis den Dualraum erzeugt.', teile: ['Nimm eine beliebige Linearform $\varphi \in V^\ast$.', 'Bilde $\psi = \sum_i \varphi(b_i)\,\varphi_i$.', 'Setze $b_j$ ein und erhalte $\psi(b_j) = \varphi(b_j)$.', 'Lineare Abbildungen, die auf einer Basis übereinstimmen, sind gleich, also $\varphi = \psi$.'], hinweise: ['Erst der Kandidat, dann der Vergleich auf der Basis.'], loesung: [{ text: 'Linearform wählen, Kandidat bilden, auf der Basis vergleichen, Gleichheit folgern.' }] }
+verbindungen: [{ zu: lineare-abbildungen, warum: 'Linearformen sind lineare Abbildungen in den Körper.' }, { zu: spektralsatz, warum: 'Selbstadjungierte Operatoren haben eine Orthonormalbasis aus Eigenvektoren.' }, { zu: funktionalanalysis, warum: 'Dort werden Operatoren und Dualräume in unendlicher Dimension untersucht.' }, { zu: riemannsche-geometrie, warum: 'Metrik und Krümmung sind Tensoren.' }]
+quellen:
+  - { titel: 'Wikipedia: Dualraum', url: 'https://de.wikipedia.org/wiki/Dualraum', hinweis: 'Algebraischer und topologischer Dualraum.' }
+  - { titel: 'Wikipedia: Tensor', url: 'https://de.wikipedia.org/wiki/Tensor', hinweis: 'Verschiedene Zugänge zum Tensorbegriff.' }

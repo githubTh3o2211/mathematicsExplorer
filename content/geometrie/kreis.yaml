@@ -1,0 +1,109 @@
+id: kreis
+titel: Kreis und Pi
+fach: geometrie
+stufe: 2
+grad: 2
+teaser: Jeder Kreis, ob Münze oder Mondbahn, trägt dieselbe Zahl in sich. Und jeder Halbkreis einen rechten Winkel.
+umfasst: [Radius, Durchmesser, Umfang, Kreisfläche, Kreiszahl Pi, Kreisbogen, Kreissektor, Kreisring, Tangente, Satz des Thales, Umfangswinkel]
+fragen: ['Was ist Pi und woher kommt die Zahl?', 'Wie berechnet man Umfang und Fläche eines Kreises?', 'Warum entsteht über dem Durchmesser immer ein rechter Winkel?', 'Passt in eine doppelt so breite Pizza doppelt so viel?']
+werkzeuge: [kreis, thales]
+experimente:
+  - { titel: Ein Rad abrollen, werte: { ansicht: abrollen, r: 1 }, auftrag: 'Rolle den Kreis einmal ab. Wie oft passt der Durchmesser in die Strecke?', beobachtung: 'Etwas mehr als dreimal, genau $\pi$-mal. Bei Radius 1 ist die Strecke $2\pi \approx 6{,}28$ lang. Bei anderem Radius ändert sich die Strecke, das Verhältnis zum Durchmesser nicht.' }
+  - { titel: Den Kreis aufschneiden, werte: { ansicht: sektoren, r: 2, n: 24 }, auftrag: 'Erhöhe die Zahl der Tortenstücke. Welcher Form nähert sich die Figur?', beobachtung: 'Einem Rechteck. Seine Höhe nähert sich dem Radius, seine Breite dem halben Umfang $\pi r$. Das ergibt die Fläche $\pi r \cdot r = \pi r^2$, hier $4\pi \approx 12{,}57$.' }
+  - { titel: Wie Archimedes rechnete, werte: { ansicht: vielecke, r: 1, n: 6 }, auftrag: 'Das innere Sechseck hat den Umfang 6. Welche Näherung für $\pi$ ergibt das? Erhöhe $n$ bis 96.', beobachtung: 'Umfang durch Durchmesser ist beim Sechseck 3. Beim 96-Eck sind es schon etwa 3,1410. Das innere Vieleck bleibt immer etwas unter $\pi \approx 3{,}14159$.' }
+  - { titel: Der Halbkreis von Thales, werkzeug: thales, werte: { winkel: 65, hilfslinie: true }, auftrag: 'Wandere mit dem Punkt über den Halbkreis. Was bleibt gleich, und was zeigt die Hilfslinie?', beobachtung: 'Der Winkel am Punkt ist immer 90°. Die Hilfslinie ist ein Radius und teilt das Dreieck in zwei gleichschenklige Dreiecke.' }
+ebenen:
+  einfach: |
+    Alle Punkte auf einem Kreis sind gleich weit von der Mitte entfernt. Diese Entfernung heißt **Radius**. Einmal quer durch die Mitte ist der **Durchmesser**, er ist doppelt so lang.
+    Wickelst du einen Faden um eine Dose und legst ihn quer über den Deckel, passt der Deckel gut dreimal hinein. Das ist bei jeder Dose so. Die genaue Zahl heißt **Pi**, sie ist etwa 3,14.
+  schule: |
+    - **Umfang**: $U = 2 \pi r = \pi d$
+    - **Fläche**: $A = \pi r^2$
+    - **Kreisbogen** zum Winkel $\alpha$: der Anteil $\frac{\alpha}{360^\circ}$ des Umfangs. Beim **Sektor** nimmst du denselben Anteil der Fläche.
+    - **Kreisring**: große Kreisfläche minus kleine.
+    Wird der Radius verdoppelt, verdoppelt sich der Umfang, die Fläche wird aber viermal so groß.
+    **Satz des Thales**: Liegt $C$ auf dem Kreis mit dem Durchmesser $AB$, dann ist der Winkel bei $C$ ein rechter. So konstruierst du rechte Winkel nur mit Zirkel und Lineal. Hier steht der [Beweis](beweis:thales).
+  fortgeschritten: |
+    Der Satz des Thales ist ein Spezialfall des **Umfangswinkelsatzes**: Alle Winkel über derselben Sehne auf derselben Seite sind gleich groß, und zwar halb so groß wie der zugehörige Mittelpunktswinkel. Beim Durchmesser ist der Mittelpunktswinkel 180°, die Hälfte sind 90°.
+    Die Zahl $\pi$ ist **irrational**, ihre Dezimaldarstellung bricht nie ab und wird nie periodisch. $\frac{22}{7}$ und 3,14 sind Näherungen.
+    Archimedes schloss den Kreis zwischen einbeschriebenen und umbeschriebenen 96-Ecken ein und fand $3\frac{10}{71} < \pi < 3\frac{1}{7}$.
+    Die Flächenformel aus den Tortenstücken ist zunächst eine **Beweisidee**: Die Figur ist nie genau ein Rechteck. Exakt wird sie erst als [Grenzwert](thema:folgen-grenzwerte) oder mit dem [Integral](thema:integral).
+  universitaet: |
+    In der Analysis definiert man $\pi$ ohne Geometrie, etwa als das Doppelte der kleinsten positiven Nullstelle des Kosinus, der selbst durch seine Potenzreihe erklärt ist. Bogenlänge und Fläche ergeben sich dann als Sätze: $\int_0^{2\pi} \sqrt{\sin^2 t + \cos^2 t}\, dt = 2\pi$ und $\int_{-1}^{1} 2\sqrt{1 - x^2}\, dx = \pi$.
+    $\pi$ ist irrational (Lambert 1761) und sogar **transzendent**, also keine Nullstelle eines Polynoms $\ne 0$ mit rationalen Koeffizienten (Lindemann 1882). Damit ist die **Quadratur des Kreises** mit Zirkel und Lineal unmöglich, denn konstruierbare Längen sind algebraisch.
+    Der Satz des Thales mit dem Skalarprodukt: Sind $a$ und $c$ Vektoren vom Mittelpunkt zu $A$ und $C$ mit $\|a\| = \|c\|$, so zeigt $-a$ zu $B$, und es ist $\langle a - c, -a - c \rangle = \|c\|^2 - \|a\|^2 = 0$. Dieses Argument gilt in jedem reellen [Skalarproduktraum](thema:spektralsatz).
+formeln:
+  - { name: Kreisumfang, latex: 'U = 2 \pi r', aussage: 'Der Durchmesser passt $\pi$-mal in den Umfang.', gilt: 'Für jeden Kreis in der Ebene mit Radius $r$.' }
+  - { name: Kreisfläche, latex: 'A = \pi r^2', aussage: 'Das Quadrat über dem Radius passt $\pi$-mal in den Kreis.', gilt: 'Für jeden Kreis in der Ebene mit Radius $r$.' }
+  - { name: Bogenlänge und Sektorfläche, latex: 'b = \frac{\alpha}{360^\circ} \cdot 2 \pi r, \qquad A_S = \frac{\alpha}{360^\circ} \cdot \pi r^2', aussage: 'Der Winkel gibt an, welcher Anteil des Kreises gemeint ist.', gilt: 'Für $0^\circ \le \alpha \le 360^\circ$.' }
+  - { name: Satz des Thales, latex: '|MA| = |MB| = |MC| \;\Rightarrow\; \sphericalangle ACB = 90^\circ', aussage: 'Jeder Punkt des Kreises über dem Durchmesser $AB$ sieht den Durchmesser unter einem rechten Winkel.', gilt: '$M$ ist die Mitte von $AB$, und $C$ ist weder $A$ noch $B$.' }
+beispiele:
+  - titel: Strecke mit dem Fahrrad
+    gegeben: Ein Rad mit 70 cm Durchmesser
+    gesucht: Umdrehungen auf 1 km
+    methode: Umfang berechnen und durch ihn teilen
+    warum: 'Bei einer Umdrehung ohne Rutschen rollt das Rad genau seinen Umfang ab.'
+    schritte:
+      - { text: 'Umfang in Metern.', latex: 'U = \pi \cdot 0{,}7 \approx 2{,}199' }
+      - { text: 'Strecke durch Umfang teilen.', latex: '\frac{1000}{0{,}7\,\pi} \approx 454{,}7' }
+    ergebnis: 'Etwa 455 Umdrehungen. Überschlag: 1000 m durch gut 2 m je Umdrehung sind etwas weniger als 500.'
+beweise:
+  - id: thales
+    titel: Satz des Thales
+    satz: 'Liegt der Punkt $C$ auf dem Kreis mit dem Durchmesser $AB$ und ist $C$ weder $A$ noch $B$, so ist der Winkel $\sphericalangle ACB$ ein rechter Winkel.'
+    voraussetzungen: ['$AB$ ist ein Durchmesser, der Mittelpunkt $M$ liegt also auf $AB$.', '$C$ liegt auf dem Kreis und ist von $A$ und $B$ verschieden.']
+    idee: 'Den Radius $MC$ einzeichnen. Er teilt das Dreieck in zwei gleichschenklige Dreiecke, deren Winkel man kennt.'
+    schritte:
+      - { aussage: 'Die drei Strecken vom Mittelpunkt sind gleich lang.', latex: '|MA| = |MB| = |MC| = r', grund: Definition des Kreises, warum: '$A$, $B$ und $C$ liegen alle auf dem Kreis um $M$. Hier geht ein, dass $C$ auf dem Kreis liegt.' }
+      - { aussage: 'Die Dreiecke $AMC$ und $MBC$ sind gleichschenklig mit der Spitze $M$. Ihre Basiswinkel sind jeweils gleich groß.', latex: '\sphericalangle MCA = \sphericalangle CAM = \alpha, \qquad \sphericalangle BCM = \sphericalangle MBC = \beta', grund: '[Basiswinkelsatz](beweis:basiswinkelsatz)', warum: '$C$ liegt nicht auf der Geraden $AB$, weil diese den Kreis nur in $A$ und $B$ trifft. Beide Dreiecke sind also echt.' }
+      - { aussage: 'Der Winkel bei $C$ im großen Dreieck setzt sich aus beiden Teilen zusammen.', latex: '\sphericalangle ACB = \alpha + \beta', grund: Winkel nebeneinander addieren sich, warum: '$M$ liegt zwischen $A$ und $B$, also verläuft $CM$ im Inneren des Winkels bei $C$.' }
+      - { aussage: 'Die Winkelsumme im Dreieck $ABC$ liefert eine Gleichung.', latex: '\alpha + \beta + (\alpha + \beta) = 180^\circ', grund: '[Winkelsumme im Dreieck](beweis:winkelsumme-dreieck)', warum: 'Die Winkel bei $A$, $B$ und $C$ sind $\alpha$, $\beta$ und $\alpha + \beta$.' }
+      - { aussage: 'Durch 2 teilen.', latex: '\alpha + \beta = 90^\circ', grund: Äquivalenzumformung, warum: 'Links steht zweimal dieselbe Summe.' }
+    schluss: 'Der Winkel $\sphericalangle ACB = \alpha + \beta$ ist also 90° groß, egal wo $C$ auf dem Kreis liegt.'
+  - id: thales-umkehrung
+    titel: Umkehrung des Satzes des Thales
+    satz: 'Hat das Dreieck $ABC$ bei $C$ einen rechten Winkel, so liegt $C$ auf dem Kreis mit dem Durchmesser $AB$.'
+    voraussetzungen: ['$ABC$ ist ein Dreieck mit $\sphericalangle ACB = 90^\circ$.', '$M$ ist die Mitte von $AB$.']
+    idee: 'Das Dreieck durch Drehen zu einem Rechteck ergänzen. Im Rechteck sind die Diagonalen gleich lang und halbieren sich.'
+    schritte:
+      - { aussage: 'Spiegele $C$ am Punkt $M$. Das Bild sei $D$.', latex: '|MC| = |MD|, \qquad |MA| = |MB|', grund: Definition der Punktspiegelung, warum: 'Im Viereck $ADBC$ halbieren sich die Diagonalen $AB$ und $CD$ in $M$.' }
+      - { aussage: 'Das Viereck $ADBC$ ist ein Parallelogramm.', grund: 'Halbieren sich die Diagonalen eines Vierecks, ist es ein Parallelogramm', warum: 'Die Punktspiegelung an $M$ vertauscht gegenüberliegende Seiten, deshalb sind sie parallel.' }
+      - { aussage: 'Es ist sogar ein Rechteck.', latex: '\sphericalangle ACB = 90^\circ', grund: Ein Parallelogramm mit einem rechten Winkel ist ein Rechteck, warum: 'Benachbarte Winkel im Parallelogramm ergeben zusammen 180°. Ist einer 90° groß, sind es alle.' }
+      - { aussage: 'Die Diagonalen sind gleich lang und werden von $M$ halbiert.', latex: '|MC| = \frac{1}{2}|CD| = \frac{1}{2}|AB| = |MA|', grund: Diagonalen im Rechteck sind gleich lang, warum: 'Die Diagonalen teilen das Rechteck in Dreiecke, die nach SWS kongruent sind.' }
+    schluss: '$C$ hat von $M$ den Abstand $\frac{1}{2}|AB|$ und liegt damit auf dem Kreis mit dem Durchmesser $AB$.'
+fehler:
+  - { falsch: 'Pi ist 3,14.', richtig: '3,14 ist eine Näherung. $\pi$ hat unendlich viele Nachkommastellen ohne Periode. Runde erst am Ende.' }
+  - { falsch: 'Doppelter Durchmesser, doppelte Fläche.', richtig: 'Der Radius geht quadratisch ein, die Fläche vervierfacht sich.' }
+  - { falsch: '$\pi r^2$ bedeutet $(\pi r)^2$.', richtig: 'Nur der Radius wird quadriert. Für $r = 3$ ist die Fläche $9\pi \approx 28{,}3$.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Ein Kreis hat den Radius 3,5 cm. Berechne den Umfang, gerundet auf zwei Nachkommastellen.', ergebnis: '2*pi*3,5', einheit: cm, toleranz: 0.006, hinweise: ['Welche Formel gehört zum Weg außen herum?', 'Rechne $2 \cdot \pi \cdot 3{,}5 = 7\pi$.'], loesung: [{ text: 'In die Umfangsformel einsetzen.', latex: 'U = 2 \pi \cdot 3{,}5 = 7\pi \approx 21{,}99' }], irrtum: '38,48 ist die Fläche in cm².' }
+  - art: schritte
+    grad: 2
+    aufgabe: 'Eine große Pizza hat 40 cm Durchmesser, eine kleine 28 cm. Ist eine große mehr als zwei kleine? Runde auf ganze cm².'
+    hinweise: ['Rechne mit dem Radius, nicht mit dem Durchmesser.', 'Die Radien sind 20 cm und 14 cm.']
+    teile: [{ frage: 'Wie groß ist die Fläche der großen Pizza?', ergebnis: 'pi*20^2', einheit: cm², toleranz: 0.6 }, { frage: 'Wie groß ist die Fläche von zwei kleinen zusammen?', ergebnis: '2*pi*14^2', einheit: cm², toleranz: 0.6 }]
+    loesung: [{ text: 'Große Pizza.', latex: '\pi \cdot 20^2 = 400\pi \approx 1257' }, { text: 'Zwei kleine Pizzen.', latex: '2 \cdot \pi \cdot 14^2 = 392\pi \approx 1232' }, { text: 'Die eine große ist knapp mehr als zwei kleine.' }]
+    irrtum: 'Wer die Durchmesser addiert, hält 56 cm für mehr als 40 cm. Es zählen aber die Quadrate.'
+  - art: konstruktion
+    grad: 2
+    aufgabe: 'Ziehe $C$ so, dass das Dreieck bei $C$ einen rechten Winkel hat und $C$ genau 2 über der Strecke $AB$ liegt.'
+    x: [-1, 6]
+    y: [-1, 5]
+    punkte: { A: [0, 0], B: [5, 0], C: [3, 4] }
+    beweglich: [C]
+    strecken: [AB, BC, AC]
+    bedingungen: [{ text: 'Der Winkel bei C ist 90° groß', 'null': '(x_A-x_C)*(x_B-x_C)+(y_A-y_C)*(y_B-y_C)' }, { text: 'C liegt 2 über AB', 'null': 'y_C-2' }]
+    hinweise: ['Auf welcher Linie liegen alle Punkte mit rechtem Winkel über $AB$?', 'Der Thaleskreis hat den Mittelpunkt $(2{,}5 \mid 0)$ und den Radius 2,5.', 'Geh von der Mitte 1,5 zur Seite, denn $1{,}5^2 + 2^2 = 2{,}5^2$.']
+    loesung: [{ text: '$C$ liegt auf dem Thaleskreis über $AB$ und auf der Höhe 2.', latex: '(x - 2{,}5)^2 + 2^2 = 2{,}5^2 \;\Rightarrow\; x = 1 \text{ oder } x = 4' }, { text: 'Beide Punkte $(1 \mid 2)$ und $(4 \mid 2)$ sind richtig.' }]
+  - art: wahl
+    grad: 1
+    aufgabe: Der Radius eines Kreises wird verdreifacht. Was passiert mit der Fläche?
+    hinweise: ['Setze $3r$ statt $r$ in die Flächenformel ein.', '$(3r)^2 = 9r^2$']
+    antworten: [{ t: 'Sie wird neunmal so groß.', richtig: true, weil: 'Der Radius wird quadriert, also auch der Faktor 3.' }, { t: 'Sie wird dreimal so groß.', weil: 'Das gilt für den Umfang.' }, { t: 'Sie wird sechsmal so groß.', weil: 'Quadrieren ist nicht dasselbe wie verdoppeln.' }]
+    loesung: [{ text: 'Einsetzen.', latex: '\pi (3r)^2 = 9 \pi r^2' }]
+  - { art: formel, grad: 2, aufgabe: 'Ein Kreisring hat den äußeren Radius $R$ und den inneren Radius $r$. Gib seine Fläche an. Schreibe $\pi$ als pi.', ergebnis: 'pi*(R^2-r^2)', hinweise: ['Große Fläche minus kleine Fläche.', 'Klammere $\pi$ aus.'], loesung: [{ text: 'Flächen subtrahieren.', latex: 'A = \pi R^2 - \pi r^2 = \pi(R^2 - r^2)' }], irrtum: '$\pi(R - r)^2$ ist falsch. Für $R = 5$ und $r = 4$ wäre das $\pi$, richtig ist aber $9\pi$.' }
+  - { art: ordnen, grad: 2, aufgabe: 'Ordne den Beweis des Satzes des Thales.', teile: ['Zeichne den Radius $MC$ ein.', 'Alle Radien sind gleich lang, also sind $AMC$ und $MBC$ gleichschenklig.', 'Nach dem Basiswinkelsatz ist der Winkel bei $C$ gerade $\alpha + \beta$.', 'Winkelsumme im Dreieck $ABC$: $\alpha + \beta + (\alpha + \beta) = 180^\circ$', 'Halbieren ergibt $\alpha + \beta = 90^\circ$.'], hinweise: ['Die Hilfslinie kommt zuerst.', 'Die Winkelsumme braucht alle drei Winkel. Welchen musst du vorher bestimmen?'], loesung: [{ text: 'Hilfslinie, gleichschenklige Dreiecke, Winkel bei $C$, Winkelsumme, halbieren.' }] }
+verbindungen: [{ zu: winkel-dreiecke, warum: 'Basiswinkelsatz und Winkelsumme tragen den Beweis des Thales.' }, { zu: koerperberechnung, warum: 'Zylinder, Kegel und Kugel brauchen Kreisfläche und Umfang.' }, { zu: winkelfunktionen, warum: 'Das Bogenmaß misst Winkel als Bogenlänge am Einheitskreis.' }, { zu: folgen-grenzwerte, warum: 'Die Näherung durch Vielecke ist eine Folge mit dem Grenzwert $\pi$.' }]
+quellen:
+  - { titel: 'Wikipedia: Satz des Thales', url: 'https://de.wikipedia.org/wiki/Satz_des_Thales' }
+  - { titel: 'Wikipedia: Kreiszahl', url: 'https://de.wikipedia.org/wiki/Kreiszahl' }

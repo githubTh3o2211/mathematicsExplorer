@@ -1,0 +1,91 @@
+id: ableitung
+titel: Ableitung
+fach: analysis
+stufe: 3
+grad: 2
+teaser: Wie schnell bist du genau jetzt? Aus zwei Messpunkten, die immer näher zusammenrücken, wird eine Antwort.
+umfasst: [Differenzenquotient, Differentialquotient, Sekante, Tangente, momentane Änderungsrate, Ableitungsfunktion, Potenzregel, Summenregel, Produktregel, Quotientenregel, Kettenregel, Differenzierbarkeit]
+fragen: ['Was sagt die Ableitung aus?', 'Wie wird aus der Sekante eine Tangente?', 'Warum ist die Ableitung eines Produkts nicht das Produkt der Ableitungen?', 'Wann hat eine Funktion keine Ableitung?']
+werkzeuge: [ableitung, funktionen]
+experimente:
+  - { titel: Die Sekante wird zur Tangente, werte: { f: 'x^2/2', x0: 1, h: 2 }, auftrag: 'Verkleinere $h$. Welcher Zahl nähert sich die Steigung der Sekante?', beobachtung: 'Bei $h = 2$ ist die Steigung 2, bei $h = 1$ ist sie 1,5, allgemein $1 + \frac{h}{2}$. Für $h \to 0$ nähert sie sich der 1. Das ist die Steigung der Tangente.' }
+  - { titel: Aus Sinus wird Kosinus, werte: { f: 'sin(x)', x0: 0, h: 0.01, strich: true }, auftrag: 'Wandere mit $x_0$ über die Kurve. Welche bekannte Funktion zeichnet die Steigung?', beobachtung: 'Den Kosinus. Bei $x_0 = 0$ ist der Sinus am steilsten mit Steigung 1, an seinen Hoch- und Tiefpunkten ist die Steigung 0.' }
+  - { titel: Der Knick, werte: { f: '|x|', x0: 0, h: 0.5, strich: true }, auftrag: 'Schiebe $x_0$ von links über die 0. Was macht die Steigung?', beobachtung: 'Sie springt von $-1$ auf 1. Bei $x_0 = 0$ gibt es keine eindeutige Tangente, die Funktion ist dort stetig, aber nicht differenzierbar.' }
+  - { titel: Nah genug ist alles gerade, werkzeug: funktionen, werte: { f: 'x^3/3-x', tangente: true, x0: 2, punkte: false }, auftrag: 'Zoome auf den Berührpunkt. Wie unterscheiden sich Kurve und Tangente noch?', beobachtung: 'Aus der Nähe sind sie kaum zu unterscheiden. Die Tangente ist die beste Annäherung durch eine Gerade. Ihre Steigung ist hier $2^2 - 1 = 3$.' }
+ebenen:
+  einfach: |
+    Du fährst Rad. In 2 Stunden schaffst du 30 Kilometer, das sind im Schnitt 15 Kilometer in der Stunde. Bergab warst du aber schneller, bergauf langsamer.
+    Der Tacho zeigt, wie schnell du **genau jetzt** bist. Genau das macht die **Ableitung**: Sie sagt für jeden Moment, wie stark sich etwas gerade ändert. Im Bild ist sie die Steilheit der Kurve an einer Stelle.
+  schule: |
+    Die **mittlere Änderungsrate** zwischen $x_0$ und $x_0 + h$ ist die Steigung der **Sekante**. Lässt man $h$ gegen 0 gehen, wird daraus die Steigung der **Tangente**, die **Ableitung** $f'(x_0)$.
+    Zum Rechnen gibt es Regeln:
+    - **Potenzregel**: $(x^n)' = n x^{n-1}$
+    - **Faktor- und Summenregel**: Konstante Faktoren bleiben stehen, Summen leitet man einzeln ab.
+    - **Produktregel**: $(uv)' = u'v + uv'$
+    - **Kettenregel**: äußere Ableitung mal innere Ableitung.
+    Wichtige Ableitungen: $(\sin x)' = \cos x$, $(\cos x)' = -\sin x$, $(e^x)' = e^x$, $(\ln x)' = \frac{1}{x}$.
+    Die Tangente im Punkt $(x_0 \mid f(x_0))$ hat die Gleichung $y = f'(x_0)(x - x_0) + f(x_0)$.
+  fortgeschritten: |
+    $f$ heißt in $x_0$ **differenzierbar**, wenn der Grenzwert $\lim_{h \to 0} \frac{f(x_0 + h) - f(x_0)}{h}$ existiert. Er muss von links und rechts derselbe sein.
+    Differenzierbare Funktionen sind stetig, denn $f(x_0 + h) - f(x_0) = h \cdot \frac{f(x_0+h) - f(x_0)}{h} \to 0 \cdot f'(x_0) = 0$. Die Umkehrung gilt nicht, wie $|x|$ bei 0 zeigt.
+    Die **Quotientenregel** $\left(\frac{u}{v}\right)' = \frac{u'v - uv'}{v^2}$ folgt aus Produkt- und Kettenregel, wenn man $\frac{u}{v} = u \cdot v^{-1}$ schreibt.
+    Nahe bei $x_0$ gilt die lineare Näherung $f(x) \approx f(x_0) + f'(x_0)(x - x_0)$. Damit schätzt man etwa $\sqrt{4{,}1} \approx 2 + \frac{1}{4} \cdot 0{,}1 = 2{,}025$. Der genauere Wert ist $2{,}02485$.
+  universitaet: |
+    Sei $I \subseteq \mathbb{R}$ ein offenes Intervall. $f \colon I \to \mathbb{R}$ ist in $x_0 \in I$ genau dann differenzierbar, wenn es ein $m \in \mathbb{R}$ gibt mit $f(x_0 + h) = f(x_0) + m h + r(h)$ und $\lim_{h \to 0} \frac{r(h)}{h} = 0$. Dann ist $m = f'(x_0)$. Diese Fassung überträgt sich auf [mehrere Dimensionen](thema:mehrdimensionale-ableitung), der Differenzenquotient nicht.
+    Eine Ableitung muss nicht stetig sein. Für $f(x) = x^2 \sin \frac{1}{x}$ mit $f(0) = 0$ ist $f'(0) = 0$, aber $f'(x) = 2x \sin \frac{1}{x} - \cos \frac{1}{x}$ hat für $x \to 0$ keinen Grenzwert. Ableitungen haben trotzdem immer die Zwischenwerteigenschaft (Satz von Darboux).
+    Es gibt auf ganz $\mathbb{R}$ stetige Funktionen, die nirgends differenzierbar sind. Weierstraß gab 1872 ein Beispiel der Form $\sum_{n} a^n \cos(b^n \pi x)$ an.
+formeln:
+  - { name: Definition der Ableitung, latex: 'f''(x_0) = \lim_{h \to 0} \frac{f(x_0 + h) - f(x_0)}{h}', aussage: 'Der Grenzwert der Sekantensteigungen.', gilt: 'Wenn der Grenzwert existiert. Dann heißt $f$ in $x_0$ differenzierbar.' }
+  - { name: Potenzregel, latex: '\left(x^n\right)'' = n \cdot x^{n-1}', aussage: 'Hochzahl nach vorn, dann um 1 verringern.', gilt: 'Für $n \in \mathbb{N}$ mit $n \ge 1$ und alle $x$. Für reelle Hochzahlen gilt sie bei $x > 0$.' }
+  - { name: Produktregel, latex: '(u \cdot v)'' = u'' \cdot v + u \cdot v''', aussage: 'Beide Faktoren tragen zur Änderung bei, einer nach dem anderen.', gilt: 'Wenn $u$ und $v$ an der Stelle differenzierbar sind.' }
+  - { name: Kettenregel, latex: '\bigl(f(g(x))\bigr)'' = f''(g(x)) \cdot g''(x)', aussage: 'Äußere Ableitung an der inneren Funktion, mal innere Ableitung.', gilt: 'Wenn $g$ in $x$ und $f$ in $g(x)$ differenzierbar ist.' }
+beispiele:
+  - titel: Produkt- und Kettenregel zusammen
+    gegeben: '$f(x) = x^2 \cdot e^{3x}$'
+    gesucht: '$f''(x)$'
+    methode: Produktregel, für den zweiten Faktor die Kettenregel
+    warum: 'Die Funktion ist ein Produkt aus $x^2$ und $e^{3x}$. Der zweite Faktor ist selbst eine Verkettung.'
+    schritte:
+      - { text: 'Faktoren einzeln ableiten.', latex: 'u = x^2,\; u'' = 2x, \qquad v = e^{3x},\; v'' = 3e^{3x}' }
+      - { text: 'In die Produktregel einsetzen.', latex: 'f''(x) = 2x \cdot e^{3x} + x^2 \cdot 3e^{3x}' }
+      - { text: 'Ausklammern.', latex: 'f''(x) = x(2 + 3x)\,e^{3x}' }
+    ergebnis: '$f''(x) = x(2 + 3x)e^{3x}$. Probe: Bei $x = 0$ ist $f''(0) = 0$. Das passt, denn dort hat $f$ mit dem Wert 0 ein Minimum.'
+beweise:
+  - id: produktregel
+    titel: Produktregel
+    satz: 'Sind $u$ und $v$ in $x$ differenzierbar, so ist auch $u \cdot v$ in $x$ differenzierbar, und es gilt $(uv)''(x) = u''(x)\,v(x) + u(x)\,v''(x)$.'
+    voraussetzungen: ['$u$ und $v$ sind auf einem offenen Intervall um $x$ definiert und in $x$ differenzierbar.']
+    idee: 'Im Differenzenquotienten ändern sich beide Faktoren zugleich. Durch Einfügen eines Zwischenterms ändert sich immer nur einer.'
+    schritte:
+      - { aussage: 'Schreibe den Differenzenquotienten des Produkts auf.', latex: '\frac{u(x+h)\,v(x+h) - u(x)\,v(x)}{h}', grund: Definition der Ableitung, warum: 'Es ist $h \ne 0$ und so klein, dass $x + h$ im Intervall liegt.' }
+      - { aussage: 'Füge im Zähler $-u(x)\,v(x+h) + u(x)\,v(x+h)$ ein.', latex: '\frac{u(x+h)\,v(x+h) - u(x)\,v(x+h) + u(x)\,v(x+h) - u(x)\,v(x)}{h}', grund: Addition von 0, warum: 'Der eingefügte Ausdruck hat den Wert 0 und ändert nichts.' }
+      - { aussage: 'Klammere aus und zerlege in zwei Brüche.', latex: '\frac{u(x+h) - u(x)}{h} \cdot v(x+h) + u(x) \cdot \frac{v(x+h) - v(x)}{h}', grund: Distributivgesetz, warum: 'Der erste und zweite Summand haben den Faktor $v(x+h)$ gemeinsam, der dritte und vierte den Faktor $u(x)$.' }
+      - { aussage: '$v$ ist in $x$ stetig.', latex: '\lim_{h \to 0} v(x+h) = v(x)', grund: Differenzierbare Funktionen sind stetig, warum: '$v$ ist nach Voraussetzung in $x$ differenzierbar. Ohne diesen Schritt wüsste man nichts über $v(x+h)$.' }
+      - { aussage: 'Lass $h$ gegen 0 gehen.', latex: '(uv)''(x) = u''(x)\,v(x) + u(x)\,v''(x)', grund: Grenzwertsätze für Summen und Produkte, warum: 'Alle vier Grenzwerte existieren: zwei Ableitungen nach Voraussetzung, $v(x+h) \to v(x)$ nach Schritt 4, und $u(x)$ ist konstant.' }
+    schluss: 'Der Grenzwert existiert, also ist $uv$ differenzierbar, und die Formel ist bewiesen.'
+fehler:
+  - { falsch: '$(u \cdot v)'' = u'' \cdot v''$', richtig: 'Teste es mit $u = v = x$: $(x^2)'' = 2x$, aber $1 \cdot 1 = 1$.' }
+  - { falsch: 'Die Ableitung von $\sin(2x)$ ist $\cos(2x)$.', richtig: 'Die innere Ableitung fehlt. Richtig ist $2 \cos(2x)$.' }
+  - { falsch: 'Eine Tangente berührt den Graphen nur in einem Punkt.', richtig: 'Sie hat im Berührpunkt dieselbe Steigung. An anderer Stelle darf sie den Graphen schneiden, etwa bei $x^3 - 3x$.' }
+aufgaben:
+  - { art: formel, grad: 1, aufgabe: 'Leite $f(x) = 4x^3 - 5x + 2$ ab.', ergebnis: '12x^2-5', hinweise: ['Leite jeden Summanden einzeln ab.', 'Die Ableitung einer Konstanten ist 0.'], loesung: [{ text: 'Potenz-, Faktor- und Summenregel.', latex: 'f''(x) = 4 \cdot 3x^2 - 5 + 0 = 12x^2 - 5' }], irrtum: 'Die 2 darf nicht stehen bleiben. Eine Verschiebung nach oben ändert die Steigung nicht.' }
+  - { art: zahl, grad: 2, aufgabe: 'Welche Steigung hat der Graph von $f(x) = \sqrt{x}$ an der Stelle $x = 4$?', ergebnis: '1/(2*sqrt(4))', hinweise: ['Schreibe die Wurzel als Potenz: $x^{1/2}$.', '$f''(x) = \frac{1}{2} x^{-1/2} = \frac{1}{2\sqrt{x}}$'], loesung: [{ text: 'Ableiten und einsetzen.', latex: 'f''(4) = \frac{1}{2\sqrt{4}} = \frac{1}{4}' }], irrtum: '2 ist der Funktionswert $f(4)$ und nicht die Steigung.' }
+  - art: wahl
+    grad: 2
+    aufgabe: 'Welche Ableitung hat $f(x) = \cos(2x)$?'
+    hinweise: ['Es ist eine Verkettung. Was ist die innere Funktion?', 'Die Ableitung des Kosinus ist minus Sinus.']
+    antworten: [{ t: '$-2\sin(2x)$', richtig: true, weil: 'Äußere Ableitung $-\sin(2x)$ mal innere Ableitung 2.' }, { t: '$-\sin(2x)$', weil: 'Hier fehlt die innere Ableitung.' }, { t: '$2\sin(2x)$', weil: 'Das Vorzeichen ist falsch. Bei kleinem $x > 0$ fällt $\cos(2x)$.' }, { t: '$-2\sin(x)$', weil: 'Das Argument $2x$ bleibt in der äußeren Ableitung erhalten.' }]
+    loesung: [{ text: 'Kettenregel.', latex: 'f''(x) = -\sin(2x) \cdot 2' }]
+  - { art: formel, grad: 2, aufgabe: 'Leite $f(x) = x \cdot \sin x$ ab.', ergebnis: 'sin(x)+x*cos(x)', hinweise: ['Produktregel mit $u = x$ und $v = \sin x$.', '$u'' = 1$ und $v'' = \cos x$'], loesung: [{ text: 'In die Produktregel einsetzen.', latex: 'f''(x) = 1 \cdot \sin x + x \cdot \cos x' }], irrtum: '$\cos x$ allein entsteht, wenn man beide Faktoren einzeln ableitet und multipliziert.' }
+  - art: schritte
+    grad: 2
+    aufgabe: 'Gesucht ist die Tangente an $f(x) = x^3 - 2x$ an der Stelle $x_0 = 2$ in der Form $y = mx + b$.'
+    hinweise: ['Berechne zuerst den Punkt auf dem Graphen.', '$f''(x) = 3x^2 - 2$', 'Setze Punkt und Steigung in $y = mx + b$ ein.']
+    teile: [{ frage: 'Wie groß ist $f(2)$?', ergebnis: '2^3-2*2' }, { frage: 'Wie groß ist die Steigung $m$?', ergebnis: '3*2^2-2' }, { frage: 'Wie groß ist $b$?', ergebnis: '4-10*2' }]
+    loesung: [{ text: 'Punkt.', latex: 'f(2) = 8 - 4 = 4' }, { text: 'Steigung.', latex: 'f''(2) = 3 \cdot 4 - 2 = 10' }, { text: 'Achsenabschnitt.', latex: '4 = 10 \cdot 2 + b \;\Rightarrow\; b = -16' }]
+  - { art: punkt, grad: 2, aufgabe: 'Der Graph zeigt $f(x) = x^3 - 3x$. Markiere alle Punkte, in denen die Tangente waagerecht ist.', x: [-3, 3], y: [-4, 4], graph: 'x^3-3x', ziele: [[1, -2], [-1, 2]], hinweise: ['Waagerecht heißt Steigung 0.', 'Löse $3x^2 - 3 = 0$.'], loesung: [{ text: 'Ableitung gleich 0 setzen.', latex: '3x^2 - 3 = 0 \;\Rightarrow\; x = \pm 1' }, { text: 'Funktionswerte berechnen.', latex: 'f(1) = -2, \qquad f(-1) = 2' }] }
+  - { art: ordnen, grad: 3, aufgabe: 'Ordne den Beweis der Produktregel.', teile: ['Differenzenquotient von $u \cdot v$ aufschreiben.', 'Im Zähler $-u(x)v(x+h) + u(x)v(x+h)$ einfügen.', 'Ausklammern, sodass die Differenzenquotienten von $u$ und $v$ entstehen.', 'Den Grenzwert $h \to 0$ bilden, dabei gilt $v(x+h) \to v(x)$ wegen der Stetigkeit von $v$.', 'Ergebnis: $u''(x)v(x) + u(x)v''(x)$'], hinweise: ['Am Anfang steht immer die Definition der Ableitung.'], loesung: [{ text: 'Definition, Null einfügen, ausklammern, Grenzwert, Ergebnis.' }] }
+verbindungen: [{ zu: folgen-grenzwerte, warum: 'Die Ableitung ist ein Grenzwert.' }, { zu: kurvendiskussion, warum: 'Dort findet man mit Ableitungen Hoch-, Tief- und Wendepunkte.' }, { zu: integral, warum: 'Integrieren macht das Ableiten rückgängig.' }, { zu: mehrdimensionale-ableitung, warum: 'Dieselbe Idee für Funktionen mit mehreren Variablen.' }]
+quellen:
+  - { titel: 'Wikipedia: Differentialrechnung', url: 'https://de.wikipedia.org/wiki/Differentialrechnung' }
+  - { titel: 'OpenStax Calculus Volume 1', url: 'https://openstax.org/details/books/calculus-volume-1', hinweis: 'Englisch, frei zugänglich.' }

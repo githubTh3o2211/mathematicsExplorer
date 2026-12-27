@@ -1,0 +1,92 @@
+id: nullstellenverfahren
+titel: Nullstellen und Newton-Verfahren
+fach: numerik
+stufe: 4
+grad: 1
+teaser: Für die meisten Gleichungen gibt es keine Lösungsformel. Mit Tangenten kommt man trotzdem in wenigen Schritten ans Ziel.
+umfasst: [Bisektion, Intervallhalbierung, Newton-Verfahren, Sekantenverfahren, Konvergenzordnung, quadratische Konvergenz, Startwert, Abbruchkriterium, Heron-Verfahren, Fixpunktiteration]
+fragen: ['Wie berechnet ein Taschenrechner Wurzeln?', 'Wie löst man Gleichungen ohne Formel?', 'Warum ist das Newton-Verfahren so schnell?', 'Wann versagt das Newton-Verfahren?']
+werkzeuge: [nullstellen]
+experimente:
+  - { titel: 'Wurzel 2 in drei Schritten', werte: { f: 'x^2-2', verfahren: newton, start: 2.5, n: 3 }, auftrag: 'Geh Schritt für Schritt von n = 0 bis 3. Wie schnell wird der Fehler klein?', beobachtung: 'Die Näherungen sind 2,5; 1,65; 1,4311; 1,41431. Der Fehler fällt von 1,1 über 0,24 und 0,017 auf 0,0001. Bald verdoppelt sich die Zahl der richtigen Stellen in jedem Schritt.' }
+  - { titel: 'Langsam, aber sicher', werte: { f: 'x^2-2', verfahren: bisektion, start: 0.5, zweiter: 2.5, n: 8 }, auftrag: 'Die Bisektion halbiert das Intervall. Wie viele Schritte braucht sie für eine weitere Dezimalstelle?', beobachtung: 'Gut drei, denn 2 · 2 · 2 = 8 ist noch etwas weniger als 10. Dafür kann nichts schiefgehen, solange f stetig ist und an den Enden verschiedene Vorzeichen hat.' }
+  - { titel: 'Gefangen im Kreis', werte: { f: 'x^3-2x+2', verfahren: newton, start: 0, n: 6 }, auftrag: 'Starte bei 0. Wohin führen die Tangenten?', beobachtung: 'Von 0 nach 1, von 1 zurück nach 0 und immer so weiter. Die Nullstelle bei etwa −1,77 wird nie erreicht. Starte bei −2, dann klappt es.' }
+  - { titel: 'Zu weit weg', werte: { f: 'arctan(x)', verfahren: newton, start: 1.5, n: 4 }, auftrag: 'Die einzige Nullstelle ist 0. Vergleiche die Startwerte 1,5 und 1,2.', beobachtung: 'Von 1,2 aus konvergiert das Verfahren sehr schnell. Von 1,5 aus springt jede Näherung weiter hinaus als die vorige. Newton konvergiert nur lokal garantiert.' }
+ebenen:
+  einfach: |
+    Du suchst die Stelle, an der eine Kurve die Achse schneidet. Leg an einem Punkt der Kurve ein Lineal an und folge ihm bis zur Achse. Dort liegst du meist näher am Ziel. Dann wiederholst du das.
+    Eine andere Idee: Ist die Kurve links unter der Achse und rechts darüber, liegt der Schnittpunkt dazwischen. Schau in die Mitte und behalte die richtige Hälfte.
+  schule: |
+    **Newton-Verfahren**: Ersetze die Kurve bei $x_n$ durch ihre Tangente und nimm deren Nullstelle als nächsten Wert: $x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}$.
+    Für $f(x) = x^2 - a$ ergibt sich $x_{n+1} = \frac{1}{2}\left(x_n + \frac{a}{x_n}\right)$, das uralte **Heron-Verfahren** für Wurzeln.
+    **Bisektion**: Haben $f(a)$ und $f(b)$ verschiedene Vorzeichen und ist $f$ stetig, liegt nach dem Zwischenwertsatz eine Nullstelle in $[a, b]$. Nach $n$ Halbierungen ist das Intervall nur noch $\frac{b-a}{2^n}$ lang.
+    Höre auf, wenn sich die Näherungen kaum noch ändern, und prüfe das Ergebnis durch Einsetzen.
+  fortgeschritten: |
+    Verfahren unterscheiden sich in der **Konvergenzordnung**. Mit $e_n = |x_n - x^*|$:
+    - Bisektion: Die Intervalllänge wird je Schritt halbiert.
+    - Sekantenverfahren: $e_{n+1} \approx C e_n^{1{,}618}$, mit dem [Goldenen Schnitt](thema:fibonacci-goldener-schnitt) als Exponent. Es braucht keine Ableitung.
+    - Newton: $e_{n+1} \approx C e_n^2$. Aus drei richtigen Stellen werden sechs.
+    Newton verlangt drei Dinge: eine einfache Nullstelle, eine Ableitung und einen guten Start. Bei einer **doppelten Nullstelle** wie in $f(x) = x^2$ halbiert sich der Fehler nur noch: $x_{n+1} = \frac{x_n}{2}$.
+    In der Praxis kombiniert man: erst Bisektion, bis man nahe genug ist, dann Newton.
+  universitaet: |
+    Eine Folge $x_n \to x^*$ **konvergiert mindestens mit Ordnung** $p > 1$, wenn es $C$ mit $|x_{n+1} - x^*| \le C|x_n - x^*|^p$ für alle großen $n$ gibt. Bei $p = 1$ verlangt man $C < 1$.
+    **Lokaler Konvergenzsatz.** Ist $f \in C^2(I)$ auf einem offenen Intervall $I$, $f(x^*) = 0$ und $f'(x^*) \ne 0$, so gibt es $\delta > 0$, sodass das Newton-Verfahren für jeden Start mit $|x_0 - x^*| \le \delta$ wohldefiniert ist und mindestens quadratisch gegen $x^*$ konvergiert. Der Beweis steht unten.
+    Newton ist eine **Fixpunktiteration** mit $\Phi(x) = x - \frac{f(x)}{f'(x)}$. Für $f \in C^2$ ist $\Phi'(x^*) = \frac{f(x^*)\,f''(x^*)}{f'(x^*)^2} = 0$. Das erklärt die Geschwindigkeit.
+    Im $\mathbb{R}^n$ löst man in jedem Schritt ein lineares System: $J_F(x_n)\,\Delta x = -F(x_n)$. Der Satz von Newton und Kantorowitsch liefert Bedingungen, die man allein am Startwert prüfen kann. Im Komplexen haben die Einzugsgebiete der Nullstellen meist [fraktale](thema:fraktale) Ränder.
+formeln:
+  - { name: Newton-Verfahren, latex: 'x_{n+1} = x_n - \frac{f(x_n)}{f''(x_n)}', aussage: 'Die nächste Näherung ist die Nullstelle der Tangente.', gilt: 'Solange $f''(x_n) \ne 0$ ist. Konvergenz ist nur nahe einer einfachen Nullstelle garantiert.' }
+  - { name: Fehler der Bisektion, latex: '|m_n - x^*| \le \frac{b - a}{2^{n+1}}', aussage: 'Die Mitte des Intervalls nach $n$ Halbierungen weicht höchstens um die halbe Länge ab.', gilt: 'Für stetiges $f$ mit $f(a) \cdot f(b) < 0$ und eine Nullstelle $x^*$ im verbliebenen Intervall.' }
+  - { name: Sekantenverfahren, latex: 'x_{n+1} = x_n - f(x_n)\,\frac{x_n - x_{n-1}}{f(x_n) - f(x_{n-1})}', aussage: 'Newton mit Sekantensteigung statt Ableitung.', gilt: 'Solange $f(x_n) \ne f(x_{n-1})$ ist.' }
+beispiele:
+  - titel: Eine Gleichung ohne Lösungsformel
+    gegeben: '$\cos x = x$'
+    gesucht: 'die Lösung auf fünf Nachkommastellen'
+    methode: 'Newton-Verfahren für $f(x) = x - \cos x$'
+    warum: 'Die Gleichung lässt sich nicht nach $x$ auflösen. $f$ ist glatt, und $f''(x) = 1 + \sin x$ ist nahe der Lösung deutlich von 0 verschieden.'
+    schritte:
+      - { text: 'Iterationsvorschrift aufstellen.', latex: 'x_{n+1} = x_n - \frac{x_n - \cos x_n}{1 + \sin x_n}' }
+      - { text: 'Start bei $x_0 = 1$.', latex: 'x_1 = 1 - \frac{1 - 0{,}540302}{1 + 0{,}841471} \approx 0{,}750364' }
+      - { text: 'Zweiter Schritt.', latex: 'x_2 \approx 0{,}739113' }
+      - { text: 'Dritter Schritt.', latex: 'x_3 \approx 0{,}739085' }
+    ergebnis: '$x \approx 0{,}73909$. Probe: $\cos(0{,}739085) \approx 0{,}739085$. Ein weiterer Schritt ändert die ersten neun Nachkommastellen nicht mehr.'
+beweise:
+  - id: newton-quadratisch
+    titel: Quadratische Konvergenz des Newton-Verfahrens
+    satz: 'Sei $f \in C^2(I)$, $f(x^*) = 0$ und $f''(x^*) \ne 0$. Dann gibt es $\delta > 0$ und $C \ge 0$, sodass für jeden Start mit $|x_0 - x^*| \le \delta$ alle $x_n$ definiert sind, gegen $x^*$ konvergieren und $|x_{n+1} - x^*| \le C|x_n - x^*|^2$ erfüllen.'
+    voraussetzungen: ['$I$ ist ein offenes Intervall und $f: I \to \mathbb{R}$ ist zweimal stetig differenzierbar.', '$x^* \in I$ ist eine einfache Nullstelle: $f(x^*) = 0$, $f''(x^*) \neq 0$.']
+    idee: 'Entwickle $f$ um $x_n$ nach Taylor und werte in $x^*$ aus. Der lineare Teil ist genau der Newton-Schritt, übrig bleibt ein quadratischer Rest.'
+    schritte:
+      - { aussage: 'Es gibt $\delta_0 > 0$, sodass auf $U_0 = [x^* - \delta_0, x^* + \delta_0] \subset I$ zwei Schranken gelten.', latex: '|f''(x)| \ge m := \tfrac12 |f''(x^*)| > 0, \qquad |f''''(x)| \le M', grund: 'Stetigkeit von $f''$ und Satz vom Maximum für $|f''''|$', warum: '$f''$ ist stetig mit $f''(x^*) \ne 0$. $f''''$ ist stetig auf einem abgeschlossenen, beschränkten Intervall und deshalb dort beschränkt.' }
+      - { aussage: 'Setze $C = \frac{M}{2m}$ und wähle $\delta$ so klein, dass eine Kontraktion entsteht.', latex: '0 < \delta \le \delta_0, \qquad q := C\delta < 1', grund: 'Wahl von $\delta$', warum: '$C$ hängt nur von $\delta_0$ ab. Auf dem kleineren Intervall gelten dieselben Schranken weiter.' }
+      - { aussage: 'Sei $|x_n - x^*| \le \delta$. Taylorentwicklung um $x_n$, ausgewertet in $x^*$.', latex: '0 = f(x^*) = f(x_n) + f''(x_n)(x^* - x_n) + \tfrac12 f''''(\xi)(x^* - x_n)^2', grund: 'Satz von Taylor mit Lagrange-Restglied', warum: '$f \in C^2$. Die Stelle $\xi$ liegt zwischen $x_n$ und $x^*$, also in $U_0$.' }
+      - { aussage: 'Durch $f''(x_n)$ teilen und den Newton-Schritt erkennen.', latex: 'x_{n+1} - x^* = x_n - \frac{f(x_n)}{f''(x_n)} - x^* = \frac{f''''(\xi)}{2 f''(x_n)}\,(x_n - x^*)^2', grund: 'Definition von $x_{n+1}$', warum: 'Nach Schritt 1 ist $|f''(x_n)| \ge m > 0$. Damit ist $x_{n+1}$ definiert.' }
+      - { aussage: 'Abschätzen.', latex: '|x_{n+1} - x^*| \le \frac{M}{2m} |x_n - x^*|^2 = C\,|x_n - x^*|^2 \le q\,|x_n - x^*|', grund: 'Schranken aus Schritt 1 und $|x_n - x^*| \le \delta$', warum: '$C\,|x_n - x^*| \le C\delta = q$.' }
+      - { aussage: 'Per Induktion bleiben alle $x_n$ im Intervall und konvergieren.', latex: '|x_n - x^*| \le q^n\,|x_0 - x^*| \to 0', grund: 'Vollständige Induktion und $0 \le q < 1$', warum: 'Wegen $q < 1$ ist auch $|x_{n+1} - x^*| \le \delta$. Damit sind die Schritte 3 bis 5 für $x_{n+1}$ wieder anwendbar.' }
+    schluss: 'Ist der Fehler kleiner als $10^{-k}$ und $C \approx 1$, so ist er nach einem Schritt etwa $10^{-2k}$. Die Voraussetzung $f''(x^*) \ne 0$ ist wesentlich: Ohne sie gibt es kein $m > 0$.'
+fehler:
+  - { falsch: 'Das Newton-Verfahren findet immer eine Nullstelle.', richtig: 'Es kann im Kreis laufen, ins Unendliche springen oder an einer Stelle mit $f''(x_n) = 0$ abbrechen. Garantiert ist nur lokale Konvergenz.' }
+  - { falsch: 'Newton findet die Nullstelle, die dem Startwert am nächsten liegt.', richtig: 'Bei flacher Tangente springt die nächste Näherung weit weg und landet oft bei einer ganz anderen Nullstelle.' }
+  - { falsch: 'Ein Vorzeichenwechsel beweist immer eine Nullstelle.', richtig: 'Nur bei stetigen Funktionen. $f(x) = \frac{1}{x}$ wechselt bei 0 das Vorzeichen und hat keine Nullstelle.' }
+aufgaben:
+  - art: schritte
+    grad: 1
+    aufgabe: 'Nähere $\sqrt{3}$ mit dem Newton-Verfahren für $f(x) = x^2 - 3$ an. Starte bei $x_0 = 2$ und rechne mit Brüchen.'
+    hinweise: ['Setze $f(2) = 1$ und $f''(2) = 4$ ein.', 'Die Vorschrift lässt sich zu $\frac{1}{2}\left(x + \frac{3}{x}\right)$ vereinfachen.']
+    teile: [{ frage: 'Wie groß ist $x_1$?', ergebnis: '2-1/4' }, { frage: 'Wie groß ist $x_2$?', ergebnis: '(7/4+3/(7/4))/2' }]
+    loesung: [{ text: 'Erster Schritt.', latex: 'x_1 = 2 - \frac{1}{4} = \frac{7}{4}' }, { text: 'Zweiter Schritt. Der wahre Wert ist $1{,}7320508\dots$', latex: 'x_2 = \frac12\left(\frac74 + \frac{12}{7}\right) = \frac{97}{56} \approx 1{,}73214' }]
+    irrtum: 'Wer $f(x)$ und $f''(x)$ vertauscht, erhält im ersten Schritt $2 - 4 = -2$.'
+  - { art: punkt, grad: 1, aufgabe: 'Die Kurve gehört zu $f(x) = x^2 - 3$. Du startest das Newton-Verfahren bei $x_0 = 1$. Markiere auf der $x$-Achse die nächste Näherung $x_1$.', x: [-4, 4], y: [-4, 6], graph: 'x^2-3', ziele: [[2, 0]], hinweise: ['Die Tangente in $(1 \mid -2)$ hat die Steigung 2.', 'Wo schneidet sie die $x$-Achse?'], loesung: [{ text: 'Newton-Schritt.', latex: 'x_1 = 1 - \frac{-2}{2} = 2' }], irrtum: 'Die Nullstelle der Kurve selbst liegt bei etwa 1,73. Gesucht ist die Nullstelle der Tangente.' }
+  - { art: formel, grad: 2, aufgabe: 'Wie lautet die Newton-Vorschrift für $f(x) = x^3 - a$, also für dritte Wurzeln? Gib $x_{n+1}$ als Ausdruck in $x$ (für $x_n$) und $a$ an.', ergebnis: '(2x+a/x^2)/3', hinweise: ['$f''(x) = 3x^2$', 'Vereinfache $x - \frac{x^3 - a}{3x^2}$.'], loesung: [{ text: 'Einsetzen und auf einen Nenner bringen.', latex: 'x - \frac{x^3 - a}{3x^2} = \frac{2x^3 + a}{3x^2} = \frac13\left(2x + \frac{a}{x^2}\right)' }], irrtum: 'Das Heron-Verfahren $\frac12\left(x + \frac{a}{x}\right)$ gehört zu Quadratwurzeln.' }
+  - { art: zahl, grad: 2, aufgabe: 'Die Bisektion startet mit einem Intervall der Länge 1. Nach wie vielen Halbierungen ist es erstmals höchstens 0,001 lang?', ergebnis: 'ceil(log(2; 1000))', hinweise: ['Nach $n$ Halbierungen ist die Länge $2^{-n}$.', '$2^{10} = 1024$'], loesung: [{ text: 'Bedingung.', latex: '2^{-n} \le 10^{-3} \;\Leftrightarrow\; 2^n \ge 1000' }, { text: 'Kleinstes $n$.', latex: '2^9 = 512 < 1000 \le 1024 = 2^{10} \;\Rightarrow\; n = 10' }], irrtum: 'Die Länge wird je Schritt nur halbiert, nicht auf ein Zehntel verkürzt.' }
+  - art: wahl
+    grad: 2
+    aufgabe: 'Das Newton-Verfahren wird auf $f(x) = x^2$ mit $x_0 = 1$ angewandt. Was passiert?'
+    hinweise: ['Setze ein: $x - \frac{x^2}{2x}$.', 'Ist die Voraussetzung $f''(x^*) \ne 0$ erfüllt?']
+    antworten: [{ t: 'Der Fehler halbiert sich in jedem Schritt.', richtig: true, weil: 'Es gilt $x_{n+1} = \frac{x_n}{2}$. Die Nullstelle ist doppelt, daher konvergiert das Verfahren nur linear.' }, { t: 'Die Zahl der richtigen Stellen verdoppelt sich.', weil: 'Das gilt nur bei einfachen Nullstellen. Hier ist $f''(0) = 0$.' }, { t: 'Das Verfahren divergiert.', weil: 'Die Folge $1, \frac12, \frac14, \dots$ geht gegen 0.' }, { t: 'Das Verfahren bricht sofort ab.', weil: '$f''(1) = 2$ ist nicht 0, der Schritt ist also definiert.' }]
+    loesung: [{ text: 'Vorschrift vereinfachen.', latex: 'x_{n+1} = x_n - \frac{x_n^2}{2x_n} = \frac{x_n}{2}' }]
+  - { art: ordnen, grad: 3, aufgabe: 'Ordne den Beweis der quadratischen Konvergenz des Newton-Verfahrens.', teile: ['Umgebung wählen, in der $|f''| \ge m > 0$ und $|f''''| \le M$ gilt', 'Taylor um $x_n$, ausgewertet in $x^*$: $0 = f(x_n) + f''(x_n)(x^* - x_n) + \frac12 f''''(\xi)(x^*-x_n)^2$', 'Durch $f''(x_n)$ teilen und nach $x_{n+1} - x^*$ auflösen', 'Mit den Schranken abschätzen: $|x_{n+1} - x^*| \le \frac{M}{2m}|x_n - x^*|^2$', 'Per Induktion folgern, dass alle $x_n$ in der Umgebung bleiben und konvergieren'], hinweise: ['Durch $f''(x_n)$ darf man erst teilen, wenn man weiß, dass es nicht 0 ist.'], loesung: [{ text: 'Umgebung, Taylor, Teilen, Abschätzen, Induktion.' }] }
+verbindungen: [{ zu: ableitung, warum: 'Das Verfahren ersetzt die Kurve durch ihre Tangente.' }, { zu: taylor, warum: 'Das Restglied erklärt die quadratische Konvergenz.' }, { zu: stetigkeit, warum: 'Die Bisektion beruht auf dem Zwischenwertsatz.' }, { zu: metrische-raeume, warum: 'Fixpunktiterationen konvergieren nach dem Satz von Banach.' }]
+quellen:
+  - { titel: 'Wikipedia: Newtonverfahren', url: 'https://de.wikipedia.org/wiki/Newtonverfahren' }
+  - { titel: 'MathWorld: Newtons Method', url: 'https://mathworld.wolfram.com/NewtonsMethod.html', hinweis: 'Englisch.' }
+  - { titel: 'OpenStax Calculus Volume 1', url: 'https://openstax.org/details/books/calculus-volume-1', hinweis: 'Englisch, frei zugänglich.' }

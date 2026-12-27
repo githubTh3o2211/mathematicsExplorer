@@ -1,0 +1,100 @@
+id: determinanten
+titel: Determinanten
+fach: lineare-algebra
+stufe: 4
+grad: 2
+teaser: Eine einzige Zahl sagt dir, ob eine Matrix umkehrbar ist, wie sie Flächen verändert und ob sie spiegelt.
+umfasst: [Determinante, Regel von Sarrus, Laplace-Entwicklung, Leibniz-Formel, Multilinearität, alternierend, Orientierung, Volumenänderung, Cramersche Regel, Determinantenproduktsatz]
+fragen: ['Was sagt die Determinante anschaulich aus?', 'Wie berechnet man eine 3×3-Determinante?', 'Warum ist eine Matrix mit Determinante null nicht umkehrbar?', 'Was passiert beim Vertauschen zweier Zeilen?']
+werkzeuge: [matrix, vektor3d]
+experimente:
+  - { titel: 'Der Flächenfaktor', werte: { vorlage: frei, a: 2, b: 1, c: 1, d: 2, t: 1 }, auftrag: 'Wie groß ist das Bild des Einheitsquadrats? Vergleiche mit $ad - bc$.', beobachtung: 'Die Fläche ist 3, und $2 \cdot 2 - 1 \cdot 1 = 3$. Jede Figur wird dreimal so groß, nicht nur das Quadrat.' }
+  - { titel: 'Umgeklappt', werte: { vorlage: frei, a: 0, b: 1, c: 1, d: 0, t: 1 }, auftrag: 'Die Fläche bleibt gleich. Warum ist die Determinante trotzdem negativ?', beobachtung: 'Die Determinante ist −1. Die Ebene wurde an der Geraden $y = x$ gespiegelt. Das Vorzeichen zeigt, dass sich die Orientierung umkehrt.' }
+  - { titel: 'Zusammengefallen', werte: { vorlage: frei, a: 2, b: 1, c: 2, d: 1, t: 1 }, auftrag: 'Was wird aus dem Quadrat, und was sagt die Determinante?', beobachtung: 'Es fällt auf eine Strecke zusammen, die Determinante ist $2 \cdot 1 - 1 \cdot 2 = 0$. Die Spalten sind linear abhängig.' }
+  - { titel: 'Dasselbe im Raum', werkzeug: vektor3d, werte: { op: spat, ax: 2, ay: 0, az: 0, bx: 1, by: 2, bz: 0, cx: 1, cy: 1, cz: 3 }, auftrag: 'Berechne das Volumen aus Grundfläche mal Höhe.', beobachtung: 'Die Grundfläche ist 4, die Höhe 3, das Volumen 12. Bei einer Dreiecksmatrix ist die Determinante das Produkt der Diagonalen: $2 \cdot 2 \cdot 3$.' }
+ebenen:
+  einfach: |
+    Du ziehst ein Bild auf dem Bildschirm größer, schräg oder drehst es. Wie viel mal so groß ist es danach? Diese Zahl ist die **Determinante**.
+    Ist sie 2, ist das Bild doppelt so groß. Ist sie 1, ist die Größe gleich geblieben.
+    Ist sie 0, wurde das Bild zu einem Strich zusammengedrückt. Dann bekommst du es nicht zurück.
+    Ein Minus davor heißt: Das Bild wurde wie im Spiegel umgeklappt.
+  schule: |
+    - Für $2 \times 2$: Hauptdiagonale minus Nebendiagonale, $ad - bc$.
+    - Für $3 \times 3$: **Regel von Sarrus** oder Entwicklung nach einer Zeile.
+    - Ist die Determinante **nicht 0**, hat das Gleichungssystem $A\vec x = \vec b$ genau eine Lösung.
+    - Ist sie **0**, sind die Spalten linear abhängig.
+    Das [Spatprodukt](thema:skalar-kreuzprodukt) dreier Vektoren ist die Determinante der Matrix mit diesen Spalten.
+  fortgeschritten: |
+    Zeilenumformungen helfen beim Rechnen:
+    - Vielfaches einer Zeile zu einer **anderen** addieren: Die Determinante bleibt gleich.
+    - Zwei Zeilen vertauschen: Das Vorzeichen wechselt.
+    - Eine Zeile mit $\lambda$ multiplizieren: Die Determinante wird mit $\lambda$ multipliziert. Für die ganze $n \times n$-Matrix gilt $\det(\lambda A) = \lambda^n \det A$.
+    Eine Dreiecksmatrix hat als Determinante das Produkt der Diagonaleinträge. Mit Gauß braucht man etwa $\frac{n^3}{3}$ Multiplikationen, die Formel mit allen Permutationen hätte $n!$ Summanden.
+    Sarrus gilt **nur** für $3 \times 3$. Für größere Matrizen gibt es keine solche Diagonalenregel.
+  universitaet: |
+    $\det: K^{n \times n} \to K$ ist die eindeutig bestimmte Abbildung, die **multilinear** in den Zeilen und **alternierend** ist (zwei gleiche Zeilen ergeben 0) und $\det E = 1$ erfüllt. Aus diesen Eigenschaften folgt die **Leibniz-Formel** $\det A = \sum_{\sigma \in S_n} \operatorname{sgn}(\sigma) \prod_{i=1}^n a_{i\sigma(i)}$. Sie ergibt auch über kommutativen Ringen Sinn.
+    Allgemeiner gilt: Jede multilineare alternierende Funktion $F$ der Zeilen erfüllt $F(A) = F(E) \cdot \det A$. Der Raum der alternierenden $n$-Formen auf $K^n$ ist also eindimensional.
+    Für einen Endomorphismus eines endlichdimensionalen Raums ist $\det f := \det M_{\mathcal{B}}(f)$ unabhängig von der Basis, denn $\det(S^{-1}AS) = \det A$. $\det: GL_n(K) \to K^\times$ ist ein Gruppenhomomorphismus mit Kern $SL_n(K)$.
+    Mit der Adjunkten gilt $A \cdot \operatorname{adj}(A) = \det(A)\,E$ über jedem kommutativen Ring. Eine ganzzahlige Matrix hat also genau dann eine ganzzahlige Inverse, wenn $\det A = \pm 1$.
+formeln:
+  - { name: Determinante 2×2 und 3×3, latex: '\begin{aligned} \det \begin{pmatrix} a & b \\ c & d \end{pmatrix} &= ad - bc \\ \det \begin{pmatrix} a & b & c \\ d & e & f \\ g & h & i \end{pmatrix} &= aei + bfg + cdh - ceg - bdi - afh \end{aligned}', aussage: 'Bei $3 \times 3$ drei Diagonalen nach rechts unten minus drei nach links unten (Sarrus).', gilt: 'Nur für diese beiden Größen.' }
+  - { name: Laplace-Entwicklung, latex: '\det A = \sum_{j=1}^n (-1)^{i+j}\, a_{ij}\, \det A_{ij}', aussage: 'Man entwickelt nach einer Zeile. $A_{ij}$ entsteht aus $A$ durch Streichen von Zeile $i$ und Spalte $j$.', gilt: 'Für jede quadratische Matrix und jede feste Zeile $i$, ebenso für Spalten.' }
+  - { name: Produktsatz, latex: '\det(AB) = \det A \cdot \det B', aussage: 'Führt man zwei Abbildungen nacheinander aus, multiplizieren sich die Volumenfaktoren.', gilt: 'Für quadratische Matrizen gleicher Größe. Für Summen gilt nichts Vergleichbares.' }
+beispiele:
+  - titel: Eine 3×3-Determinante auf zwei Wegen
+    gegeben: '$A = \begin{pmatrix} 2 & 1 & 0 \\ 1 & 3 & 1 \\ 0 & 1 & 2 \end{pmatrix}$'
+    gesucht: '$\det A$'
+    methode: Entwicklung nach der ersten Zeile
+    warum: 'In der ersten Zeile steht eine 0. Dieser Summand fällt weg, es bleiben nur zwei kleine Determinanten.'
+    schritte:
+      - { text: 'Entwickeln mit wechselnden Vorzeichen.', latex: '\det A = 2 \cdot \det \begin{pmatrix} 3 & 1 \\ 1 & 2 \end{pmatrix} - 1 \cdot \det \begin{pmatrix} 1 & 1 \\ 0 & 2 \end{pmatrix} + 0' }
+      - { text: 'Kleine Determinanten ausrechnen.', latex: '= 2 \cdot (6 - 1) - 1 \cdot (2 - 0) = 10 - 2 = 8' }
+      - { text: 'Kontrolle mit Sarrus.', latex: '2 \cdot 3 \cdot 2 + 0 + 0 - 0 - 1 \cdot 1 \cdot 2 - 2 \cdot 1 \cdot 1 = 12 - 4 = 8' }
+    ergebnis: '$\det A = 8$. Die Matrix ist invertierbar, und Volumen werden verachtfacht.'
+beweise:
+  - id: determinante-produkt
+    titel: Determinantenproduktsatz
+    satz: 'Für $A, B \in K^{n \times n}$ gilt $\det(AB) = \det A \cdot \det B$.'
+    voraussetzungen: ['$K$ ist ein Körper, $A$ und $B$ sind $n \times n$-Matrizen.', 'Die Determinante ist multilinear und alternierend in den Zeilen mit $\det E = 1$.', 'Eindeutigkeitssatz: Ist $F: K^{n \times n} \to K$ multilinear und alternierend in den Zeilen, so gilt $F(A) = F(E) \cdot \det A$.']
+    idee: '$B$ festhalten und $\det(AB)$ als Funktion der Zeilen von $A$ ansehen. Sie hat dieselben kennzeichnenden Eigenschaften wie die Determinante.'
+    schritte:
+      - { aussage: 'Halte $B$ fest und definiere $F(A) = \det(AB)$. Sind $a_1, \dots, a_n$ die Zeilen von $A$, so hat $AB$ die Zeilen $a_1B, \dots, a_nB$.', latex: 'F(A) = \det(AB) = \det(a_1B, \dots, a_nB)', grund: 'Definition der Matrixmultiplikation', warum: 'Zeile $i$ des Produkts entsteht nur aus Zeile $i$ von $A$ und der ganzen Matrix $B$.' }
+      - { aussage: '$F$ ist multilinear in den Zeilen von $A$.', latex: '(\lambda a_i + a_i'')B = \lambda\,(a_iB) + a_i''B', grund: 'Distributivgesetz und Multilinearität der Determinante', warum: 'Eine lineare Kombination in Zeile $i$ von $A$ wird zur gleichen Kombination in Zeile $i$ von $AB$. Dort ist $\det$ linear.' }
+      - { aussage: '$F$ ist alternierend.', latex: 'a_i = a_j \;(i \neq j) \;\Rightarrow\; a_iB = a_jB \;\Rightarrow\; F(A) = 0', grund: 'Die Determinante ist alternierend', warum: 'Hat $A$ zwei gleiche Zeilen, so hat auch $AB$ zwei gleiche Zeilen.' }
+      - { aussage: 'Der Eindeutigkeitssatz liefert die Behauptung.', latex: '\det(AB) = F(A) = F(E) \cdot \det A = \det(EB) \cdot \det A = \det B \cdot \det A', grund: 'Eindeutigkeitssatz für multilineare alternierende Funktionen', warum: 'Die Schritte 2 und 3 sind genau seine Voraussetzungen. In $K$ ist die Multiplikation kommutativ.' }
+    schluss: 'Obwohl im Allgemeinen $AB \neq BA$ ist, gilt immer $\det(AB) = \det(BA)$.'
+  - id: determinante-invertierbar
+    titel: Invertierbar genau bei Determinante ungleich null
+    satz: 'Eine Matrix $A \in K^{n \times n}$ ist genau dann invertierbar, wenn $\det A \neq 0$ ist. Dann gilt $\det(A^{-1}) = \frac{1}{\det A}$.'
+    voraussetzungen: ['$K$ ist ein Körper.', 'Der Determinantenproduktsatz.', 'Eine quadratische Matrix ist genau dann invertierbar, wenn ihre Zeilen linear unabhängig sind.']
+    idee: 'Eine Richtung folgt aus dem Produktsatz. Für die andere zeigt man, dass abhängige Zeilen die Determinante 0 erzwingen.'
+    schritte:
+      - { aussage: 'Sei $A$ invertierbar. Dann ist $\det A \neq 0$.', latex: '1 = \det E = \det(A A^{-1}) = \det A \cdot \det(A^{-1})', grund: '[Determinantenproduktsatz](beweis:determinante-produkt)', warum: 'Ein Produkt mit Wert 1 hat keinen Faktor 0. Zugleich ergibt sich die Formel für $\det(A^{-1})$.' }
+      - { aussage: 'Sei $A$ nicht invertierbar. Dann ist eine Zeile eine Linearkombination der anderen.', latex: 'a_i = \sum_{j \neq i} \lambda_j a_j', grund: 'Lineare Abhängigkeit der Zeilen', warum: 'Für $n = 1$ ist die Summe leer und $a_1 = 0$.' }
+      - { aussage: 'Setze das in Zeile $i$ ein und ziehe die Summe heraus.', latex: '\det A = \sum_{j \neq i} \lambda_j \det(a_1, \dots, \underbrace{a_j}_{\text{Zeile } i}, \dots, a_n)', grund: 'Linearität der Determinante in Zeile $i$', warum: 'Alle anderen Zeilen bleiben unverändert. Für $n = 1$ ist die leere Summe 0.' }
+      - { aussage: 'Jeder Summand ist 0.', latex: '\det A = 0', grund: 'Die Determinante ist alternierend', warum: 'In jedem Summanden steht $a_j$ in Zeile $i$ und in Zeile $j$. Zwei gleiche Zeilen ergeben 0.' }
+    schluss: 'Beide Richtungen sind gezeigt. Anschaulich: Die Determinante ist 0, wenn der aufgespannte Körper flach ist, und dann geht beim Abbilden Information verloren.'
+fehler:
+  - { falsch: '$\det(A + B) = \det A + \det B$', richtig: 'Das ist falsch. Für $A = B = E$ im Fall $n = 2$ ist links $\det(2E) = 4$, rechts $1 + 1 = 2$.' }
+  - { falsch: '$\det(2A) = 2 \det A$', richtig: 'Der Faktor kommt aus jeder Zeile. Für eine $n \times n$-Matrix ist $\det(2A) = 2^n \det A$.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Berechne $\det \begin{pmatrix} 3 & 5 \\ 1 & 4 \end{pmatrix}$.', ergebnis: '3*4-5*1', hinweise: ['Hauptdiagonale minus Nebendiagonale.'], loesung: [{ text: 'Formel anwenden.', latex: '3 \cdot 4 - 5 \cdot 1 = 7' }], irrtum: '17 entsteht durch Addieren statt Subtrahieren.' }
+  - { art: zahl, grad: 1, aufgabe: 'Berechne $\det \begin{pmatrix} 1 & 2 & 3 \\ 0 & 4 & 5 \\ 0 & 0 & 6 \end{pmatrix}$.', ergebnis: '1*4*6', hinweise: ['Unter der Diagonalen stehen nur Nullen.', 'Bei Dreiecksmatrizen genügt die Diagonale.'], loesung: [{ text: 'Produkt der Diagonaleinträge.', latex: '1 \cdot 4 \cdot 6 = 24' }] }
+  - art: schritte
+    grad: 2
+    aufgabe: '$A$ ist eine $3 \times 3$-Matrix mit $\det A = 5$.'
+    hinweise: ['Aus wie vielen Zeilen kommt der Faktor 2?', 'Benutze den Produktsatz für $A^2$ und $A \cdot A^{-1}$.']
+    teile: [{ frage: 'Wie groß ist $\det(2A)$?', ergebnis: '2^3*5' }, { frage: 'Wie groß ist $\det(A^2)$?', ergebnis: '5^2' }, { frage: 'Wie groß ist $\det(A^{-1})$?', ergebnis: '1/5' }]
+    loesung: [{ text: 'Faktor aus jeder der drei Zeilen.', latex: '\det(2A) = 2^3 \cdot 5 = 40' }, { text: 'Produktsatz.', latex: '\det(A^2) = 25, \qquad \det(A^{-1}) = \tfrac{1}{5}' }]
+  - { art: formel, grad: 2, aufgabe: 'Berechne $\det \begin{pmatrix} x & 2 \\ 3 & x - 1 \end{pmatrix}$.', ergebnis: 'x^2-x-6', hinweise: ['Rechne $x \cdot (x - 1) - 2 \cdot 3$.'], loesung: [{ text: 'Ausmultiplizieren.', latex: 'x(x - 1) - 6 = x^2 - x - 6 = (x - 3)(x + 2)' }, { text: 'Für $x = 3$ und $x = -2$ ist die Matrix nicht invertierbar.' }] }
+  - art: wahl
+    grad: 2
+    aufgabe: 'In einer $4 \times 4$-Matrix werden Zeile 1 und Zeile 3 vertauscht, danach wird das Fünffache von Zeile 2 zu Zeile 4 addiert. Was passiert mit der Determinante?'
+    hinweise: ['Betrachte beide Schritte einzeln.', 'Welche Umformung ändert die Determinante nicht?']
+    antworten: [{ t: 'Sie wechselt das Vorzeichen.', richtig: true, weil: 'Das Vertauschen liefert den Faktor $-1$, das Addieren ändert nichts.' }, { t: 'Sie wird mit $-5$ multipliziert.', weil: 'Nur das Vervielfachen einer Zeile selbst gäbe den Faktor 5, nicht das Addieren zu einer anderen.' }, { t: 'Sie bleibt gleich.', weil: 'Das Vertauschen zweier Zeilen ändert das Vorzeichen.' }]
+    loesung: [{ text: 'Faktoren sammeln: $-1$ vom Tausch, $1$ von der Addition.' }]
+  - { art: ordnen, grad: 3, aufgabe: 'Ordne den Beweis des Determinantenproduktsatzes.', teile: ['Halte $B$ fest und definiere $F(A) = \det(AB)$.', 'Stelle fest, dass Zeile $i$ von $AB$ gleich $a_iB$ ist.', 'Folgere daraus, dass $F$ multilinear und alternierend in den Zeilen von $A$ ist.', 'Der Eindeutigkeitssatz ergibt $F(A) = F(E) \cdot \det A$.', 'Setze $F(E) = \det B$ ein.'], hinweise: ['Zuerst muss $F$ definiert sein.', 'Der Eindeutigkeitssatz braucht die beiden Eigenschaften.'], loesung: [{ text: 'Funktion definieren, Zeilen betrachten, Eigenschaften, Eindeutigkeit, einsetzen.' }] }
+verbindungen: [{ zu: matrizen, warum: 'Für $2 \times 2$ steht der Beweis zur Umkehrbarkeit dort elementar.' }, { zu: eigenwerte, warum: 'Eigenwerte sind Nullstellen einer Determinante.' }, { zu: mehrfachintegrale, warum: 'Beim Substituieren steht der Betrag der Funktionaldeterminante.' }, { zu: gruppen, warum: 'Das Vorzeichen der Permutationen steckt in der Leibniz-Formel.' }]
+quellen:
+  - { titel: 'Wikipedia: Determinante', url: 'https://de.wikipedia.org/wiki/Determinante', hinweis: 'Definitionen, Rechenregeln und Geschichte.' }
+  - { titel: 'MathWorld: Determinant', url: 'https://mathworld.wolfram.com/Determinant.html', hinweis: 'Englisch, Formelsammlung.' }

@@ -1,0 +1,98 @@
+id: differentialgeometrie
+titel: Differentialgeometrie
+fach: vertiefung
+stufe: 5
+grad: 2
+teaser: Warum sich ein Blatt Papier zu einem Rohr rollen lässt, aber nie faltenfrei um einen Ball passt.
+umfasst: [Kurven, Bogenlänge, Krümmung, Torsion, Frenet-Formeln, Flächen, erste Fundamentalform, zweite Fundamentalform, Hauptkrümmungen, Gauß-Krümmung, Theorema egregium, Satz von Gauß-Bonnet]
+fragen: ['Wie misst man, wie stark eine Kurve gekrümmt ist?', 'Warum ist jede Weltkarte verzerrt?', 'Was ist die Gauß-Krümmung?', 'Warum gilt ein Zylinder als nicht gekrümmt?']
+werkzeuge: [flaeche3d, funktionen]
+experimente:
+  - { titel: 'Schale', werte: { f: '(x^2+y^2)/2', x0: 0, y0: 0, tangential: true, hoehenlinien: true }, auftrag: 'Auf welcher Seite der Tangentialebene liegt die Fläche rund um den Nullpunkt?', beobachtung: 'Ganz auf einer Seite. In jeder Richtung krümmt sie sich mit Stärke 1 nach oben. Beide Hauptkrümmungen sind 1, die Gauß-Krümmung ist $1 \cdot 1 = 1$.' }
+  - { titel: 'Sattel', werte: { f: '(x^2-y^2)/2', x0: 0, y0: 0, tangential: true, hoehenlinien: true }, auftrag: 'Und beim Sattel?', beobachtung: 'Die Fläche liegt auf beiden Seiten der Tangentialebene. In x-Richtung ist die Krümmung 1, in y-Richtung $-1$. Die Gauß-Krümmung ist $-1$.' }
+  - { titel: 'Rinne', werte: { f: 'x^2/2', x0: 0, y0: 0, tangential: true, hoehenlinien: true }, auftrag: 'Kann man diese Fläche aus einem Blatt Papier biegen, ohne es zu dehnen?', beobachtung: 'Ja. In y-Richtung verlaufen gerade Linien, dort ist die Krümmung 0. Damit ist auch die Gauß-Krümmung $1 \cdot 0 = 0$, wie bei der Ebene.' }
+  - { titel: 'Wo lenkt man am stärksten?', werkzeug: funktionen, werte: { modus: parameter, kurve: '3cos(t); 2sin(t)', tmax: 6.3 }, auftrag: 'Stell dir vor, du fährst diese Ellipse entlang. Wo musst du am stärksten lenken?', beobachtung: 'An den Enden der langen Achse. Dort ist die Krümmung $\frac{3}{4}$, an den Enden der kurzen Achse nur $\frac{2}{9}$.' }
+ebenen:
+  einfach: |
+    Fährst du mit dem Rad eine enge Kurve, musst du stark lenken. Bei einer weiten Kurve lenkst du wenig, geradeaus gar nicht. Die **Krümmung** misst, wie stark du lenken musst.
+    Auch Flächen können gekrümmt sein. Rolle ein Blatt Papier zu einem Rohr: Das geht ohne Falten. Wickle es um einen Ball: Es knittert. Der Ball ist auf eine Art gekrümmt, die man durch bloßes Biegen nicht herstellen kann. Deshalb ist auch jede flache Weltkarte irgendwo verzerrt.
+  schule: |
+    Ein Kreis mit dem Radius $r$ ist überall gleich stark gekrümmt, und zwar mit $\kappa = \frac{1}{r}$. Kleiner Radius, starke Krümmung. An eine beliebige Kurve legt man in jedem Punkt den Kreis, der sich dort am besten anschmiegt. Sein Radius heißt Krümmungsradius.
+    Für einen Graphen $y = f(x)$ gilt $\kappa = \frac{f''(x)}{(1 + f'(x)^2)^{3/2}}$. In einem Hoch- oder Tiefpunkt ist $f'(x) = 0$, dort ist die Krümmung einfach $f''(x)$.
+    Bei einer Fläche hängt die Krümmung von der Richtung ab. Größte und kleinste Krümmung in einem Punkt heißen **Hauptkrümmungen**. Ihr Produkt ist die **Gauß-Krümmung**. Beim Zylinder ist eine Hauptkrümmung 0, also auch das Produkt.
+  fortgeschritten: |
+    Eine Raumkurve $\gamma$ durchläuft man mit Tempo 1. Dann ist $\kappa = |\gamma''|$. Tangente $T$, Hauptnormale $N$ und Binormale $B = T \times N$ bilden ein mitbewegtes Dreibein. Seine Änderung beschreiben die **Frenet-Formeln** mit Krümmung $\kappa$ und Torsion $\tau$. Die Torsion misst, wie sich die Kurve aus ihrer Ebene herausdreht.
+    Auf einer Fläche $X(u, v)$ misst man Längen und Winkel mit den Zahlen $E = \langle X_u, X_u \rangle$, $F = \langle X_u, X_v \rangle$, $G = \langle X_v, X_v \rangle$. Das ist die **erste Fundamentalform**. Die zweite Fundamentalform beschreibt, wie sich die Normale dreht.
+    Gauß fand: Obwohl $K$ mit der Normalen definiert ist, hängt $K$ nur von $E$, $F$, $G$ und ihren Ableitungen ab. Bewohner der Fläche könnten $K$ bestimmen, ohne sie je zu verlassen. Beim Biegen ohne Dehnen bleibt $K$ gleich. Eine Kugel mit $K = \frac{1}{R^2}$ ist daher auch in kleinen Stücken nie längentreu auf eine Ebene mit $K = 0$ abbildbar.
+  universitaet: |
+    Eine **reguläre Fläche** $S \subset \mathbb{R}^3$ ist lokal das Bild einer glatten Einbettung $X: U \to \mathbb{R}^3$ mit $X_u \times X_v \ne 0$. Mit der Einheitsnormalen $n$ ist die **Weingarten-Abbildung** $W_p = -dn_p: T_pS \to T_pS$ selbstadjungiert bezüglich der ersten Fundamentalform. Ihre Eigenwerte $\kappa_1, \kappa_2$ sind die Hauptkrümmungen, $K = \det W_p$ die Gauß-Krümmung, $H = \frac{1}{2} \operatorname{tr} W_p$ die mittlere Krümmung.
+    **Theorema egregium** (Gauß, zitiert): $K$ ist invariant unter lokalen Isometrien. Die Umkehrung ist falsch, gleiche Werte von $K$ garantieren keine Isometrie. Bei konstantem $K$ gilt sie lokal (Satz von Minding).
+    **Hauptsatz der Kurventheorie** (zitiert): Zu glatten Funktionen $\kappa > 0$ und $\tau$ gibt es eine nach Bogenlänge parametrisierte Raumkurve mit dieser Krümmung und Torsion, eindeutig bis auf Bewegungen, die die Orientierung erhalten.
+    **Satz von Gauß-Bonnet** (zitiert): Für eine kompakte orientierbare Fläche ohne Rand gilt $\int_S K \, dA = 2\pi \, \chi(S)$. Links steht Geometrie, rechts [Topologie](thema:algebraische-topologie). Wie man die Kugel auch verbeult, die Gesamtkrümmung bleibt $4\pi$.
+    Die mittlere Krümmung ist dagegen nicht intrinsisch: Zylinder und Ebene sind lokal isometrisch, haben aber verschiedene $H$.
+formeln:
+  - { name: Krümmung einer ebenen Kurve, latex: '\kappa = \frac{x'' y'''' - y'' x''''}{(x''^2 + y''^2)^{3/2}}', aussage: 'Wie schnell sich die Richtung pro Weglänge dreht. Positiv bedeutet Linkskurve.', gilt: 'Für reguläre Kurven $(x(t), y(t))$, zweimal stetig differenzierbar.' }
+  - { name: Frenet-Formeln, latex: 'T'' = \kappa N, \quad N'' = -\kappa T + \tau B, \quad B'' = -\tau N', aussage: 'So dreht sich das begleitende Dreibein längs einer Raumkurve.', gilt: 'Für Kurven mit Tempo 1, dreimal stetig differenzierbar, mit $\kappa > 0$.' }
+  - { name: Gauß-Krümmung, latex: 'K = \kappa_1 \kappa_2 = \frac{LN - M^2}{EG - F^2}', aussage: 'Das Produkt der beiden Hauptkrümmungen.', gilt: 'Mit $L = \langle X_{uu}, n \rangle$, $M = \langle X_{uv}, n \rangle$, $N = \langle X_{vv}, n \rangle$.' }
+  - { name: Satz von Gauß-Bonnet, latex: '\int_S K \, dA = 2\pi \, \chi(S)', aussage: 'Die gesamte Krümmung hängt nur von der topologischen Gestalt ab.', gilt: 'Für kompakte orientierbare Flächen ohne Rand.' }
+beispiele:
+  - titel: Die Krümmung der Kugel
+    gegeben: '$X(u, v) = R \, (\cos u \cos v, \; \cos u \sin v, \; \sin u)$ mit $-\frac{\pi}{2} < u < \frac{\pi}{2}$'
+    gesucht: 'die Gauß-Krümmung $K$'
+    methode: Beide Fundamentalformen berechnen
+    warum: 'Die Formel $K = \frac{LN - M^2}{EG - F^2}$ braucht nur Ableitungen der Parametrisierung und gilt in jedem Punkt.'
+    schritte:
+      - { text: 'Erste Ableitungen.', latex: 'X_u = R(-\sin u \cos v, -\sin u \sin v, \cos u), \quad X_v = R(-\cos u \sin v, \cos u \cos v, 0)' }
+      - { text: 'Erste Fundamentalform.', latex: 'E = R^2, \quad F = 0, \quad G = R^2 \cos^2 u' }
+      - { text: 'Zweite Ableitungen mit der äußeren Normalen $n = X / R$.', latex: 'X_{uu} = -X, \quad L = \langle -X, X/R \rangle = -R, \quad M = 0, \quad N = -R \cos^2 u' }
+      - { text: 'Einsetzen.', latex: 'K = \frac{R^2 \cos^2 u}{R^4 \cos^2 u} = \frac{1}{R^2}' }
+    ergebnis: '$K = \frac{1}{R^2}$ in jedem Punkt. Je größer die Kugel, desto flacher wirkt sie. Probe mit Gauß-Bonnet: $\frac{1}{R^2} \cdot 4\pi R^2 = 4\pi = 2\pi \cdot 2$.'
+beweise:
+  - id: kruemmungsformel
+    titel: Krümmungsformel für beliebige Parametrisierung
+    satz: 'Für eine reguläre ebene $C^2$-Kurve $\gamma = (x, y)$ gilt $\kappa = \dfrac{x'' y'''' - y'' x''''}{(x''^2 + y''^2)^{3/2}}$.'
+    voraussetzungen: ['$\gamma''(t) \ne 0$ für alle $t$.', '$\kappa$ ist definiert durch $\frac{dT}{ds} = \kappa N$. Dabei ist $s$ die Bogenlänge, $T$ die Einheitstangente und $N$ die um $90°$ nach links gedrehte Tangente.']
+    idee: 'Erste und zweite Ableitung in der Basis $T, N$ ausdrücken und die Determinante bilden.'
+    schritte:
+      - { aussage: 'Sei $v$ das Tempo. Dann ist $\gamma''$ ein Vielfaches der Tangente.', latex: 'v = |\gamma''| > 0, \qquad \gamma'' = v \, T', grund: 'Definition der Einheitstangente', warum: 'Regularität garantiert $v > 0$, man darf also durch $v$ teilen.' }
+      - { aussage: 'Nochmals ableiten.', latex: '\gamma'''' = v'' \, T + v \, \frac{dT}{dt} = v'' \, T + v^2 \kappa \, N', grund: Produktregel und Kettenregel, warum: 'Wegen $\frac{ds}{dt} = v$ ist $\frac{dT}{dt} = v \, \frac{dT}{ds} = v \kappa N$.' }
+      - { aussage: 'Determinante der beiden Ableitungen bilden.', latex: '\det(\gamma'', \gamma'''') = \det(vT, \, v''T + v^2 \kappa N) = v^3 \kappa \, \det(T, N) = v^3 \kappa', grund: Linearität der Determinante in jeder Spalte, warum: 'Der Anteil $\det(T, T)$ ist 0. Da $N$ aus $T$ durch Linksdrehung entsteht, ist $\det(T, N) = 1$.' }
+      - { aussage: 'Nach $\kappa$ auflösen.', latex: '\kappa = \frac{\det(\gamma'', \gamma'''')}{|\gamma''|^3} = \frac{x'' y'''' - y'' x''''}{(x''^2 + y''^2)^{3/2}}', grund: Ausschreiben der Determinante, warum: 'Es ist $v^3 \ne 0$.' }
+    schluss: 'Für einen Graphen $\gamma(t) = (t, f(t))$ wird daraus $\kappa = f''''/(1 + f''^2)^{3/2}$.'
+  - id: konstante-kruemmung-kreis
+    titel: Konstante Krümmung bedeutet Kreisbogen
+    satz: 'Eine ebene $C^2$-Kurve mit Tempo 1 und konstanter Krümmung $\kappa \ne 0$ verläuft auf einem Kreis mit dem Radius $\frac{1}{|\kappa|}$.'
+    voraussetzungen: ['$\gamma$ ist nach Bogenlänge parametrisiert, also $|\gamma''| = 1$ und $T = \gamma''$.', '$\kappa$ ist konstant und nicht 0.', 'Es gilt $T'' = \kappa N$, wobei $N$ die nach links gedrehte Tangente ist.']
+    idee: 'Der Mittelpunkt des Krümmungskreises bewegt sich nicht.'
+    schritte:
+      - { aussage: 'Die Ableitung der Normalen ist $-\kappa T$.', latex: 'N = JT, \qquad N'' = J T'' = \kappa \, JN = -\kappa \, T', grund: 'Linearität der Drehung $J$ um $90°$', warum: 'Zweimaliges Drehen um $90°$ ist die Punktspiegelung, also $JN = J^2 T = -T$.' }
+      - { aussage: 'Betrachte den Punkt $m(s)$.', latex: 'm(s) = \gamma(s) + \frac{1}{\kappa} N(s)', grund: Definition des Krümmungsmittelpunkts, warum: 'Man darf durch $\kappa$ teilen, weil $\kappa \ne 0$ ist.' }
+      - { aussage: 'Er bewegt sich nicht.', latex: 'm''(s) = T(s) + \frac{1}{\kappa} \cdot (-\kappa \, T(s)) = 0', grund: 'Schritt 1', warum: 'Hier wird benutzt, dass $\kappa$ konstant ist. Sonst käme ein Term mit $\kappa''$ dazu.' }
+      - { aussage: 'Der Abstand zum festen Punkt $m$ ist konstant.', latex: '|\gamma(s) - m| = \left|\frac{1}{\kappa} N(s)\right| = \frac{1}{|\kappa|}', grund: '$|N| = 1$', warum: 'Eine Funktion mit Ableitung 0 auf einem Intervall ist konstant, also hängt $m$ nicht von $s$ ab.' }
+    schluss: 'Alle Punkte der Kurve haben von $m$ denselben Abstand. Die Kurve liegt auf einem Kreis.'
+fehler:
+  - { falsch: 'Ein Zylinder hat positive Gauß-Krümmung, weil er rund aussieht.', richtig: 'Eine Hauptkrümmung ist $\frac{1}{r}$, die andere 0. Das Produkt ist 0, deshalb lässt er sich aus Papier rollen.' }
+  - { falsch: 'Die Krümmung hängt davon ab, wie schnell man die Kurve durchläuft.', richtig: 'Sie ist eine Eigenschaft der Kurve. In der Formel hebt der Nenner $|\gamma''|^3$ das Tempo auf.' }
+  - { falsch: 'Mit genug Aufwand gibt es eine Weltkarte mit überall richtigen Längenverhältnissen.', richtig: 'Das verbietet das Theorema egregium. Kugel und Ebene haben verschiedene Gauß-Krümmungen. Winkeltreue oder Flächentreue sind einzeln möglich.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Wie groß ist der Krümmungsradius der Parabel $y = x^2$ im Scheitel?', ergebnis: '1/2', hinweise: ['Im Scheitel ist die erste Ableitung 0.', 'Dann ist $\kappa = f''''(0) = 2$. Der Radius ist der Kehrwert.'], loesung: [{ text: 'Krümmung im Scheitel.', latex: '\kappa = \frac{2}{(1 + 0)^{3/2}} = 2' }, { text: 'Kehrwert bilden.', latex: 'r = \frac{1}{\kappa} = \frac{1}{2}' }], irrtum: '2 ist die Krümmung, nicht der Radius.' }
+  - { art: zahl, grad: 2, aufgabe: 'Wie lang ist eine Windung der Schraubenlinie $\gamma(t) = (3 \cos t, \; 3 \sin t, \; 4t)$ mit $0 \le t \le 2\pi$?', ergebnis: '5*2*pi', toleranz: 0.05, hinweise: ['Die Länge ist das Integral über das Tempo $|\gamma''(t)|$.', 'Es ist $|\gamma''(t)| = \sqrt{9 + 16}$.'], loesung: [{ text: 'Das Tempo ist konstant.', latex: '|\gamma''(t)| = \sqrt{9 \sin^2 t + 9 \cos^2 t + 16} = 5' }, { text: 'Integrieren.', latex: 'L = \int_0^{2\pi} 5 \, dt = 10\pi \approx 31{,}4' }], irrtum: '$6\pi$ ist nur der Umfang des Kreises in der Draufsicht.' }
+  - art: schritte
+    grad: 2
+    aufgabe: 'Betrachte die Fläche $z = x^2 + 3y^2$ im Nullpunkt. Dort ist die Tangentialebene waagrecht.'
+    hinweise: ['Bei waagrechter Tangentialebene sind die Hauptkrümmungen die Eigenwerte der Hesse-Matrix.', 'Die Hesse-Matrix ist diagonal mit den Einträgen 2 und 6.']
+    teile: [{ frage: 'Wie groß ist die kleinere Hauptkrümmung?', ergebnis: '2' }, { frage: 'Wie groß ist die größere Hauptkrümmung?', ergebnis: '6' }, { frage: 'Wie groß ist die Gauß-Krümmung?', ergebnis: '2*6' }]
+    loesung: [{ text: 'Zweite Ableitungen im Nullpunkt.', latex: 'z_{xx} = 2, \quad z_{yy} = 6, \quad z_{xy} = 0' }, { text: 'Das Produkt ist die Gauß-Krümmung.', latex: 'K = 2 \cdot 6 = 12' }]
+    irrtum: 'Der Mittelwert 4 ist die mittlere Krümmung $H$.'
+  - art: wahl
+    grad: 1
+    aufgabe: Welche Fläche lässt sich lokal ohne Verzerrung in die Ebene ausbreiten?
+    hinweise: ['Beim Biegen ohne Dehnen bleibt die Gauß-Krümmung gleich.', 'Gesucht ist eine Fläche mit $K = 0$.']
+    antworten: [{ t: Kegelmantel, richtig: true, weil: 'Längs der Mantellinien ist die Krümmung 0, also $K = 0$. Aufgeschnitten ergibt der Mantel einen Kreissektor.' }, { t: Kugel, weil: 'Sie hat $K = \frac{1}{R^2} > 0$.' }, { t: Sattelfläche, weil: 'Sie hat $K < 0$.' }]
+    loesung: [{ text: 'Nur beim Kegelmantel ist die Gauß-Krümmung überall 0, abgesehen von der Spitze, die nicht zur regulären Fläche gehört.' }]
+  - { art: formel, grad: 3, aufgabe: 'Bestimme die Krümmung $\kappa(x)$ des Graphen von $f(x) = e^x$.', ergebnis: 'e^x/(1+e^(2x))^(3/2)', hinweise: ['Benutze $\kappa = \frac{f''''}{(1 + f''^2)^{3/2}}$.', 'Beide Ableitungen sind $e^x$.'], loesung: [{ text: 'Einsetzen.', latex: '\kappa(x) = \frac{e^x}{\left(1 + e^{2x}\right)^{3/2}}' }], irrtum: 'Im Nenner steht $(e^x)^2 = e^{2x}$, nicht $e^{x^2}$.' }
+  - { art: ordnen, grad: 2, aufgabe: 'Ordne den Beweis: Eine ebene Kurve mit konstanter Krümmung $\kappa \ne 0$ liegt auf einem Kreis.', teile: ['Aus $T'' = \kappa N$ folgt durch Drehen $N'' = -\kappa T$.', 'Setze $m = \gamma + \frac{1}{\kappa} N$.', 'Ableiten ergibt $m'' = T - T = 0$, also ist $m$ fest.', 'Der Abstand $|\gamma - m|$ ist konstant $\frac{1}{|\kappa|}$.'], hinweise: ['Für die Ableitung von $m$ braucht man $N''$.'], loesung: [{ text: 'Erst $N''$ bestimmen, dann den Mittelpunkt ansetzen, seine Ableitung berechnen und zuletzt den Abstand ablesen.' }] }
+verbindungen: [{ zu: kurvendiskussion, warum: 'Die zweite Ableitung misst dort die Krümmung nur ungefähr, hier exakt.' }, { zu: riemannsche-geometrie, warum: 'Dort beschreibt man gekrümmte Räume ohne umgebenden Raum.' }, { zu: eigenwerte, warum: 'Hauptkrümmungen sind Eigenwerte der Weingarten-Abbildung.' }, { zu: algebraische-topologie, warum: 'Der Satz von Gauß-Bonnet verbindet Krümmung und Euler-Charakteristik.' }]
+quellen:
+  - { titel: 'Wikipedia: Differentialgeometrie', url: 'https://de.wikipedia.org/wiki/Differentialgeometrie' }
+  - { titel: 'MathWorld: Gaussian Curvature', url: 'https://mathworld.wolfram.com/GaussianCurvature.html', hinweis: 'Englisch.' }

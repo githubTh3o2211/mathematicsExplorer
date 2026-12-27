@@ -1,0 +1,108 @@
+id: differentialgleichungen
+titel: Gewöhnliche Differentialgleichungen
+fach: vertiefung
+stufe: 4
+grad: 1
+teaser: Wer weiß, wie sich etwas in jedem Augenblick ändert, kann oft seine ganze Zukunft ausrechnen.
+umfasst: [Differentialgleichung, Anfangswertproblem, Randwertproblem, Richtungsfeld, Trennung der Variablen, lineare Differentialgleichung, Variation der Konstanten, charakteristische Gleichung, Satz von Picard-Lindelöf, Satz von Peano, Euler-Verfahren, Runge-Kutta-Verfahren]
+fragen: ['Was ist eine Differentialgleichung?', 'Wann hat eine Differentialgleichung genau eine Lösung?', 'Wie löst man sie, wenn es keine Formel gibt?', 'Was ist der Unterschied zwischen Anfangswert und Randwert?']
+werkzeuge: [dgl]
+experimente:
+  - { titel: 'Den Strichen folgen', werte: { f: 'x-y', x0: -2, y0: 1, h: 0.5, euler: true, rk4: true }, auftrag: 'Jeder Strich zeigt die Steigung an seiner Stelle. Setze verschiedene Anfangswerte. Wohin laufen alle Lösungen?', beobachtung: 'Sie nähern sich der Geraden y = x − 1. Der Abstand zu ihr schrumpft je Einheit in x auf etwa 37 %. Zu jedem Anfangswert gibt es genau eine Kurve.' }
+  - { titel: 'Zu große Schritte', werte: { f: '-4y', x0: 0, y0: 1, h: 0.6, euler: true, rk4: true }, auftrag: 'Die wahre Lösung fällt schnell gegen 0. Was macht das Euler-Verfahren? Verkleinere dann h.', beobachtung: 'Es springt um 0 herum mit wachsendem Ausschlag: 1; −1,4; 1,96. In jedem Schritt wird mit 1 − 4h = −1,4 multipliziert. Erst für h unter 0,5 klingt die Näherung ab.' }
+  - { titel: 'Wenn die Zukunft offen ist', werte: { f: 'sqrt(abs(y))', x0: 0, y0: 0, h: 0.25, euler: true, rk4: true }, auftrag: 'Mit y(0) = 0 bleibt die berechnete Kurve auf der Achse. Hebe den Anfangswert ein kleines Stück an. Prüfe auch y = x²/4 für x ≥ 0 durch Einsetzen.', beobachtung: 'Schon ein kleiner Anfangswert führt weit weg. y = 0 und y = x²/4 lösen beide dasselbe Anfangswertproblem. Der Computer zeigt nur eine Lösung, und die Eindeutigkeit fehlt hier wirklich.' }
+  - { titel: 'In endlicher Zeit unendlich', werte: { f: 'y^2', x0: 0, y0: 1, h: 0.1, euler: true, rk4: true }, auftrag: 'Wie weit nach rechts lässt sich die Lösung fortsetzen?', beobachtung: 'Nur bis kurz vor x = 1. Die Lösung ist 1/(1 − x), sie wächst dort über jede Grenze. Obwohl die Gleichung überall harmlos aussieht, existiert die Lösung nicht für alle x.' }
+ebenen:
+  einfach: |
+    Ein Tee kühlt ab. Je heißer er im Vergleich zum Zimmer ist, desto schneller geht es. Das ist eine Regel über die **Änderung**, nicht über die Temperatur selbst.
+    Kennst du die Temperatur jetzt und diese Regel, kannst du Schritt für Schritt vorhersagen, wie warm der Tee in fünf, zehn und zwanzig Minuten ist.
+  schule: |
+    Eine **Differentialgleichung** verknüpft eine gesuchte Funktion mit ihren Ableitungen. Beispiele:
+    - $y' = ky$: Die Änderung ist proportional zum Bestand. Die Lösungen sind $y = Ce^{kx}$.
+    - $y' = -k(y - T)$: Abkühlung auf die Umgebungstemperatur $T$.
+    - $y'' = -\omega^2 y$: eine Schwingung, gelöst durch Sinus und Kosinus.
+    Eine Gleichung allein hat viele Lösungen. Ein **Anfangswert** wie $y(0) = 5$ wählt eine davon aus. Ob eine Funktion eine Lösung ist, prüfst du immer durch Ableiten und Einsetzen.
+  fortgeschritten: |
+    Zwei Lösungswege:
+    - **Trennung der Variablen** für $y' = g(x)h(y)$: Man formt zu $\int \frac{dy}{h(y)} = \int g(x)\,dx$ um. Nullstellen von $h$ liefern zusätzlich konstante Lösungen.
+    - **Lineare Gleichungen** $y' = a(x)y + b(x)$: Mit $e^{-A(x)}$ multiplizieren, wobei $A' = a$ ist. Dann steht links die Ableitung eines Produkts.
+    Für $y'' + py' + qy = 0$ mit Konstanten führt der Ansatz $e^{\lambda x}$ auf $\lambda^2 + p\lambda + q = 0$. Zwei reelle Lösungen ergeben zwei Exponentialfunktionen, eine doppelte ergibt $e^{\lambda x}$ und $xe^{\lambda x}$, zwei komplexe $\alpha \pm i\beta$ ergeben $e^{\alpha x}\cos\beta x$ und $e^{\alpha x}\sin\beta x$.
+    **Randwertprobleme** schreiben Werte an zwei Stellen vor. Sie verhalten sich anders: $y'' + y = 0$ mit $y(0) = 0$ und $y(\pi) = 0$ hat unendlich viele Lösungen, mit $y(\pi) = 1$ keine.
+  universitaet: |
+    Ein **Anfangswertproblem** $y' = f(x, y)$, $y(x_0) = y_0$ mit stetigem $f$ ist gleichwertig zur Integralgleichung $y(x) = y_0 + \int_{x_0}^{x} f(t, y(t))\,dt$ für stetige $y$.
+    **Satz von Peano**: Ist $f$ in einer Umgebung von $(x_0, y_0)$ stetig, so gibt es lokal mindestens eine Lösung. **Satz von Picard und Lindelöf**: Ist $f$ zusätzlich lokal Lipschitz-stetig in $y$, so ist sie lokal eindeutig. Unten steht der vollständige Beweis der globalen Fassung für $f$ mit einer Lipschitz-Konstanten auf einem Streifen $[a, b] \times \mathbb{R}$. Die lokale Fassung wird hier nur zitiert.
+    $f(x, y) = \sqrt{|y|}$ ist stetig, aber bei $y = 0$ nicht Lipschitz-stetig. Durch $(0, 0)$ gehen unendlich viele Lösungen, denn man kann beliebig lange auf der Achse bleiben und dann abheben.
+    Die Lösungen von $y^{(n)} + a_{n-1}(x)y^{(n-1)} + \dots + a_0(x)y = 0$ mit stetigen Koeffizienten auf einem Intervall bilden einen **Vektorraum der Dimension** $n$. Jede Gleichung höherer Ordnung lässt sich als [System erster Ordnung](thema:dgl-systeme) schreiben.
+    **Numerik**: Das Euler-Verfahren hat für genügend glattes $f$ den globalen Fehler $O(h)$, das klassische Runge-Kutta-Verfahren $O(h^4)$. Bei steifen Problemen begrenzt nicht die Genauigkeit, sondern die Stabilität die Schrittweite.
+formeln:
+  - { name: Lineare Gleichung erster Ordnung, latex: 'y'' = a(x)\,y + b(x),\ y(x_0) = y_0 \;\Rightarrow\; y(x) = e^{A(x)}\left( y_0 + \int_{x_0}^{x} e^{-A(t)}\, b(t)\,dt \right)', aussage: 'Erst die homogene Gleichung lösen, dann die Störung aufsammeln.', gilt: 'Für stetige $a, b$ auf einem Intervall um $x_0$ mit $A(x) = \int_{x_0}^{x} a(s)\,ds$.' }
+  - { name: Charakteristische Gleichung, latex: 'y'''' + p\,y'' + q\,y = 0, \qquad \lambda^2 + p\lambda + q = 0', aussage: 'Der Ansatz $y = e^{\lambda x}$ macht aus der Differentialgleichung eine quadratische Gleichung.', gilt: 'Für konstante $p, q$. Bei zwei verschiedenen reellen Lösungen ist $y = C_1 e^{\lambda_1 x} + C_2 e^{\lambda_2 x}$ die allgemeine Lösung.' }
+  - { name: Euler-Verfahren, latex: 'y_{n+1} = y_n + h\, f(x_n, y_n)', aussage: 'Ein kleines Stück geradeaus in Richtung der aktuellen Steigung.', gilt: 'Näherung für $y'' = f(x, y)$ mit Schrittweite $h$. Der Fehler ist für glattes $f$ ungefähr proportional zu $h$.' }
+beispiele:
+  - titel: Eine lineare Gleichung mit Anfangswert
+    gegeben: '$y'' = x - y$ mit $y(-2) = 1$'
+    gesucht: 'die Lösung $y(x)$'
+    methode: Integrierender Faktor
+    warum: 'Die Gleichung ist linear in $y$. Nach Multiplikation mit $e^x$ steht links die Ableitung eines Produkts.'
+    schritte:
+      - { text: 'Umstellen und mit $e^x$ multiplizieren.', latex: 'e^x y'' + e^x y = x e^x \;\Leftrightarrow\; (e^x y)'' = x e^x' }
+      - { text: 'Integrieren.', latex: 'e^x y = (x - 1)e^x + C \;\Leftrightarrow\; y = x - 1 + C e^{-x}' }
+      - { text: 'Anfangswert einsetzen.', latex: '1 = -3 + C e^{2} \;\Rightarrow\; C = 4e^{-2}' }
+    ergebnis: '$y(x) = x - 1 + 4e^{-(x+2)}$. Probe: $y'' = 1 - 4e^{-(x+2)} = x - y$ und $y(-2) = -3 + 4 = 1$. Für große $x$ bleibt die Gerade $x - 1$ übrig, wie im Experiment.'
+beweise:
+  - id: lineare-dgl-erster-ordnung
+    titel: Lösungsformel für lineare Gleichungen erster Ordnung
+    satz: 'Sind $a, b: I \to \mathbb{R}$ stetig auf einem Intervall $I$, $x_0 \in I$ und $y_0 \in \mathbb{R}$, so hat $y'' = a(x)y + b(x)$, $y(x_0) = y_0$ auf $I$ genau eine Lösung, nämlich $y(x) = e^{A(x)}\left(y_0 + \int_{x_0}^x e^{-A(t)}b(t)\,dt\right)$ mit $A(x) = \int_{x_0}^x a(s)\,ds$.'
+    voraussetzungen: ['$I$ ist ein Intervall, $a$ und $b$ sind stetig auf $I$.', '$A$ ist die Stammfunktion von $a$ mit $A(x_0) = 0$.']
+    idee: 'Multipliziere mit $e^{-A}$. Dann wird die Gleichung zu einer reinen Integrationsaufgabe, und jede Umformung ist umkehrbar.'
+    schritte:
+      - { aussage: '$A$ ist differenzierbar mit $A'' = a$.', latex: 'A(x) = \int_{x_0}^{x} a(s)\,ds', grund: 'Hauptsatz der Differential- und Integralrechnung', warum: '$a$ ist stetig.' }
+      - { aussage: 'Für differenzierbares $y$ setze $u = e^{-A}y$ und leite ab.', latex: 'u'' = e^{-A}\,(y'' - a y)', grund: 'Produkt- und Kettenregel', warum: 'Die Ableitung von $e^{-A}$ ist $-a\,e^{-A}$.' }
+      - { aussage: 'Die Differentialgleichung für $y$ ist gleichwertig zu einer einfachen für $u$.', latex: 'y'' = a y + b \;\Leftrightarrow\; u'' = e^{-A} b', grund: 'Schritt 2', warum: 'Der Faktor $e^{-A}$ ist nie 0, man darf also mit ihm multiplizieren und durch ihn teilen.' }
+      - { aussage: 'Auch der Anfangswert überträgt sich. Damit ist $u$ eindeutig bestimmt.', latex: 'u(x_0) = e^{-A(x_0)} y(x_0) = y_0, \qquad u(x) = y_0 + \int_{x_0}^{x} e^{-A(t)} b(t)\,dt', grund: 'Hauptsatz', warum: 'Zwei Stammfunktionen derselben stetigen Funktion auf einem Intervall unterscheiden sich nur um eine Konstante, und die legt der Anfangswert fest.' }
+      - { aussage: 'Zurück zu $y$.', latex: 'y(x) = e^{A(x)} u(x) = e^{A(x)}\left( y_0 + \int_{x_0}^{x} e^{-A(t)} b(t)\,dt \right)', grund: 'Definition von $u$', warum: 'Alle Umformungen waren Äquivalenzen. Die Formel liefert also eine Lösung, und es gibt keine andere.' }
+    schluss: 'Lineare Gleichungen haben immer Lösungen auf dem ganzen Intervall. Bei nichtlinearen Gleichungen wie $y'' = y^2$ stimmt das nicht.'
+  - id: picard-lindeloef-global
+    titel: Satz von Picard und Lindelöf, globale Fassung
+    satz: 'Sei $f: [a,b] \times \mathbb{R} \to \mathbb{R}$ stetig mit $|f(x,y) - f(x,z)| \le L|y - z|$ für alle $x, y, z$. Dann hat $y'' = f(x,y)$, $y(x_0) = y_0$ für jedes $x_0 \in [a,b]$ und $y_0 \in \mathbb{R}$ genau eine Lösung auf $[a,b]$.'
+    voraussetzungen: ['$f$ ist stetig auf $[a,b] \times \mathbb{R}$, und $L \ge 0$ hängt nicht von $x$ ab.', 'Benutzt wird der [Fixpunktsatz von Banach](beweis:banach-fixpunktsatz).', 'Benutzt wird: $C[a,b]$ ist mit der Maximumsnorm $\|y\|_\infty$ vollständig (gleichmäßige Grenzwerte stetiger Funktionen sind stetig).']
+    idee: 'Lösungen sind Fixpunkte eines Integraloperators. In einer passend gewichteten Norm ist er eine Kontraktion.'
+    schritte:
+      - { aussage: 'Das Anfangswertproblem ist gleichwertig zu einer Fixpunktgleichung in $C[a,b]$.', latex: 'y = T y, \qquad (Ty)(x) = y_0 + \int_{x_0}^{x} f(t, y(t))\,dt', grund: 'Hauptsatz der Differential- und Integralrechnung', warum: 'Eine Lösung erfüllt die Gleichung durch Integrieren. Umgekehrt ist für stetiges $y$ der Integrand stetig, also $Ty$ differenzierbar, und $y = Ty$ ergibt durch Ableiten die Differentialgleichung und $y(x_0) = y_0$.' }
+      - { aussage: 'Führe mit $K = L + 1$ eine gewichtete Norm ein.', latex: '\|y\|_K = \max_{x \in [a,b]} e^{-K|x - x_0|}\,|y(x)|, \qquad e^{-K(b-a)} \|y\|_\infty \le \|y\|_K \le \|y\|_\infty', grund: 'Abschätzen des Gewichts', warum: 'Das Gewicht liegt zwischen $e^{-K(b-a)}$ und 1. Beide Normen haben daher dieselben konvergenten Folgen und Cauchy-Folgen, und $C[a,b]$ ist auch mit $\|\cdot\|_K$ vollständig.' }
+      - { aussage: 'Zwei Bilder vergleichen.', latex: '|(Ty)(x) - (Tz)(x)| \le L \left| \int_{x_0}^{x} |y(t) - z(t)|\,dt \right| \le L\,\|y - z\|_K \left| \int_{x_0}^{x} e^{K|t - x_0|}\,dt \right|', grund: 'Dreiecksungleichung für Integrale und Lipschitz-Bedingung', warum: 'Nach Definition der Norm ist $|y(t) - z(t)| \le e^{K|t-x_0|}\|y - z\|_K$.' }
+      - { aussage: 'Das Integral ausrechnen und mit dem Gewicht multiplizieren.', latex: '\left| \int_{x_0}^{x} e^{K|t-x_0|}\,dt \right| = \frac{e^{K|x-x_0|} - 1}{K} \le \frac{e^{K|x-x_0|}}{K} \;\Rightarrow\; \|Ty - Tz\|_K \le \frac{L}{L+1}\,\|y-z\|_K', grund: 'Hauptsatz und Übergang zum Maximum über $x$', warum: 'Der Faktor $e^{K|x-x_0|}$ hebt sich gegen das Gewicht weg.' }
+      - { aussage: '$T$ ist eine Kontraktion auf einem vollständigen Raum, hat also genau einen Fixpunkt.', latex: '0 \le \frac{L}{L+1} < 1', grund: 'Fixpunktsatz von Banach', warum: '$C[a,b]$ ist nicht leer und nach Schritt 2 vollständig, und $T$ bildet $C[a,b]$ in sich ab.' }
+    schluss: 'Nach Schritt 1 ist der Fixpunkt die einzige Lösung. Die Folge $y_{n+1} = Ty_n$ konvergiert gegen sie, für $y'' = y$, $y(0) = 1$ und $y_0(x) = 1$ entstehen dabei gerade die Taylorpolynome von $e^x$.'
+fehler:
+  - { falsch: 'Jede Differentialgleichung mit Anfangswert hat genau eine Lösung.', richtig: 'Bei $y'' = \sqrt{|y|}$, $y(0) = 0$ gibt es unendlich viele. Man braucht eine Voraussetzung wie die Lipschitz-Bedingung.' }
+  - { falsch: 'Die Integrationskonstante kann man am Ende einfach addieren.', richtig: 'Aus $\ln|y| = kx + c$ wird $y = Ce^{kx}$. Die Konstante steht als Faktor, nicht als Summand.' }
+  - { falsch: 'Eine Lösung lässt sich immer für alle $x$ fortsetzen.', richtig: '$y'' = y^2$ mit $y(0) = 1$ hat die Lösung $\frac{1}{1-x}$, und die endet nach rechts bei $x = 1$.' }
+aufgaben:
+  - { art: formel, grad: 1, aufgabe: 'Löse $y'' = 3y$ mit $y(0) = 2$. Gib $y$ als Ausdruck in $x$ an.', ergebnis: '2e^(3x)', hinweise: ['Welche Funktion ist proportional zu ihrer Ableitung?', 'Ansatz $y = Ce^{3x}$. Bestimme $C$ aus dem Anfangswert.'], loesung: [{ text: 'Allgemeine Lösung.', latex: 'y = C e^{3x}' }, { text: 'Anfangswert.', latex: 'y(0) = C = 2 \;\Rightarrow\; y = 2e^{3x}' }], irrtum: '$e^{3x} + 1$ erfüllt den Anfangswert, aber nicht die Gleichung.' }
+  - art: schritte
+    grad: 2
+    aufgabe: 'Löse $y'''' - 3y'' + 2y = 0$ mit $y(0) = 0$ und $y''(0) = 1$. Die Lösung hat die Form $y = C_1 e^{\lambda_1 x} + C_2 e^{\lambda_2 x}$ mit $\lambda_1 < \lambda_2$.'
+    hinweise: ['Charakteristische Gleichung: $\lambda^2 - 3\lambda + 2 = 0$.', 'Die Bedingungen lauten $C_1 + C_2 = 0$ und $C_1 + 2C_2 = 1$.']
+    teile: [{ frage: 'Wie groß ist $\lambda_1$?', ergebnis: '3/2-sqrt(9/4-2)' }, { frage: 'Wie groß ist $\lambda_2$?', ergebnis: '3/2+sqrt(9/4-2)' }, { frage: 'Wie groß ist $C_2$?', ergebnis: '1' }, { frage: 'Wie groß ist $C_1$?', ergebnis: '-1' }]
+    loesung: [{ text: 'Charakteristische Gleichung.', latex: '(\lambda - 1)(\lambda - 2) = 0' }, { text: 'Konstanten aus den Anfangswerten.', latex: 'C_1 + C_2 = 0,\ C_1 + 2C_2 = 1 \;\Rightarrow\; C_2 = 1,\ C_1 = -1' }, { text: 'Lösung.', latex: 'y = e^{2x} - e^{x}' }]
+    irrtum: 'In der charakteristischen Gleichung steht das Vorzeichen aus der Differentialgleichung, also $-3\lambda$.'
+  - art: schritte
+    grad: 1
+    aufgabe: 'Führe zwei Euler-Schritte für $y'' = x + y$, $y(0) = 1$ mit $h = 0{,}5$ aus.'
+    hinweise: ['Am Anfang ist die Steigung $0 + 1 = 1$.', 'Nach dem ersten Schritt ist $x = 0{,}5$ und $y = 1{,}5$.']
+    teile: [{ frage: 'Wie groß ist die Näherung bei $x = 0{,}5$?', ergebnis: '1+0,5*(0+1)' }, { frage: 'Wie groß ist die Näherung bei $x = 1$?', ergebnis: '1,5+0,5*(0,5+1,5)' }]
+    loesung: [{ text: 'Erster Schritt.', latex: 'y_1 = 1 + 0{,}5 \cdot 1 = 1{,}5' }, { text: 'Zweiter Schritt. Der exakte Wert ist $2e - 2 \approx 3{,}44$.', latex: 'y_2 = 1{,}5 + 0{,}5 \cdot 2 = 2{,}5' }]
+    irrtum: 'Im zweiten Schritt muss die Steigung an der neuen Stelle berechnet werden.'
+  - art: wahl
+    grad: 2
+    aufgabe: 'Wie viele Lösungen hat das Randwertproblem $y'''' + y = 0$, $y(0) = 0$, $y\left(\frac{\pi}{2}\right) = 3$?'
+    hinweise: ['Die allgemeine Lösung ist $y = C_1 \cos x + C_2 \sin x$.', 'Setze beide Randwerte ein.']
+    antworten: [{ t: 'Genau eine', richtig: true, weil: 'Aus $y(0) = 0$ folgt $C_1 = 0$, aus $y(\frac{\pi}{2}) = 3$ folgt $C_2 = 3$.' }, { t: 'Keine', weil: 'Das passiert zum Beispiel für $y(0) = 0$, $y(\pi) = 1$.' }, { t: 'Unendlich viele', weil: 'Das passiert zum Beispiel für $y(0) = 0$, $y(\pi) = 0$.' }]
+    loesung: [{ text: 'Die Lösung ist', latex: 'y = 3 \sin x' }]
+  - { art: zahl, grad: 2, aufgabe: 'Ein Tee hat 80 °C, das Zimmer 20 °C. Nach 10 Minuten sind es 50 °C. Wie viel Grad sind es nach dem Newtonschen Abkühlungsgesetz nach 30 Minuten?', ergebnis: '20+60*(1/2)^3', einheit: '°C', hinweise: ['Betrachte den Unterschied zur Zimmertemperatur. Er fällt exponentiell.', 'Der Unterschied sinkt in 10 Minuten von 60 auf 30.'], loesung: [{ text: 'Der Unterschied halbiert sich alle 10 Minuten.', latex: 'T(t) = 20 + 60 \cdot \left(\tfrac12\right)^{t/10}' }, { text: 'Nach 30 Minuten.', latex: 'T(30) = 20 + 60 \cdot \tfrac18 = 27{,}5' }], irrtum: 'Wer linear weiterrechnet, landet bei −10 °C. Kälter als das Zimmer wird der Tee nie.' }
+  - { art: ordnen, grad: 2, aufgabe: 'Ordne die Herleitung der Lösungsformel für $y'' = ay + b$.', teile: ['Stammfunktion $A$ von $a$ mit $A(x_0) = 0$ bilden', '$u = e^{-A}y$ setzen und ableiten: $u'' = e^{-A}(y'' - ay)$', 'Die Differentialgleichung einsetzen: $u'' = e^{-A}b$', 'Integrieren und den Anfangswert $u(x_0) = y_0$ verwenden', 'Mit $y = e^{A}u$ zurückrechnen'], hinweise: ['Ohne $A$ kann man $u$ nicht hinschreiben.'], loesung: [{ text: 'Stammfunktion, Faktor, Einsetzen, Integrieren, Zurückrechnen.' }] }
+verbindungen: [{ zu: exponential-logarithmus, warum: 'Wachstum und Zerfall sind die einfachsten Differentialgleichungen.' }, { zu: dgl-systeme, warum: 'Gleichungen höherer Ordnung werden dort zu Systemen.' }, { zu: metrische-raeume, warum: 'Der Fixpunktsatz von Banach liefert Existenz und Eindeutigkeit.' }, { zu: partielle-dgl, warum: 'Dort hängen die gesuchten Funktionen von mehreren Variablen ab.' }]
+quellen:
+  - { titel: 'Wikipedia: Satz von Picard-Lindelöf', url: 'https://de.wikipedia.org/wiki/Satz_von_Picard-Lindel%C3%B6f' }
+  - { titel: 'OpenStax Calculus Volume 2', url: 'https://openstax.org/details/books/calculus-volume-2', hinweis: 'Englisch, Kapitel 4 führt in Differentialgleichungen ein.' }

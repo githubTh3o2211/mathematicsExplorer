@@ -1,0 +1,73 @@
+id: stellenwerte
+titel: Stellenwerte bis zur Million
+fach: zahlen
+stufe: 1
+grad: 2
+teaser: Mit nur zehn Ziffern kannst du jede Zahl der Welt schreiben.
+umfasst: [Einer, Zehner, Hunderter, Tausender, Zehntausender, Hunderttausender, Million, Stellenwerttafel, große Zahlen lesen, Zahlen vergleichen, Zahlen runden, Zehnersystem]
+fragen: ['Was ist eine Stellenwerttafel?', 'Wie viele Nullen hat eine Million?', 'Warum schreibt man bei 305 eine Null in die Mitte?', 'Wie vergleicht man große Zahlen?']
+werkzeuge: [rechenbrett, zahlenstrahl]
+experimente:
+  - { titel: 'Dieselbe Ziffer', werte: { zahl: 333, darstellung: bloecke }, auftrag: 'Die Zahl 333 hat dreimal die Ziffer 3. Ist jede 3 gleich viel wert?', beobachtung: 'Nein. Die linke 3 steht für 3 Hunderter, die mittlere für 3 Zehner, die rechte für 3 Einer. Zusammen sind es 300 + 30 + 3.' }
+  - { titel: 'Die wichtige Null', werte: { zahl: 305, darstellung: perlen }, auftrag: 'Wie viele Zehnerperlen siehst du? Was passiert, wenn du die 0 weglässt?', beobachtung: 'Bei den Zehnern liegt keine Perle. Ohne die 0 stünde da 35, und das ist viel weniger als 305. Die Null hält den Platz frei.' }
+  - { titel: 'Eins mehr, alles anders', werte: { zahl: 999, darstellung: perlen }, auftrag: 'Gib einen Einer dazu. Was geschieht an allen drei Stellen?', beobachtung: 'Aus 10 Einern wird 1 Zehner, aus 10 Zehnern 1 Hunderter, aus 10 Hundertern 1 Tausender. Aus 999 wird 1000.' }
+  - { titel: 'Wo liegt eine halbe Million?', werkzeug: zahlenstrahl, werte: { bereich: '1000000', zahl: 500000 }, auftrag: 'Suche die Zahl 500 000 auf dem Strahl. Liegt sie eher am Anfang oder am Ende?', beobachtung: 'Sie liegt genau in der Mitte zwischen 0 und einer Million.' }
+ebenen:
+  einfach: |
+    Zähle 10 Stäbchen ab und binde sie zusammen. Jetzt hast du 1 **Zehner**.
+    10 Zehner sind 1 **Hunderter**. 10 Hunderter sind 1 **Tausender**.
+    Bei jeder Zahl zählt der **Platz** der Ziffer. In 52 steht die 5 für 5 Zehner. In 25 steht die 5 für 5 Einer.
+  schule: |
+    Von rechts nach links stehen Einer, Zehner, Hunderter, Tausender, Zehntausender, Hunderttausender und Millionen. Jede Stelle ist **10-mal** so viel wert wie die Stelle rechts daneben.
+    Große Zahlen teilst du von rechts in Dreierpäckchen: $47\,208$ liest du „siebenundvierzigtausend-zweihundertacht“.
+    Beim **Vergleichen** schaust du zuerst, welche Zahl mehr Stellen hat. Sind es gleich viele, vergleichst du von links nach rechts.
+    Beim **Runden** schaust du auf die Ziffer rechts daneben. Bei 0 bis 4 rundest du ab, bei 5 bis 9 rundest du auf: $3\,470 \approx 3\,500$, auf Hunderter gerundet.
+  fortgeschritten: |
+    Jede Stelle gehört zu einer **Zehnerpotenz**: $1 = 10^0$, $10 = 10^1$, $100 = 10^2$, $1000 = 10^3$. Damit ist $4\,072 = 4 \cdot 10^3 + 0 \cdot 10^2 + 7 \cdot 10^1 + 2 \cdot 10^0$.
+    Die Zehn ist nicht zwingend. Computer bündeln schon bei 2, das ist das **Zweiersystem**. Dort heißt die Zahl fünf $101$, denn $5 = 1 \cdot 4 + 0 \cdot 2 + 1 \cdot 1$.
+    Römische Zahlen haben kein Stellenwertsystem. In XXX ist jedes X gleich viel wert. Schriftliches Rechnen wird damit mühsam.
+  universitaet: |
+    **Satz (Zifferndarstellung).** Sei $b \ge 2$ eine natürliche Zahl. Dann gibt es zu jeder natürlichen Zahl $n \ge 1$ genau ein $k \in \mathbb{N}$ und eindeutig bestimmte Ziffern $a_0, \dots, a_k \in \{0, \dots, b-1\}$ mit $a_k \neq 0$ und $n = \sum_{i=0}^{k} a_i b^i$.
+    Die Ziffern liefert fortgesetzte **Division mit Rest**: Der Rest von $n$ bei Division durch $b$ ist $a_0$, mit dem Quotienten geht es weiter. Die Eindeutigkeit folgt aus der Eindeutigkeit von Quotient und Rest.
+    Die Schreibweise hängt also von der Basis ab, die Zahl selbst nicht. Auch der Übertrag ist kein Trick, sondern die Gleichung $b \cdot b^i = b^{i+1}$.
+    Die Bedingung $a_k \ne 0$ ist nötig. Ohne sie wären $7$, $07$ und $007$ drei Darstellungen derselben Zahl.
+formeln:
+  - { name: Bündeln, latex: '10 \text{ E} = 1 \text{ Z}, \quad 10 \text{ Z} = 1 \text{ H}, \quad 10 \text{ H} = 1 \text{ T}', aussage: 'Zehn von einer Sorte sind immer eins von der nächsten Sorte.', gilt: 'Im Zehnersystem, an jeder Stelle.' }
+  - { name: Zahl zerlegen, latex: '4\,072 = 4 \cdot 1000 + 0 \cdot 100 + 7 \cdot 10 + 2 \cdot 1', aussage: 'Jede Ziffer wird mit dem Wert ihrer Stelle malgenommen. Dann zählt man alles zusammen.', gilt: 'Für jede natürliche Zahl, mit ihren eigenen Ziffern.' }
+beispiele:
+  - titel: Zwei große Zahlen vergleichen
+    gegeben: '$38\,451$ und $38\,519$'
+    gesucht: Welche Zahl ist größer?
+    methode: Von links nach rechts vergleichen
+    warum: Beide Zahlen haben fünf Stellen. Links stehen die wertvollsten Stellen, deshalb entscheidet der erste Unterschied von links.
+    schritte:
+      - { text: 'Zehntausender: 3 und 3, gleich.' }
+      - { text: 'Tausender: 8 und 8, gleich.' }
+      - { text: 'Hunderter: 4 und 5. Hier ist der erste Unterschied.', latex: '4 < 5' }
+      - { text: 'Die übrigen Stellen musst du nicht mehr ansehen.', latex: '38\,451 < 38\,519' }
+    ergebnis: '$38\,519$ ist größer. Das passt: $38\,451$ liegt unter $38\,500$, $38\,519$ liegt darüber.'
+fehler:
+  - { falsch: 'Dreihundertfünf schreibt man 3005.', richtig: '300 und 5 werden zusammengezählt, nicht hintereinander geschrieben. Es sind 3 Hunderter, 0 Zehner und 5 Einer, also 305.' }
+  - { falsch: '989 ist größer als 1012, weil 9 größer als 1 ist.', richtig: '1012 hat vier Stellen, 989 nur drei. Ein Tausender ist mehr als 9 Hunderter, 8 Zehner und 9 Einer.' }
+  - { falsch: 'Vierundsiebzig schreibt man 47, weil man die Vier zuerst hört.', richtig: 'Im Deutschen nennt man die Einer zuerst. Geschrieben stehen die Zehner links: 74.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Eine Zahl hat 6 Hunderter, 0 Zehner und 8 Einer. Wie heißt sie?', ergebnis: '6*100+8', hinweise: ['Schreibe die Ziffern in eine Stellenwerttafel.', 'Die Zehnerstelle darf nicht leer bleiben.'], loesung: [{ text: 'Jede Stelle bekommt ihre Ziffer.', latex: '6 \cdot 100 + 0 \cdot 10 + 8 \cdot 1 = 608' }], irrtum: 'Bei 68 fehlt die Null für die Zehner.' }
+  - art: wahl
+    grad: 1
+    aufgabe: 'Wie viel ist die Ziffer 7 in $27\,415$ wert?'
+    hinweise: ['Zähle die Stellen von rechts: Einer, Zehner, Hunderter, …', 'Die 7 steht an der vierten Stelle von rechts.']
+    antworten: [{ t: '$700$', weil: 'Dann stünde die 7 an der Hunderterstelle. Dort steht aber die 4.' }, { t: '$7\,000$', richtig: true, weil: 'Die 7 steht an der Tausenderstelle.' }, { t: '$70\,000$', weil: 'An der Zehntausenderstelle steht die 2.' }]
+    loesung: [{ text: 'Von rechts: 5 Einer, 1 Zehner, 4 Hunderter, 7 Tausender, 2 Zehntausender.', latex: '7 \cdot 1000 = 7\,000' }]
+  - { art: ordnen, grad: 2, aufgabe: 'Ordne die Einwohnerzahlen von klein nach groß.', teile: ['$9\,870$', '$12\,340$', '$12\,430$', '$104\,000$'], hinweise: ['Zähle zuerst die Stellen.', 'Zwei Zahlen haben fünf Stellen. Vergleiche dort die Hunderter.'], loesung: [{ text: 'Vier Stellen, dann fünf, dann sechs. Bei den fünfstelligen entscheiden 3 und 4 Hunderter.', latex: '9\,870 < 12\,340 < 12\,430 < 104\,000' }] }
+  - art: schritte
+    grad: 2
+    aufgabe: 'Im Stadion sind $4\,638$ Menschen. Runde die Zahl.'
+    hinweise: ['Schau immer auf die Ziffer rechts neben der Stelle, auf die du rundest.', 'Bei 0 bis 4 ab, bei 5 bis 9 auf.']
+    teile: [{ frage: 'Auf Zehner gerundet?', ergebnis: '4640' }, { frage: 'Auf Hunderter gerundet?', ergebnis: '4600' }, { frage: 'Auf Tausender gerundet?', ergebnis: '5000' }]
+    loesung: [{ text: 'Rechts neben den Zehnern steht 8, also aufrunden.', latex: '4\,638 \approx 4\,640' }, { text: 'Rechts neben den Hundertern steht 3, also abrunden.', latex: '4\,638 \approx 4\,600' }, { text: 'Rechts neben den Tausendern steht 6, also aufrunden.', latex: '4\,638 \approx 5\,000' }]
+    irrtum: 'Runde immer von der Ausgangszahl aus, nicht von einer schon gerundeten Zahl.'
+  - { art: zahl, grad: 3, aufgabe: 'Du hast die Ziffernkarten 0, 3, 5 und 8. Welche ist die kleinste vierstellige Zahl, die du mit allen vier Karten legen kannst? Eine 0 darf nicht vorn stehen.', ergebnis: '3*1000+5*10+8', hinweise: ['Vorn soll die kleinste erlaubte Ziffer stehen.', 'Danach kommen die übrigen Ziffern von klein nach groß.'], loesung: [{ text: 'Vorn darf keine 0 stehen, also beginnt die Zahl mit 3.' }, { text: 'Danach folgen 0, 5 und 8.', latex: '3\,058' }], irrtum: '358 hat nur drei Stellen, die 0 am Anfang zählt nicht.' }
+verbindungen: [{ zu: zahlen-bis-20, warum: 'Dort beginnt das Zählen, hier das Bündeln.' }, { zu: schriftlich-rechnen, warum: 'Schriftliche Verfahren rechnen Stelle für Stelle.' }, { zu: dezimalzahlen, warum: 'Rechts vom Komma geht es mit Zehnteln und Hundertsteln weiter.' }]
+quellen:
+  - { titel: 'Serlo: Mathematik', url: 'https://de.serlo.org/mathe', hinweis: 'Freie Lernplattform auf Deutsch.' }
+  - { titel: 'Wikipedia: Stellenwertsystem', url: 'https://de.wikipedia.org/wiki/Stellenwertsystem', hinweis: 'Für Lehrkräfte und Neugierige.' }

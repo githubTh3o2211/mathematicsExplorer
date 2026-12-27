@@ -1,0 +1,98 @@
+id: lineare-gleichungen
+titel: Lineare Gleichungen und Ungleichungen
+fach: algebra
+stufe: 2
+grad: 1
+teaser: Eine Gleichung ist eine Waage. Was du links tust, musst du auch rechts tun.
+umfasst: [Gleichungen, Äquivalenzumformung, Waagemodell, Probe, Lösungsmenge, Ungleichungen, Formeln umstellen, Textaufgaben]
+fragen: ['Wie löst man eine Gleichung nach x auf?', 'Was ist eine Äquivalenzumformung?', 'Wann hat eine Gleichung keine Lösung?', 'Wann dreht sich das Zeichen einer Ungleichung um?']
+werkzeuge: [gleichung, funktionen]
+experimente:
+  - { titel: 'Die Waage', werte: { gleichung: '2x + 3 = 11' }, auftrag: 'Nimm von beiden Seiten 3 weg, dann halbiere beide Seiten. Bleibt die Waage im Gleichgewicht?', beobachtung: 'Ja. Aus 2x + 3 = 11 wird 2x = 8 und dann x = 4. Jede Umformung ändert beide Seiten gleich.' }
+  - { titel: 'Keine Lösung', werte: { gleichung: '3(x + 1) = 3x + 5' }, auftrag: 'Löse die Gleichung. Was passiert mit der Variablen?', beobachtung: 'Sie fällt weg, übrig bleibt die falsche Aussage 3 = 5. Keine Zahl erfüllt die Gleichung.' }
+  - { titel: 'Wo liegt welche Gerade oben?', werkzeug: funktionen, werte: { modus: funktion, f: '2x-1', g: 'x+2', h: '', punkte: true }, auftrag: 'Für welche x ist 2x − 1 größer als x + 2?', beobachtung: 'Die Geraden schneiden sich bei x = 3 auf der Höhe 5. Rechts davon liegt 2x − 1 oben. Die Ungleichung 2x − 1 > x + 2 gilt genau für x > 3.' }
+ebenen:
+  einfach: |
+    Eine **Gleichung** sagt: Links und rechts ist gleich viel. Stell dir eine Waage im Gleichgewicht vor.
+    In einer Kiste sind unbekannt viele Kugeln. Zwei Kisten und 3 Kugeln wiegen so viel wie 11 Kugeln. Nimm auf beiden Seiten 3 weg: Zwei Kisten wiegen 8. Eine Kiste enthält also 4 Kugeln.
+    Zum Schluss setzt du ein und prüfst: $2 \cdot 4 + 3 = 11$. Es stimmt.
+  schule: |
+    Eine **Äquivalenzumformung** ändert die Lösungsmenge nicht. Erlaubt sind:
+    - auf beiden Seiten dasselbe addieren oder subtrahieren,
+    - beide Seiten mit derselben Zahl **ungleich 0** multiplizieren oder durch sie dividieren.
+    So gehst du vor: Klammern auflösen, zusammenfassen, alle $x$ auf eine Seite, alle Zahlen auf die andere, durch den Faktor vor $x$ teilen, **Probe** in der Ausgangsgleichung.
+    Bei **Ungleichungen** gilt dasselbe mit einer Ausnahme: Multiplizierst oder dividierst du mit einer negativen Zahl, **dreht sich das Zeichen um**.
+  fortgeschritten: |
+    Jede lineare Gleichung lässt sich auf die Form $ax = b$ bringen. Dann gibt es genau drei Fälle:
+    - $a \neq 0$: genau eine Lösung $x = \frac{b}{a}$.
+    - $a = 0$ und $b \neq 0$: keine Lösung.
+    - $a = 0$ und $b = 0$: jede Zahl ist eine Lösung.
+    Warum ist Multiplizieren mit 0 verboten? Aus $x = 3$ würde $0 = 0$, und das stimmt für jede Zahl. Die Information wäre verloren, man kann den Schritt nicht umkehren.
+    Grafisch ist die Lösung von $ax + b = cx + d$ die $x$-Koordinate des Schnittpunkts zweier [Geraden](thema:lineare-funktionen). Parallele Geraden schneiden sich nicht, dann gibt es keine Lösung.
+  universitaet: |
+    Eine Umformung $T$ ist eine Äquivalenzumformung, wenn sie **injektiv** auf den Seiten wirkt: $u = v \Leftrightarrow T(u) = T(v)$. Addition von $c$ ist in jeder Gruppe injektiv, Multiplikation mit $c \neq 0$ in jedem Integritätsring. In einem Körper ist $ax = b$ für $a \neq 0$ immer eindeutig lösbar, weil $a^{-1}$ existiert.
+    In Ringen mit Nullteilern ist das anders. In $\mathbb{Z}/6\mathbb{Z}$ hat $2x = 4$ die zwei Lösungen $2$ und $5$, dagegen hat $2x = 3$ keine. Allgemein ist $ax \equiv b \pmod n$ genau dann lösbar, wenn $\operatorname{ggT}(a, n)$ ein Teiler von $b$ ist.
+    Ungleichungen brauchen einen **angeordneten Körper**. Dort gilt: Aus $a < b$ folgt $a + c < b + c$, und aus $a < b$, $0 < c$ folgt $ac < bc$. In $\mathbb{C}$ gibt es keine solche Anordnung, denn Quadrate müssten nicht negativ sein, es ist aber $i^2 = -1$.
+    Die Lösungsmenge einer linearen Ungleichung in $n$ Variablen ist ein **Halbraum**. Durchschnitte endlich vieler Halbräume sind Polyeder, die Grundlage der linearen [Optimierung](thema:optimierung).
+formeln:
+  - { name: Lösung der linearen Gleichung, latex: 'ax + b = 0 \;\Leftrightarrow\; x = -\frac{b}{a}', aussage: 'Erst die Zahl auf die andere Seite bringen, dann durch den Faktor vor $x$ teilen.', gilt: 'Für $a \neq 0$. Für $a = 0$ gibt es keine Lösung oder unendlich viele.' }
+  - { name: Ungleichung mit negativer Zahl multiplizieren, latex: 'a < b \;\Leftrightarrow\; a \cdot c > b \cdot c', aussage: 'Das Ungleichheitszeichen dreht sich um.', gilt: 'Für $c < 0$. Für $c > 0$ bleibt das Zeichen, wie es ist.' }
+beispiele:
+  - titel: Variable auf beiden Seiten
+    gegeben: '$5(x - 2) = 2x + 8$'
+    gesucht: die Lösungsmenge
+    methode: Äquivalenzumformungen
+    warum: Die Gleichung ist linear, $x$ kommt nur in der ersten Potenz vor. Damit reicht es, zu ordnen und einmal zu teilen.
+    schritte:
+      - { text: 'Klammer auflösen.', latex: '5x - 10 = 2x + 8' }
+      - { text: 'Auf beiden Seiten $2x$ subtrahieren.', latex: '3x - 10 = 8' }
+      - { text: 'Auf beiden Seiten 10 addieren.', latex: '3x = 18' }
+      - { text: 'Durch 3 teilen.', latex: 'x = 6' }
+    ergebnis: '$\mathbb{L} = \{6\}$. Probe: links $5 \cdot 4 = 20$, rechts $12 + 8 = 20$.'
+  - titel: Eine Formel umstellen
+    gegeben: 'Die Fläche eines Trapezes: $A = \frac{a + c}{2} \cdot h$'
+    gesucht: 'die Seite $a$'
+    methode: Umformen, als wären alle anderen Buchstaben Zahlen
+    warum: Die Formel ist linear in $a$. Die Regeln für Gleichungen gelten auch mit Buchstaben, solange man nicht durch 0 teilt.
+    schritte:
+      - { text: 'Mit 2 multiplizieren und durch $h$ teilen. Eine Höhe ist nie 0.', latex: '\frac{2A}{h} = a + c' }
+      - { text: '$c$ subtrahieren.', latex: 'a = \frac{2A}{h} - c' }
+    ergebnis: '$a = \frac{2A}{h} - c$. Probe mit $a = 5$, $c = 3$, $h = 2$: Es ist $A = 8$ und $\frac{16}{2} - 3 = 5$.'
+beweise:
+  - id: ungleichung-umkehren
+    titel: Warum sich das Ungleichheitszeichen umdreht
+    satz: 'Sind $a, b, c$ reelle Zahlen mit $a < b$ und $c < 0$, so gilt $a \cdot c > b \cdot c$.'
+    voraussetzungen: ['$a < b$ bedeutet, dass $b - a$ positiv ist.', 'Das Produkt zweier positiver Zahlen ist positiv.']
+    idee: Die Ungleichung in „eine Differenz ist positiv“ übersetzen und zwei positive Zahlen multiplizieren.
+    schritte:
+      - { aussage: 'Aus den Voraussetzungen entstehen zwei positive Zahlen.', latex: 'b - a > 0, \qquad -c > 0', grund: 'Definition von „kleiner“', warum: 'Es ist $a < b$, und $c < 0$ heißt, dass $0 - c$ positiv ist.' }
+      - { aussage: 'Ihr Produkt ist positiv.', latex: '(b - a) \cdot (-c) > 0', grund: 'Das Produkt positiver Zahlen ist positiv.', warum: 'Beide Faktoren sind nach Schritt 1 positiv.' }
+      - { aussage: 'Ausmultiplizieren.', latex: '-bc + ac > 0', grund: 'Distributivgesetz und Vorzeichenregeln', warum: 'Minus mal Minus ergibt Plus: $(-a)(-c) = ac$.' }
+      - { aussage: 'Das ist die Behauptung.', latex: 'ac - bc > 0 \;\Leftrightarrow\; ac > bc', grund: 'Definition von „größer“', warum: 'Die Differenz $ac - bc$ ist positiv.' }
+    schluss: 'Anschaulich spiegelt das Multiplizieren mit $-1$ die Zahlengerade an der Null. Dabei werden links und rechts vertauscht.'
+fehler:
+  - { falsch: 'Aus $x + 5 = 12$ wird $x = 17$, man bringt die 5 einfach rüber.', richtig: 'Man subtrahiert auf beiden Seiten 5, also $x = 7$. Zahlen springen nicht, man führt auf beiden Seiten dieselbe Rechnung aus.' }
+  - { falsch: 'Aus $-2x < 6$ folgt $x < -3$.', richtig: 'Beim Teilen durch $-2$ dreht sich das Zeichen um: $x > -3$. Test mit $x = 0$: $0 < 6$ stimmt, also muss 0 zur Lösung gehören.' }
+  - { falsch: 'Bei $0 = 0$ ist die Lösung $x = 0$.', richtig: '$0 = 0$ ist immer wahr. Jede Zahl ist eine Lösung.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Löse $4x - 7 = 13$. Wie groß ist $x$?', ergebnis: '(13+7)/4', hinweise: ['Was stört neben dem $4x$?', 'Addiere auf beiden Seiten 7.', 'Teile $4x = 20$ durch 4.'], loesung: [{ text: '7 addieren.', latex: '4x = 20' }, { text: 'Durch 4 teilen.', latex: 'x = 5' }], irrtum: '$1{,}5$ entsteht, wenn man 7 abzieht statt addiert.' }
+  - { art: ordnen, grad: 1, aufgabe: 'Bringe die Umformungen von $6x + 5 = 2x + 17$ in die richtige Reihenfolge.', teile: ['$6x + 5 = 2x + 17$', '$4x + 5 = 17$', '$4x = 12$', '$x = 3$', 'Probe: $23 = 23$'], hinweise: ['Zuerst verschwindet $2x$ von der rechten Seite.'], loesung: [{ text: '$2x$ subtrahieren, 5 subtrahieren, durch 4 teilen, Probe.', latex: '6 \cdot 3 + 5 = 23 = 2 \cdot 3 + 17' }] }
+  - art: wahl
+    grad: 2
+    aufgabe: 'Welche Lösung hat $-3x + 2 \le 11$?'
+    hinweise: ['Subtrahiere zuerst 2.', 'Beim Teilen durch $-3$ passiert etwas mit dem Zeichen.']
+    antworten: [{ t: '$x \ge -3$', richtig: true, weil: 'Aus $-3x \le 9$ wird beim Teilen durch $-3$ die Ungleichung $x \ge -3$.' }, { t: '$x \le -3$', weil: 'Hier wurde das Zeichen nicht umgedreht. Test: $x = -10$ liefert $32 \le 11$, das ist falsch.' }, { t: '$x \ge 3$', weil: '$9 : (-3)$ ist $-3$, nicht 3. Auch $x = 0$ löst die Ungleichung.' }]
+    loesung: [{ text: '2 subtrahieren.', latex: '-3x \le 9' }, { text: 'Durch $-3$ teilen und das Zeichen umdrehen.', latex: 'x \ge -3' }]
+  - art: schritte
+    grad: 2
+    aufgabe: 'Lisa ist 4 Jahre älter als Jan. Zusammen sind sie 30 Jahre alt. Jan sei $x$ Jahre alt.'
+    hinweise: ['Lisa ist dann $x + 4$ Jahre alt.', 'Die Gleichung lautet $x + (x + 4) = 30$.']
+    teile: [{ frage: 'Wie alt ist Jan?', ergebnis: '(30-4)/2' }, { frage: 'Wie alt ist Lisa?', ergebnis: '(30-4)/2+4' }]
+    loesung: [{ text: 'Gleichung aufstellen und zusammenfassen.', latex: '2x + 4 = 30' }, { text: 'Lösen.', latex: '2x = 26 \;\Rightarrow\; x = 13' }, { text: 'Lisa ist 17. Probe: 13 + 17 = 30.' }]
+    irrtum: 'Wer 15 und 19 angibt, hat 30 halbiert und dann 4 addiert. Die Summe wäre 34.'
+  - { art: formel, grad: 2, aufgabe: 'Stelle $U = 2a + 2b$ nach $a$ um. Wie lautet der Term für $a$?', ergebnis: 'U/2-b', hinweise: ['Behandle $U$ und $b$ wie Zahlen.', 'Subtrahiere $2b$, dann teile durch 2.'], loesung: [{ text: '$2b$ subtrahieren.', latex: 'U - 2b = 2a' }, { text: 'Durch 2 teilen.', latex: 'a = \frac{U - 2b}{2} = \frac{U}{2} - b' }], irrtum: 'Bei $\frac{U}{2} - 2b$ wurde $2b$ nicht mitgeteilt.' }
+  - { art: zahl, grad: 3, aufgabe: 'Für welche Zahl $a$ hat die Gleichung $ax + 3 = 5x - 1$ keine Lösung?', ergebnis: '5', hinweise: ['Bringe alle Glieder mit $x$ auf eine Seite und klammere $x$ aus.', 'Aus $(a - 5)x = -4$: Wann kannst du nicht durch $a - 5$ teilen?'], loesung: [{ text: 'Ordnen.', latex: '(a - 5)x = -4' }, { text: 'Für $a = 5$ steht links 0 und rechts $-4$. Das ist immer falsch.', latex: '0 = -4' }] }
+verbindungen: [{ zu: terme, warum: 'Vor dem Lösen vereinfacht man beide Seiten.' }, { zu: lineare-funktionen, warum: 'Die Lösung ist der Schnittpunkt zweier Geraden.' }, { zu: gleichungssysteme, warum: 'Dort sucht man zwei Unbekannte gleichzeitig.' }, { zu: quadratische-gleichungen, warum: 'Der nächste Schritt: Die Variable kommt im Quadrat vor.' }]
+quellen:
+  - { titel: 'OpenStax: Elementary Algebra 2e', url: 'https://openstax.org/details/books/elementary-algebra-2e', hinweis: 'Englisch, frei zugänglich, mit Kapiteln zu linearen Gleichungen und Ungleichungen.' }
+  - { titel: 'Wikipedia: Lineare Gleichung', url: 'https://de.wikipedia.org/wiki/Lineare_Gleichung' }

@@ -1,0 +1,94 @@
+id: reelle-zahlen-induktion
+titel: Reelle Zahlen und Induktion
+fach: analysis
+stufe: 4
+grad: 1
+teaser: Wie beweist man unendlich viele Aussagen auf einmal, und was füllt die Lücken zwischen den Brüchen?
+umfasst: [vollständige Induktion, Vollständigkeit, Supremum, Infimum, Maximum, archimedisches Prinzip, Bernoulli-Ungleichung, Intervallschachtelung, Körperaxiome, Anordnung]
+fragen: ['Wie funktioniert vollständige Induktion?', 'Was ist der Unterschied zwischen Supremum und Maximum?', 'Was haben die reellen Zahlen, was den Brüchen fehlt?', 'Was besagt die Bernoulli-Ungleichung?']
+werkzeuge: [funktionen, nullstellen, folgen]
+experimente:
+  - { titel: 'Kurve über Gerade', werte: { modus: funktion, f: '(1+x)^5', g: '1+5x', h: '' }, auftrag: 'Vergleiche $(1+x)^5$ mit der Geraden $1 + 5x$. Für welche $x \ge -1$ liegt die Kurve unter der Geraden?', beobachtung: 'Für keine. Die Kurve berührt die Gerade bei $x = 0$ und liegt sonst darüber. Das ist die Bernoulli-Ungleichung für $n = 5$. Weit links von −1 stimmt sie nicht mehr.' }
+  - { titel: 'Eine Lücke einkreisen', werkzeug: nullstellen, werte: { f: 'x^2-2', verfahren: bisektion, start: 1, zweiter: 2, n: 6 }, auftrag: 'Halbiere das Intervall von 1 bis 2 sechsmal. Wie lang ist es dann, und welche Zahl steckt darin?', beobachtung: 'Es hat die Länge $\frac{1}{64} \approx 0{,}016$ und enthält $\sqrt{2} \approx 1{,}4142$. In den rationalen Zahlen wäre an dieser Stelle eine Lücke.' }
+  - { titel: 'Wachsen mit Deckel', werkzeug: folgen, werte: { a: '(1+1/n)^n', reihe: false, grenze: 'e', eps: 0.1, n: 30 }, auftrag: 'Die Folge wächst immer weiter. Wächst sie über jede Zahl hinaus? Ab welchem Glied liegt sie im Streifen?', beobachtung: 'Sie bleibt unter $e \approx 2{,}718$. Ab $n = 13$ ist der Abstand kleiner als 0,1. Dass es eine kleinste obere Schranke gibt, garantiert die Vollständigkeit.' }
+ebenen:
+  einfach: |
+    Stelle dir eine unendlich lange Reihe Dominosteine vor. Du willst sicher sein, dass alle umfallen. Zwei Dinge reichen: Der **erste** Stein fällt. Und **jeder** Stein wirft den nächsten um.
+    Genauso beweist man etwas für alle natürlichen Zahlen. Man zeigt es für die erste Zahl. Dann zeigt man: Wenn es für eine Zahl stimmt, dann auch für die nächste.
+  schule: |
+    **Vollständige Induktion** hat drei Teile:
+    - **Induktionsanfang**: Die Aussage gilt für die erste Zahl, zum Beispiel $n = 1$.
+    - **Induktionsvoraussetzung**: Sie gelte für ein beliebiges, festes $n$.
+    - **Induktionsschritt**: Daraus folgt sie für $n + 1$.
+    Die **reellen Zahlen** füllen den Zahlenstrahl lückenlos. $\sqrt{2}$ ist kein Bruch, hat aber einen festen Platz. Man kann es mit immer kleineren Intervallen einkreisen.
+  fortgeschritten: |
+    Eine Zahl $s$ heißt **obere Schranke** von $M$, wenn kein Element von $M$ größer ist. Das **Supremum** ist die kleinste obere Schranke. Gehört es zu $M$, heißt es **Maximum**.
+    Beispiel: $M = \{x \in \mathbb{R} : x < 1\}$ hat das Supremum 1, aber kein Maximum.
+    Die **Vollständigkeit** besagt: Jede nichtleere, nach oben beschränkte Menge reeller Zahlen hat ein Supremum in $\mathbb{R}$. In $\mathbb{Q}$ ist das falsch. $\{x \in \mathbb{Q} : x^2 < 2\}$ hat dort keine kleinste obere Schranke.
+    Daraus folgt das **archimedische Prinzip**: Zu jeder reellen Zahl gibt es eine größere natürliche.
+  universitaet: |
+    $\mathbb{R}$ ist ein angeordneter Körper, in dem das **Supremumsaxiom** gilt. Durch diese Eigenschaften ist $\mathbb{R}$ bis auf eindeutige ordnungserhaltende Isomorphie festgelegt. Konstruieren kann man $\mathbb{R}$ mit Dedekindschen Schnitten oder als Äquivalenzklassen rationaler Cauchy-Folgen.
+    In einem angeordneten Körper sind gleichwertig: das Supremumsaxiom, der Satz von der monotonen Konvergenz, der [Satz von Bolzano und Weierstraß](beweis:bolzano-weierstrass). Die Konvergenz aller Cauchy-Folgen ist nur zusammen mit dem archimedischen Prinzip gleichwertig dazu.
+    Das **Induktionsprinzip** ist eines der Peano-Axiome: Enthält $M \subseteq \mathbb{N}$ die 0 und mit $n$ stets auch $n+1$, so ist $M = \mathbb{N}$. Es ist gleichwertig zum Wohlordnungsprinzip, nach dem jede nichtleere Teilmenge von $\mathbb{N}$ ein kleinstes Element hat.
+formeln:
+  - { name: Prinzip der vollständigen Induktion, latex: 'A(n_0) \;\text{ und }\; \bigl(\forall n \ge n_0\colon A(n) \Rightarrow A(n+1)\bigr) \;\Longrightarrow\; \forall n \ge n_0\colon A(n)', aussage: 'Anfang und Schritt genügen für alle natürlichen Zahlen ab $n_0$.', gilt: 'Für Aussagen $A(n)$ über natürliche Zahlen. Beide Teile sind nötig.' }
+  - { name: Bernoulli-Ungleichung, latex: '(1 + x)^n \ge 1 + nx', aussage: 'Die Potenz wächst mindestens so schnell wie die Gerade.', gilt: 'Für alle reellen $x \ge -1$ und alle $n \in \mathbb{N}$.' }
+  - { name: Kennzeichnung des Supremums, latex: 's = \sup M \iff \bigl(\forall x \in M\colon x \le s\bigr) \text{ und } \bigl(\forall \varepsilon > 0\; \exists x \in M\colon x > s - \varepsilon\bigr)', aussage: 'Nichts in $M$ liegt über $s$, aber beliebig dicht darunter liegt immer etwas.', gilt: 'Für nichtleere $M \subseteq \mathbb{R}$ und $s \in \mathbb{R}$.' }
+beispiele:
+  - titel: Summe der ersten n Zahlen
+    gegeben: '$A(n)\colon\; 1 + 2 + \dots + n = \frac{n(n+1)}{2}$'
+    gesucht: 'ein Beweis für alle $n \ge 1$'
+    methode: Vollständige Induktion
+    warum: 'Die Aussage hängt von einer natürlichen Zahl ab, und die Summe für $n + 1$ entsteht aus der für $n$ durch einen einzigen neuen Summanden.'
+    schritte:
+      - { text: 'Induktionsanfang für $n = 1$.', latex: '1 = \frac{1 \cdot 2}{2}' }
+      - { text: 'Induktionsvoraussetzung: Für ein festes $n \ge 1$ gelte die Formel. Der neue Summand kommt dazu.', latex: '(1 + \dots + n) + (n+1) = \frac{n(n+1)}{2} + (n+1)' }
+      - { text: 'Ausklammern ergibt die Formel für $n + 1$.', latex: '= (n+1)\left(\frac{n}{2} + 1\right) = \frac{(n+1)(n+2)}{2}' }
+    ergebnis: 'Die Formel gilt für alle $n \ge 1$. Stichprobe: $1 + 2 + 3 + 4 = 10 = \frac{4 \cdot 5}{2}$.'
+beweise:
+  - id: bernoulli-ungleichung
+    titel: Bernoulli-Ungleichung
+    satz: 'Für alle reellen $x \ge -1$ und alle $n \in \mathbb{N}$ gilt $(1+x)^n \ge 1 + nx$.'
+    voraussetzungen: ['$x \in \mathbb{R}$ mit $x \ge -1$.', '$n \in \mathbb{N} = \{0, 1, 2, \dots\}$, wobei $(1+x)^0 = 1$ ist.']
+    idee: 'Induktion nach $n$. Im Schritt wird mit $1 + x$ multipliziert, und genau dafür braucht man $x \ge -1$.'
+    schritte:
+      - { aussage: 'Induktionsanfang: Für $n = 0$ stimmt die Aussage.', latex: '(1+x)^0 = 1 \ge 1 + 0 \cdot x', grund: 'Definition der nullten Potenz', warum: 'Beide Seiten sind gleich 1.' }
+      - { aussage: 'Induktionsvoraussetzung: Für ein festes $n$ gelte die Ungleichung.', latex: '(1+x)^n \ge 1 + nx', grund: 'Prinzip der vollständigen Induktion', warum: 'Zu zeigen bleibt, dass sie dann auch für $n + 1$ gilt.' }
+      - { aussage: 'Beide Seiten mit $1 + x$ multiplizieren.', latex: '(1+x)^{n+1} = (1+x)^n (1+x) \ge (1 + nx)(1+x)', grund: 'Monotonie der Multiplikation mit nichtnegativen Zahlen', warum: 'Hier geht $x \ge -1$ ein. Nur dann ist $1 + x \ge 0$ und das Ungleichheitszeichen bleibt.' }
+      - { aussage: 'Ausmultiplizieren und den quadratischen Term weglassen.', latex: '(1 + nx)(1 + x) = 1 + (n+1)x + nx^2 \ge 1 + (n+1)x', grund: '$nx^2 \ge 0$', warum: 'Quadrate reeller Zahlen sind nicht negativ, und $n \ge 0$.' }
+    schluss: 'Nach dem Induktionsprinzip gilt die Ungleichung für alle $n \in \mathbb{N}$. Eine Folgerung: Für $q > 1$ wächst $q^n$ über jede Schranke, denn $q^n \ge 1 + n(q-1)$.'
+  - id: archimedisches-prinzip
+    titel: Archimedisches Prinzip
+    satz: 'Zu jeder reellen Zahl $x$ gibt es eine natürliche Zahl $n$ mit $n > x$.'
+    voraussetzungen: ['In $\mathbb{R}$ gilt das Supremumsaxiom: Jede nichtleere, nach oben beschränkte Teilmenge hat ein Supremum.']
+    idee: 'Wäre $\mathbb{N}$ beschränkt, gäbe es eine kleinste obere Schranke. Ein Schritt weiter ist man aber schon darüber.'
+    schritte:
+      - { aussage: 'Angenommen, es gibt ein $x$ mit $n \le x$ für alle $n \in \mathbb{N}$.', grund: 'Beweis durch Widerspruch', warum: 'Das ist genau die Verneinung der Behauptung. Sie besagt, dass $\mathbb{N}$ nach oben beschränkt ist.' }
+      - { aussage: 'Dann existiert das Supremum von $\mathbb{N}$.', latex: 's = \sup \mathbb{N} \in \mathbb{R}', grund: Supremumsaxiom, warum: '$\mathbb{N}$ ist nicht leer und nach Annahme beschränkt. Beide Voraussetzungen des Axioms sind erfüllt.' }
+      - { aussage: 'Es gibt ein $m \in \mathbb{N}$ mit $m > s - 1$.', latex: 'm > s - 1', grund: 'Definition des Supremums', warum: '$s$ ist die kleinste obere Schranke, also ist die kleinere Zahl $s - 1$ keine obere Schranke.' }
+      - { aussage: 'Dann ist $m + 1$ eine natürliche Zahl, die größer als $s$ ist.', latex: 'm + 1 > s', grund: 'Addition von 1 auf beiden Seiten', warum: 'Mit $m$ liegt auch $m + 1$ in $\mathbb{N}$. Das widerspricht der Eigenschaft von $s$, obere Schranke zu sein.' }
+    schluss: 'Die Annahme war falsch, $\mathbb{N}$ ist unbeschränkt. Mit $x = \frac{1}{\varepsilon}$ folgt: Zu jedem $\varepsilon > 0$ gibt es ein $n \ge 1$ mit $\frac{1}{n} < \varepsilon$. Deshalb konvergiert $\frac{1}{n}$ gegen 0.'
+fehler:
+  - { falsch: 'Der Induktionsanfang ist nur eine Formalität.', richtig: 'Ohne ihn lässt sich Unsinn beweisen. Aus $n = n + 1$ folgt durch Addieren von 1 sofort $n + 1 = n + 2$. Der Schritt klappt, aber es gibt keinen Anfang.' }
+  - { falsch: 'Jede beschränkte Menge hat ein Maximum.', richtig: 'Sie hat ein Supremum, wenn sie nicht leer ist. Das offene Intervall $(0, 1)$ hat aber kein größtes Element.' }
+aufgaben:
+  - { art: formel, grad: 1, aufgabe: 'Berechne $1$, $1 + 3$, $1 + 3 + 5$ und $1 + 3 + 5 + 7$. Vermute eine Formel für die Summe der ersten $n$ ungeraden Zahlen.', ergebnis: 'n^2', hinweise: ['Die ersten Ergebnisse sind 1, 4, 9 und 16.', 'Welche bekannten Zahlen sind das?'], loesung: [{ text: 'Die Summen sind Quadratzahlen.', latex: '1 + 3 + \dots + (2n-1) = n^2' }], irrtum: 'Eine Vermutung aus vier Fällen ist noch kein Beweis. Den liefert die Induktion.' }
+  - { art: ordnen, grad: 2, aufgabe: 'Ordne den Beweis von $1 + 3 + \dots + (2n-1) = n^2$ für alle $n \ge 1$.', teile: ['Induktionsanfang: Für $n = 1$ ist $1 = 1^2$.', 'Induktionsvoraussetzung: Für ein festes $n \ge 1$ gelte $1 + 3 + \dots + (2n-1) = n^2$.', 'Addiere die nächste ungerade Zahl $2n + 1$ auf beiden Seiten.', 'Rechts entsteht $n^2 + 2n + 1$.', 'Mit der binomischen Formel ist das $(n+1)^2$, also gilt die Aussage für $n + 1$.'], hinweise: ['Der erste Dominostein kommt zuerst.', 'Die binomische Formel schließt den Schritt ab.'], loesung: [{ text: 'Anfang, Voraussetzung, neuer Summand, zusammenfassen.', latex: 'n^2 + (2n+1) = (n+1)^2' }] }
+  - { art: zahl, grad: 1, aufgabe: 'Bestimme das Supremum von $M = \left\{ 3 - \frac{1}{n} : n \in \mathbb{N},\, n \ge 1 \right\}$.', ergebnis: '3', hinweise: ['Schreibe die ersten Elemente auf: 2; 2,5; 2,67; ...', 'Welche Zahl wird nie erreicht, aber beliebig gut angenähert?'], loesung: [{ text: '3 ist eine obere Schranke, denn $\frac{1}{n} > 0$.' }, { text: 'Keine kleinere Zahl ist eine: Zu $\varepsilon > 0$ gibt es nach dem archimedischen Prinzip ein $n$ mit $\frac{1}{n} < \varepsilon$.', latex: '3 - \tfrac{1}{n} > 3 - \varepsilon' }], irrtum: 'Ein Maximum gibt es nicht, denn 3 gehört nicht zu $M$.' }
+  - art: wahl
+    grad: 2
+    aufgabe: 'Welche Eigenschaft unterscheidet $\mathbb{R}$ von $\mathbb{Q}$?'
+    hinweise: ['Beide sind angeordnete Körper.', 'Denke an die Menge aller Brüche mit $x^2 < 2$.']
+    antworten: [{ t: 'Jede nichtleere, nach oben beschränkte Teilmenge hat ein Supremum.', richtig: true, weil: 'Das ist die Vollständigkeit. In $\mathbb{Q}$ fehlt zum Beispiel das Supremum von $\{x : x^2 < 2\}$.' }, { t: 'Zwischen zwei verschiedenen Zahlen liegt immer eine weitere.', weil: 'Das gilt auch in $\mathbb{Q}$, etwa für den Mittelwert.' }, { t: 'Man kann durch jede Zahl außer 0 teilen.', weil: 'Das gilt in jedem Körper, also auch in $\mathbb{Q}$.' }, { t: 'Zu jeder Zahl gibt es eine größere natürliche Zahl.', weil: 'Das archimedische Prinzip gilt auch in $\mathbb{Q}$.' }]
+    loesung: [{ text: 'Nur die Vollständigkeit unterscheidet die beiden Körper in dieser Liste.' }]
+  - art: schritte
+    grad: 3
+    aufgabe: 'Ein Kapital wächst jedes Jahr um 10 %. Ab wann garantiert die Bernoulli-Ungleichung eine Verfünffachung?'
+    hinweise: ['Es ist $1{,}1^n \ge 1 + 0{,}1 \cdot n$.', 'Löse $1 + 0{,}1n \ge 5$.', 'Für den wahren Wert brauchst du den Logarithmus. Runde auf.']
+    teile: [{ frage: 'Ab welchem $n$ liefert Bernoulli $1{,}1^n \ge 5$?', ergebnis: '(5-1)/0,1' }, { frage: 'Ab welchem ganzen $n$ gilt es wirklich?', ergebnis: 'ceil(ln(5)/ln(1,1))' }]
+    loesung: [{ text: 'Mit Bernoulli.', latex: '1 + 0{,}1n \ge 5 \iff n \ge 40' }, { text: 'Genau gerechnet.', latex: 'n \ge \frac{\ln 5}{\ln 1{,}1} \approx 16{,}9 \;\Rightarrow\; n = 17' }]
+    irrtum: 'Bernoulli liefert eine sichere, aber grobe Schranke. Sie sagt nicht, dass es vorher nicht klappt.'
+verbindungen: [{ zu: konvergenz, warum: 'Die Vollständigkeit ist der Grund, warum viele Folgen einen Grenzwert haben.' }, { zu: potenzen-wurzeln, warum: 'Dort zeigt sich, dass $\sqrt{2}$ kein Bruch ist.' }, { zu: logik, warum: 'Induktion ist ein Schluss über alle natürlichen Zahlen.' }, { zu: folgen-grenzwerte, warum: 'Anschaulicher Einstieg in Folgen.' }]
+quellen:
+  - { titel: 'Wikibooks: Mathe für Nicht-Freaks, Analysis 1', url: 'https://de.wikibooks.org/wiki/Mathe_für_Nicht-Freaks:_Analysis_1', hinweis: 'Freies Lehrbuch mit ausführlichen Beweisen.' }
+  - { titel: 'Wikipedia: Vollständige Induktion', url: 'https://de.wikipedia.org/wiki/Vollständige_Induktion', hinweis: 'Viele Beispiele.' }

@@ -1,0 +1,106 @@
+id: spektralsatz
+titel: Skalarprodukte und Spektralsatz
+fach: lineare-algebra
+stufe: 4
+grad: 3
+teaser: Symmetrische Matrizen drehen nie heimlich. Sie strecken nur, und zwar längs senkrechter Achsen.
+umfasst: [Bilinearform, Skalarprodukt, Norm, Cauchy-Schwarz-Ungleichung, Orthonormalbasis, Gram-Schmidt-Verfahren, orthogonale Matrix, symmetrische Matrix, quadratische Form, Hauptachsentransformation, positiv definit, Spektralsatz]
+fragen: ['Was ist ein Skalarprodukt allgemein?', 'Warum haben symmetrische Matrizen senkrechte Eigenvektoren?', 'Woran erkennt man, ob eine Matrix positiv definit ist?', 'Wie findet man die Achsen einer Ellipse?']
+werkzeuge: [matrix, flaeche3d, vektor2d]
+experimente:
+  - { titel: 'Senkrechte Eigenrichtungen', werte: { vorlage: frei, a: 2, b: -1, c: -1, d: 2, t: 1, eigen: true }, auftrag: 'Die Matrix ist symmetrisch. Wie stehen die beiden Eigenrichtungen zueinander? Ändere danach nur c.', beobachtung: 'Sie stehen senkrecht: (1|1) mit dem Eigenwert 1 und (1|−1) mit dem Eigenwert 3. Ist die Matrix nicht mehr symmetrisch, geht der rechte Winkel verloren.' }
+  - { titel: 'Eine Schüssel', werkzeug: flaeche3d, werte: { f: 'x^2+x*y+y^2', x0: 0, y0: 0, tangential: false, hoehenlinien: true }, auftrag: 'Welche Form haben die Höhenlinien, und wohin zeigen ihre Achsen?', beobachtung: 'Es sind Ellipsen mit Achsen längs (1|1) und (1|−1). Die Eigenwerte $\frac{3}{2}$ und $\frac{1}{2}$ sind beide positiv, deshalb ist der Ursprung ein Tiefpunkt.' }
+  - { titel: 'Ein Sattel', werkzeug: flaeche3d, werte: { f: 'x^2+4x*y+y^2', x0: 0, y0: 0, tangential: false, hoehenlinien: true }, auftrag: 'Vor $x^2$ und $y^2$ steht wieder eine positive Zahl. Warum ist das trotzdem keine Schüssel?', beobachtung: 'Die Eigenwerte sind 3 und −1. Längs (1|−1) geht es bergab: Bei $x = 1$, $y = -1$ ist der Wert $1 - 4 + 1 = -2$.' }
+  - { titel: 'Senkrecht machen', werkzeug: vektor2d, werte: { op: skalarprodukt, ax: 2, ay: 2, bx: 4, by: 0 }, auftrag: 'Projiziere b auf a und ziehe die Projektion von b ab. Was bleibt übrig?', beobachtung: 'Die Projektion ist $\frac{8}{8}\,a = (2|2)$. Übrig bleibt (2|−2), und das steht senkrecht auf a. Das ist ein Schritt des Gram-Schmidt-Verfahrens.' }
+ebenen:
+  einfach: |
+    Ein Luftballon wird in eine Richtung lang gezogen und in die andere zusammengedrückt. Aus dem Kreis wird eine **Ellipse**.
+    Jede Ellipse hat eine lange und eine kurze Achse. Beide stehen immer **senkrecht** aufeinander.
+    Dreht man das Blatt so, dass die Achsen waagerecht und senkrecht liegen, wird die Rechnung ganz einfach.
+  schule: |
+    Eine Matrix heißt **symmetrisch**, wenn sie sich beim Spiegeln an der Diagonalen nicht ändert, also $A^T = A$.
+    Für symmetrische reelle Matrizen gilt immer:
+    - Alle [Eigenwerte](thema:eigenwerte) sind reell.
+    - Eigenvektoren zu verschiedenen Eigenwerten stehen senkrecht aufeinander.
+    - Es gibt genug davon für ein ganzes Koordinatensystem.
+    Eine **quadratische Form** wie $5x^2 + 4xy + 2y^2$ gehört zu einer symmetrischen Matrix. Der Vorfaktor von $xy$ wird auf zwei Plätze verteilt.
+  fortgeschritten: |
+    Eine symmetrische Matrix heißt **positiv definit**, wenn $x^TAx > 0$ für alle $x \neq 0$ gilt. Das ist gleichwertig dazu, dass alle Eigenwerte positiv sind, und auch dazu, dass alle führenden Hauptminoren positiv sind (**Hurwitz-Kriterium**).
+    Das **Gram-Schmidt-Verfahren** macht aus jeder Basis eine Orthonormalbasis: Man zieht nacheinander die Projektionen auf die schon fertigen Vektoren ab und normiert.
+    **Hauptachsentransformation**: Mit einer orthogonalen Matrix $S$ aus Eigenvektoren und $x = Su$ wird $x^TAx = \lambda_1u_1^2 + \dots + \lambda_nu_n^2$. Der gemischte Term ist verschwunden.
+  universitaet: |
+    Eine **Bilinearform** $b: V \times V \to K$ ist in beiden Argumenten linear. Ihre Gram-Matrix transformiert sich beim Basiswechsel mit $S$ zu $S^TBS$ (Kongruenz), nicht zu $S^{-1}BS$. Ein **Skalarprodukt** ist eine symmetrische, positiv definite Bilinearform auf einem reellen Vektorraum. Über $\mathbb{C}$ verlangt man stattdessen eine positiv definite hermitesche Sesquilinearform.
+    **Spektralsatz**: Ein Endomorphismus eines endlichdimensionalen euklidischen Raums ist genau dann orthogonal diagonalisierbar, wenn er selbstadjungiert ist. Über $\mathbb{C}$ gilt mit unitären Basen: genau dann, wenn er **normal** ist, also $ff^\ast = f^\ast f$.
+    **Trägheitssatz von Sylvester**: Die Anzahlen positiver, negativer und verschwindender Diagonaleinträge einer diagonalisierten reellen symmetrischen Bilinearform hängen nicht von der gewählten Basis ab.
+    Voraussetzungen sind nötig: Die komplexe symmetrische Matrix $\begin{pmatrix} 1 & i \\ i & -1 \end{pmatrix}$ hat das Quadrat 0 und ist nicht diagonalisierbar. In unendlicher Dimension gilt ein Spektralsatz für [kompakte selbstadjungierte Operatoren](thema:funktionalanalysis) auf Hilberträumen.
+formeln:
+  - { name: Cauchy-Schwarz-Ungleichung, latex: '|\langle x, y \rangle| \le \|x\| \cdot \|y\|', aussage: 'Das Skalarprodukt ist nie größer als das Produkt der Längen.', gilt: 'In jedem Raum mit Skalarprodukt. Gleichheit gilt genau dann, wenn $x$ und $y$ linear abhängig sind.' }
+  - { name: Spektralsatz, latex: 'A = A^T \iff A = S D S^T \;\text{ mit } S^TS = E \text{ und } D \text{ diagonal}', aussage: 'Symmetrische Matrizen sind genau die, die sich mit einer Orthonormalbasis diagonalisieren lassen.', gilt: 'Für reelle quadratische Matrizen. Die Spalten von $S$ sind Eigenvektoren, die Einträge von $D$ die Eigenwerte.' }
+  - { name: Quadratische Form, latex: 'q(x, y) = a x^2 + 2b\,xy + c y^2 = \begin{pmatrix} x & y \end{pmatrix} \begin{pmatrix} a & b \\ b & c \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix}', aussage: 'Der gemischte Term wird halbiert auf beide Nebenplätze verteilt.', gilt: 'Für reelle $a, b, c$. Positiv definit genau dann, wenn $a > 0$ und $ac - b^2 > 0$.' }
+  - { name: Gram-Schmidt-Schritt, latex: 'w = v - \sum_{i=1}^{k} \langle v, e_i \rangle\, e_i, \qquad e_{k+1} = \frac{w}{\|w\|}', aussage: 'Alle Anteile in schon vorhandene Richtungen abziehen, dann auf Länge 1 bringen.', gilt: 'Wenn $e_1, \dots, e_k$ orthonormal sind und $v$ nicht in ihrer linearen Hülle liegt.' }
+beispiele:
+  - titel: Hauptachsen einer Ellipse
+    gegeben: 'die Kurve $5x^2 + 4xy + 2y^2 = 6$'
+    gesucht: Richtung und Länge der Halbachsen
+    methode: Hauptachsentransformation
+    warum: 'Der Term $4xy$ zeigt, dass die Ellipse gedreht liegt. In der Basis aus Eigenvektoren verschwindet er.'
+    schritte:
+      - { text: 'Symmetrische Matrix aufstellen.', latex: 'A = \begin{pmatrix} 5 & 2 \\ 2 & 2 \end{pmatrix}' }
+      - { text: 'Eigenwerte.', latex: '\lambda^2 - 7\lambda + 6 = (\lambda - 6)(\lambda - 1) = 0' }
+      - { text: 'Normierte Eigenvektoren. Sie stehen senkrecht.', latex: 's_1 = \tfrac{1}{\sqrt{5}} \begin{pmatrix} 2 \\ 1 \end{pmatrix} \;(\lambda = 6), \qquad s_2 = \tfrac{1}{\sqrt{5}} \begin{pmatrix} 1 \\ -2 \end{pmatrix} \;(\lambda = 1)' }
+      - { text: 'Gleichung in den neuen Koordinaten, geteilt durch 6.', latex: '6u^2 + v^2 = 6 \iff \frac{u^2}{1} + \frac{v^2}{6} = 1' }
+    ergebnis: 'Die Halbachsen sind 1 in Richtung $(2, 1)$ und $\sqrt{6} \approx 2{,}45$ in Richtung $(1, -2)$. Probe: Der Punkt $\frac{1}{\sqrt{5}}(2, 1)$ liegt auf der Kurve, denn $\frac{1}{5}(5 \cdot 4 + 4 \cdot 2 + 2 \cdot 1) = \frac{30}{5} = 6$.'
+beweise:
+  - id: cauchy-schwarz
+    titel: Ungleichung von Cauchy und Schwarz
+    satz: 'In einem reellen Vektorraum mit Skalarprodukt gilt $|\langle x, y \rangle| \le \|x\| \cdot \|y\|$ für alle $x, y$. Gleichheit gilt genau dann, wenn $x$ und $y$ linear abhängig sind.'
+    voraussetzungen: ['$\langle \cdot, \cdot \rangle$ ist bilinear, symmetrisch und positiv definit.', '$\|x\| = \sqrt{\langle x, x \rangle}$.']
+    idee: 'Von $x$ die Projektion auf $y$ abziehen. Das Längenquadrat des Rests ist nicht negativ, und genau das ist die Ungleichung.'
+    schritte:
+      - { aussage: 'Ist $y = 0$, so sind beide Seiten 0 und $x, y$ linear abhängig.', latex: '\langle x, 0 \rangle = 0 = \|x\| \cdot 0', grund: 'Bilinearität', warum: 'Dieser Fall wird abgetrennt, weil gleich durch $\|y\|^2$ geteilt wird.' }
+      - { aussage: 'Sei $y \neq 0$. Setze $\lambda = \frac{\langle x, y \rangle}{\|y\|^2}$ und betrachte $x - \lambda y$.', latex: '0 \le \|x - \lambda y\|^2 = \|x\|^2 - 2\lambda \langle x, y \rangle + \lambda^2 \|y\|^2', grund: 'Positive Definitheit, Bilinearität und Symmetrie', warum: 'Wegen $y \neq 0$ ist $\|y\|^2 > 0$, also ist $\lambda$ definiert.' }
+      - { aussage: 'Setze $\lambda$ ein.', latex: '0 \le \|x\|^2 - \frac{\langle x, y \rangle^2}{\|y\|^2}', grund: 'Zusammenfassen', warum: 'Der mittlere Term ist $-2\frac{\langle x, y \rangle^2}{\|y\|^2}$, der letzte $+\frac{\langle x, y \rangle^2}{\|y\|^2}$.' }
+      - { aussage: 'Umstellen und Wurzel ziehen.', latex: '\langle x, y \rangle^2 \le \|x\|^2 \|y\|^2 \;\Rightarrow\; |\langle x, y \rangle| \le \|x\|\,\|y\|', grund: 'Monotonie der Wurzel', warum: 'Multipliziert wurde mit $\|y\|^2 > 0$, das Zeichen bleibt also erhalten.' }
+      - { aussage: 'Gleichheit gilt für $y \neq 0$ genau dann, wenn $x = \lambda y$ ist.', latex: '|\langle x, y \rangle| = \|x\|\,\|y\| \iff \|x - \lambda y\|^2 = 0 \iff x = \lambda y', grund: 'Positive Definitheit', warum: 'Alle Umformungen waren Äquivalenzen. Ist umgekehrt $x = \mu y$ für irgendein $\mu$, so ergibt Einsetzen $\lambda = \mu$.' }
+    schluss: 'Aus der Ungleichung folgt die Dreiecksungleichung: $\|x + y\|^2 = \|x\|^2 + 2\langle x, y \rangle + \|y\|^2 \le (\|x\| + \|y\|)^2$.'
+  - id: spektralsatz-reell
+    titel: Spektralsatz für selbstadjungierte Endomorphismen
+    satz: 'Ist $V$ ein euklidischer Vektorraum mit $1 \le \dim V < \infty$ und $f: V \to V$ linear mit $\langle f(u), v \rangle = \langle u, f(v) \rangle$ für alle $u, v \in V$, so hat $V$ eine Orthonormalbasis aus Eigenvektoren von $f$.'
+    voraussetzungen: ['$V$ ist ein endlichdimensionaler reeller Raum mit Skalarprodukt.', '$f$ ist selbstadjungiert. Bezüglich einer Orthonormalbasis heißt das: Die Matrix $A$ von $f$ ist reell und symmetrisch.', 'Jeder solche Raum hat eine Orthonormalbasis (Gram-Schmidt).']
+    idee: 'Induktion nach der Dimension. Man findet einen reellen Eigenvektor und arbeitet dann im dazu senkrechten Unterraum weiter.'
+    schritte:
+      - { aussage: 'Das charakteristische Polynom von $A$ hat eine Nullstelle $\lambda \in \mathbb{C}$, und dazu gibt es ein $z \in \mathbb{C}^n$ mit $z \neq 0$.', latex: 'Az = \lambda z', grund: 'Fundamentalsatz der Algebra', warum: 'Das Polynom hat den Grad $n \ge 1$. Bei einer Nullstelle ist $\det(A - \lambda E) = 0$, also hat das Gleichungssystem über $\mathbb{C}$ eine Lösung $z \neq 0$.' }
+      - { aussage: 'Dieses $\lambda$ ist reell.', latex: 'q = \bar z^T A z = \lambda \sum_{i=1}^n |z_i|^2, \qquad \bar q = z^T A \bar z = (z^T A \bar z)^T = \bar z^T A^T z = q', grund: '$A$ ist reell und symmetrisch', warum: 'Eine Zahl ist gleich ihrer Transponierten. Aus $\bar q = q$ folgt $q \in \mathbb{R}$. Da $\sum |z_i|^2$ reell und positiv ist, ist auch $\lambda$ reell.' }
+      - { aussage: 'Es gibt einen reellen Eigenvektor $e_1 \in V$ mit $\|e_1\| = 1$.', latex: 'f(e_1) = \lambda e_1', grund: 'Lineare Algebra über $\mathbb{R}$', warum: '$A - \lambda E$ ist jetzt eine reelle Matrix mit Determinante 0. Ihr Kern in $\mathbb{R}^n$ enthält also einen Vektor ungleich 0, den man normiert.' }
+      - { aussage: 'Das orthogonale Komplement $U = \{u \in V : \langle u, e_1 \rangle = 0\}$ wird von $f$ in sich abgebildet.', latex: 'u \in U \;\Rightarrow\; \langle f(u), e_1 \rangle = \langle u, f(e_1) \rangle = \lambda \langle u, e_1 \rangle = 0', grund: '$f$ ist selbstadjungiert', warum: 'Hier geht die Voraussetzung wesentlich ein. Bei einer Scherung klappt das nicht.' }
+      - { aussage: 'Wende die Induktionsvoraussetzung auf $f$ in $U$ an.', latex: '\dim U = n - 1, \qquad e_2, \dots, e_n \text{ Orthonormalbasis von } U \text{ aus Eigenvektoren}', grund: 'Induktion nach $n$', warum: 'Der Kern der linearen Abbildung $u \mapsto \langle u, e_1 \rangle$ hat nach dem Dimensionssatz die Dimension $n - 1$. Die Einschränkung von $f$ ist wieder selbstadjungiert. Für $n = 1$ ist $U = \{0\}$, und man ist schon fertig.' }
+      - { aussage: 'Zusammen ist $e_1, e_2, \dots, e_n$ die gesuchte Basis.', latex: '\langle e_i, e_j \rangle = \begin{cases} 1 & i = j \\ 0 & i \neq j \end{cases}', grund: 'Definition von $U$', warum: '$e_2, \dots, e_n$ liegen in $U$, stehen also senkrecht auf $e_1$. Orthonormale Vektoren sind linear unabhängig, und $n$ davon bilden eine Basis.' }
+    schluss: 'Für eine reelle symmetrische Matrix heißt das: Mit den Eigenvektoren als Spalten von $S$ ist $S^TAS$ diagonal. Umgekehrt ist jede Matrix $SDS^T$ symmetrisch, denn $(SDS^T)^T = SD^TS^T = SDS^T$.'
+fehler:
+  - { falsch: 'Sind alle Einträge einer symmetrischen Matrix positiv, ist sie positiv definit.', richtig: '$\begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}$ hat den Eigenwert −1. Mit $x = (1, -1)$ ist $x^TAx = -2$.' }
+  - { falsch: 'Bei jeder diagonalisierbaren Matrix stehen die Eigenvektoren senkrecht aufeinander.', richtig: 'Das gilt für reelle symmetrische Matrizen und verschiedene Eigenwerte. Bei $\begin{pmatrix} 1 & 1 \\ 0 & 2 \end{pmatrix}$ sind die Eigenrichtungen $(1, 0)$ und $(1, 1)$.' }
+aufgaben:
+  - { art: formel, grad: 1, aufgabe: 'Welche quadratische Form $q(x, y)$ gehört zur Matrix $\begin{pmatrix} 1 & 3 \\ 3 & 2 \end{pmatrix}$?', ergebnis: 'x^2+6*x*y+2*y^2', hinweise: ['Berechne $x^TAx$ mit $x = (x, y)^T$.', 'Der gemischte Term kommt zweimal vor.'], loesung: [{ text: 'Ausmultiplizieren.', latex: 'q(x, y) = x(x + 3y) + y(3x + 2y) = x^2 + 6xy + 2y^2' }], irrtum: '$3xy$ entsteht, wenn man nur einen der beiden Nebenplätze zählt.' }
+  - art: schritte
+    grad: 1
+    aufgabe: 'Bestimme die Eigenwerte der symmetrischen Matrix $\begin{pmatrix} 3 & 4 \\ 4 & -3 \end{pmatrix}$.'
+    hinweise: ['Die Spur ist 0, die Determinante ist −25.', 'Löse $\lambda^2 - 25 = 0$.']
+    teile: [{ frage: 'Größerer Eigenwert?', ergebnis: 'sqrt(3^2+4^2)' }, { frage: 'Kleinerer Eigenwert?', ergebnis: '-sqrt(3^2+4^2)' }]
+    loesung: [{ text: 'Charakteristische Gleichung.', latex: '(3 - \lambda)(-3 - \lambda) - 16 = \lambda^2 - 25 = 0 \;\Rightarrow\; \lambda = \pm 5' }, { text: 'Eigenvektoren sind $(2, 1)$ zu 5 und $(1, -2)$ zu $-5$. Sie stehen senkrecht.' }]
+  - art: wahl
+    grad: 2
+    aufgabe: Welche Matrix ist positiv definit?
+    hinweise: ['Prüfe den Eintrag links oben und die Determinante.', 'Beide müssen positiv sein.']
+    antworten: [{ t: '$\begin{pmatrix} 2 & 1 \\ 1 & 3 \end{pmatrix}$', richtig: true, weil: '$2 > 0$ und $2 \cdot 3 - 1 = 5 > 0$.' }, { t: '$\begin{pmatrix} 1 & 3 \\ 3 & 5 \end{pmatrix}$', weil: 'Die Determinante ist $5 - 9 = -4 < 0$. Es gibt einen negativen Eigenwert.' }, { t: '$\begin{pmatrix} -2 & 0 \\ 0 & -1 \end{pmatrix}$', weil: 'Die Determinante ist positiv, aber $-2 < 0$. Diese Matrix ist negativ definit.' }, { t: '$\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}$', weil: 'Die Determinante ist 0. Für $x = (1, -1)$ ist $x^TAx = 0$.' }]
+    loesung: [{ text: 'Nur bei der ersten Matrix sind beide Hauptminoren positiv.', latex: '2 > 0, \qquad \det = 5 > 0' }]
+  - art: schritte
+    grad: 2
+    aufgabe: 'Orthogonalisiere mit Gram-Schmidt: $v_1 = (1, 1)$ und $v_2 = (3, 1)$ mit dem Standardskalarprodukt.'
+    hinweise: ['Der Projektionsfaktor ist $\frac{\langle v_2, v_1 \rangle}{\langle v_1, v_1 \rangle}$.', 'Ziehe dieses Vielfache von $v_1$ von $v_2$ ab.']
+    teile: [{ frage: 'Wie groß ist der Projektionsfaktor?', ergebnis: '(3+1)/(1+1)' }, { frage: 'Erste Koordinate des Rests $w$?', ergebnis: '3-2' }, { frage: 'Zweite Koordinate von $w$?', ergebnis: '1-2' }, { frage: 'Welche Länge hat $w$?', ergebnis: 'sqrt(1^2+(-1)^2)', toleranz: 0.005 }]
+    loesung: [{ text: 'Projektion abziehen.', latex: 'w = (3, 1) - 2 \cdot (1, 1) = (1, -1)' }, { text: 'Probe und Länge.', latex: '\langle w, v_1 \rangle = 0, \qquad \|w\| = \sqrt{2}' }]
+  - { art: ordnen, grad: 3, aufgabe: 'Ordne den Beweis des Spektralsatzes für eine reelle symmetrische Matrix.', teile: ['Das charakteristische Polynom hat eine komplexe Nullstelle $\lambda$.', 'Wegen der Symmetrie ist $\lambda$ reell.', 'Also gibt es einen reellen Eigenvektor $e_1$ der Länge 1.', 'Das orthogonale Komplement von $e_1$ wird in sich abgebildet.', 'Nach Induktionsvoraussetzung hat es eine Orthonormalbasis aus Eigenvektoren.', 'Zusammen mit $e_1$ entsteht die gesuchte Basis.'], hinweise: ['Erst die Existenz eines Eigenwerts, dann die Realität.', 'Die Induktion braucht einen kleineren Raum, der erhalten bleibt.'], loesung: [{ text: 'Nullstelle, reell, Eigenvektor, Komplement, Induktion, zusammensetzen.' }] }
+verbindungen: [{ zu: skalar-kreuzprodukt, warum: 'Das Skalarprodukt der Schule ist der Standardfall.' }, { zu: eigenwerte, warum: 'Der Spektralsatz sagt, wann das Diagonalisieren besonders gut klappt.' }, { zu: mehrdimensionale-ableitung, warum: 'Die Hesse-Matrix ist symmetrisch, ihre Eigenwerte entscheiden über Extremstellen.' }, { zu: funktionalanalysis, warum: 'Dort gilt ein Spektralsatz in unendlicher Dimension.' }]
+quellen:
+  - { titel: 'Wikipedia: Spektralsatz', url: 'https://de.wikipedia.org/wiki/Spektralsatz', hinweis: 'Von Matrizen bis zu Operatoren.' }
+  - { titel: 'Wikipedia: Hauptachsentransformation', url: 'https://de.wikipedia.org/wiki/Hauptachsentransformation', hinweis: 'Mit durchgerechneten Beispielen.' }

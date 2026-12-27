@@ -1,0 +1,86 @@
+id: matrizen
+titel: Matrizen
+fach: lineare-algebra
+stufe: 3
+grad: 2
+teaser: Vier Zahlen im Kasten genügen, um die ganze Ebene zu drehen, zu strecken oder zu scheren.
+umfasst: [Matrix, Matrixaddition, Matrixmultiplikation, Einheitsmatrix, inverse Matrix, Drehmatrix, Abbildungsmatrix, Gauß-Verfahren, Stufenform, lineare Gleichungssysteme]
+fragen: ['Wie multipliziert man zwei Matrizen?', 'Was bewirkt eine Matrix geometrisch?', 'Wie löst man ein Gleichungssystem mit dem Gauß-Verfahren?', 'Warum ist A mal B nicht dasselbe wie B mal A?']
+werkzeuge: [matrix, lgs]
+experimente:
+  - { titel: 'Die Spalten verraten alles', werte: { vorlage: frei, a: 1, b: 1, c: 0, d: 1, t: 1 }, auftrag: 'Wohin wandern die Pfeile (1|0) und (0|1)? Vergleiche mit den Spalten der Matrix.', beobachtung: '(1|0) bleibt liegen, (0|1) wandert nach (1|1). Das sind genau die beiden Spalten. Das Quadrat wird schief, behält aber den Flächeninhalt 1.' }
+  - { titel: 'Reihenfolge zählt', werte: { vorlage: frei, a: 1, b: 1, c: 0, d: 1, t: 1, zweite: true, a2: 0, b2: -1, c2: 1, d2: 0 }, auftrag: 'Hier werden eine Scherung und eine Drehung um 90° verkettet. Rechne beide Reihenfolgen aus. Kommt dasselbe heraus?', beobachtung: 'Nein. Erst scheren, dann drehen ergibt die Zeilen (0|−1) und (1|1). Erst drehen, dann scheren ergibt (1|−1) und (1|0).' }
+  - { titel: 'Plattgedrückt', werte: { vorlage: frei, a: 1, b: 0, c: 0, d: 0, t: 1 }, auftrag: 'Was wird aus dem Quadrat? Kann man diese Abbildung rückgängig machen?', beobachtung: 'Alles fällt auf die x-Achse, die Fläche wird 0. Punkte übereinander haben dasselbe Bild. Deshalb gibt es keine Umkehrung.' }
+  - { titel: 'Gleichungen als Geraden', werkzeug: lgs, werte: { a1: 1, b1: 1, c1: 5, a2: 2, b2: -1, c2: 1 }, auftrag: 'Welcher Punkt erfüllt beide Gleichungen? Addiere die Gleichungen, um ihn zu berechnen.', beobachtung: 'Addieren ergibt $3x = 6$, also $x = 2$ und $y = 3$. Dort schneiden sich die Geraden.' }
+ebenen:
+  einfach: |
+    Eine **Matrix** ist eine Tabelle aus Zahlen in Zeilen und Spalten.
+    Eine Matrix kann eine Bewegung beschreiben. Sie sagt dir, wohin jeder Punkt eines Bildes wandert. Computerspiele drehen und vergrößern Figuren auf diese Weise.
+    Führt man zwei Bewegungen nacheinander aus, multipliziert man ihre Matrizen. Die Reihenfolge ist wichtig: Erst drehen und dann schieben ist etwas anderes als umgekehrt.
+  schule: |
+    - **Addieren**: gleiche Plätze addieren. Das geht nur bei gleicher Größe.
+    - **Multiplizieren**: Zeile mal Spalte. Der Eintrag in Zeile $i$ und Spalte $j$ ist das [Skalarprodukt](thema:skalar-kreuzprodukt) der $i$-ten Zeile von $A$ mit der $j$-ten Spalte von $B$.
+    - **Einheitsmatrix** $E$: Einsen auf der Diagonalen, sonst Nullen. Sie ändert nichts: $E \cdot A = A$.
+    - **Inverse** $A^{-1}$: macht $A$ rückgängig, $A^{-1} \cdot A = E$. Nicht jede Matrix hat eine.
+    Beim **Gauß-Verfahren** bringt man ein Gleichungssystem in Stufenform. Erlaubt sind: Zeilen vertauschen, eine Zeile mit einer Zahl ungleich 0 multiplizieren, ein Vielfaches einer Zeile zu einer anderen addieren.
+  fortgeschritten: |
+    Die **Spalten** einer Abbildungsmatrix sind die Bilder der Einheitsvektoren. Eine Drehung um $\varphi$ gegen den Uhrzeigersinn hat deshalb die Spalten $\begin{pmatrix} \cos\varphi \\ \sin\varphi \end{pmatrix}$ und $\begin{pmatrix} -\sin\varphi \\ \cos\varphi \end{pmatrix}$.
+    Das Produkt $B \cdot A$ bedeutet: erst $A$, dann $B$. Man liest von rechts nach links, weil der Vektor rechts steht. Es gilt das Assoziativgesetz, aber im Allgemeinen nicht das Kommutativgesetz.
+    Ein quadratisches System $A\vec x = \vec b$ hat genau eine Lösung, wenn $A$ invertierbar ist. Sonst hat es keine oder unendlich viele.
+  universitaet: |
+    Für einen Körper $K$ ist $K^{m \times n}$ ein Vektorraum der Dimension $mn$. Die Matrixmultiplikation $(AB)_{ik} = \sum_{j} a_{ij} b_{jk}$ entspricht der Verkettung der [linearen Abbildungen](thema:lineare-abbildungen) $x \mapsto Ax$ und ist deshalb assoziativ.
+    $K^{n \times n}$ ist ein Ring mit Eins, für $n \ge 2$ nicht kommutativ und mit Nullteilern: $\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}^2 = 0$. Die Einheiten bilden die Gruppe $GL_n(K)$.
+    Elementare Zeilenumformungen sind Multiplikationen von links mit invertierbaren **Elementarmatrizen**. Sie ändern die Lösungsmenge von $Ax = b$ nicht. Jede Matrix lässt sich so auf eine eindeutig bestimmte reduzierte Zeilenstufenform bringen. Die Zahl ihrer Stufen ist der **Rang**.
+formeln:
+  - { name: Matrixmultiplikation, latex: '\begin{pmatrix} a & b \\ c & d \end{pmatrix} \begin{pmatrix} e & f \\ g & h \end{pmatrix} = \begin{pmatrix} ae + bg & af + bh \\ ce + dg & cf + dh \end{pmatrix}', aussage: 'Jeder Eintrag ist Zeile mal Spalte.', gilt: 'Allgemein muss die linke Matrix so viele Spalten haben wie die rechte Zeilen.' }
+  - { name: Inverse einer 2×2-Matrix, latex: '\begin{pmatrix} a & b \\ c & d \end{pmatrix}^{-1} = \frac{1}{ad - bc} \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}', aussage: 'Diagonale tauschen, Nebendiagonale mit Minus versehen, durch die Determinante teilen.', gilt: 'Genau dann, wenn $ad - bc \neq 0$.' }
+  - { name: Drehmatrix, latex: 'D_\varphi = \begin{pmatrix} \cos\varphi & -\sin\varphi \\ \sin\varphi & \cos\varphi \end{pmatrix}', aussage: 'Dreht jeden Punkt um den Winkel $\varphi$ um den Ursprung.', gilt: 'Für jeden Winkel, positiv gegen den Uhrzeigersinn.' }
+beispiele:
+  - titel: Ein Gleichungssystem mit Gauß lösen
+    gegeben: '$x + y + z = 6$, $\;2x - y + z = 3$, $\;x + 2y - z = 2$'
+    gesucht: 'die Werte von $x$, $y$ und $z$'
+    methode: Gauß-Verfahren
+    warum: 'Drei Gleichungen mit drei Unbekannten werden beim Einsetzen unübersichtlich. Gauß räumt nach festem Plan eine Unbekannte nach der anderen aus.'
+    schritte:
+      - { text: 'Erweiterte Matrix aufschreiben.', latex: '\left(\begin{array}{ccc|c} 1 & 1 & 1 & 6 \\ 2 & -1 & 1 & 3 \\ 1 & 2 & -1 & 2 \end{array}\right)' }
+      - { text: 'Zweite Zeile minus 2 mal erste, dritte Zeile minus erste.', latex: '\left(\begin{array}{ccc|c} 1 & 1 & 1 & 6 \\ 0 & -3 & -1 & -9 \\ 0 & 1 & -2 & -4 \end{array}\right)' }
+      - { text: 'Zeile 2 und 3 tauschen, dann 3 mal die neue zweite Zeile zur dritten addieren.', latex: '\left(\begin{array}{ccc|c} 1 & 1 & 1 & 6 \\ 0 & 1 & -2 & -4 \\ 0 & 0 & -7 & -21 \end{array}\right)' }
+      - { text: 'Von unten nach oben auflösen.', latex: 'z = 3, \quad y = -4 + 2 \cdot 3 = 2, \quad x = 6 - 2 - 3 = 1' }
+    ergebnis: '$x = 1$, $y = 2$, $z = 3$. Probe in der zweiten Gleichung: $2 - 2 + 3 = 3$. In der dritten: $1 + 4 - 3 = 2$.'
+beweise:
+  - id: inverse-zwei-mal-zwei
+    titel: Wann eine 2×2-Matrix invertierbar ist
+    satz: 'Die Matrix $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$ ist genau dann invertierbar, wenn $ad - bc \neq 0$ ist.'
+    voraussetzungen: ['$a, b, c, d$ sind reelle Zahlen.', '$A$ heißt invertierbar, wenn es eine Matrix $B$ mit $AB = BA = E$ gibt.']
+    idee: 'Eine passende Hilfsmatrix $A^\ast$ hinschreiben, deren Produkt mit $A$ nur die Zahl $ad - bc$ auf der Diagonalen hat.'
+    schritte:
+      - { aussage: 'Setze $D = ad - bc$ und multipliziere $A$ mit der Hilfsmatrix $A^\ast$.', latex: 'A^\ast = \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}, \qquad A A^\ast = A^\ast A = \begin{pmatrix} D & 0 \\ 0 & D \end{pmatrix} = D \cdot E', grund: 'Matrixmultiplikation', warum: 'Außerhalb der Diagonalen heben sich die Terme auf, zum Beispiel $a \cdot (-b) + b \cdot a = 0$.' }
+      - { aussage: 'Ist $D \neq 0$, so ist $\frac{1}{D}A^\ast$ die Inverse.', latex: 'A \cdot \tfrac{1}{D}A^\ast = \tfrac{1}{D}A^\ast \cdot A = E', grund: 'Schritt 1, geteilt durch $D$', warum: 'Nur für $D \neq 0$ darf man durch $D$ teilen.' }
+      - { aussage: 'Nun sei $D = 0$. Angenommen, $A$ hätte trotzdem eine Inverse $B$. Dann wäre $A^\ast$ die Nullmatrix.', latex: 'A^\ast = E A^\ast = (BA)A^\ast = B(AA^\ast) = B \cdot (0 \cdot E) = 0', grund: 'Assoziativgesetz und Schritt 1', warum: 'Das ist ein Beweis durch Widerspruch. Wir verfolgen die Annahme, bis etwas Unmögliches entsteht.' }
+      - { aussage: 'Dann ist auch $A$ die Nullmatrix, und das ist unmöglich.', latex: 'a = b = c = d = 0 \;\Rightarrow\; AB = 0 \neq E', grund: 'Die Einträge von $A^\ast$ sind bis auf das Vorzeichen die von $A$', warum: 'Die Nullmatrix mal irgendeine Matrix ist die Nullmatrix und nie $E$. Also war die Annahme falsch.' }
+    schluss: 'Die Zahl $ad - bc$ entscheidet allein über die Umkehrbarkeit. Sie heißt [Determinante](thema:determinanten). Ihr Betrag ist der Faktor, um den sich Flächen ändern.'
+fehler:
+  - { falsch: 'Matrizen multipliziert man, indem man gleiche Plätze multipliziert.', richtig: 'Man rechnet Zeile mal Spalte. Nur so entspricht das Produkt der Hintereinanderausführung der Abbildungen.' }
+  - { falsch: 'Aus $AB = 0$ folgt $A = 0$ oder $B = 0$.', richtig: 'Bei Matrizen stimmt das nicht. Beispiel: $\begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}$.' }
+aufgaben:
+  - art: schritte
+    grad: 1
+    aufgabe: 'Berechne $P = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix} \begin{pmatrix} 0 & 1 \\ -1 & 2 \end{pmatrix}$.'
+    hinweise: ['Zeile mal Spalte.', 'Links oben steht $1 \cdot 0 + 2 \cdot (-1)$.']
+    teile: [{ frage: 'Eintrag links oben?', ergebnis: '1*0+2*(-1)' }, { frage: 'Eintrag rechts oben?', ergebnis: '1*1+2*2' }, { frage: 'Eintrag links unten?', ergebnis: '3*0+4*(-1)' }, { frage: 'Eintrag rechts unten?', ergebnis: '3*1+4*2' }]
+    loesung: [{ text: 'Jede Zeile links mit jeder Spalte rechts.', latex: 'P = \begin{pmatrix} -2 & 5 \\ -4 & 11 \end{pmatrix}' }]
+    irrtum: 'Wer gleiche Plätze multipliziert, erhält $0$, $2$, $-3$ und $8$.'
+  - { art: punkt, grad: 1, aufgabe: 'Markiere das Bild des Punktes $(2|1)$ unter der Matrix $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$.', x: [-4, 4], y: [-4, 4], ziele: [[-1, 2]], hinweise: ['Multipliziere die Matrix mit dem Ortsvektor.', 'Es ist eine Drehung um 90° gegen den Uhrzeigersinn.'], loesung: [{ text: 'Zeile mal Spalte.', latex: '\begin{pmatrix} 0 \cdot 2 - 1 \cdot 1 \\ 1 \cdot 2 + 0 \cdot 1 \end{pmatrix} = \begin{pmatrix} -1 \\ 2 \end{pmatrix}' }], irrtum: '$(1|-2)$ gehört zur Drehung im Uhrzeigersinn.' }
+  - { art: zahl, grad: 2, aufgabe: 'Welcher Eintrag steht in der Inversen von $\begin{pmatrix} 3 & 1 \\ 4 & 2 \end{pmatrix}$ links oben?', ergebnis: '2/(3*2-1*4)', hinweise: ['Berechne zuerst $ad - bc$.', 'Links oben steht in der Inversen $\frac{d}{ad - bc}$.'], loesung: [{ text: 'Determinante.', latex: '3 \cdot 2 - 1 \cdot 4 = 2' }, { text: 'Inverse.', latex: '\frac{1}{2}\begin{pmatrix} 2 & -1 \\ -4 & 3 \end{pmatrix} = \begin{pmatrix} 1 & -\frac{1}{2} \\ -2 & \frac{3}{2} \end{pmatrix}' }], irrtum: 'Der Kehrwert $\frac{1}{3}$ ist falsch. Eine Matrix wird nicht Eintrag für Eintrag umgekehrt.' }
+  - art: wahl
+    grad: 2
+    aufgabe: '$A$ ist eine $2 \times 3$-Matrix (2 Zeilen, 3 Spalten), $B$ eine $3 \times 4$-Matrix. Was stimmt?'
+    hinweise: ['Wie viele Einträge hat eine Zeile von $A$, wie viele eine Spalte von $B$?', 'Außen stehen die Maße des Ergebnisses.']
+    antworten: [{ t: '$AB$ ist eine $2 \times 4$-Matrix, $BA$ gibt es nicht.', richtig: true, weil: 'Die inneren Maße 3 und 3 passen bei $AB$. Bei $BA$ träfe 4 auf 2.' }, { t: '$AB$ und $BA$ gibt es beide.', weil: 'Für $BA$ müsste $B$ so viele Spalten haben wie $A$ Zeilen, also 2.' }, { t: '$AB$ ist eine $3 \times 3$-Matrix.', weil: 'Die 3 ist das innere Maß und verschwindet beim Multiplizieren.' }]
+    loesung: [{ text: 'Innere Maße müssen gleich sein, äußere geben die Größe an.', latex: '(2 \times 3) \cdot (3 \times 4) \to 2 \times 4' }]
+  - { art: text, grad: 1, aufgabe: 'Wie heißt die Matrix, die bei der Multiplikation jede andere Matrix unverändert lässt?', akzeptiert: [Einheitsmatrix, Identitätsmatrix, Identität], hinweise: ['Sie spielt die Rolle der Zahl 1.', 'Auf ihrer Diagonalen stehen Einsen.'], loesung: [{ text: 'Es ist die Einheitsmatrix $E$ mit Einsen auf der Diagonalen und sonst Nullen.' }] }
+  - { art: ordnen, grad: 1, aufgabe: 'Bringe die Schritte des Gauß-Verfahrens für ein eindeutig lösbares System in die richtige Reihenfolge.', teile: ['Gleichungssystem als erweiterte Matrix schreiben.', 'In der ersten Spalte unter dem ersten Eintrag Nullen erzeugen.', 'In der zweiten Spalte unter der Diagonalen Nullen erzeugen, bis die Stufenform erreicht ist.', 'Die letzte Zeile nach der letzten Unbekannten auflösen.', 'Rückwärts einsetzen, bis alle Unbekannten bekannt sind.', 'Probe in den ursprünglichen Gleichungen.'], hinweise: ['Nullen entstehen von links nach rechts, aufgelöst wird von unten nach oben.'], loesung: [{ text: 'Erst aufschreiben, dann Spalte für Spalte ausräumen, dann von unten auflösen, zuletzt die Probe.' }] }
+verbindungen: [{ zu: gleichungssysteme, warum: 'Gauß ist das Additionsverfahren mit System.' }, { zu: determinanten, warum: 'Die Zahl, die über Umkehrbarkeit entscheidet.' }, { zu: lineare-abbildungen, warum: 'Matrizen beschreiben lineare Abbildungen.' }, { zu: winkelfunktionen, warum: 'Sinus und Kosinus stehen in der Drehmatrix.' }]
+quellen:
+  - { titel: 'Wikipedia: Matrix (Mathematik)', url: 'https://de.wikipedia.org/wiki/Matrix_(Mathematik)', hinweis: 'Rechenregeln und besondere Matrizen.' }
+  - { titel: 'OpenStax College Algebra 2e, Kapitel über Matrizen', url: 'https://openstax.org/details/books/college-algebra-2e', hinweis: 'Englisch, frei zugänglich.' }

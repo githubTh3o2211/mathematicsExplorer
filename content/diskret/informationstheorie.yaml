@@ -1,0 +1,97 @@
+id: informationstheorie
+titel: Informationstheorie
+fach: diskret
+stufe: 5
+grad: 2
+teaser: Wie viel sagt dir eine Nachricht wirklich? Überraschung lässt sich messen, in Bit.
+umfasst: [Informationsgehalt, Entropie, Bit, Präfixcodes, Kraft-Ungleichung, Huffman-Code, Quellencodierungssatz, Transinformation, Kullback-Leibler-Divergenz, Kanalkapazität]
+fragen: ['Was ist ein Bit?', 'Wie weit kann man eine Datei zusammenpressen?', 'Was bedeutet Entropie bei Daten?', 'Warum haben häufige Buchstaben im Morsecode kurze Zeichen?']
+werkzeuge: [entropie]
+experimente:
+  - { titel: 'Vier Zeichen, ungleich häufig', werte: { p1: 8, p2: 4, p3: 2, p4: 2, ansicht: huffman }, auftrag: 'Lies die Codewörter ab. Wie viele Bit braucht ein Zeichen im Durchschnitt?', beobachtung: 'Die Längen sind 1, 2, 3 und 3. Im Mittel sind das $\frac{1}{2} \cdot 1 + \frac{1}{4} \cdot 2 + \frac{1}{8} \cdot 3 + \frac{1}{8} \cdot 3 = 1{,}75$ Bit. Genau so groß ist die Entropie. Besser geht es nicht.' }
+  - { titel: 'Alle gleich häufig', werte: { p1: 5, p2: 5, p3: 5, p4: 5, ansicht: verteilung }, auftrag: 'Wann ist die Entropie von vier Zeichen am größten?', beobachtung: 'Bei gleichen Wahrscheinlichkeiten. Sie beträgt dann $\log_2 4 = 2$ Bit. Jede Bevorzugung macht die Quelle vorhersagbarer und senkt den Wert.' }
+  - { titel: 'Fast immer dasselbe', werte: { p1: 17, p2: 1, p3: 1, p4: 1, ansicht: huffman }, auftrag: 'Ein Zeichen kommt in 85 Prozent der Fälle. Erreicht der Huffman-Code hier die Entropie?', beobachtung: 'Nein. Die Entropie ist etwa 0,85 Bit, der Code braucht im Mittel 1,25 Bit. Ein einzelnes Zeichen kostet mindestens 1 Bit. Fasst man mehrere Zeichen zu Blöcken zusammen, kommt man näher heran.' }
+ebenen:
+  einfach: |
+    „Morgen geht die Sonne auf.“ Diese Nachricht sagt dir nichts Neues. „Mitten im Juli hat es geschneit.“ Das überrascht. Je **unwahrscheinlicher** eine Nachricht ist, desto mehr Information steckt in ihr.
+    Man misst Information in **Bit**. Ein Bit ist die Antwort auf eine Ja-Nein-Frage, bei der beides gleich wahrscheinlich ist. Errate eine Zahl von 1 bis 8: Mit drei klugen Fragen schaffst du es immer, denn jede halbiert die Möglichkeiten. Also stecken 3 Bit darin.
+    Beim Packen von Dateien nutzt man das aus: Was oft vorkommt, bekommt ein kurzes Zeichen.
+  schule: |
+    Ein Ereignis mit der Wahrscheinlichkeit $p$ hat den Informationsgehalt $-\log_2 p$. Bei $p = \frac{1}{2}$ ist das 1 Bit, bei $p = \frac{1}{8}$ sind es 3 Bit, bei $p = 1$ sind es 0 Bit.
+    Der Durchschnitt über alle möglichen Zeichen heißt **Entropie**: $H = -\sum p_i \log_2 p_i$. Eine faire Münze hat 1 Bit. Eine Münze, die in 90 Prozent der Fälle Kopf zeigt, hat nur etwa 0,47 Bit.
+    Damit man Codewörter ohne Trennzeichen aneinanderhängen kann, darf keines der Anfang eines anderen sein. Solche **Präfixcodes** zeichnet man als Baum, die Zeichen stehen an den Enden der Äste.
+  fortgeschritten: |
+    Die Entropie ist eine untere Grenze: Kein Präfixcode kommt im Durchschnitt mit weniger als $H$ Bit pro Zeichen aus. Umgekehrt gibt es immer einen mit weniger als $H + 1$ Bit. Codiert man Blöcke aus $n$ Zeichen, sinkt der Aufschlag auf $\frac{1}{n}$ Bit pro Zeichen.
+    Der **Huffman-Algorithmus** findet einen besten Präfixcode: Fasse immer wieder die zwei seltensten Zeichen zu einem Knoten zusammen.
+    Auch gestörte Leitungen lassen sich so verstehen. Wird jedes Bit mit Wahrscheinlichkeit $p$ umgedreht, kann man trotzdem fast fehlerfrei übertragen, solange man höchstens $1 - H(p)$ Nutzbits pro gesendetem Bit verlangt. Diese Grenze heißt **Kanalkapazität**. Shannon bewies das 1948, lange bevor es gute Codes dafür gab.
+  universitaet: |
+    Für eine diskrete Zufallsvariable $X$ mit Verteilung $p$ ist $H(X) = -\sum_x p(x) \log_2 p(x)$ mit $0 \log 0 := 0$. Die **Kullback-Leibler-Divergenz** $D(p \| q) = \sum_x p(x) \log_2 \frac{p(x)}{q(x)}$ ist nie negativ ([Gibbs-Ungleichung](beweis:gibbs-ungleichung)), aber nicht symmetrisch und daher keine Metrik.
+    Die **Transinformation** ist $I(X; Y) = H(X) + H(Y) - H(X, Y) = D(p_{XY} \| p_X \otimes p_Y) \ge 0$. Sie ist genau dann 0, wenn $X$ und $Y$ unabhängig sind. Unkorreliertheit genügt dafür nicht.
+    **Quellencodierungssatz**: Für den optimalen Präfixcode einer Quelle mit $H < \infty$ gilt $H(X) \le L^* < H(X) + 1$. Mit unabhängigen, identisch verteilten Blöcken strebt die mittlere Länge pro Zeichen gegen $H(X)$. Nach McMillan gilt die Kraft-Ungleichung für alle eindeutig decodierbaren Codes, Präfixcodes sind also keine Einschränkung.
+    **Kanalcodierungssatz** (Shannon, zitiert): Für einen diskreten gedächtnislosen Kanal mit Kapazität $C = \max_{p_X} I(X; Y)$ gibt es zu jeder Rate $R < C$ Codes, deren maximale Fehlerwahrscheinlichkeit gegen 0 geht. Für $R > C$ ist das unmöglich.
+    Für stetige Zufallsvariablen ist die differentielle Entropie $-\int f \log f$ nur bedingt vergleichbar: Sie kann negativ werden und hängt von der Wahl der Einheit ab.
+formeln:
+  - { name: Entropie, latex: 'H(X) = -\sum_{i=1}^{n} p_i \log_2 p_i', aussage: 'Die durchschnittliche Überraschung pro Zeichen in Bit.', gilt: 'Für diskrete Verteilungen, mit $0 \log_2 0 = 0$. Es gilt $0 \le H \le \log_2 n$.' }
+  - { name: Kraft-Ungleichung, latex: '\sum_{i=1}^{n} 2^{-\ell_i} \le 1', aussage: 'Kurze Codewörter verbrauchen viel Platz, der Vorrat ist 1.', gilt: 'Für die Längen $\ell_i$ jedes binären Präfixcodes. Umgekehrt gibt es zu solchen Längen einen Präfixcode.' }
+  - { name: Quellencodierungssatz, latex: 'H(X) \le L^* < H(X) + 1', aussage: 'Die Entropie ist die Grenze der verlustfreien Kompression.', gilt: 'Für die mittlere Länge $L^*$ eines optimalen binären Präfixcodes.' }
+  - { name: Kapazität des symmetrischen Binärkanals, latex: 'C = 1 + p \log_2 p + (1 - p) \log_2 (1 - p)', aussage: 'So viele Nutzbits überträgt ein Kanal höchstens, der jedes Bit mit Wahrscheinlichkeit $p$ umdreht.', gilt: 'Für unabhängige Fehler, in Bit pro Kanalnutzung.' }
+beispiele:
+  - titel: Ein Huffman-Code
+    gegeben: 'vier Zeichen A, B, C, D mit den Wahrscheinlichkeiten 0,4; 0,3; 0,2; 0,1'
+    gesucht: 'ein optimaler Präfixcode und der Vergleich mit der Entropie'
+    methode: Huffman-Algorithmus
+    warum: 'Er liefert garantiert die kleinste mittlere Länge unter allen Präfixcodes. Raten müsste man dagegen alle Bäume vergleichen.'
+    schritte:
+      - { text: 'Die beiden seltensten Zeichen C und D zusammenfassen.', latex: '0{,}2 + 0{,}1 = 0{,}3' }
+      - { text: 'Übrig sind 0,4 (A), 0,3 (B) und 0,3 (CD). Die beiden kleinsten zusammenfassen.', latex: '0{,}3 + 0{,}3 = 0{,}6' }
+      - { text: 'Mit A verbinden und die Äste beschriften.', latex: 'A = 0, \quad B = 10, \quad C = 110, \quad D = 111' }
+      - { text: 'Mittlere Länge.', latex: 'L = 0{,}4 \cdot 1 + 0{,}3 \cdot 2 + 0{,}2 \cdot 3 + 0{,}1 \cdot 3 = 1{,}9' }
+      - { text: 'Entropie zum Vergleich.', latex: 'H \approx 0{,}529 + 0{,}521 + 0{,}464 + 0{,}332 \approx 1{,}846' }
+    ergebnis: '1,9 Bit pro Zeichen. Das liegt wie verlangt zwischen $H \approx 1{,}846$ und $H + 1$ und unter den 2 Bit eines Codes mit fester Länge.'
+beweise:
+  - id: gibbs-ungleichung
+    titel: Gibbs-Ungleichung und maximale Entropie
+    satz: 'Für Wahrscheinlichkeiten $p_1, \dots, p_n > 0$ mit Summe 1 und Zahlen $q_1, \dots, q_n > 0$ mit Summe höchstens 1 gilt $-\sum p_i \log_2 p_i \le -\sum p_i \log_2 q_i$. Insbesondere ist $H \le \log_2 n$.'
+    voraussetzungen: ['Alle $p_i$ sind positiv. Zeichen mit $p_i = 0$ lässt man weg.', '$\sum p_i = 1$ und $\sum q_i \le 1$.']
+    idee: 'Die Ungleichung $\ln x \le x - 1$ gliedweise anwenden.'
+    schritte:
+      - { aussage: 'Für alle $x > 0$ gilt eine einfache Ungleichung.', latex: '\ln x \le x - 1', grund: 'Kurvendiskussion von $x - 1 - \ln x$', warum: 'Die Ableitung $1 - \frac{1}{x}$ ist für $x < 1$ negativ und für $x > 1$ positiv. Das Minimum liegt bei $x = 1$ und hat den Wert 0.' }
+      - { aussage: 'Setze $x = q_i / p_i$, multipliziere mit $p_i$ und summiere.', latex: '\sum_{i} p_i \ln \frac{q_i}{p_i} \le \sum_i p_i \left(\frac{q_i}{p_i} - 1\right) = \sum_i q_i - \sum_i p_i \le 0', grund: 'Schritt 1 für jeden Index', warum: '$p_i$ ist positiv, die Richtung der Ungleichung bleibt. Zuletzt wird $\sum q_i \le 1 = \sum p_i$ benutzt.' }
+      - { aussage: 'Teile durch $\ln 2$ und stelle um.', latex: '-\sum_i p_i \log_2 p_i \le -\sum_i p_i \log_2 q_i', grund: 'Logarithmusgesetze und $\log_2 x = \frac{\ln x}{\ln 2}$', warum: 'Es ist $\ln 2 > 0$.' }
+      - { aussage: 'Wähle $q_i = \frac{1}{n}$.', latex: 'H \le -\sum_i p_i \log_2 \frac{1}{n} = \log_2 n', grund: 'Schritt 3', warum: 'Diese $q_i$ sind positiv und haben die Summe 1.' }
+    schluss: 'Gleichheit gilt nur, wenn alle $q_i = p_i$ sind, denn $\ln x = x - 1$ gilt nur für $x = 1$. Die Gleichverteilung hat also als einzige die maximale Entropie.'
+  - id: quellencodierung-schranke
+    titel: Kein Präfixcode unterbietet die Entropie
+    satz: 'Hat ein binärer Präfixcode für $n$ Zeichen mit Wahrscheinlichkeiten $p_i > 0$ die Wortlängen $\ell_i$, so gilt $L = \sum p_i \ell_i \ge H$.'
+    voraussetzungen: ['Kein Codewort ist Anfang eines anderen.', 'Benutzt wird die [Gibbs-Ungleichung](beweis:gibbs-ungleichung).']
+    idee: 'Aus den Längen eine „Verteilung“ $q_i = 2^{-\ell_i}$ machen und Gibbs anwenden.'
+    schritte:
+      - { aussage: 'Sei $m$ die größte Länge. Ein Codewort der Länge $\ell_i$ ist Anfang von genau $2^{m - \ell_i}$ Wörtern der Länge $m$.', grund: Abzählen, warum: 'Die übrigen $m - \ell_i$ Stellen sind frei wählbar.' }
+      - { aussage: 'Diese Mengen sind für verschiedene Codewörter disjunkt. Daraus folgt die Kraft-Ungleichung.', latex: '\sum_i 2^{m - \ell_i} \le 2^m \;\Rightarrow\; \sum_i 2^{-\ell_i} \le 1', grund: Präfixeigenschaft, warum: 'Hätten zwei Codewörter eine gemeinsame Fortsetzung, wäre das kürzere der Anfang des längeren. Insgesamt gibt es $2^m$ Wörter der Länge $m$.' }
+      - { aussage: 'Wende die Gibbs-Ungleichung mit $q_i = 2^{-\ell_i}$ an.', latex: 'H \le -\sum_i p_i \log_2 2^{-\ell_i} = \sum_i p_i \ell_i = L', grund: Gibbs-Ungleichung, warum: 'Die $q_i$ sind positiv, und ihre Summe ist nach Schritt 2 höchstens 1. Mehr wird nicht verlangt.' }
+    schluss: 'Gleichheit gilt genau dann, wenn alle $p_i = 2^{-\ell_i}$ sind. Deshalb erreicht die Verteilung $\frac{1}{2}, \frac{1}{4}, \frac{1}{8}, \frac{1}{8}$ die Schranke exakt.'
+fehler:
+  - { falsch: 'Hohe Entropie bedeutet, dass die Nachricht wichtig ist.', richtig: 'Entropie misst Unvorhersagbarkeit, nicht Bedeutung. Reines Rauschen hat die höchste Entropie.' }
+  - { falsch: 'Jede Datei lässt sich verkleinern.', richtig: 'Ein verlustfreies Verfahren, das manche Dateien verkleinert, muss andere vergrößern. Es gibt weniger kurze als lange Bitfolgen.' }
+  - { falsch: 'Der Code 0, 01, 11 ist ein Präfixcode, weil alle Wörter verschieden sind.', richtig: '0 ist der Anfang von 01. Verschieden zu sein genügt nicht.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Wie viele Bit Information enthält ein Ereignis mit der Wahrscheinlichkeit $\frac{1}{32}$?', ergebnis: 'log(2; 32)', einheit: Bit, hinweise: ['Rechne $-\log_2 \frac{1}{32}$.', 'Welche Potenz von 2 ist 32?'], loesung: [{ text: 'Einsetzen.', latex: '-\log_2 \frac{1}{32} = \log_2 32 = 5' }], irrtum: '32 ist die Zahl der Möglichkeiten, nicht die Zahl der Bit.' }
+  - { art: zahl, grad: 1, aufgabe: 'Welche Entropie hat ein fairer Würfel? Runde auf zwei Nachkommastellen.', ergebnis: 'ld(6)', einheit: Bit, toleranz: 0.01, hinweise: ['Alle sechs Ergebnisse sind gleich wahrscheinlich.', 'Dann ist $H = \log_2 6 = \frac{\ln 6}{\ln 2}$.'], loesung: [{ text: 'Gleichverteilung einsetzen.', latex: 'H = \log_2 6 \approx 2{,}585' }], irrtum: 'Der Wert 3 ist die Länge fester Codewörter, nicht die Entropie.' }
+  - art: wahl
+    grad: 2
+    aufgabe: Welche Menge von Codewörtern ist ein Präfixcode?
+    hinweise: ['Vergleiche jedes kurze Wort mit den Anfängen der langen.']
+    antworten: [{ t: '0, 10, 110, 111', richtig: true, weil: 'Kein Wort ist der Anfang eines anderen.' }, { t: '0, 01, 11', weil: '0 ist der Anfang von 01.' }, { t: '1, 10, 00', weil: '1 ist der Anfang von 10.' }, { t: '01, 010, 11', weil: '01 ist der Anfang von 010.' }]
+    loesung: [{ text: 'Nur bei 0, 10, 110, 111 stehen alle Wörter an Enden des Baums. Die Kraft-Summe ist $\frac{1}{2} + \frac{1}{4} + \frac{1}{8} + \frac{1}{8} = 1$.' }]
+  - art: schritte
+    grad: 3
+    aufgabe: 'Eine Leitung dreht jedes Bit unabhängig mit Wahrscheinlichkeit 0,11 um. Runde auf zwei Nachkommastellen.'
+    hinweise: ['Berechne zuerst $H(p) = -p \log_2 p - (1 - p) \log_2 (1 - p)$.', 'Die Kapazität ist $1 - H(p)$.']
+    teile: [{ frage: 'Wie groß ist $H(0{,}11)$?', ergebnis: '-0,11*ld(0,11)-0,89*ld(0,89)', toleranz: 0.01 }, { frage: 'Wie groß ist die Kapazität?', ergebnis: '1+0,11*ld(0,11)+0,89*ld(0,89)', toleranz: 0.01 }]
+    loesung: [{ text: 'Einsetzen.', latex: 'H(0{,}11) \approx 0{,}350 + 0{,}150 = 0{,}50' }, { text: 'Kapazität.', latex: 'C = 1 - 0{,}50 = 0{,}50' }, { text: 'Man braucht also mindestens etwa zwei gesendete Bit für ein Nutzbit.' }]
+    irrtum: 'Die Kapazität ist nicht $1 - 0{,}11 = 0{,}89$. Der Empfänger weiß nicht, welche Bits falsch sind.'
+  - { art: ordnen, grad: 3, aufgabe: 'Ordne den Beweis, dass kein Präfixcode die Entropie unterbietet.', teile: ['Jedes Codewort der Länge $\ell_i$ ist Anfang von $2^{m - \ell_i}$ Wörtern der maximalen Länge $m$.', 'Wegen der Präfixeigenschaft überschneiden sich diese Mengen nicht.', 'Also gilt $\sum 2^{-\ell_i} \le 1$.', 'Setze $q_i = 2^{-\ell_i}$ in die Gibbs-Ungleichung ein.', 'Es folgt $H \le \sum p_i \ell_i = L$.'], hinweise: ['Zuerst wird die Kraft-Ungleichung gezeigt.', 'Erst danach darf man Gibbs anwenden.'], loesung: [{ text: 'Abzählen, Disjunktheit, Kraft-Ungleichung, Einsetzen, Ergebnis.' }] }
+verbindungen: [{ zu: exponential-logarithmus, warum: 'Der Logarithmus macht aus Produkten von Wahrscheinlichkeiten Summen von Information.' }, { zu: wahrscheinlichkeitsraeume, warum: 'Entropie ist der Erwartungswert des Informationsgehalts.' }, { zu: graphentheorie, warum: 'Präfixcodes sind Binärbäume.' }, { zu: optimierung, warum: 'Maximale Entropie unter Nebenbedingungen ist ein konvexes Problem.' }]
+quellen:
+  - { titel: 'Wikipedia: Entropie (Informationstheorie)', url: 'https://de.wikipedia.org/wiki/Entropie_(Informationstheorie)' }
+  - { titel: 'Wikipedia: Huffman-Kodierung', url: 'https://de.wikipedia.org/wiki/Huffman-Kodierung' }

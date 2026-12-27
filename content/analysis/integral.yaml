@@ -1,0 +1,91 @@
+id: integral
+titel: Integral und Stammfunktion
+fach: analysis
+stufe: 3
+grad: 3
+teaser: Flächen berechnen und Ableiten rückgängig machen. Zwei Aufgaben, die nichts gemeinsam haben, und doch dieselbe sind.
+umfasst: [bestimmtes Integral, Untersumme, Obersumme, Integrand, Stammfunktion, Integrationskonstante, Hauptsatz der Differential- und Integralrechnung, orientierter Flächeninhalt, Fläche zwischen Graphen, partielle Integration, Substitution]
+fragen: ['Was berechnet ein Integral?', 'Was hat eine Fläche mit der Ableitung zu tun?', 'Warum kommt manchmal eine negative Fläche heraus?', 'Wie berechnet man die Fläche zwischen zwei Kurven?']
+werkzeuge: [integral, funktionen]
+experimente:
+  - { titel: Streifen statt Kurve, werte: { f: 'x^2/4+1', von: 0, bis: 3, n: 6, regel: links }, auftrag: 'Vergleiche die Summe mit dem Integralwert. Wechsle zu „rechts“ und erhöhe dann die Zahl der Streifen.', beobachtung: 'Mit 6 Streifen ergibt „links“ etwa 4,72 und „rechts“ etwa 5,84. Das Integral 5,25 liegt dazwischen. Mit mehr Streifen rücken beide Summen darauf zu.' }
+  - { titel: Unter der Achse, werte: { f: 'x^3/4', von: -2, bis: 2, n: 40, regel: mitte }, auftrag: 'Beide Teilflächen sind gleich groß. Warum zeigt das Integral 0?', beobachtung: 'Flächen unter der $x$-Achse zählen negativ, hier $-1$ und $+1$. Der gesamte Flächeninhalt ist 2, das Integral ist 0.' }
+  - { titel: Die Fläche wächst, werte: { f: 'cos(x)', von: 0, bis: 3, n: 60, regel: mitte, stamm: true }, auftrag: 'Verschiebe die obere Grenze. Welche Funktion zeichnet die Integralfunktion?', beobachtung: 'Den Sinus. Er wächst, solange der Kosinus positiv ist, und fällt, sobald neue Flächenstücke unter der Achse liegen. Seine Steigung ist überall der Wert des Kosinus.' }
+  - { titel: Zwischen zwei Kurven, werkzeug: funktionen, werte: { f: 'x+2', g: 'x^2', integral: true, von: -1, bis: 2, zwischen: true, punkte: true }, auftrag: 'Die Grenzen sind die Schnittstellen. Wie groß ist die Fläche zwischen Gerade und Parabel?', beobachtung: '4,5. Sie entsteht als Integral der Differenz, oberer Graph minus unterer Graph.' }
+ebenen:
+  einfach: |
+    Ein Tacho zeigt, wie schnell ein Auto in jedem Moment fährt. Wie weit ist es gekommen? Fährt es gleichmäßig, rechnest du Geschwindigkeit mal Zeit. Das ist die Fläche eines Rechtecks.
+    Ändert sich die Geschwindigkeit, zerlegst du die Fahrt in viele kurze Stücke, in denen sie fast gleich bleibt. Du addierst viele schmale Rechtecke. Je schmaler sie sind, desto genauer wird es. Das genaue Ergebnis heißt **Integral**.
+  schule: |
+    Das **bestimmte Integral** $\int_a^b f(x)\, dx$ misst die Fläche zwischen Graph und $x$-Achse von $a$ bis $b$. Flächen oberhalb zählen positiv, unterhalb negativ.
+    Eine Funktion $F$ mit $F' = f$ heißt **Stammfunktion** von $f$. Mit $F$ ist auch $F + C$ eine Stammfunktion, denn Konstanten fallen beim Ableiten weg.
+    Der **Hauptsatz** verbindet beides: $\int_a^b f(x)\, dx = F(b) - F(a)$. Du suchst eine Stammfunktion, setzt die obere Grenze ein und ziehst den Wert an der unteren ab.
+    Für die **Fläche zwischen zwei Graphen** integrierst du die Differenz $f - g$ von Schnittstelle zu Schnittstelle. Wechselt die Differenz das Vorzeichen, rechnest du jedes Stück einzeln und addierst die Beträge.
+  fortgeschritten: |
+    Zu jeder Ableitungsregel gehört eine Integrationsregel.
+    - **Partielle Integration** aus der Produktregel: $\int_a^b u v'\, dx = [u v]_a^b - \int_a^b u' v\, dx$. So wird aus $\int x e^x\, dx$ der Ausdruck $x e^x - e^x + C$.
+    - **Substitution** aus der Kettenregel: $\int_a^b f(g(x)) g'(x)\, dx = \int_{g(a)}^{g(b)} f(u)\, du$.
+    Die **Integralfunktion** $F(x) = \int_a^x f(t)\, dt$ ist bei stetigem $f$ eine Stammfunktion. Das ist der erste Teil des [Hauptsatzes](beweis:hauptsatz).
+    Jede stetige Funktion hat also eine Stammfunktion. Sie lässt sich aber nicht immer durch bekannte Funktionen ausdrücken. Für $e^{-x^2}$ ist das bewiesenermaßen unmöglich. Dann rechnet man [numerisch](thema:numerische-integration).
+    **Uneigentliche Integrale** sind Grenzwerte: $\int_1^{\infty} \frac{1}{x^2}\, dx = \lim_{b \to \infty} \left(1 - \frac{1}{b}\right) = 1$. Eine unendlich lange Fläche kann endlich groß sein.
+  universitaet: |
+    Eine beschränkte Funktion $f \colon [a, b] \to \mathbb{R}$ heißt **Riemann-integrierbar**, wenn es zu jedem $\varepsilon > 0$ eine Zerlegung $Z$ gibt mit $O(f, Z) - U(f, Z) < \varepsilon$. Nach dem Lebesgue-Kriterium ist das genau dann der Fall, wenn die Menge der Unstetigkeitsstellen das Maß 0 hat. Stetige und monotone Funktionen sind also integrierbar, die Dirichlet-Funktion (1 auf $\mathbb{Q}$, sonst 0) nicht.
+    Im Hauptsatz ist die Stetigkeit wesentlich. Für die Vorzeichenfunktion auf $[-1, 1]$ ist $F(x) = \int_{-1}^{x} \operatorname{sgn}(t)\, dt = |x| - 1$ in 0 nicht differenzierbar. Und sie hat überhaupt keine Stammfunktion, denn Ableitungen haben die Zwischenwerteigenschaft.
+    Für den zweiten Teil genügt weniger: Ist $G$ auf $[a, b]$ differenzierbar und $G'$ Riemann-integrierbar, so gilt $\int_a^b G'(x)\, dx = G(b) - G(a)$. Es gibt differenzierbare $G$ mit beschränkter, aber nicht Riemann-integrierbarer Ableitung (Volterra). Das [Lebesgue-Integral](thema:masstheorie) behebt diesen Mangel für beschränkte Ableitungen.
+formeln:
+  - { name: Hauptsatz, latex: '\int_a^b f(x)\, dx = F(b) - F(a)', aussage: 'Flächen berechnet man mit Stammfunktionen.', gilt: 'Für stetiges $f$ auf $[a, b]$ und jede Stammfunktion $F$ von $f$.' }
+  - { name: Stammfunktion der Potenz, latex: '\int x^n\, dx = \frac{x^{n+1}}{n+1} + C', aussage: 'Hochzahl um 1 erhöhen und durch die neue Hochzahl teilen.', gilt: 'Für $n \ne -1$, bei negativen oder gebrochenen $n$ auf einem Intervall im Definitionsbereich. Für $n = -1$ ist es $\ln |x| + C$.' }
+  - { name: Fläche zwischen zwei Graphen, latex: 'A = \int_a^b |f(x) - g(x)|\, dx', aussage: 'Oberer Graph minus unterer Graph, stückweise addiert.', gilt: 'Für stetige $f$ und $g$ auf $[a, b]$.' }
+  - { name: Partielle Integration, latex: '\int_a^b u(x)\, v''(x)\, dx = \bigl[u(x)\, v(x)\bigr]_a^b - \int_a^b u''(x)\, v(x)\, dx', aussage: 'Die Produktregel rückwärts gelesen.', gilt: 'Wenn $u$ und $v$ auf $[a, b]$ stetig differenzierbar sind.' }
+beispiele:
+  - titel: Fläche zwischen Gerade und Parabel
+    gegeben: '$f(x) = x + 2$ und $g(x) = x^2$'
+    gesucht: die eingeschlossene Fläche
+    methode: 'Schnittstellen bestimmen, dann die Differenz integrieren'
+    warum: 'Die Fläche wird links und rechts von den Schnittpunkten begrenzt. Dazwischen liegt die Gerade oben, also ist $f - g$ nicht negativ.'
+    schritte:
+      - { text: 'Gleichsetzen.', latex: 'x^2 = x + 2 \;\Leftrightarrow\; (x + 1)(x - 2) = 0 \;\Rightarrow\; x = -1 \text{ und } x = 2' }
+      - { text: 'Differenz integrieren.', latex: 'A = \int_{-1}^{2} (x + 2 - x^2)\, dx = \left[\frac{x^2}{2} + 2x - \frac{x^3}{3}\right]_{-1}^{2}' }
+      - { text: 'Grenzen einsetzen.', latex: 'A = \left(2 + 4 - \frac{8}{3}\right) - \left(\frac{1}{2} - 2 + \frac{1}{3}\right) = \frac{10}{3} + \frac{7}{6} = \frac{9}{2}' }
+    ergebnis: '4,5 Flächeneinheiten. Die Fläche ist 3 breit und an der dicksten Stelle 2,25 hoch. Zwei Drittel des Rechtecks mit 6,75 sind 4,5, wie bei jedem Parabelsegment.'
+beweise:
+  - id: hauptsatz
+    titel: Hauptsatz der Differential- und Integralrechnung
+    satz: 'Sei $f \colon [a, b] \to \mathbb{R}$ stetig. (1) Die Funktion $F(x) = \int_a^x f(t)\, dt$ ist auf $[a, b]$ differenzierbar, und es gilt $F'' = f$. (2) Ist $G$ irgendeine Stammfunktion von $f$, so gilt $\int_a^b f(x)\, dx = G(b) - G(a)$.'
+    voraussetzungen: ['$f$ ist auf dem abgeschlossenen Intervall $[a, b]$ stetig. Dann ist $f$ dort auch integrierbar.', 'Das Integral ist additiv in den Grenzen und monoton: Aus $m \le f \le M$ folgt $m(d - c) \le \int_c^d f \le M(d - c)$.', 'In den Randpunkten ist die einseitige Ableitung gemeint.']
+    idee: 'Wächst die obere Grenze um ein kleines $h$, kommt ein schmaler Streifen dazu. Er ist fast ein Rechteck mit der Breite $h$ und der Höhe $f(x)$.'
+    schritte:
+      - { aussage: 'Sei $x \in [a, b]$ und $h > 0$ mit $x + h \le b$. Der Zuwachs von $F$ ist die Fläche des neuen Streifens.', latex: 'F(x + h) - F(x) = \int_x^{x+h} f(t)\, dt', grund: Additivität des Integrals, warum: '$f$ ist stetig und damit auf jedem Teilintervall integrierbar.' }
+      - { aussage: 'Auf $[x, x + h]$ nimmt $f$ einen kleinsten Wert $m_h$ und einen größten Wert $M_h$ an. Damit lässt sich der Streifen einschließen.', latex: 'm_h \cdot h \le \int_x^{x+h} f(t)\, dt \le M_h \cdot h', grund: 'Satz vom Maximum und Minimum, Monotonie des Integrals', warum: 'Stetige Funktionen haben auf abgeschlossenen und beschränkten Intervallen Minimum und Maximum. Hier wird die Stetigkeit zum ersten Mal gebraucht.' }
+      - { aussage: 'Teile durch $h$. Für $h < 0$ ergibt sich mit dem Intervall $[x + h, x]$ dieselbe Einschließung.', latex: 'm_h \le \frac{F(x + h) - F(x)}{h} \le M_h', grund: Division durch eine positive Zahl, warum: 'Bei $h < 0$ ist $\frac{F(x+h) - F(x)}{h} = \frac{1}{|h|} \int_{x+h}^{x} f(t)\, dt$, und dieser Mittelwert liegt ebenfalls zwischen kleinstem und größtem Wert.' }
+      - { aussage: 'Für $h \to 0$ streben beide Schranken gegen $f(x)$.', latex: '\lim_{h \to 0} m_h = \lim_{h \to 0} M_h = f(x)', grund: 'Stetigkeit von $f$ in $x$', warum: 'Zu $\varepsilon > 0$ gibt es ein $\delta > 0$, sodass alle Werte von $f$ im Abstand unter $\delta$ von $x$ um weniger als $\varepsilon$ von $f(x)$ abweichen. Das gilt dann auch für $m_h$ und $M_h$.' }
+      - { aussage: 'Also existiert der Grenzwert des Differenzenquotienten. Teil (1) ist bewiesen.', latex: 'F''(x) = f(x)', grund: Einschließungssatz, warum: 'Der Quotient liegt zwischen zwei Ausdrücken mit demselben Grenzwert.' }
+      - { aussage: 'Sei nun $G$ eine beliebige Stammfunktion. Dann unterscheiden sich $G$ und $F$ nur um eine Konstante.', latex: '(G - F)'' = f - f = 0 \;\Rightarrow\; G = F + C', grund: Folgerung aus dem Mittelwertsatz, warum: 'Eine Funktion, deren Ableitung auf einem Intervall überall 0 ist, ist dort konstant.' }
+      - { aussage: 'Setze die Grenzen ein. Teil (2) ist bewiesen.', latex: 'G(b) - G(a) = F(b) - F(a) = \int_a^b f(t)\, dt - 0', grund: 'Definition von $F$', warum: 'Die Konstante $C$ hebt sich weg, und $F(a) = \int_a^a f(t)\, dt = 0$.' }
+    schluss: 'Differenzieren und Integrieren heben sich bei stetigen Funktionen gegenseitig auf. Ohne Stetigkeit kann Teil (1) falsch werden, etwa an einer Sprungstelle.'
+fehler:
+  - { falsch: 'Das Integral ist immer der Flächeninhalt.', richtig: 'Nur wenn der Graph nicht unter der $x$-Achse liegt. $\int_0^{2\pi} \sin x\, dx = 0$, der Flächeninhalt ist aber 4.' }
+  - { falsch: 'Eine Stammfunktion von $x^2$ ist $2x$.', richtig: 'Das ist die Ableitung. Eine Stammfunktion ist $\frac{x^3}{3}$. Mach die Probe durch Ableiten.' }
+  - { falsch: '$\int f \cdot g\, dx = \int f\, dx \cdot \int g\, dx$', richtig: 'Schon $\int_0^1 x \cdot x\, dx = \frac{1}{3}$, das Produkt der Integrale ist aber $\frac{1}{4}$. Für Produkte braucht man partielle Integration.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Berechne $\int_1^3 (2x + 1)\, dx$.', ergebnis: '(3^2+3)-(1^2+1)', hinweise: ['Suche eine Stammfunktion von $2x + 1$.', '$F(x) = x^2 + x$', 'Rechne $F(3) - F(1)$.'], loesung: [{ text: 'Hauptsatz anwenden.', latex: '\left[x^2 + x\right]_1^3 = 12 - 2 = 10' }, { text: 'Probe: Die Fläche ist ein Trapez mit den Seiten 3 und 7 und der Höhe 2.', latex: '\frac{3 + 7}{2} \cdot 2 = 10' }] }
+  - { art: formel, grad: 2, aufgabe: 'Finde die Stammfunktion $F$ von $f(x) = 6x^2 - 4x$ mit $F(0) = 5$.', ergebnis: '2x^3-2x^2+5', hinweise: ['Integriere gliedweise und vergiss $C$ nicht.', 'Bestimme $C$ aus $F(0) = 5$.'], loesung: [{ text: 'Alle Stammfunktionen.', latex: 'F(x) = 2x^3 - 2x^2 + C' }, { text: 'Bedingung einsetzen.', latex: 'F(0) = C = 5' }] }
+  - art: schritte
+    grad: 3
+    aufgabe: 'Gesucht ist der Flächeninhalt zwischen $f(x) = x^2 - 4$ und der $x$-Achse für $0 \le x \le 3$.'
+    hinweise: ['Wo wechselt $f$ das Vorzeichen?', 'Teile bei der Nullstelle $x = 2$.', 'Stammfunktion: $\frac{x^3}{3} - 4x$. Addiere die Beträge.']
+    teile: [{ frage: 'Wie groß ist $\int_0^2 f(x)\, dx$?', ergebnis: '2^3/3-4*2' }, { frage: 'Wie groß ist $\int_2^3 f(x)\, dx$?', ergebnis: '(3^3/3-4*3)-(2^3/3-4*2)' }, { frage: 'Wie groß ist der Flächeninhalt?', ergebnis: '16/3+7/3' }]
+    loesung: [{ text: 'Bis zur Nullstelle liegt der Graph unter der Achse.', latex: '\int_0^2 (x^2 - 4)\, dx = \frac{8}{3} - 8 = -\frac{16}{3}' }, { text: 'Danach darüber.', latex: '\int_2^3 (x^2 - 4)\, dx = -3 + \frac{16}{3} = \frac{7}{3}' }, { text: 'Beträge addieren.', latex: 'A = \frac{16}{3} + \frac{7}{3} = \frac{23}{3}' }]
+    irrtum: '$-3$ ist das Integral über das ganze Intervall und kein Flächeninhalt.'
+  - art: wahl
+    grad: 2
+    aufgabe: '$f$ ist stetig und punktsymmetrisch zum Ursprung. Was gilt für $\int_{-3}^{3} f(x)\, dx$?'
+    hinweise: ['Skizziere $f(x) = x$.', 'Vergleiche die Flächen links und rechts von 0.']
+    antworten: [{ t: Es ist immer 0., richtig: true, weil: 'Zu jedem Flächenstück rechts gibt es links ein gleich großes mit umgekehrtem Vorzeichen.' }, { t: 'Es ist $2 \int_0^3 f(x)\, dx$.', weil: 'Das gilt bei Symmetrie zur $y$-Achse.' }, { t: Es ist immer positiv., weil: 'Bei $f(x) = x$ heben sich die Teilflächen auf.' }, { t: 'Das hängt von $f$ ab.', weil: 'Die Symmetrie legt den Wert schon fest.' }]
+    loesung: [{ text: 'Die Hälften heben sich auf.', latex: '\int_{-3}^{0} f(x)\, dx = -\int_0^3 f(x)\, dx' }]
+  - { art: zahl, grad: 2, aufgabe: 'Berechne $\int_0^{\pi} \sin x\, dx$.', ergebnis: '-cos(pi)+cos(0)', hinweise: ['Welche Funktion hat die Ableitung $\sin x$?', '$F(x) = -\cos x$'], loesung: [{ text: 'Hauptsatz.', latex: '\left[-\cos x\right]_0^{\pi} = -(-1) - (-1) = 2' }], irrtum: 'Mit $\cos x$ statt $-\cos x$ kommt $-2$ heraus. Der Graph liegt aber über der Achse.' }
+  - { art: ordnen, grad: 3, aufgabe: 'Ordne den Beweis, dass für stetiges $f$ die Integralfunktion $F(x) = \int_a^x f(t)\, dt$ die Ableitung $f$ hat.', teile: ['Der Zuwachs ist ein Streifen: $F(x + h) - F(x) = \int_x^{x+h} f(t)\, dt$', 'Mit Minimum $m_h$ und Maximum $M_h$ von $f$ auf dem Streifen gilt $m_h h \le \int_x^{x+h} f(t)\, dt \le M_h h$ für $h > 0$.', 'Division durch $h$ schließt den Differenzenquotienten zwischen $m_h$ und $M_h$ ein.', 'Wegen der Stetigkeit von $f$ gehen $m_h$ und $M_h$ für $h \to 0$ gegen $f(x)$.', 'Nach dem Einschließungssatz ist $F''(x) = f(x)$.'], hinweise: ['Am Anfang steht die Differenz $F(x + h) - F(x)$.', 'Die Schranken müssen vor dem Grenzübergang bekannt sein.'], loesung: [{ text: 'Streifen, Einschließung, Division, Stetigkeit, Grenzwert.' }] }
+verbindungen: [{ zu: ableitung, warum: 'Der Hauptsatz macht Integrieren zur Umkehrung des Ableitens.' }, { zu: rotationsvolumen, warum: 'Dort addiert man Kreisscheiben statt Streifen.' }, { zu: numerische-integration, warum: 'Wenn es keine einfache Stammfunktion gibt, hilft geschicktes Summieren.' }, { zu: normalverteilung, warum: 'Wahrscheinlichkeiten sind dort Flächen unter einer Kurve.' }]
+quellen:
+  - { titel: 'Wikipedia: Fundamentalsatz der Analysis', url: 'https://de.wikipedia.org/wiki/Fundamentalsatz_der_Analysis' }
+  - { titel: 'OpenStax Calculus Volume 1', url: 'https://openstax.org/details/books/calculus-volume-1', hinweis: 'Englisch, Kapitel über Integration.' }

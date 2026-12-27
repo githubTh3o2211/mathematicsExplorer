@@ -1,0 +1,90 @@
+id: folgen-grenzwerte
+titel: Folgen und Grenzwerte
+fach: analysis
+stufe: 3
+grad: 2
+teaser: Unendlich viele Zahlen addieren und trotzdem etwas Endliches erhalten? Ja, wenn sie schnell genug klein werden.
+umfasst: [Zahlenfolge, arithmetische Folge, geometrische Folge, explizite Darstellung, rekursive Darstellung, Grenzwert, Konvergenz, Divergenz, Partialsumme, geometrische Reihe, Grenzwertsätze, Stetigkeit]
+fragen: ['Was bedeutet Grenzwert genau?', 'Kann eine Summe aus unendlich vielen Zahlen endlich sein?', 'Ist 0,999… wirklich gleich 1?', 'Wann ist eine Funktion stetig?']
+werkzeuge: [folgen, funktionen]
+experimente:
+  - { titel: Im Streifen gefangen, werte: { a: '1/n', grenze: '0', eps: 0.2, n: 30 }, auftrag: 'Ab welchem Glied liegen alle weiteren im Streifen um 0? Mach den Streifen schmaler.', beobachtung: '$a_5 = 0{,}2$ liegt noch genau auf dem Rand, ab $n = 6$ liegen alle Glieder innen. Bei jedem noch so schmalen Streifen gibt es eine solche Stelle, sie liegt nur weiter hinten.' }
+  - { titel: Hin und her, werte: { a: '(-1)^n', grenze: '1', eps: 0.5, n: 30 }, auftrag: 'Jedes zweite Glied trifft die 1 genau. Ist 1 der Grenzwert?', beobachtung: 'Nein. Unendlich viele Glieder liegen bei $-1$ und damit außerhalb des Streifens. Diese Folge hat keinen Grenzwert.' }
+  - { titel: Halbe Wege, werte: { a: '1/2^n', reihe: true, grenze: '1', eps: 0.05, n: 20 }, auftrag: 'Du gehst erst den halben Weg, dann die Hälfte vom Rest und so weiter. Wohin laufen die Summen?', beobachtung: 'Gegen 1. Nach $n$ Schritten fehlt noch genau $\frac{1}{2^n}$. Schon nach 5 Schritten ist der Rest kleiner als 0,05.' }
+  - { titel: Ein Loch im Graphen, werkzeug: funktionen, werte: { f: 'sin(x)/x', punkte: false }, auftrag: 'Bei $x = 0$ steht dort 0 geteilt durch 0. Welchem Wert nähert sich die Kurve trotzdem?', beobachtung: 'Sie nähert sich von beiden Seiten der 1. Die Funktion ist bei 0 nicht definiert, ihr Grenzwert dort existiert aber. Setzt man den Wert 1 ein, wird sie stetig.' }
+ebenen:
+  einfach: |
+    Eine **Folge** ist eine Liste von Zahlen, die nie aufhört: 1, ein Halb, ein Drittel, ein Viertel und so weiter. Die Zahlen werden immer kleiner und kommen der 0 so nah, wie du willst. Die 0 selbst steht nie in der Liste.
+    Die Zahl, der sich eine Folge immer weiter nähert und bei der sie bleibt, heißt **Grenzwert**.
+  schule: |
+    Eine Folge $(a_n)$ ordnet jeder Nummer $n$ eine Zahl zu.
+    - **Arithmetische Folge**: Es kommt immer dieselbe Zahl $d$ dazu, $a_n = a_1 + (n - 1) d$.
+    - **Geometrische Folge**: Es wird immer mit derselben Zahl $q$ multipliziert, $a_n = a_1 \cdot q^{n-1}$.
+    $g$ heißt **Grenzwert** von $(a_n)$, wenn in jedem noch so schmalen Streifen um $g$ ab einer bestimmten Nummer **alle** weiteren Glieder liegen. Man schreibt $\lim_{n \to \infty} a_n = g$. Eine Folge ohne Grenzwert heißt **divergent**.
+    Bei Brüchen wie $\frac{3n^2 - n}{n^2 + 2}$ teilst du Zähler und Nenner durch die höchste Potenz von $n$. Dann bleiben nur Zahlen und Terme, die gegen 0 gehen.
+    Eine Funktion ist an einer Stelle **stetig**, wenn dort Grenzwert und Funktionswert übereinstimmen. Der Graph hat dort keinen Sprung.
+  fortgeschritten: |
+    Formal heißt $\lim a_n = g$: Zu jedem $\varepsilon > 0$ gibt es ein $N$, sodass $|a_n - g| < \varepsilon$ für alle $n \ge N$ gilt. Das $N$ darf von $\varepsilon$ abhängen.
+    Eine **Reihe** ist die Folge ihrer Partialsummen $s_n = a_0 + a_1 + \dots + a_n$. Für $|q| < 1$ konvergiert die **geometrische Reihe** gegen $\frac{1}{1-q}$, das zeigt [dieser Beweis](beweis:geometrische-reihe). Damit wird $0{,}999\ldots = \frac{9}{10} \cdot \frac{1}{1 - \frac{1}{10}} = 1$. Das ist Gleichheit und keine Näherung.
+    Dass die Summanden gegen 0 gehen, reicht nicht. Die **harmonische Reihe** $1 + \frac{1}{2} + \frac{1}{3} + \dots$ wächst über jede Grenze, denn die Blöcke $\frac{1}{3} + \frac{1}{4}$, $\frac{1}{5} + \dots + \frac{1}{8}$ und so weiter sind jeweils mindestens $\frac{1}{2}$.
+    **Monotoniekriterium**: Eine wachsende Folge, die nach oben beschränkt ist, konvergiert. So zeigt man, dass $\left(1 + \frac{1}{n}\right)^n$ einen Grenzwert hat, die Zahl $e$.
+  universitaet: |
+    Der Grenzwertbegriff braucht nur einen Abstand: In einem [metrischen Raum](thema:metrische-raeume) $(X, d)$ konvergiert $(x_n)$ gegen $x$, wenn $d(x_n, x) \to 0$ gilt. Grenzwerte sind dort eindeutig.
+    Dass jede Cauchy-Folge konvergiert, ist die **Vollständigkeit** und gilt in $\mathbb{R}$, aber nicht in $\mathbb{Q}$: Die Folge $x_{n+1} = \frac{1}{2}\left(x_n + \frac{2}{x_n}\right)$ mit $x_0 = 1$ besteht aus rationalen Zahlen und ist eine Cauchy-Folge, ihr Grenzwert $\sqrt{2}$ ist aber irrational.
+    Eine Funktion $f \colon D \to \mathbb{R}$ mit $D \subseteq \mathbb{R}$ ist in $x_0 \in D$ genau dann stetig, wenn für **jede** Folge $(x_n)$ in $D$ mit $x_n \to x_0$ auch $f(x_n) \to f(x_0)$ gilt (Folgenkriterium). Eine einzige Folge genügt nicht: Für $f(x) = \sin \frac{1}{x}$ mit $f(0) = 0$ und $x_n = \frac{1}{n\pi}$ gilt zwar $f(x_n) \to 0$, trotzdem ist $f$ in 0 unstetig.
+    Weiter geht es bei der [Konvergenz](thema:konvergenz) und der [Stetigkeit](thema:stetigkeit).
+formeln:
+  - { name: Grenzwert einer Folge, latex: '\lim_{n \to \infty} a_n = g \;\Leftrightarrow\; \forall \varepsilon > 0\; \exists N\; \forall n \ge N: |a_n - g| < \varepsilon', aussage: 'In jedem Streifen um $g$ liegen ab einer Nummer $N$ alle Glieder.', gilt: 'Für reelle Zahlenfolgen und $g \in \mathbb{R}$.' }
+  - { name: Endliche geometrische Summe, latex: '\sum_{k=0}^{n} q^k = \frac{1 - q^{n+1}}{1 - q}', aussage: 'So addiert man Potenzen von $q$, ohne jede einzeln auszurechnen.', gilt: 'Für $q \ne 1$.' }
+  - { name: Geometrische Reihe, latex: '\sum_{k=0}^{\infty} q^k = \frac{1}{1 - q}', aussage: 'Unendlich viele Summanden mit endlicher Summe.', gilt: 'Nur für $|q| < 1$. Sonst divergiert die Reihe.' }
+  - { name: Grenzwertsätze, latex: '\lim (a_n + b_n) = \lim a_n + \lim b_n, \qquad \lim (a_n b_n) = \lim a_n \cdot \lim b_n', aussage: 'Grenzwerte darf man addieren und multiplizieren.', gilt: 'Wenn beide Grenzwerte existieren und endlich sind.' }
+beispiele:
+  - titel: Grenzwert eines Bruchs
+    gegeben: '$a_n = \frac{3n^2 - n}{n^2 + 2}$ für $n \ge 1$'
+    gesucht: '$\lim_{n \to \infty} a_n$'
+    methode: Durch die höchste Potenz teilen
+    warum: 'Zähler und Nenner wachsen beide über alle Grenzen, die Grenzwertsätze sind so nicht anwendbar. Nach dem Teilen haben beide einen endlichen Grenzwert.'
+    schritte:
+      - { text: 'Zähler und Nenner durch $n^2$ teilen.', latex: 'a_n = \frac{3 - \frac{1}{n}}{1 + \frac{2}{n^2}}' }
+      - { text: 'Die Terme mit $n$ im Nenner gehen gegen 0.', latex: '\lim_{n \to \infty} \frac{1}{n} = 0, \qquad \lim_{n \to \infty} \frac{2}{n^2} = 0' }
+      - { text: 'Grenzwertsätze anwenden, der Nenner geht gegen 1 und damit nicht gegen 0.', latex: '\lim_{n \to \infty} a_n = \frac{3 - 0}{1 + 0} = 3' }
+    ergebnis: '3. Probe mit $n = 100$: $\frac{29\,900}{10\,002} \approx 2{,}989$, das liegt schon nah bei 3.'
+beweise:
+  - id: geometrische-reihe
+    titel: Summe der geometrischen Reihe
+    satz: 'Für jede reelle Zahl $q$ mit $|q| < 1$ gilt $\sum_{k=0}^{\infty} q^k = \frac{1}{1-q}$.'
+    voraussetzungen: ['$|q| < 1$', 'Der Wert einer Reihe ist der Grenzwert ihrer Partialsummen $s_n = 1 + q + \dots + q^n$.', 'Die Bernoulli-Ungleichung $(1 + h)^n \ge 1 + nh$ für $h > 0$ ist bekannt.']
+    idee: 'Die Partialsumme mit $1 - q$ multiplizieren. Fast alles hebt sich weg. Dann zeigen, dass der Rest gegen 0 geht.'
+    schritte:
+      - { aussage: 'Multipliziere die Partialsumme mit $1 - q$.', latex: '(1 - q)\,s_n = (1 + q + \dots + q^n) - (q + q^2 + \dots + q^{n+1}) = 1 - q^{n+1}', grund: Distributivgesetz, warum: 'Die Summe ist endlich, man darf sie beliebig umordnen. Alle Potenzen von $q$ bis $q^n$ kommen einmal mit Plus und einmal mit Minus vor.' }
+      - { aussage: 'Teile durch $1 - q$.', latex: 's_n = \frac{1 - q^{n+1}}{1 - q}', grund: Division durch eine Zahl ungleich 0, warum: 'Aus $|q| < 1$ folgt $q \ne 1$.' }
+      - { aussage: 'Zeige $q^n \to 0$. Für $q = 0$ ist das klar. Sonst schreibe $\frac{1}{|q|} = 1 + h$ mit $h > 0$.', latex: '|q|^n = \frac{1}{(1 + h)^n} \le \frac{1}{1 + nh} < \frac{1}{nh} \qquad (n \ge 1)', grund: Bernoulli-Ungleichung, warum: 'Wegen $0 < |q| < 1$ ist $\frac{1}{|q|} > 1$. Hier wird die Voraussetzung wesentlich gebraucht.' }
+      - { aussage: 'Der rechte Ausdruck wird kleiner als jedes $\varepsilon > 0$, sobald $n > \frac{1}{h \varepsilon}$ ist.', latex: '|q^n - 0| < \varepsilon', grund: Definition des Grenzwerts, warum: 'Nach dem archimedischen Axiom gibt es ein solches $n$, und für alle größeren gilt die Abschätzung erst recht.' }
+      - { aussage: 'Gehe in der Formel für $s_n$ zum Grenzwert über.', latex: '\lim_{n \to \infty} s_n = \frac{1 - 0}{1 - q} = \frac{1}{1 - q}', grund: Grenzwertsätze, warum: '$q^{n+1}$ hat den Grenzwert 0, und $1 - q$ ist eine feste Zahl ungleich 0.' }
+    schluss: 'Für $|q| \ge 1$ gehen die Summanden nicht gegen 0. Dann kann die Reihe nicht konvergieren.'
+fehler:
+  - { falsch: 'Eine Folge erreicht ihren Grenzwert nie.', richtig: 'Sie kann ihn erreichen. Die konstante Folge 5, 5, 5, … hat den Grenzwert 5.' }
+  - { falsch: '0,999… ist ein kleines bisschen weniger als 1.', richtig: 'Die Schreibweise meint den Grenzwert, und der ist genau 1. Zwischen beiden Zahlen gibt es keine weitere.' }
+  - { falsch: '$\infty - \infty = 0$ und $\frac{\infty}{\infty} = 1$', richtig: 'Mit $\infty$ rechnet man nicht wie mit einer Zahl. $n^2 - n$ wächst über alle Grenzen, und $\frac{3n}{n}$ hat den Grenzwert 3.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Bestimme $\lim_{n \to \infty} \frac{4n - 1}{2n + 5}$.', ergebnis: '4/2', hinweise: ['Teile Zähler und Nenner durch $n$.', 'Was wird aus $\frac{1}{n}$ und $\frac{5}{n}$?'], loesung: [{ text: 'Durch $n$ teilen und zum Grenzwert übergehen.', latex: '\frac{4 - \frac{1}{n}}{2 + \frac{5}{n}} \to \frac{4}{2} = 2' }], irrtum: '$-\frac{1}{5}$ ist der Wert für $n = 0$ und nicht der Grenzwert.' }
+  - art: wahl
+    grad: 1
+    aufgabe: Welche Folge konvergiert?
+    hinweise: ['Berechne von jeder Folge einige späte Glieder.', 'Bei welcher bleiben die Glieder am Ende in jedem schmalen Streifen um eine feste Zahl?']
+    antworten: [{ t: '$a_n = \frac{(-1)^n}{n}$', richtig: true, weil: 'Die Glieder wechseln das Vorzeichen, ihr Abstand zu 0 ist aber $\frac{1}{n}$ und wird beliebig klein.' }, { t: '$a_n = (-1)^n \cdot 2$', weil: 'Die Glieder springen dauerhaft zwischen 2 und $-2$.' }, { t: '$a_n = \sqrt{n}$', weil: 'Die Folge wächst langsam, aber über jede Grenze.' }, { t: '$a_n = 1{,}01^n$', weil: 'Die Basis ist größer als 1, also wächst die Folge über alle Grenzen.' }]
+    loesung: [{ text: 'Der Abstand zu 0 geht gegen 0.', latex: '\left|\frac{(-1)^n}{n}\right| = \frac{1}{n} \to 0' }]
+  - art: schritte
+    grad: 2
+    aufgabe: 'Eine arithmetische Folge beginnt mit $a_1 = 5$, $a_2 = 8$, $a_3 = 11$.'
+    hinweise: ['Es kommt immer 3 dazu.', 'Bis zum 20. Glied sind es 19 Schritte.', 'Für die Summe: Erstes und letztes Glied ergeben zusammen so viel wie zweites und vorletztes.']
+    teile: [{ frage: 'Wie heißt $a_{20}$?', ergebnis: '5+19*3' }, { frage: 'Wie groß ist die Summe der ersten 20 Glieder?', ergebnis: '20*(5+62)/2' }]
+    loesung: [{ text: 'Explizite Formel.', latex: 'a_{20} = 5 + 19 \cdot 3 = 62' }, { text: 'Zehn Paare mit der Summe 67.', latex: '\frac{20 \cdot (5 + 62)}{2} = 670' }]
+    irrtum: '65 entsteht mit 20 statt 19 Schritten.'
+  - { art: formel, grad: 2, aufgabe: 'Gib eine Formel für $a_n$ mit $n \ge 1$ an: 2, 6, 18, 54, … (geometrische Folge).', ergebnis: '2*3^(n-1)', hinweise: ['Mit welcher Zahl wird immer multipliziert?', 'Für $n = 1$ muss 2 herauskommen.'], loesung: [{ text: 'Der Quotient ist 3, das erste Glied ist 2.', latex: 'a_n = 2 \cdot 3^{n-1}' }], irrtum: '$2 \cdot 3^n$ liefert für $n = 1$ schon 6.' }
+  - { art: zahl, grad: 2, aufgabe: 'Berechne die unendliche Summe $3 + \frac{3}{2} + \frac{3}{4} + \frac{3}{8} + \dots$', ergebnis: '3/(1-1/2)', hinweise: ['Klammere 3 aus.', 'In der Klammer steht eine geometrische Reihe mit $q = \frac{1}{2}$.'], loesung: [{ text: 'Geometrische Reihe mit $|q| < 1$.', latex: '3 \cdot \sum_{k=0}^{\infty} \left(\frac{1}{2}\right)^k = 3 \cdot \frac{1}{1 - \frac{1}{2}} = 6' }] }
+  - { art: ordnen, grad: 3, aufgabe: 'Ordne den Beweis von $\lim_{n \to \infty} \frac{1}{n} = 0$ mit der Definition des Grenzwerts.', teile: ['Sei $\varepsilon > 0$ beliebig vorgegeben.', 'Wähle eine natürliche Zahl $N > \frac{1}{\varepsilon}$.', 'Für jedes $n \ge N$ gilt dann $\frac{1}{n} \le \frac{1}{N} < \varepsilon$.', 'Also ist $\left|\frac{1}{n} - 0\right| < \varepsilon$ für alle $n \ge N$.', 'Da $\varepsilon$ beliebig war, ist 0 der Grenzwert.'], hinweise: ['Erst wird $\varepsilon$ vorgegeben, dann darf man $N$ passend wählen.'], loesung: [{ text: '$\varepsilon$ vorgeben, $N$ wählen, abschätzen, Bedingung feststellen, Schluss für alle $\varepsilon$.' }], irrtum: 'Wer $N$ vor $\varepsilon$ wählt, zeigt etwas anderes: $N$ darf von $\varepsilon$ abhängen.' }
+verbindungen: [{ zu: ableitung, warum: 'Die Ableitung ist der Grenzwert von Sekantensteigungen.' }, { zu: integral, warum: 'Das Integral ist der Grenzwert von Streifensummen.' }, { zu: konvergenz, warum: 'Dort werden Grenzwerte streng aufgebaut und Kriterien bewiesen.' }, { zu: prozent-zins, warum: 'Kapital mit Zinseszins bildet eine geometrische Folge.' }]
+quellen:
+  - { titel: 'Wikipedia: Grenzwert (Folge)', url: 'https://de.wikipedia.org/wiki/Grenzwert_(Folge)' }
+  - { titel: 'OpenStax Calculus Volume 2', url: 'https://openstax.org/details/books/calculus-volume-2', hinweis: 'Englisch, Kapitel über Folgen und Reihen.' }

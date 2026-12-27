@@ -1,0 +1,104 @@
+id: mittelwertsaetze
+titel: Mittelwertsätze
+fach: analysis
+stufe: 4
+grad: 2
+teaser: 'Wer in einer Stunde 100 km fährt, hatte irgendwann genau Tempo 100. Das lässt sich beweisen.'
+umfasst: [Satz von Rolle, Mittelwertsatz der Differentialrechnung, verallgemeinerter Mittelwertsatz, Schrankensatz, Monotoniekriterium, Regel von l'Hospital, Mittelwertsatz der Integralrechnung]
+fragen: ['Was sagt der Mittelwertsatz aus?', 'Warum ist eine Funktion mit Ableitung null konstant?', 'Was ist der Satz von Rolle?', 'Wann darf man l''Hospital anwenden?']
+werkzeuge: [mittelwertsatz, ableitung]
+experimente:
+  - { titel: 'Parallel zur Sekante', werte: { f: 'x^3/6-x/2+1', a: -2.5, b: 3 }, auftrag: 'Die Sekante verbindet die Randpunkte. An wie vielen Stellen ist die Tangente parallel dazu?', beobachtung: 'An zwei Stellen, bei $\xi \approx \pm 1{,}61$. Die Steigung der Sekante ist etwa 0,79. Der Satz garantiert mindestens eine solche Stelle, es können mehr sein.' }
+  - { titel: 'Satz von Rolle', werte: { f: 'x^2-2x', a: -1, b: 3 }, auftrag: 'Beide Randwerte sind gleich. Wo ist die Tangente waagerecht?', beobachtung: 'Bei $\xi = 1$. Die Randwerte sind beide 3, also ist die Sekante waagerecht. Im tiefsten Punkt ist es die Tangente auch.' }
+  - { titel: 'Ein Knick genügt', werte: { f: '|x|', a: -1, b: 2 }, auftrag: 'Die Sekante hat die Steigung $\frac{1}{3}$. Findest du eine parallele Tangente?', beobachtung: 'Nein. Der Betrag hat nur die Steigungen −1 und 1. In 0 ist er nicht differenzierbar, also ist eine Voraussetzung verletzt.' }
+ebenen:
+  einfach: |
+    Du fährst mit dem Rad in einer Stunde 15 Kilometer. Mal warst du schneller, mal langsamer. Dein **Durchschnitt** war 15 Kilometer pro Stunde.
+    Dann gab es mindestens einen Moment, in dem der Tacho genau 15 zeigte. Denn du kannst nicht immer schneller und auch nicht immer langsamer als dein Durchschnitt gewesen sein, und das Tempo springt nicht.
+  schule: |
+    Die **mittlere Änderungsrate** auf $[a, b]$ ist die Steigung der Sekante: $\frac{f(b) - f(a)}{b - a}$. Die **momentane Änderungsrate** ist die Ableitung.
+    Der **Mittelwertsatz** sagt: Ist $f$ auf $[a, b]$ stetig und dazwischen differenzierbar, stimmen beide an mindestens einer Stelle $\xi$ überein.
+    Der **Satz von Rolle** ist der Sonderfall $f(a) = f(b)$. Dann gibt es dazwischen eine Stelle mit waagerechter Tangente.
+    Aus dem Mittelwertsatz folgt, was man bei der [Kurvendiskussion](thema:kurvendiskussion) ständig benutzt: Ist die Ableitung auf einem Intervall positiv, wächst die Funktion dort streng.
+  fortgeschritten: |
+    Der Mittelwertsatz sagt nichts darüber, wo $\xi$ liegt. Seine Stärke ist die Abschätzung: Ist $|f'(x)| \le L$ im ganzen Intervall, so gilt $|f(x) - f(y)| \le L\,|x - y|$ (**Schrankensatz**).
+    Beispiel: Wegen $|\cos x| \le 1$ ist $|\sin x - \sin y| \le |x - y|$ für alle reellen $x$ und $y$.
+    **Regel von l'Hospital**: Gehen $f$ und $g$ beide gegen 0 oder $g$ gegen $\pm\infty$, ist $g'$ in der Nähe ungleich 0 und existiert $\lim \frac{f'}{g'}$, so ist dies auch $\lim \frac{f}{g}$. Existiert der Grenzwert der Ableitungen nicht, sagt die Regel nichts.
+  universitaet: |
+    **Verallgemeinerter Mittelwertsatz (Cauchy)**: Sind $f, g$ auf $[a, b]$ stetig und auf $(a, b)$ differenzierbar, gibt es $\xi \in (a, b)$ mit $(f(b) - f(a))\,g'(\xi) = (g(b) - g(a))\,f'(\xi)$. Daraus folgen die Regel von l'Hospital und das [Restglied nach Lagrange](beweis:taylor-lagrange).
+    Für vektorwertige Funktionen ist der Mittelwertsatz als Gleichung **falsch**: $f(t) = (\cos t, \sin t)$ erfüllt $f(0) = f(2\pi)$, aber $f'(t) \neq 0$ für alle $t$. Es bleibt die Ungleichung $\|f(b) - f(a)\| \le (b - a) \sup_{t} \|f'(t)\|$.
+    **Mittelwertsatz der Integralrechnung**: Ist $f$ auf $[a,b]$ stetig und $g \ge 0$ integrierbar, gibt es $\xi \in [a, b]$ mit $\int_a^b fg = f(\xi) \int_a^b g$.
+    Ableitungen müssen nicht stetig sein, haben aber immer die Zwischenwerteigenschaft (**Satz von Darboux**).
+formeln:
+  - { name: Mittelwertsatz der Differentialrechnung, latex: '\exists\, \xi \in (a, b)\colon\; f''(\xi) = \frac{f(b) - f(a)}{b - a}', aussage: 'Irgendwo ist die momentane gleich der mittleren Änderungsrate.', gilt: 'Für $a < b$, $f$ stetig auf $[a, b]$ und differenzierbar auf $(a, b)$.' }
+  - { name: Satz von Rolle, latex: 'f(a) = f(b) \;\Rightarrow\; \exists\, \xi \in (a, b)\colon\; f''(\xi) = 0', aussage: 'Zwischen zwei gleich hohen Punkten gibt es eine waagerechte Tangente.', gilt: 'Unter denselben Voraussetzungen wie beim Mittelwertsatz.' }
+  - { name: Schrankensatz, latex: '|f(x) - f(y)| \le L\,|x - y|', aussage: 'Eine Schranke für die Ableitung ist eine Schranke für die Änderung der Werte.', gilt: 'Für differenzierbares $f$ auf einem Intervall mit $|f''| \le L$.' }
+beispiele:
+  - titel: Die Zwischenstelle berechnen
+    gegeben: '$f(x) = x^3$ auf $[0, 3]$'
+    gesucht: 'alle Stellen $\xi$ aus dem Mittelwertsatz'
+    methode: Sekantensteigung gleich Ableitung setzen
+    warum: '$f$ ist ein Polynom, also überall stetig und differenzierbar. Der Satz garantiert eine Lösung, die Gleichung liefert sie.'
+    schritte:
+      - { text: 'Steigung der Sekante.', latex: '\frac{f(3) - f(0)}{3 - 0} = \frac{27}{3} = 9' }
+      - { text: 'Ableitung gleichsetzen.', latex: '3\xi^2 = 9 \iff \xi = \pm\sqrt{3}' }
+      - { text: 'Nur Lösungen im offenen Intervall zählen.', latex: '\xi = \sqrt{3} \approx 1{,}73' }
+    ergebnis: '$\xi = \sqrt{3}$. Die Stelle liegt in $(0, 3)$. Sie liegt rechts der Mitte 1,5, weil die Kurve nach rechts immer steiler wird.'
+  - titel: Ein Grenzwert mit l'Hospital
+    gegeben: '$\lim\limits_{x \to 0} \frac{e^x - 1 - x}{x^2}$'
+    gesucht: der Grenzwert
+    methode: Regel von l'Hospital, zweimal
+    warum: 'Zähler und Nenner gehen gegen 0. Direktes Einsetzen liefert keine Aussage.'
+    schritte:
+      - { text: 'Zähler und Nenner getrennt ableiten. Wieder entsteht der Fall 0 durch 0.', latex: '\lim_{x \to 0} \frac{e^x - 1}{2x}' }
+      - { text: 'Noch einmal ableiten.', latex: '\lim_{x \to 0} \frac{e^x}{2} = \frac{1}{2}' }
+      - { text: 'Der letzte Grenzwert existiert. Rückwärts gelesen existieren damit auch die beiden vorigen und sind gleich.' }
+    ergebnis: '$\frac{1}{2}$. Probe mit $x = 0{,}1$: $\frac{0{,}105171 - 0{,}1}{0{,}01} \approx 0{,}517$.'
+beweise:
+  - id: rolle
+    titel: Satz von Rolle
+    satz: 'Ist $f: [a, b] \to \mathbb{R}$ stetig, auf $(a, b)$ differenzierbar und $f(a) = f(b)$, so gibt es ein $\xi \in (a, b)$ mit $f''(\xi) = 0$.'
+    voraussetzungen: ['$a < b$.', '$f$ ist stetig auf dem abgeschlossenen Intervall $[a, b]$.', '$f$ ist differenzierbar auf dem offenen Intervall $(a, b)$.', '$f(a) = f(b)$.']
+    idee: 'Eine stetige Funktion hat auf $[a, b]$ einen höchsten und einen tiefsten Punkt. Liegt einer davon im Inneren, ist die Tangente dort waagerecht.'
+    schritte:
+      - { aussage: '$f$ nimmt auf $[a, b]$ ein Maximum und ein Minimum an.', latex: 'f(p) \le f(x) \le f(q) \quad \text{für alle } x \in [a, b]', grund: '[Satz vom Maximum](beweis:satz-vom-maximum)', warum: 'Hier braucht man die Stetigkeit auf dem ganzen abgeschlossenen Intervall, auch am Rand.' }
+      - { aussage: 'Liegen $p$ und $q$ beide am Rand, so ist $f$ konstant und die Behauptung gilt.', latex: 'f(p) = f(q) = f(a) \;\Rightarrow\; f'' = 0 \text{ auf } (a, b)', grund: 'Voraussetzung $f(a) = f(b)$', warum: 'Größter und kleinster Wert stimmen dann überein. Alle Werte dazwischen sind gleich, und eine konstante Funktion hat die Ableitung 0.' }
+      - { aussage: 'Andernfalls liegt eine Extremstelle $\xi$ im Inneren. Wir betrachten ein Maximum.', latex: 'f(x) \le f(\xi) \quad \text{für alle } x \in [a,b], \qquad a < \xi < b', grund: 'Fallunterscheidung', warum: 'Bei einem Minimum ersetzt man $f$ durch $-f$. Dann wird daraus ein Maximum, und $f''(\xi) = 0$ ist gleichwertig zu $(-f)''(\xi) = 0$.' }
+      - { aussage: 'Die Differenzenquotienten haben links und rechts von $\xi$ verschiedene Vorzeichen.', latex: '\frac{f(x) - f(\xi)}{x - \xi} \ge 0 \;\; (x < \xi), \qquad \frac{f(x) - f(\xi)}{x - \xi} \le 0 \;\; (x > \xi)', grund: 'Maximalität von $f(\xi)$', warum: 'Der Zähler ist nie positiv. Das Vorzeichen des Nenners entscheidet. Weil $\xi$ im Inneren liegt, gibt es Punkte auf beiden Seiten.' }
+      - { aussage: 'Der Grenzübergang $x \to \xi$ von beiden Seiten liefert die Behauptung.', latex: 'f''(\xi) \ge 0 \;\text{ und }\; f''(\xi) \le 0 \;\Rightarrow\; f''(\xi) = 0', grund: 'Differenzierbarkeit in $\xi$', warum: 'Der Grenzwert existiert und ist von beiden Seiten derselbe. Schwache Ungleichungen bleiben beim Grenzübergang erhalten.' }
+    schluss: 'Keine Voraussetzung ist überflüssig. Für $f(x) = |x|$ auf $[-1, 1]$ fehlt die Differenzierbarkeit in einem einzigen Punkt, und schon gibt es keine waagerechte Tangente.'
+  - id: mittelwertsatz
+    titel: Mittelwertsatz der Differentialrechnung
+    satz: 'Ist $f: [a, b] \to \mathbb{R}$ stetig und auf $(a, b)$ differenzierbar, so gibt es ein $\xi \in (a, b)$ mit $f''(\xi) = \frac{f(b) - f(a)}{b - a}$.'
+    voraussetzungen: ['$a < b$.', '$f$ ist stetig auf $[a, b]$ und differenzierbar auf $(a, b)$.']
+    idee: 'Von $f$ die Sekante abziehen. Die Differenz hat an beiden Rändern denselben Wert, und der Satz von Rolle greift.'
+    schritte:
+      - { aussage: 'Bezeichne die Steigung der Sekante mit $m$ und definiere eine Hilfsfunktion $h$.', latex: 'm = \frac{f(b) - f(a)}{b - a}, \qquad h(x) = f(x) - m\,(x - a)', grund: 'Definition', warum: 'Durch $b - a$ darf man teilen, weil $a < b$ ist. $h$ misst bis auf eine Konstante den senkrechten Abstand zur Sekante.' }
+      - { aussage: '$h$ ist stetig auf $[a, b]$ und differenzierbar auf $(a, b)$.', latex: 'h''(x) = f''(x) - m', grund: 'Summenregel für stetige und differenzierbare Funktionen', warum: '$f$ hat diese Eigenschaften nach Voraussetzung, die lineare Funktion $m(x - a)$ überall.' }
+      - { aussage: 'Die Randwerte von $h$ stimmen überein.', latex: 'h(a) = f(a), \qquad h(b) = f(b) - \bigl(f(b) - f(a)\bigr) = f(a)', grund: 'Einsetzen', warum: 'Genau dafür wurde $m$ gewählt: $m(b - a) = f(b) - f(a)$.' }
+      - { aussage: 'Es gibt ein $\xi \in (a, b)$ mit $h''(\xi) = 0$.', latex: '0 = h''(\xi) = f''(\xi) - m', grund: '[Satz von Rolle](beweis:rolle)', warum: 'Die letzten beiden Schritte liefern alle Voraussetzungen für $h$.' }
+    schluss: 'Also ist $f''(\xi) = m$. Erste Folgerung: Ist $f'' = 0$ auf einem Intervall, so ist $f$ dort konstant, denn für je zwei Punkte ist $f(y) - f(x) = f''(\xi)(y - x) = 0$.'
+fehler:
+  - { falsch: 'Der Mittelwertsatz sagt, dass $\xi$ in der Mitte zwischen $a$ und $b$ liegt.', richtig: '$\xi$ liegt irgendwo im Inneren. Nur bei quadratischen Funktionen ist es immer die Mitte.' }
+  - { falsch: 'Aus $f''(x) = 0$ überall folgt, dass $f$ konstant ist, egal auf welcher Menge.', richtig: 'Das gilt nur auf Intervallen. Auf $\mathbb{R} \setminus \{0\}$ hat die Vorzeichenfunktion überall die Ableitung 0 und ist trotzdem nicht konstant.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Bestimme die Stelle $\xi$ aus dem Mittelwertsatz für $f(x) = x^2$ auf $[1, 5]$.', ergebnis: '(1+5)/2', hinweise: ['Berechne zuerst die Steigung der Sekante.', 'Sie ist $\frac{25 - 1}{4} = 6$.', 'Löse $2\xi = 6$.'], loesung: [{ text: 'Sekantensteigung.', latex: '\frac{25 - 1}{5 - 1} = 6' }, { text: 'Mit der Ableitung gleichsetzen.', latex: '2\xi = 6 \;\Rightarrow\; \xi = 3' }] }
+  - { art: zahl, grad: 2, aufgabe: 'Bestimme $\xi$ für $f(x) = \sqrt{x}$ auf $[0, 4]$.', ergebnis: '1', hinweise: ['In 0 ist $f$ nicht differenzierbar. Stört das?', 'Der Satz verlangt Differenzierbarkeit nur im Inneren.', 'Löse $\frac{1}{2\sqrt{\xi}} = \frac{1}{2}$.'], loesung: [{ text: 'Sekantensteigung.', latex: '\frac{2 - 0}{4 - 0} = \frac{1}{2}' }, { text: 'Ableitung gleichsetzen.', latex: '\frac{1}{2\sqrt{\xi}} = \frac{1}{2} \;\Rightarrow\; \xi = 1' }] }
+  - art: wahl
+    grad: 2
+    aufgabe: 'Für welche Funktion ist der Satz von Rolle auf $[-1, 1]$ anwendbar?'
+    hinweise: ['Prüfe drei Dinge: stetig, im Inneren differenzierbar, gleiche Randwerte.']
+    antworten: [{ t: '$f(x) = \sqrt{1 - x^2}$', richtig: true, weil: 'Stetig auf $[-1, 1]$, im Inneren differenzierbar, beide Randwerte 0. Dass die Ableitung am Rand nicht existiert, stört nicht.' }, { t: '$f(x) = |x|$', weil: 'In 0 nicht differenzierbar.' }, { t: '$f(x) = x^3$', weil: 'Die Randwerte −1 und 1 sind verschieden.' }, { t: '$f(x) = \frac{1}{x^2}$', weil: 'In 0 nicht definiert, also nicht stetig auf ganz $[-1, 1]$.' }]
+    loesung: [{ text: 'Der Halbkreis erfüllt alle Voraussetzungen. Die waagerechte Tangente liegt bei $\xi = 0$.' }]
+  - art: schritte
+    grad: 2
+    aufgabe: 'Ein Auto fährt auf einer Strecke mit Tempolimit 100 km/h. Um 14:00 Uhr passiert es Kilometer 20, um 14:30 Uhr Kilometer 80.'
+    hinweise: ['Wie viele Kilometer in welcher Zeit?', 'Eine halbe Stunde sind 0,5 h.', 'Der Mittelwertsatz sagt etwas über die Momentangeschwindigkeit.']
+    teile: [{ frage: 'Wie groß war die mittlere Geschwindigkeit in km/h?', ergebnis: '(80-20)/0,5', einheit: 'km/h' }, { frage: 'Welche Momentangeschwindigkeit in km/h kam mindestens einmal genau vor?', ergebnis: '60/0,5', einheit: 'km/h' }]
+    loesung: [{ text: 'Mittlere Geschwindigkeit.', latex: '\frac{60\,\text{km}}{0{,}5\,\text{h}} = 120\,\tfrac{\text{km}}{\text{h}}' }, { text: 'Der Ort ist eine differenzierbare Funktion der Zeit. Nach dem Mittelwertsatz war das Tempo mindestens einmal genau 120 km/h. Das Limit wurde also sicher überschritten, ohne dass jemand geblitzt hat.' }]
+  - { art: zahl, grad: 2, aufgabe: 'Berechne $\lim\limits_{x \to 0} \frac{1 - \cos x}{x^2}$.', ergebnis: '1/2', hinweise: ['Zähler und Nenner gehen gegen 0.', 'Wende l''Hospital zweimal an.', 'Nach dem ersten Schritt steht $\frac{\sin x}{2x}$ da.'], loesung: [{ text: 'Zweimal ableiten.', latex: '\frac{1 - \cos x}{x^2} \;\to\; \frac{\sin x}{2x} \;\to\; \frac{\cos x}{2} \to \frac{1}{2}' }], irrtum: 'Man leitet Zähler und Nenner getrennt ab, nicht den Quotienten mit der Quotientenregel.' }
+  - { art: ordnen, grad: 2, aufgabe: 'Ordne den Beweis des Mittelwertsatzes.', teile: ['Berechne die Steigung der Sekante $m = \frac{f(b) - f(a)}{b - a}$.', 'Definiere die Hilfsfunktion $h(x) = f(x) - m(x - a)$.', 'Rechne nach, dass $h(a) = h(b)$ gilt.', 'Der Satz von Rolle liefert $\xi \in (a,b)$ mit $h''(\xi) = 0$.', 'Aus $h''(\xi) = f''(\xi) - m$ folgt $f''(\xi) = m$.'], hinweise: ['Die Hilfsfunktion enthält $m$.', 'Rolle darf man erst anwenden, wenn die Randwerte gleich sind.'], loesung: [{ text: 'Steigung, Hilfsfunktion, Randwerte, Rolle, zurück zu $f$.' }] }
+verbindungen: [{ zu: ableitung, warum: 'Die mittlere Änderungsrate wird dort zur momentanen.' }, { zu: stetigkeit, warum: 'Der Satz vom Maximum ist der erste Schritt im Beweis von Rolle.' }, { zu: kurvendiskussion, warum: 'Das Monotoniekriterium folgt aus dem Mittelwertsatz.' }, { zu: taylor, warum: 'Das Restglied verallgemeinert den Mittelwertsatz.' }]
+quellen:
+  - { titel: 'Wikipedia: Mittelwertsatz der Differentialrechnung', url: 'https://de.wikipedia.org/wiki/Mittelwertsatz_der_Differentialrechnung', hinweis: 'Mit Beweis und Folgerungen.' }
+  - { titel: 'OpenStax Calculus Volume 1', url: 'https://openstax.org/details/books/calculus-volume-1', hinweis: 'Englisch, frei zugänglich.' }

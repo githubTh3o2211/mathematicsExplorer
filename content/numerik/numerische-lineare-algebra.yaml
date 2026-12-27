@@ -1,0 +1,103 @@
+id: numerische-lineare-algebra
+titel: Lineare Systeme und Eigenwerte numerisch
+fach: numerik
+stufe: 4
+grad: 2
+teaser: Wettermodelle lösen Systeme mit Millionen Unbekannten. Der Weg dorthin beginnt mit zwei Dreiecksmatrizen.
+umfasst: [LR-Zerlegung, Gauß-Elimination, Pivotisierung, Vorwärtseinsetzen, Rückwärtseinsetzen, Jacobi-Verfahren, Gauß-Seidel-Verfahren, Diagonaldominanz, Potenzmethode, Rayleigh-Quotient, Rechenaufwand]
+fragen: ['Wie löst ein Computer große Gleichungssysteme?', 'Was bringt die LR-Zerlegung?', 'Wann konvergiert das Jacobi-Verfahren?', 'Wie findet man den größten Eigenwert, ohne das charakteristische Polynom zu berechnen?']
+werkzeuge: [matrix, lgs, konditionierung]
+experimente:
+  - { titel: 'Die stärkste Richtung gewinnt', werte: { vorlage: frei, a: 2, b: 1, c: 1, d: 2, eigen: true }, auftrag: 'Die Matrix hat die Eigenwerte 3 und 1. Wende sie in Gedanken immer wieder auf den Vektor (1, 0) an: (2, 1), (5, 4), (14, 13). Welcher Richtung nähern sich die Bilder?', beobachtung: 'Der Eigenrichtung (1, 1) zum größeren Eigenwert 3. In jedem Schritt wächst dieser Anteil dreimal so stark wie der andere. Das ist die Potenzmethode.' }
+  - { titel: 'Fast parallel', werkzeug: lgs, werte: { a1: 9, b1: 8, c1: 9, a2: 8, b2: 7, c2: 8 }, auftrag: 'Die Lösung ist (1, 0). Ändere c₂ von 8 auf 9. Wohin springt der Schnittpunkt?', beobachtung: 'Nach (9, −9). Bei so schlecht konditionierten Systemen nützt auch das beste Verfahren wenig, wenn die Daten ungenau sind.' }
+  - { titel: 'Rechnen mit wenigen Stellen', werkzeug: konditionierung, werte: { beispiel: gleichungssystem, stellen: 6 }, auftrag: 'Die richtige Lösung besteht aus lauter Einsen. Gerechnet wird mit 6 Stellen. Ab wie vielen Unbekannten ist das Ergebnis unbrauchbar? Was ändern 10 Stellen?', beobachtung: 'Bei 6 Stellen liegt der größte Fehler schon mit fünf Unbekannten bei rund 30 %, ab sechs stimmt gar nichts mehr. Mit 10 Stellen geht es bis etwa sieben gut. Je Zehnerpotenz der Konditionszahl geht ungefähr eine Stelle verloren.' }
+ebenen:
+  einfach: |
+    Zwei Gleichungen mit zwei Unbekannten löst du auf dem Papier. Ein Wettermodell hat Millionen Unbekannte. Der Computer räumt die Gleichungen dann der Reihe nach auf, bis in der letzten nur noch eine Unbekannte steht.
+    Oder er rät eine Lösung und verbessert sie immer wieder, bis sich nichts mehr ändert.
+  schule: |
+    **Gauß-Verfahren**: Durch Abziehen von Vielfachen einer Zeile entsteht eine Dreiecksform. Dann rechnet man von unten nach oben.
+    Die benutzten Vielfachen kann man aufheben. Sie bilden eine untere Dreiecksmatrix $L$, die Dreiecksform ist $R$, und es gilt $A = LR$. Kommt eine neue rechte Seite dazu, muss man nicht von vorn beginnen.
+    **Jacobi-Verfahren**: Löse jede Gleichung nach „ihrer“ Unbekannten auf und setze alte Näherungen ein. Das klappt sicher, wenn die Zahlen auf der Diagonalen groß genug sind.
+  fortgeschritten: |
+    Der **Rechenaufwand** der LR-Zerlegung ist etwa $\frac{2}{3}n^3$ Rechenschritte, jedes weitere Einsetzen kostet nur etwa $2n^2$. Die Cramersche Regel mit Determinanten nach Leibniz braucht dagegen mehr als $n!$ Schritte.
+    **Pivotisierung**: Steht auf der Diagonalen eine 0, muss man Zeilen tauschen. Man tauscht auch bei sehr kleinen Zahlen, weil sonst riesige Faktoren die Rundungsfehler verstärken.
+    Große Matrizen aus der Praxis bestehen fast nur aus Nullen. Dort sind **iterative** Verfahren besser, denn sie brauchen nur Produkte aus Matrix und Vektor und erhalten die Nullen.
+    Für Eigenwerte ist das charakteristische Polynom ab mittlerer Größe ungeeignet, seine Nullstellen reagieren extrem empfindlich. Man iteriert stattdessen: Die **Potenzmethode** findet den betragsgrößten Eigenwert, das QR-Verfahren alle.
+  universitaet: |
+    **LR-Zerlegung.** Eine invertierbare Matrix $A$ hat genau dann eine Zerlegung $A = LR$ mit normierter unterer Dreiecksmatrix $L$ und oberer Dreiecksmatrix $R$, wenn alle führenden Hauptminoren ungleich 0 sind. Sie ist dann eindeutig. Mit einer Permutationsmatrix $P$ gilt immer $PA = LR$.
+    **Stationäre Iteration.** Für $A = M - N$ mit invertierbarem $M$ konvergiert $x^{(k+1)} = M^{-1}(N x^{(k)} + b)$ genau dann für jeden Startvektor gegen die eindeutige Lösung, wenn der **Spektralradius** $\rho(M^{-1}N) < 1$ ist. Jacobi wählt $M = D$, Gauß-Seidel die untere Dreiecksmatrix einschließlich der Diagonalen. Strikte Diagonaldominanz ist hinreichend, nicht notwendig.
+    **Potenzmethode.** Bei diagonalisierbarem $A$ mit $|\lambda_1| > |\lambda_2| \ge \dots$ konvergiert die Richtung wie $\left|\frac{\lambda_2}{\lambda_1}\right|^k$. Ist $A$ symmetrisch, konvergiert der Rayleigh-Quotient sogar mit dem Quadrat dieser Rate.
+    Gegenbeispiel ohne Dominanz: Eine Drehung um 90 Grad hat die Eigenwerte $\pm i$ mit gleichem Betrag. Die Iterierten laufen im Kreis und konvergieren nie.
+formeln:
+  - { name: LR-Zerlegung, latex: 'A = LR, \qquad Ax = b \;\Leftrightarrow\; Ly = b \text{ und } Rx = y', aussage: 'Ein schweres System wird zu zwei leichten: erst vorwärts, dann rückwärts einsetzen.', gilt: 'Wenn die Elimination ohne Zeilentausch durchführbar ist. Sonst zerlegt man $PA$.' }
+  - { name: Jacobi-Verfahren, latex: 'x_i^{(k+1)} = \frac{1}{a_{ii}} \left( b_i - \sum_{j \ne i} a_{ij}\, x_j^{(k)} \right)', aussage: 'Jede Gleichung wird nach ihrer Diagonalunbekannten aufgelöst.', gilt: 'Für $a_{ii} \neq 0$. Konvergenz ist gesichert, wenn $|a_{ii}| > \sum_{j \ne i} |a_{ij}|$ in jeder Zeile gilt.' }
+  - { name: Potenzmethode mit Rayleigh-Quotient, latex: 'x_{k+1} = \frac{A x_k}{\|A x_k\|}, \qquad \mu_k = \frac{\langle x_k, A x_k \rangle}{\langle x_k, x_k \rangle} \to \lambda_1', aussage: 'Wiederholtes Anwenden der Matrix hebt die Richtung mit dem größten Eigenwert hervor.', gilt: 'Für diagonalisierbares $A$ mit $|\lambda_1| > |\lambda_i|$ für $i \geq 2$ und einen Start mit Anteil in Richtung von $v_1$.' }
+beispiele:
+  - titel: LR-Zerlegung einer 3×3-Matrix
+    gegeben: '$A = \begin{pmatrix} 2 & 1 & 1 \\ 4 & 3 & 3 \\ 8 & 7 & 9 \end{pmatrix}$, $b = \begin{pmatrix} 4 \\ 10 \\ 24 \end{pmatrix}$'
+    gesucht: '$L$, $R$ und die Lösung von $Ax = b$'
+    methode: Gauß-Elimination mit gespeicherten Faktoren
+    warum: 'Mit $L$ und $R$ lässt sich jede weitere rechte Seite durch zweimaliges Einsetzen lösen.'
+    schritte:
+      - { text: 'Erste Spalte: Zeile 2 minus 2-mal Zeile 1, Zeile 3 minus 4-mal Zeile 1.', latex: '\begin{pmatrix} 2 & 1 & 1 \\ 0 & 1 & 1 \\ 0 & 3 & 5 \end{pmatrix}' }
+      - { text: 'Zweite Spalte: Zeile 3 minus 3-mal Zeile 2. Die Faktoren 2, 4, 3 kommen nach $L$.', latex: 'R = \begin{pmatrix} 2 & 1 & 1 \\ 0 & 1 & 1 \\ 0 & 0 & 2 \end{pmatrix}, \qquad L = \begin{pmatrix} 1 & 0 & 0 \\ 2 & 1 & 0 \\ 4 & 3 & 1 \end{pmatrix}' }
+      - { text: '$Ly = b$ vorwärts lösen.', latex: 'y_1 = 4, \quad y_2 = 10 - 2 \cdot 4 = 2, \quad y_3 = 24 - 4 \cdot 4 - 3 \cdot 2 = 2' }
+      - { text: '$Rx = y$ rückwärts lösen.', latex: 'x_3 = \tfrac22 = 1, \quad x_2 = 2 - 1 = 1, \quad x_1 = \tfrac{4 - 1 - 1}{2} = 1' }
+    ergebnis: '$x = (1, 1, 1)^\top$. Probe: Die Zeilensummen von $A$ sind 4, 10 und 24, genau die rechte Seite.'
+beweise:
+  - id: jacobi-konvergenz
+    titel: Konvergenz des Jacobi-Verfahrens bei Diagonaldominanz
+    satz: 'Ist $|a_{ii}| > \sum_{j \neq i} |a_{ij}|$ für alle $i$, so ist $A$ invertierbar, und das Jacobi-Verfahren konvergiert für jeden Startvektor gegen die Lösung $x^*$ von $Ax = b$. Dabei gilt $\|x^{(k)} - x^*\|_\infty \le q^k \|x^{(0)} - x^*\|_\infty$ mit $q = \max_i \sum_{j \ne i} \frac{|a_{ij}|}{|a_{ii}|} < 1$.'
+    voraussetzungen: ['$A \in \mathbb{R}^{n \times n}$ ist strikt diagonaldominant.', '$\|x\|_\infty = \max_i |x_i|$']
+    idee: 'Ein Jacobi-Schritt verkleinert den größten Fehler mindestens um den Faktor $q$.'
+    schritte:
+      - { aussage: 'Das Verfahren ist definiert und $q < 1$.', latex: '|a_{ii}| > \sum_{j \ne i} |a_{ij}| \ge 0', grund: 'Strikte Diagonaldominanz', warum: 'Also ist $a_{ii} \ne 0$, und jeder der endlich vielen Quotienten $\sum_{j \ne i} |a_{ij}|/|a_{ii}|$ ist kleiner als 1.' }
+      - { aussage: '$A$ ist invertierbar: Sei $Az = 0$. Nach der $i$-ten Unbekannten auflösen und abschätzen.', latex: '|z_i| = \left| \frac{1}{a_{ii}} \sum_{j \ne i} a_{ij} z_j \right| \le \sum_{j \ne i} \frac{|a_{ij}|}{|a_{ii}|}\,\|z\|_\infty \le q\,\|z\|_\infty', grund: 'Dreiecksungleichung', warum: 'Für alle $i$ zusammen folgt $\|z\|_\infty \le q\|z\|_\infty$. Wegen $q < 1$ geht das nur für $z = 0$.' }
+      - { aussage: 'Es gibt also genau eine Lösung $x^*$. Sie erfüllt die umgestellten Gleichungen.', latex: 'x_i^* = \frac{1}{a_{ii}} \left( b_i - \sum_{j \ne i} a_{ij}\, x_j^* \right)', grund: 'Eine quadratische Matrix mit trivialem Kern ist invertierbar', warum: 'Das ist die $i$-te Gleichung von $Ax^* = b$, aufgelöst nach $x_i^*$.' }
+      - { aussage: 'Von der Iterationsvorschrift abziehen.', latex: '|x_i^{(k+1)} - x_i^*| = \left| \frac{1}{a_{ii}} \sum_{j \ne i} a_{ij}\,(x_j^{(k)} - x_j^*) \right| \le q\,\|x^{(k)} - x^*\|_\infty', grund: 'Dreiecksungleichung wie in Schritt 2', warum: '$b_i$ hebt sich weg.' }
+      - { aussage: 'Maximum über $i$ bilden und die Abschätzung wiederholen.', latex: '\|x^{(k)} - x^*\|_\infty \le q\,\|x^{(k-1)} - x^*\|_\infty \le \dots \le q^k\,\|x^{(0)} - x^*\|_\infty \to 0', grund: 'Vollständige Induktion', warum: '$0 \le q < 1$, also $q^k \to 0$.' }
+    schluss: 'Je größer die Diagonale im Vergleich zum Rest ist, desto kleiner ist $q$ und desto schneller geht es.'
+  - id: potenzmethode-konvergenz
+    titel: Konvergenz der Potenzmethode
+    satz: 'Sei $A \in \mathbb{R}^{n \times n}$ über $\mathbb{R}$ diagonalisierbar mit $|\lambda_1| > |\lambda_2| \ge \dots \ge |\lambda_n|$ und $x_0 = \sum_i c_i v_i$ mit $c_1 \ne 0$. Dann konvergiert $\lambda_1^{-k} A^k x_0$ gegen $c_1 v_1$, und die Rayleigh-Quotienten konvergieren gegen $\lambda_1$.'
+    voraussetzungen: ['$v_1, \dots, v_n$ ist eine Basis aus Eigenvektoren mit $Av_i = \lambda_i v_i$.', '$\lambda_1$ ist betragsmäßig strikt am größten, insbesondere $\lambda_1 \neq 0$.', '$c_1 \neq 0$']
+    idee: 'In der Eigenbasis wird jeder Anteil mit $\lambda_i^k$ multipliziert. Relativ zum größten verschwinden alle anderen.'
+    schritte:
+      - { aussage: '$A^k$ auf die Eigenbasis anwenden.', latex: 'A^k x_0 = \sum_{i=1}^{n} c_i \lambda_i^k v_i', grund: 'Linearität und $A^k v_i = \lambda_i^k v_i$', warum: 'Die zweite Gleichung folgt per Induktion aus $Av_i = \lambda_i v_i$.' }
+      - { aussage: 'Den größten Faktor herausziehen.', latex: '\frac{1}{\lambda_1^k} A^k x_0 = c_1 v_1 + \sum_{i=2}^{n} c_i \left( \frac{\lambda_i}{\lambda_1} \right)^{k} v_i \to c_1 v_1', grund: 'Geometrische Folge', warum: 'Für $i \ge 2$ ist $\left|\frac{\lambda_i}{\lambda_1}\right| < 1$. Der Restfehler schrumpft wie $\left|\frac{\lambda_2}{\lambda_1}\right|^k$.' }
+      - { aussage: 'Der Rayleigh-Quotient hängt nicht von der Länge des Vektors ab.', latex: '\mu(x) = \frac{\langle x, Ax \rangle}{\langle x, x \rangle}, \qquad \mu(tx) = \mu(x) \text{ für } t \ne 0', grund: 'Bilinearität des Skalarprodukts', warum: 'Deshalb darf man in der Praxis in jedem Schritt normieren. $\mu(x_k)$ ist gleich $\mu(\lambda_1^{-k} A^k x_0)$.' }
+      - { aussage: 'Grenzübergang.', latex: '\lim_{k \to \infty} \mu(x_k) = \mu(c_1 v_1) = \frac{\langle v_1, \lambda_1 v_1 \rangle}{\langle v_1, v_1 \rangle} = \lambda_1', grund: 'Stetigkeit von $\mu$ außerhalb von 0', warum: 'Der Grenzvektor $c_1 v_1$ ist nicht 0, weil $c_1 \ne 0$ ist.' }
+    schluss: 'Man braucht nur Matrix-Vektor-Produkte. Ob $c_1 \ne 0$ ist, weiß man vorher nicht. Ein zufälliger Start erfüllt es mit Wahrscheinlichkeit 1.'
+fehler:
+  - { falsch: 'Um $Ax = b$ zu lösen, berechnet man am besten $A^{-1}$.', richtig: 'Die Inverse kostet etwa dreimal so viel wie die LR-Zerlegung und ist meist ungenauer. Man zerlegt und setzt ein.' }
+  - { falsch: 'Das Jacobi-Verfahren konvergiert für jede invertierbare Matrix.', richtig: 'Für $A = \begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}$ wächst der Fehler in jedem Schritt um den Faktor 2.' }
+  - { falsch: 'Zeilen tauscht man nur, wenn auf der Diagonalen eine 0 steht.', richtig: 'Auch winzige Pivots sind gefährlich, denn sie erzeugen riesige Faktoren. Man nimmt den betragsgrößten Eintrag der Spalte.' }
+aufgaben:
+  - art: schritte
+    grad: 1
+    aufgabe: 'Löse $\begin{pmatrix} 2 & 1 \\ 6 & 5 \end{pmatrix} x = \begin{pmatrix} 3 \\ 13 \end{pmatrix}$ mit der LR-Zerlegung.'
+    hinweise: ['Welches Vielfache der ersten Zeile muss man von der zweiten abziehen?', 'Dieses Vielfache ist $l_{21}$. In $R$ bleibt unten rechts $5 - 3 \cdot 1$.', 'Vorwärts: $y_1 = 3$, $y_2 = 13 - 3 \cdot 3$.']
+    teile: [{ frage: 'Wie groß ist $l_{21}$?', ergebnis: '6/2' }, { frage: 'Wie groß ist $r_{22}$?', ergebnis: '5-3*1' }, { frage: 'Wie groß ist $x_2$?', ergebnis: '(13-3*3)/2' }, { frage: 'Wie groß ist $x_1$?', ergebnis: '(3-2)/2' }]
+    loesung: [{ text: 'Zerlegung.', latex: 'L = \begin{pmatrix} 1 & 0 \\ 3 & 1 \end{pmatrix}, \qquad R = \begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix}' }, { text: 'Vorwärts.', latex: 'y = (3, 4)^\top' }, { text: 'Rückwärts.', latex: 'x_2 = \tfrac42 = 2, \qquad x_1 = \tfrac{3 - 2}{2} = \tfrac12' }]
+    irrtum: 'In $L$ steht der Faktor mit positivem Vorzeichen, obwohl man beim Eliminieren subtrahiert.'
+  - art: schritte
+    grad: 2
+    aufgabe: 'Das System $4x + y = 6$, $x + 3y = 7$ wird mit dem Jacobi-Verfahren gelöst. Start ist $(0, 0)$.'
+    hinweise: ['Löse die erste Gleichung nach $x$ und die zweite nach $y$ auf.', 'Im zweiten Schritt setzt du beide Werte aus dem ersten ein.']
+    teile: [{ frage: 'Wie groß ist $x$ nach dem ersten Schritt?', ergebnis: '6/4' }, { frage: 'Wie groß ist $y$ nach dem ersten Schritt?', ergebnis: '7/3' }, { frage: 'Wie groß ist $x$ nach dem zweiten Schritt?', ergebnis: '(6-7/3)/4' }]
+    loesung: [{ text: 'Vorschrift.', latex: 'x \leftarrow \tfrac14(6 - y), \qquad y \leftarrow \tfrac13(7 - x)' }, { text: 'Erster Schritt.', latex: '\left(\tfrac32, \tfrac73\right)' }, { text: 'Zweiter Schritt. Die exakte Lösung ist $(1, 2)$.', latex: 'x = \tfrac14\left(6 - \tfrac73\right) = \tfrac{11}{12}, \qquad y = \tfrac13\left(7 - \tfrac32\right) = \tfrac{11}{6}' }]
+    irrtum: 'Wer im selben Schritt schon das neue $x$ für $y$ verwendet, rechnet Gauß-Seidel. Das ist hier sogar schneller.'
+  - { art: zahl, grad: 2, aufgabe: 'Eine diagonalisierbare Matrix hat die Eigenwerte 5, 4 und 1. Um welchen Faktor schrumpft der Richtungsfehler der Potenzmethode auf lange Sicht in jedem Schritt?', ergebnis: '4/5', hinweise: ['Welche beiden Eigenwerte entscheiden?', 'Es ist $\left|\frac{\lambda_2}{\lambda_1}\right|$.'], loesung: [{ text: 'Verhältnis der beiden betragsgrößten Eigenwerte.', latex: '\left|\frac{\lambda_2}{\lambda_1}\right| = \frac45' }], irrtum: 'Der kleinste Eigenwert spielt fast keine Rolle, sein Anteil verschwindet viel schneller.' }
+  - art: wahl
+    grad: 1
+    aufgabe: 'Für welche Matrix garantiert die strikte Diagonaldominanz, dass das Jacobi-Verfahren konvergiert?'
+    hinweise: ['Vergleiche in jeder Zeile den Betrag der Diagonale mit der Summe der übrigen Beträge.']
+    antworten: [{ t: '$\begin{pmatrix} 3 & -2 \\ 1 & 4 \end{pmatrix}$', richtig: true, weil: '$3 > 2$ und $4 > 1$.' }, { t: '$\begin{pmatrix} 2 & 2 \\ 1 & 3 \end{pmatrix}$', weil: 'In der ersten Zeile gilt nur $2 \ge 2$, nicht strikt.' }, { t: '$\begin{pmatrix} 1 & 5 \\ 0 & 1 \end{pmatrix}$', weil: '$1 > 5$ ist falsch. Das Verfahren konvergiert hier trotzdem, aber nicht wegen dieses Kriteriums.' }]
+    loesung: [{ text: 'Bedingung in jeder Zeile prüfen.', latex: '|a_{ii}| > \sum_{j \ne i} |a_{ij}|' }]
+  - { art: zahl, grad: 1, aufgabe: 'Die LR-Zerlegung eines Systems dauert 2 Sekunden. Wie viele Sekunden dauert sie ungefähr bei zehnmal so vielen Unbekannten?', ergebnis: '2*10^3', einheit: s, hinweise: ['Der Aufwand wächst wie $n^3$.'], loesung: [{ text: 'Kubisches Wachstum.', latex: '2 \cdot 10^3 = 2000' }], irrtum: 'Zehnmal so viele Unbekannte bedeuten nicht zehnmal so viel Arbeit, denn schon die Matrix hat hundertmal so viele Einträge.' }
+  - { art: ordnen, grad: 3, aufgabe: 'Ordne den Beweis für die Konvergenz der Potenzmethode.', teile: ['Startvektor in der Eigenbasis schreiben: $x_0 = \sum c_i v_i$ mit $c_1 \ne 0$', '$A^k$ anwenden: $A^k x_0 = \sum c_i \lambda_i^k v_i$', 'Durch $\lambda_1^k$ teilen, Faktoren $\left(\frac{\lambda_i}{\lambda_1}\right)^k$ entstehen', 'Für $i \ge 2$ gehen diese Faktoren gegen 0, übrig bleibt $c_1 v_1$', 'Rayleigh-Quotient und Stetigkeit liefern den Eigenwert $\lambda_1$'], hinweise: ['Ohne die Eigenbasis lässt sich $A^k$ nicht einfach ausrechnen.'], loesung: [{ text: 'Darstellen, anwenden, teilen, Grenzwert, Eigenwert ablesen.' }] }
+verbindungen: [{ zu: matrizen, warum: 'Dort wird das Gauß-Verfahren eingeführt.' }, { zu: eigenwerte, warum: 'Die Potenzmethode berechnet, was dort definiert wird.' }, { zu: fehleranalyse, warum: 'Pivotisierung und Kondition entscheiden über die Genauigkeit.' }, { zu: metrische-raeume, warum: 'Das Jacobi-Verfahren ist eine kontrahierende Fixpunktiteration.' }]
+quellen:
+  - { titel: 'Wikipedia: Gaußsches Eliminationsverfahren', url: 'https://de.wikipedia.org/wiki/Gau%C3%9Fsches_Eliminationsverfahren' }
+  - { titel: 'Wikipedia: Jacobi-Verfahren', url: 'https://de.wikipedia.org/wiki/Jacobi-Verfahren' }

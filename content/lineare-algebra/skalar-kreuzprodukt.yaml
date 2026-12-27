@@ -1,0 +1,95 @@
+id: skalar-kreuzprodukt
+titel: Skalarprodukt und Kreuzprodukt
+fach: lineare-algebra
+stufe: 3
+grad: 2
+teaser: Das eine Produkt misst Winkel und Schatten, das andere Flächen und senkrechte Richtungen.
+umfasst: [Skalarprodukt, Winkel zwischen Vektoren, Orthogonalität, Projektion, Kreuzprodukt, Vektorprodukt, Normalenvektor, Parallelogrammfläche, Dreiecksfläche, Spatprodukt]
+fragen: ['Wie berechnet man den Winkel zwischen zwei Vektoren?', 'Woran erkennt man, dass zwei Vektoren senkrecht sind?', 'Was bedeutet das Kreuzprodukt anschaulich?', 'Wie berechnet man die Fläche eines Dreiecks im Raum?']
+werkzeuge: [vektor2d, vektor3d]
+experimente:
+  - { titel: 'Der Schatten', werte: { op: skalarprodukt, ax: 4, ay: 0, bx: 3, by: 3 }, auftrag: 'Wie lang ist der Schatten von b auf a, wenn das Licht senkrecht auf a fällt? Was hat das mit dem Skalarprodukt zu tun?', beobachtung: 'Der Schatten hat die Länge 3. Mal die Länge 4 von a ergibt das Skalarprodukt $4 \cdot 3 + 0 \cdot 3 = 12$. Der Winkel ist 45°.' }
+  - { titel: 'Genau senkrecht', werte: { op: skalarprodukt, ax: 4, ay: 2, bx: -1, by: 2 }, auftrag: 'Lies Winkel und Skalarprodukt ab. Zieh dann an b: Wann wird das Skalarprodukt negativ?', beobachtung: 'Das Skalarprodukt ist $-4 + 4 = 0$, der Winkel ist 90°. Bei einem stumpfen Winkel wird es negativ.' }
+  - { titel: 'Senkrecht auf beiden', werkzeug: vektor3d, werte: { op: kreuz, ax: 3, ay: 0, az: 1, bx: 0, by: 3, bz: 1 }, auftrag: 'Drehe das Bild. Wie steht das Kreuzprodukt zum Parallelogramm, und wie lang ist es?', beobachtung: 'Es ist (−3|−3|9) und steht senkrecht auf dem Parallelogramm. Seine Länge $\sqrt{99} \approx 9{,}95$ ist der Flächeninhalt.' }
+  - { titel: 'Ein schiefer Kasten', werkzeug: vektor3d, werte: { op: spat, ax: 3, ay: 0, az: 1, bx: 0, by: 3, bz: 1, cx: 1, cy: 1, cz: 3 }, auftrag: 'Welches Volumen spannen die drei Vektoren auf?', beobachtung: 'Das Spatprodukt ist $(-3) \cdot 1 + (-3) \cdot 1 + 9 \cdot 3 = 21$. So groß ist das Volumen.' }
+ebenen:
+  einfach: |
+    Das **Skalarprodukt** macht aus zwei Pfeilen eine **Zahl**. Sie ist positiv, wenn beide ungefähr in dieselbe Richtung zeigen, null bei einem rechten Winkel und negativ, wenn sie auseinanderlaufen.
+    Das **Kreuzprodukt** macht aus zwei Pfeilen im Raum einen **neuen Pfeil**. Er steht senkrecht auf beiden. Er ist so lang, wie das Parallelogramm zwischen den beiden groß ist.
+  schule: |
+    - **Skalarprodukt**: gleiche Koordinaten malnehmen, dann addieren.
+    - **Orthogonal**: Zwei Vektoren ungleich dem Nullvektor sind genau dann senkrecht, wenn ihr Skalarprodukt 0 ist.
+    - **Winkel**: Skalarprodukt durch das Produkt der Längen teilen und den Arkuskosinus nehmen.
+    - **Kreuzprodukt**: nur im Raum. Es liefert einen **Normalenvektor** für [Ebenen](thema:geraden-ebenen).
+    - Ein Dreieck hat die halbe Fläche des Parallelogramms, also $\frac{1}{2}|\vec a \times \vec b|$.
+  fortgeschritten: |
+    Die **Projektion** von $\vec b$ auf $\vec a \neq \vec 0$ ist $\frac{\vec a \cdot \vec b}{\vec a \cdot \vec a}\,\vec a$. Zieht man sie von $\vec b$ ab, bleibt ein Vektor, der senkrecht auf $\vec a$ steht.
+    Beim Kreuzprodukt ändert Vertauschen das Vorzeichen: $\vec b \times \vec a = -(\vec a \times \vec b)$. Richtung und Reihenfolge legt die **Rechte-Hand-Regel** fest. Das Assoziativgesetz gilt nicht.
+    Das **Spatprodukt** $(\vec a \times \vec b) \cdot \vec c$ ist das Volumen des aufgespannten Spats mit Vorzeichen. Es ist genau dann 0, wenn die Vektoren in einer Ebene liegen.
+  universitaet: |
+    Das Standardskalarprodukt $\langle x, y \rangle = \sum_{i=1}^n x_i y_i$ auf $\mathbb{R}^n$ ist bilinear, symmetrisch und positiv definit. Aus der [Ungleichung von Cauchy und Schwarz](beweis:cauchy-schwarz) $|\langle x, y \rangle| \le \|x\|\,\|y\|$ folgt, dass $\cos \varphi := \frac{\langle x, y \rangle}{\|x\|\,\|y\|}$ für $x, y \ne 0$ einen Winkel $\varphi \in [0, \pi]$ definiert.
+    Das Kreuzprodukt ist die eindeutig bestimmte bilineare Abbildung $\mathbb{R}^3 \times \mathbb{R}^3 \to \mathbb{R}^3$ mit $\langle a \times b, c \rangle = \det(a, b, c)$ für alle $c$. Es ist alternierend und erfüllt die Jacobi-Identität $a \times (b \times c) + b \times (c \times a) + c \times (a \times b) = 0$. Damit ist $\mathbb{R}^3$ eine Lie-Algebra.
+    Es gilt die **Lagrange-Identität** $\|a \times b\|^2 = \|a\|^2 \|b\|^2 - \langle a, b \rangle^2$.
+formeln:
+  - { name: Skalarprodukt, latex: '\vec a \cdot \vec b = a_1 b_1 + a_2 b_2 + a_3 b_3 = |\vec a|\,|\vec b| \cos \varphi', aussage: 'Die Koordinatensumme ist zugleich Länge mal Länge mal Kosinus des eingeschlossenen Winkels.', gilt: 'In kartesischen Koordinaten. Der Winkel ist nur für $\vec a, \vec b \neq \vec 0$ erklärt.' }
+  - { name: Kreuzprodukt, latex: '\vec a \times \vec b = \begin{pmatrix} a_2 b_3 - a_3 b_2 \\ a_3 b_1 - a_1 b_3 \\ a_1 b_2 - a_2 b_1 \end{pmatrix}', aussage: 'Der Vektor steht senkrecht auf beiden Faktoren.', gilt: 'Nur im $\mathbb{R}^3$, in einem rechtshändigen kartesischen Koordinatensystem.' }
+  - { name: Fläche des Parallelogramms, latex: '|\vec a \times \vec b| = |\vec a|\,|\vec b| \sin \varphi', aussage: 'Die Länge des Kreuzprodukts ist der Flächeninhalt des aufgespannten Parallelogramms.', gilt: 'Für $\vec a, \vec b \neq \vec 0$ und $0^\circ \le \varphi \le 180^\circ$. Das Dreieck hat die halbe Fläche.' }
+  - { name: Projektion, latex: '\vec b_{\vec a} = \frac{\vec a \cdot \vec b}{\vec a \cdot \vec a}\,\vec a', aussage: 'Der Anteil von $\vec b$ in Richtung von $\vec a$.', gilt: 'Für $\vec a \neq \vec 0$.' }
+beispiele:
+  - titel: Winkel zwischen zwei Vektoren
+    gegeben: '$\vec a = \begin{pmatrix} 2 \\ 1 \\ 2 \end{pmatrix}$ und $\vec b = \begin{pmatrix} 1 \\ -1 \\ 4 \end{pmatrix}$'
+    gesucht: 'der eingeschlossene Winkel $\varphi$'
+    methode: Skalarprodukt auf zwei Arten ausdrücken
+    warum: 'In der Formel mit dem Kosinus kommt der Winkel vor. Alles andere lässt sich aus den Koordinaten berechnen.'
+    schritte:
+      - { text: 'Skalarprodukt aus den Koordinaten.', latex: '\vec a \cdot \vec b = 2 \cdot 1 + 1 \cdot (-1) + 2 \cdot 4 = 9' }
+      - { text: 'Längen berechnen.', latex: '|\vec a| = \sqrt{4 + 1 + 4} = 3, \qquad |\vec b| = \sqrt{1 + 1 + 16} = 3\sqrt{2}' }
+      - { text: 'Nach dem Kosinus auflösen.', latex: '\cos \varphi = \frac{9}{3 \cdot 3\sqrt{2}} = \frac{1}{\sqrt{2}}' }
+      - { text: 'Winkel ablesen.', latex: '\varphi = 45^\circ' }
+    ergebnis: '$\varphi = 45^\circ$. Das Skalarprodukt ist positiv, also muss der Winkel spitz sein. Das passt.'
+  - titel: Fläche eines Dreiecks im Raum
+    gegeben: '$A(1|0|0)$, $B(0|2|0)$, $C(0|0|2)$'
+    gesucht: 'der Flächeninhalt des Dreiecks $ABC$'
+    methode: Kreuzprodukt zweier Seitenvektoren
+    warum: 'Man kennt nur die Ecken. Mit dem Kreuzprodukt braucht man weder Höhe noch Winkel.'
+    schritte:
+      - { text: 'Zwei Seitenvektoren aus derselben Ecke.', latex: '\overrightarrow{AB} = \begin{pmatrix} -1 \\ 2 \\ 0 \end{pmatrix}, \quad \overrightarrow{AC} = \begin{pmatrix} -1 \\ 0 \\ 2 \end{pmatrix}' }
+      - { text: 'Kreuzprodukt bilden.', latex: '\overrightarrow{AB} \times \overrightarrow{AC} = \begin{pmatrix} 2 \cdot 2 - 0 \cdot 0 \\ 0 \cdot (-1) - (-1) \cdot 2 \\ (-1) \cdot 0 - 2 \cdot (-1) \end{pmatrix} = \begin{pmatrix} 4 \\ 2 \\ 2 \end{pmatrix}' }
+      - { text: 'Halbe Länge nehmen.', latex: 'F = \tfrac{1}{2}\sqrt{16 + 4 + 4} = \tfrac{1}{2}\sqrt{24} = \sqrt{6}' }
+    ergebnis: '$F = \sqrt{6} \approx 2{,}45$. Probe: $\begin{pmatrix} 4 \\ 2 \\ 2 \end{pmatrix}$ hat mit beiden Seitenvektoren das Skalarprodukt 0, steht also wirklich senkrecht.'
+beweise:
+  - id: skalarprodukt-winkel
+    titel: Skalarprodukt und Kosinus
+    satz: 'Für Vektoren $\vec a, \vec b \neq \vec 0$ mit eingeschlossenem Winkel $\varphi$ gilt $a_1b_1 + a_2b_2 + a_3b_3 = |\vec a|\,|\vec b| \cos\varphi$.'
+    voraussetzungen: ['$\vec a, \vec b \in \mathbb{R}^3$ sind nicht der Nullvektor, das Koordinatensystem ist kartesisch.', '$\vec a \cdot \vec b$ ist hier als Koordinatensumme definiert.', 'Der Kosinussatz $c^2 = a^2 + b^2 - 2ab\cos\gamma$ ist bekannt.']
+    idee: 'Die Länge der dritten Seite $\vec a - \vec b$ auf zwei Arten berechnen: mit Koordinaten und mit dem Kosinussatz.'
+    schritte:
+      - { aussage: 'Das Quadrat der Länge von $\vec a - \vec b$ in Koordinaten ausrechnen.', latex: '|\vec a - \vec b|^2 = \sum_{i=1}^3 (a_i - b_i)^2 = |\vec a|^2 + |\vec b|^2 - 2\,\vec a \cdot \vec b', grund: 'Betragsformel und zweite binomische Formel', warum: 'In jeder Koordinate entsteht $a_i^2 - 2a_ib_i + b_i^2$. Die gemischten Terme ergeben zusammen das Skalarprodukt.' }
+      - { aussage: 'Dieselbe Länge mit dem Kosinussatz ausdrücken, falls $0^\circ < \varphi < 180^\circ$.', latex: '|\vec a - \vec b|^2 = |\vec a|^2 + |\vec b|^2 - 2\,|\vec a|\,|\vec b| \cos\varphi', grund: 'Kosinussatz', warum: 'Trägt man $\vec a$ und $\vec b$ von einem Punkt aus ab, entsteht ein Dreieck. $\vec a - \vec b$ verbindet die Spitzen und liegt $\varphi$ gegenüber.' }
+      - { aussage: 'Die Gleichung aus dem vorigen Schritt gilt auch für $\varphi = 0^\circ$ und $\varphi = 180^\circ$.', latex: '|\vec a - \vec b|^2 = (|\vec a| \mp |\vec b|)^2 = |\vec a|^2 + |\vec b|^2 \mp 2\,|\vec a|\,|\vec b|', grund: 'Lage auf einer Geraden, $\cos 0^\circ = 1$ und $\cos 180^\circ = -1$', warum: 'In diesen Fällen gibt es kein Dreieck. Bei gleicher Richtung ist die Länge die Differenz, bei entgegengesetzter die Summe der Längen.' }
+      - { aussage: 'Beide Ausdrücke gleichsetzen und kürzen.', latex: '\vec a \cdot \vec b = |\vec a|\,|\vec b| \cos\varphi', grund: 'Beide Seiten sind gleich $|\vec a - \vec b|^2$', warum: 'Die Summanden $|\vec a|^2$ und $|\vec b|^2$ fallen weg, danach wird durch $-2$ geteilt.' }
+    schluss: 'Weil $|\vec a|$ und $|\vec b|$ nicht 0 sind, ist das Skalarprodukt genau dann 0, wenn $\cos\varphi = 0$ ist, also bei $\varphi = 90^\circ$.'
+fehler:
+  - { falsch: 'Das Skalarprodukt ist ein Vektor.', richtig: 'Es ist eine Zahl, ein Skalar. Nur das Kreuzprodukt liefert einen Vektor.' }
+  - { falsch: 'Aus $\vec a \cdot \vec b = \vec a \cdot \vec c$ folgt $\vec b = \vec c$.', richtig: 'Man kann nicht durch einen Vektor teilen. Es folgt nur, dass $\vec b - \vec c$ senkrecht auf $\vec a$ steht oder $\vec a = \vec 0$ ist.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Berechne $\begin{pmatrix} 3 \\ -1 \\ 2 \end{pmatrix} \cdot \begin{pmatrix} 2 \\ 4 \\ 1 \end{pmatrix}$.', ergebnis: '3*2+(-1)*4+2*1', hinweise: ['Das Ergebnis ist eine Zahl.', 'Multipliziere gleiche Koordinaten und addiere.'], loesung: [{ text: 'Koordinatenweise multiplizieren und addieren.', latex: '6 - 4 + 2 = 4' }], irrtum: 'Ein Vektor mit den Einträgen 6, −4 und 2 ist noch nicht fertig. Die Summe fehlt.' }
+  - { art: zahl, grad: 2, aufgabe: 'Für welches $t$ stehen $\begin{pmatrix} t \\ 2 \\ -3 \end{pmatrix}$ und $\begin{pmatrix} 4 \\ 1 \\ 2 \end{pmatrix}$ senkrecht aufeinander?', ergebnis: '(6-2)/4', hinweise: ['Senkrecht bedeutet: Das Skalarprodukt ist 0.', 'Stelle die Gleichung $4t + 2 - 6 = 0$ auf.'], loesung: [{ text: 'Skalarprodukt gleich 0 setzen.', latex: '4t + 2 - 6 = 0' }, { text: 'Auflösen.', latex: 't = 1' }] }
+  - art: schritte
+    grad: 2
+    aufgabe: 'Berechne $\vec n = \begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix} \times \begin{pmatrix} 2 \\ 0 \\ 1 \end{pmatrix}$ und die Fläche des Parallelogramms.'
+    hinweise: ['Für die erste Koordinate deckst du die erste Zeile ab und rechnest über Kreuz.', 'Die zweite Koordinate ist $a_3b_1 - a_1b_3$.', 'Die Fläche ist die Länge von $\vec n$.']
+    teile: [{ frage: 'Erste Koordinate von $\vec n$?', ergebnis: '2*1-3*0' }, { frage: 'Zweite Koordinate?', ergebnis: '3*2-1*1' }, { frage: 'Dritte Koordinate?', ergebnis: '1*0-2*2' }, { frage: 'Flächeninhalt?', ergebnis: 'sqrt(2^2+5^2+(-4)^2)', toleranz: 0.01 }]
+    loesung: [{ text: 'Kreuzprodukt berechnen.', latex: '\vec n = \begin{pmatrix} 2 \cdot 1 - 3 \cdot 0 \\ 3 \cdot 2 - 1 \cdot 1 \\ 1 \cdot 0 - 2 \cdot 2 \end{pmatrix} = \begin{pmatrix} 2 \\ 5 \\ -4 \end{pmatrix}' }, { text: 'Betrag bilden.', latex: '|\vec n| = \sqrt{4 + 25 + 16} = \sqrt{45} = 3\sqrt{5} \approx 6{,}71' }]
+    irrtum: 'Bei der zweiten Koordinate wird oft das Vorzeichen vertauscht. Probe: $\vec n$ muss mit beiden Vektoren das Skalarprodukt 0 haben.'
+  - art: wahl
+    grad: 1
+    aufgabe: 'Es gilt $\vec a \cdot \vec b = -5$. Was weißt du über den Winkel zwischen $\vec a$ und $\vec b$?'
+    hinweise: ['Die Längen sind positiv.', 'Welches Vorzeichen hat also $\cos\varphi$?']
+    antworten: [{ t: 'Er ist größer als 90°.', richtig: true, weil: 'Der Kosinus muss negativ sein, und das ist zwischen 90° und 180° der Fall.' }, { t: 'Er ist kleiner als 90°.', weil: 'Dann wären Kosinus und Skalarprodukt positiv.' }, { t: 'Er ist genau 180°.', weil: 'Das ist möglich, folgt aber nicht. Dafür müsste zusätzlich $|\vec a|\,|\vec b| = 5$ gelten.' }]
+    loesung: [{ text: 'Das Vorzeichen kommt nur vom Kosinus.', latex: '\cos\varphi = \frac{-5}{|\vec a|\,|\vec b|} < 0 \;\Rightarrow\; 90^\circ < \varphi \le 180^\circ' }]
+  - { art: ordnen, grad: 2, aufgabe: 'Ordne den Beweis von $\vec a \cdot \vec b = |\vec a|\,|\vec b| \cos\varphi$ für $0^\circ < \varphi < 180^\circ$.', teile: ['Betrachte das Dreieck mit den Seiten $\vec a$, $\vec b$ und $\vec a - \vec b$.', 'Rechne in Koordinaten: $|\vec a - \vec b|^2 = |\vec a|^2 + |\vec b|^2 - 2\,\vec a \cdot \vec b$.', 'Vergleiche mit dem Kosinussatz: $|\vec a - \vec b|^2 = |\vec a|^2 + |\vec b|^2 - 2|\vec a||\vec b| \cos\varphi$.', 'Setze gleich und streiche $|\vec a|^2 + |\vec b|^2$.', 'Teile durch $-2$.'], hinweise: ['Am Anfang steht das Bild, am Ende die Umformung.', 'Gleichsetzen kann man erst, wenn beide Ausdrücke da sind.'], loesung: [{ text: 'Dreieck, Koordinaten, Kosinussatz, gleichsetzen, durch $-2$ teilen.' }] }
+verbindungen: [{ zu: vektoren, warum: 'Dort stehen Addition und Länge.' }, { zu: geraden-ebenen, warum: 'Normalenvektoren, Winkel und Abstände brauchen beide Produkte.' }, { zu: trigonometrie, warum: 'Der Kosinus im Skalarprodukt kommt von dort.' }, { zu: spektralsatz, warum: 'Dort werden Skalarprodukte allgemein untersucht.' }]
+quellen:
+  - { titel: 'Wikipedia: Skalarprodukt', url: 'https://de.wikipedia.org/wiki/Skalarprodukt', hinweis: 'Mit geometrischer und allgemeiner Definition.' }
+  - { titel: 'Wikipedia: Kreuzprodukt', url: 'https://de.wikipedia.org/wiki/Kreuzprodukt', hinweis: 'Eigenschaften und Identitäten.' }

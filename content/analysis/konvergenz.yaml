@@ -1,0 +1,114 @@
+id: konvergenz
+titel: Konvergenz von Folgen und Reihen
+fach: analysis
+stufe: 4
+grad: 2
+teaser: Was heißt „kommt beliebig nahe“ genau? Mit Epsilon wird aus einem Gefühl ein Beweis.
+umfasst: [Epsilon-N-Definition, Grenzwert, Cauchy-Folge, Teilfolge, Häufungswert, Satz von Bolzano-Weierstraß, monotone Konvergenz, Reihe, absolute Konvergenz, Quotientenkriterium, Wurzelkriterium, Majorantenkriterium, Leibniz-Kriterium, geometrische Reihe, harmonische Reihe]
+fragen: ['Wann hat eine Folge einen Grenzwert?', 'Kann eine Folge zwei Grenzwerte haben?', 'Wie prüft man, ob eine unendliche Summe endlich ist?', 'Warum divergiert die harmonische Reihe?']
+werkzeuge: [folgen]
+experimente:
+  - { titel: 'Ab hier für immer', werte: { a: 'n/(n+1)', reihe: false, grenze: '1', eps: 0.1, n: 30 }, auftrag: 'Ab welchem Index liegen alle Glieder im Streifen mit $\varepsilon = 0{,}1$? Mach den Streifen halb so breit.', beobachtung: 'Der Abstand ist $\frac{1}{n+1}$. Er ist kleiner als 0,1 ab $n = 10$ und kleiner als 0,05 ab $n = 20$. Zu jedem Streifen gibt es einen passenden Index.' }
+  - { titel: 'Zwei Lager', werte: { a: '(-1)^n+1/n', reihe: false, grenze: '1', eps: 0.3, n: 40 }, auftrag: 'Unendlich viele Glieder liegen im Streifen um 1. Konvergiert die Folge deshalb?', beobachtung: 'Nein. Die Glieder mit ungeradem Index sammeln sich bei −1 und verlassen den Streifen immer wieder. 1 und −1 sind Häufungswerte, einen Grenzwert gibt es nicht.' }
+  - { titel: 'Langsam ins Unendliche', werte: { a: '1/n', reihe: true, grenze: '4', eps: 0.2, n: 200 }, auftrag: 'Die Summanden gehen gegen 0. Bleibt die Summe $1 + \frac{1}{2} + \frac{1}{3} + \dots$ deshalb beschränkt?', beobachtung: 'Nein. Nach 30 Gliedern ist die Summe etwa 3,99, nach 200 etwa 5,88. Sie wächst über jede Schranke, nur sehr langsam.' }
+  - { titel: 'Nur ein Quadrat Unterschied', werte: { a: '1/n^2', reihe: true, grenze: 'pi^2/6', eps: 0.05, n: 50 }, auftrag: 'Vergleiche mit der vorigen Reihe. Wie groß ist der Abstand zu $\frac{\pi^2}{6}$ nach 50 Gliedern?', beobachtung: 'Diese Reihe konvergiert. Nach 50 Gliedern fehlen etwa 0,02 zum Grenzwert $\frac{\pi^2}{6} \approx 1{,}645$.' }
+ebenen:
+  einfach: |
+    Du gehst auf eine Wand zu und halbierst bei jedem Schritt den Abstand. Du kommst der Wand so nahe, wie du willst. Die Wand ist der **Grenzwert**.
+    Addierst du alle Schritte, erhältst du unendlich viele Zahlen. Trotzdem ist die Summe endlich, nämlich der Abstand vom Anfang.
+    Das klappt nicht immer. Werden die Schritte zu langsam kleiner, läufst du beliebig weit.
+  schule: |
+    Eine Folge **konvergiert** gegen $a$, wenn in jedem noch so schmalen Streifen um $a$ alle Glieder ab einem bestimmten Index liegen. Außerhalb dürfen nur endlich viele liegen.
+    - Zähler und Nenner durch die höchste Potenz des Nenners teilen hilft bei Brüchen.
+    - Die **geometrische Reihe** $1 + q + q^2 + \dots$ hat für $|q| < 1$ den Wert $\frac{1}{1-q}$.
+    - Die **harmonische Reihe** $1 + \frac{1}{2} + \frac{1}{3} + \dots$ hat keinen endlichen Wert.
+    Dass die Summanden gegen 0 gehen, ist für die Konvergenz einer Reihe notwendig, reicht aber nicht aus.
+  fortgeschritten: |
+    Kriterien für Reihen $\sum a_k$:
+    - **Majorante**: Ist $|a_k| \le b_k$ und konvergiert $\sum b_k$, so konvergiert $\sum a_k$ absolut.
+    - **Quotient**: Gilt $\left|\frac{a_{k+1}}{a_k}\right| \le q$ mit einem festen $q < 1$ für alle großen $k$, konvergiert die Reihe absolut.
+    - **Wurzel**: ebenso mit $\sqrt[k]{|a_k|} \le q < 1$.
+    - **Leibniz**: Ist $a_k \ge 0$ monoton fallend mit Grenzwert 0, so konvergiert $\sum (-1)^k a_k$.
+    Eine Reihe kann konvergieren, ohne absolut zu konvergieren. Beispiel: $1 - \frac{1}{2} + \frac{1}{3} - \dots = \ln 2$. Dann darf man die Summanden nicht beliebig umordnen.
+  universitaet: |
+    $(a_n)$ in einem [metrischen Raum](thema:metrische-raeume) $(X, d)$ konvergiert gegen $a$, wenn es zu jedem $\varepsilon > 0$ ein $N$ gibt mit $d(a_n, a) < \varepsilon$ für alle $n \ge N$. Sie heißt **Cauchy-Folge**, wenn $d(a_n, a_m) < \varepsilon$ für alle $n, m \ge N$. In $\mathbb{R}$ und $\mathbb{C}$ sind beide Begriffe gleichwertig, das ist die Vollständigkeit.
+    **Limes superior** $\limsup a_n = \lim_{n} \sup_{k \ge n} a_k$ ist für beschränkte reelle Folgen der größte Häufungswert. $(a_n)$ konvergiert genau dann, wenn $\limsup a_n = \liminf a_n \in \mathbb{R}$.
+    **Wurzelkriterium**: Ist $\limsup \sqrt[k]{|a_k|} < 1$, konvergiert $\sum a_k$ absolut, bei $> 1$ divergiert die Reihe. Beim Wert 1 ist keine Aussage möglich, wie $\sum \frac{1}{k}$ und $\sum \frac{1}{k^2}$ zeigen.
+    **Riemannscher Umordnungssatz**: Eine bedingt konvergente reelle Reihe lässt sich so umordnen, dass sie gegen jede vorgegebene reelle Zahl konvergiert.
+formeln:
+  - { name: Definition des Grenzwerts, latex: '\lim_{n \to \infty} a_n = a \iff \forall \varepsilon > 0\; \exists N \in \mathbb{N}\; \forall n \ge N\colon\; |a_n - a| < \varepsilon', aussage: 'Zu jeder Genauigkeit gibt es einen Index, ab dem sie immer eingehalten wird.', gilt: 'Für reelle und komplexe Folgen. $N$ darf von $\varepsilon$ abhängen.' }
+  - { name: Geometrische Reihe, latex: '\sum_{k=0}^{\infty} q^k = \frac{1}{1 - q}', aussage: 'Unendlich viele schrumpfende Summanden haben eine endliche Summe.', gilt: 'Genau für $|q| < 1$. Sonst divergiert die Reihe.' }
+  - { name: Quotientenkriterium, latex: '\left| \frac{a_{k+1}}{a_k} \right| \le q < 1 \text{ für alle } k \ge K \;\Longrightarrow\; \sum_{k} a_k \text{ konvergiert absolut}', aussage: 'Schrumpfen die Summanden mindestens so schnell wie eine geometrische Folge, konvergiert die Reihe.', gilt: 'Für $a_k \neq 0$ ab $K$, mit einem festen $q$, das nicht von $k$ abhängt. Nur $< 1$ für jeden Quotienten genügt nicht.' }
+beispiele:
+  - titel: Ein Grenzwert mit Beweis
+    gegeben: '$a_n = \frac{2n + 1}{n + 3}$'
+    gesucht: 'der Grenzwert und zu jedem $\varepsilon > 0$ ein passendes $N$'
+    methode: Epsilon-N-Definition
+    warum: 'Die Rechenregeln liefern den Grenzwert 2 schnell. Mit der Definition sieht man zusätzlich, wie schnell die Folge konvergiert.'
+    schritte:
+      - { text: 'Grenzwert vermuten: Zähler und Nenner durch $n$ teilen.', latex: 'a_n = \frac{2 + \frac{1}{n}}{1 + \frac{3}{n}} \to 2' }
+      - { text: 'Abstand zum Grenzwert vereinfachen.', latex: '|a_n - 2| = \left| \frac{2n + 1 - 2n - 6}{n + 3} \right| = \frac{5}{n + 3} < \frac{5}{n}' }
+      - { text: 'Zu $\varepsilon > 0$ ein $N$ wählen. Das gibt es nach dem archimedischen Prinzip.', latex: 'N \ge \frac{5}{\varepsilon} \;\Rightarrow\; |a_n - 2| < \frac{5}{n} \le \varepsilon \text{ für alle } n \ge N' }
+    ergebnis: 'Der Grenzwert ist 2. Für $\varepsilon = 0{,}01$ genügt $N = 500$. Kontrolle: $a_{500} = \frac{1001}{503} \approx 1{,}990$.'
+  - titel: Konvergenz einer Reihe
+    gegeben: '$\sum_{k=1}^{\infty} \frac{k}{2^k}$'
+    gesucht: ob die Reihe konvergiert
+    methode: Quotientenkriterium
+    warum: 'Im Nenner steht eine Potenz mit $k$ im Exponenten. Beim Quotienten kürzt sie sich fast ganz weg.'
+    schritte:
+      - { text: 'Quotient aufeinanderfolgender Summanden.', latex: '\frac{a_{k+1}}{a_k} = \frac{k+1}{2^{k+1}} \cdot \frac{2^k}{k} = \frac{1}{2}\left(1 + \frac{1}{k}\right)' }
+      - { text: 'Nach oben abschätzen für $k \ge 2$.', latex: '\frac{1}{2}\left(1 + \frac{1}{k}\right) \le \frac{3}{4} < 1' }
+    ergebnis: 'Die Reihe konvergiert absolut. Ihr Wert ist 2. Die ersten fünf Summanden ergeben schon $\frac{1}{2} + \frac{1}{2} + \frac{3}{8} + \frac{1}{4} + \frac{5}{32} \approx 1{,}78$.'
+beweise:
+  - id: grenzwert-eindeutig
+    titel: Eindeutigkeit des Grenzwerts
+    satz: 'Konvergiert eine reelle Folge $(a_n)$ gegen $a$ und gegen $b$, so ist $a = b$.'
+    voraussetzungen: ['$\lim a_n = a$ und $\lim a_n = b$ mit $a, b \in \mathbb{R}$, im Sinn der Definition mit $\varepsilon$ und $N$.']
+    idee: 'Lägen $a$ und $b$ auseinander, könnte man um beide so schmale Streifen legen, dass sie sich nicht berühren. Kein Glied kann in beiden liegen.'
+    schritte:
+      - { aussage: 'Angenommen, $a \neq b$. Setze $\varepsilon$ gleich dem halben Abstand.', latex: '\varepsilon = \frac{|a - b|}{2} > 0', grund: 'Beweis durch Widerspruch', warum: 'Weil $a \neq b$ angenommen ist, ist $\varepsilon$ wirklich positiv und darf in die Definition eingesetzt werden.' }
+      - { aussage: 'Es gibt $N_1$ und $N_2$, ab denen die Glieder nahe bei $a$ und nahe bei $b$ liegen.', latex: '|a_n - a| < \varepsilon \;\; (n \ge N_1), \qquad |a_n - b| < \varepsilon \;\; (n \ge N_2)', grund: 'Definition des Grenzwerts, zweimal angewandt', warum: 'Beide Konvergenzen sind vorausgesetzt und gelten für jedes positive $\varepsilon$.' }
+      - { aussage: 'Wähle einen Index, für den beides gilt.', latex: 'n = \max(N_1, N_2)', grund: 'Maximum zweier natürlicher Zahlen', warum: 'Dann ist $n \ge N_1$ und $n \ge N_2$.' }
+      - { aussage: 'Der Abstand von $a$ und $b$ ist kleiner als er selbst.', latex: '|a - b| \le |a - a_n| + |a_n - b| < 2\varepsilon = |a - b|', grund: Dreiecksungleichung, warum: 'Man schiebt $a_n$ dazwischen. Das Ergebnis $|a - b| < |a - b|$ ist unmöglich.' }
+    schluss: 'Die Annahme $a \neq b$ war falsch. Deshalb darf man von **dem** Grenzwert sprechen und $\lim a_n = a$ schreiben. Der Beweis gilt wörtlich in jedem metrischen Raum.'
+  - id: bolzano-weierstrass
+    titel: Satz von Bolzano und Weierstraß
+    satz: 'Jede beschränkte reelle Folge hat eine konvergente Teilfolge.'
+    voraussetzungen: ['$(a_n)_{n \in \mathbb{N}}$ ist eine reelle Folge, und es gibt $l_0 \le r_0$ mit $a_n \in [l_0, r_0]$ für alle $n$.', 'In $\mathbb{R}$ gilt das Supremumsaxiom.']
+    idee: 'Das Intervall immer wieder halbieren und die Hälfte behalten, in der unendlich viele Glieder liegen. Die Intervalle ziehen sich auf einen Punkt zusammen.'
+    schritte:
+      - { aussage: 'Es gibt Intervalle $I_k = [l_k, r_k]$, die ineinander liegen, sich in der Länge halbieren und jeweils $a_n$ für unendlich viele Indizes $n$ enthalten.', latex: 'I_0 \supseteq I_1 \supseteq I_2 \supseteq \dots, \qquad r_k - l_k = \frac{r_0 - l_0}{2^k}', grund: 'Rekursive Konstruktion durch Halbieren', warum: '$I_0$ enthält alle Glieder. Teilt man $I_k$ in zwei Hälften, muss mindestens eine davon Glieder für unendlich viele Indizes enthalten, sonst wären es in $I_k$ nur endlich viele. Diese Hälfte wird $I_{k+1}$.' }
+      - { aussage: 'Jeder rechte Rand ist eine obere Schranke für alle linken Ränder.', latex: 'l_j \le r_k \quad \text{für alle } j, k', grund: 'Schachtelung der Intervalle', warum: 'Mit $m = \max(j, k)$ gilt $l_j \le l_m \le r_m \le r_k$, denn linke Ränder wachsen und rechte fallen.' }
+      - { aussage: 'Das Supremum $s$ der linken Ränder liegt in allen Intervallen.', latex: 's = \sup\{l_j : j \in \mathbb{N}\}, \qquad l_k \le s \le r_k \text{ für alle } k', grund: Supremumsaxiom, warum: 'Die Menge ist nicht leer und nach Schritt 2 beschränkt. $s$ ist obere Schranke, also $l_k \le s$. Es ist die kleinste, und $r_k$ ist auch eine, also $s \le r_k$.' }
+      - { aussage: 'Wähle nacheinander Indizes $n_0 < n_1 < n_2 < \dots$ mit $a_{n_k} \in I_k$.', latex: 'a_{n_k} \in I_k, \quad n_{k+1} > n_k', grund: 'Schritt 1', warum: 'In $I_{k+1}$ liegen Glieder zu unendlich vielen Indizes. Also gibt es darunter einen, der größer als $n_k$ ist. So entsteht eine echte Teilfolge.' }
+      - { aussage: 'Diese Teilfolge konvergiert gegen $s$.', latex: '|a_{n_k} - s| \le r_k - l_k = \frac{r_0 - l_0}{2^k} \le \frac{r_0 - l_0}{1 + k} \to 0', grund: '[Bernoulli-Ungleichung](beweis:bernoulli-ungleichung) $2^k \ge 1 + k$ und [archimedisches Prinzip](beweis:archimedisches-prinzip)', warum: '$a_{n_k}$ und $s$ liegen beide in $I_k$, ihr Abstand ist also höchstens die Länge des Intervalls.' }
+    schluss: 'Der Grenzwert $s$ der Teilfolge ist ein Häufungswert der Folge. Ohne Beschränktheit ist der Satz falsch, wie $a_n = n$ zeigt. Im $\mathbb{R}^d$ gilt er ebenfalls: Man wählt nacheinander Teilfolgen für jede Koordinate.'
+  - id: quotientenkriterium
+    titel: Quotientenkriterium
+    satz: 'Gibt es ein $q < 1$ und ein $K$ mit $a_k \neq 0$ und $\left|\frac{a_{k+1}}{a_k}\right| \le q$ für alle $k \ge K$, so konvergiert $\sum a_k$ absolut.'
+    voraussetzungen: ['$(a_k)$ ist eine reelle Folge mit $a_k \neq 0$ für $k \ge K$.', '$q$ hängt nicht von $k$ ab, und es gilt $0 < q < 1$. Das Vorzeichen von $q$ ist klar, weil Beträge ungleich 0 positiv sind.', 'Beschränkte monotone Folgen konvergieren.']
+    idee: 'Die Summanden mit einer geometrischen Folge vergleichen und deren bekannte Summe als Schranke benutzen.'
+    schritte:
+      - { aussage: 'Ab $K$ sind die Beträge durch eine geometrische Folge beschränkt.', latex: '|a_{K+j}| \le q^j\,|a_K| \quad \text{für alle } j \ge 0', grund: 'Vollständige Induktion nach $j$', warum: 'Für $j = 0$ steht Gleichheit da. Im Schritt ist $|a_{K+j+1}| \le q\,|a_{K+j}| \le q^{j+1}|a_K|$.' }
+      - { aussage: 'Die Summen der Beträge ab $K$ sind beschränkt.', latex: '\sum_{j=0}^{m} |a_{K+j}| \le |a_K| \sum_{j=0}^{m} q^j = |a_K|\,\frac{1 - q^{m+1}}{1 - q} \le \frac{|a_K|}{1 - q}', grund: 'Summenformel der geometrischen Reihe', warum: 'Der Nenner ist positiv, weil $q < 1$ ist. Die Schranke hängt nicht von $m$ ab.' }
+      - { aussage: 'Die Reihe der Beträge konvergiert.', latex: '\sum_{k} |a_k| < \infty', grund: 'Satz von der monotonen Konvergenz', warum: 'Partialsummen nichtnegativer Summanden wachsen monoton, und sie sind beschränkt. Die endlich vielen Summanden vor $K$ ändern daran nichts.' }
+    schluss: 'Die Reihe konvergiert absolut. Absolut konvergente reelle Reihen konvergieren auch selbst, denn $a_k = (a_k + |a_k|) - |a_k|$ und beide Teile haben nach dem Majorantenkriterium eine endliche Summe.'
+fehler:
+  - { falsch: 'Gehen die Summanden gegen 0, dann konvergiert die Reihe.', richtig: 'Das ist nur notwendig. Bei der harmonischen Reihe gehen die Summanden gegen 0, die Summe wächst trotzdem unbeschränkt. Man sieht es an den Blöcken $\frac{1}{3} + \frac{1}{4} \ge \frac{1}{2}$, $\frac{1}{5} + \dots + \frac{1}{8} \ge \frac{1}{2}$ und so weiter.' }
+  - { falsch: 'Liegen unendlich viele Glieder nahe bei $a$, so ist $a$ der Grenzwert.', richtig: 'Dann ist $a$ nur ein Häufungswert. Beim Grenzwert müssen alle Glieder ab einem Index nahe bei $a$ liegen.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Bestimme $\lim\limits_{n \to \infty} \frac{4n^2 - n}{2n^2 + 3}$.', ergebnis: '4/2', hinweise: ['Teile Zähler und Nenner durch $n^2$.', '$\frac{1}{n}$ und $\frac{3}{n^2}$ gehen gegen 0.'], loesung: [{ text: 'Höchste Potenz ausklammern und kürzen.', latex: '\frac{4 - \frac{1}{n}}{2 + \frac{3}{n^2}} \to \frac{4}{2} = 2' }] }
+  - { art: zahl, grad: 2, aufgabe: 'Es ist $a_n = \frac{n}{n+1}$. Bestimme das kleinste $N$, so dass $|a_n - 1| < \frac{1}{100}$ für alle $n \ge N$ gilt.', ergebnis: '100', hinweise: ['Vereinfache zuerst den Abstand.', '$|a_n - 1| = \frac{1}{n+1}$', 'Wann ist $n + 1 > 100$?'], loesung: [{ text: 'Abstand berechnen.', latex: '\left| \frac{n}{n+1} - 1 \right| = \frac{1}{n+1}' }, { text: 'Ungleichung lösen.', latex: '\frac{1}{n+1} < \frac{1}{100} \iff n > 99' }, { text: 'Das kleinste $N$ ist 100.' }], irrtum: 'Für $n = 99$ ist der Abstand genau $\frac{1}{100}$, also nicht kleiner.' }
+  - { art: zahl, grad: 1, aufgabe: 'Welchen Wert hat die Reihe $\sum_{k=0}^{\infty} \left(\frac{2}{3}\right)^k$?', ergebnis: '1/(1-2/3)', hinweise: ['Es ist eine geometrische Reihe.', 'Setze $q = \frac{2}{3}$ in $\frac{1}{1-q}$ ein.'], loesung: [{ text: 'Summenformel, erlaubt wegen $|q| < 1$.', latex: '\frac{1}{1 - \frac{2}{3}} = 3' }], irrtum: 'Beginnt die Summe erst bei $k = 1$, fehlt der Summand 1 und der Wert ist 2.' }
+  - art: wahl
+    grad: 2
+    aufgabe: Welche dieser Reihen konvergiert?
+    hinweise: ['Prüfe zuerst, ob die Summanden überhaupt gegen 0 gehen.', 'Bei wechselnden Vorzeichen hilft das Leibniz-Kriterium.']
+    antworten: [{ t: '$\sum_{k=1}^{\infty} \frac{(-1)^k}{k}$', richtig: true, weil: 'Leibniz-Kriterium: $\frac{1}{k}$ fällt monoton gegen 0.' }, { t: '$\sum_{k=1}^{\infty} \frac{k}{k+1}$', weil: 'Die Summanden gehen gegen 1, nicht gegen 0.' }, { t: '$\sum_{k=1}^{\infty} \frac{1}{\sqrt{k}}$', weil: 'Es ist $\frac{1}{\sqrt{k}} \ge \frac{1}{k}$. Die harmonische Reihe ist eine divergente Minorante.' }]
+    loesung: [{ text: 'Nur die alternierende Reihe erfüllt ein Konvergenzkriterium. Ihr Wert ist $-\ln 2$.' }]
+  - { art: text, grad: 2, aufgabe: 'Eine Reihe konvergiert, die Reihe ihrer Beträge aber nicht. Wie nennt man diese Art der Konvergenz?', akzeptiert: [bedingt konvergent, bedingt, bedingte Konvergenz, nicht absolut konvergent], hinweise: ['Es ist das Gegenstück zur absoluten Konvergenz.', 'Das gesuchte Wort beginnt mit „be“.'], loesung: [{ text: 'Sie heißt bedingt konvergent. Beispiel ist die alternierende harmonische Reihe.' }] }
+  - { art: ordnen, grad: 2, aufgabe: 'Ordne den Beweis, dass eine Folge höchstens einen Grenzwert hat.', teile: ['Angenommen, $a_n \to a$ und $a_n \to b$ mit $a \neq b$.', 'Setze $\varepsilon = \frac{|a-b|}{2} > 0$.', 'Wähle zu diesem $\varepsilon$ Indizes $N_1$ für $a$ und $N_2$ für $b$.', 'Betrachte ein Glied $a_n$ mit $n \ge N_1$ und $n \ge N_2$.', 'Die Dreiecksungleichung liefert $|a - b| < 2\varepsilon = |a - b|$, ein Widerspruch.'], hinweise: ['Das $\varepsilon$ braucht den Abstand von $a$ und $b$.', 'Die Indizes hängen von $\varepsilon$ ab.'], loesung: [{ text: 'Annahme, Epsilon, Indizes, gemeinsames Glied, Widerspruch.' }] }
+verbindungen: [{ zu: reelle-zahlen-induktion, warum: 'Vollständigkeit und Bernoulli stecken in den Beweisen.' }, { zu: folgen-grenzwerte, warum: 'Der anschauliche Einstieg.' }, { zu: stetigkeit, warum: 'Stetigkeit lässt sich mit konvergenten Folgen beschreiben.' }, { zu: taylor, warum: 'Potenzreihen sind Reihen mit einer Variablen.' }]
+quellen:
+  - { titel: 'Wikibooks: Mathe für Nicht-Freaks, Analysis 1', url: 'https://de.wikibooks.org/wiki/Mathe_für_Nicht-Freaks:_Analysis_1', hinweis: 'Freies Lehrbuch mit ausführlichen Beweisen.' }
+  - { titel: 'Wikipedia: Satz von Bolzano-Weierstraß', url: 'https://de.wikipedia.org/wiki/Satz_von_Bolzano-Weierstraß', hinweis: 'Mit Verallgemeinerungen.' }

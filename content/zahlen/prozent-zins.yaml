@@ -1,0 +1,86 @@
+id: prozent-zins
+titel: Prozente und Zinsen
+fach: zahlen
+stufe: 2
+grad: 2
+teaser: Erst 20 % teurer, dann 20 % billiger. Und trotzdem ist der Preis nicht der alte.
+umfasst: [Prozent, Grundwert, Prozentwert, Prozentsatz, Rabatt, Mehrwertsteuer, Wachstumsfaktor, Zinsen, Zinseszins, Tageszinsen, Promille, Prozentpunkte]
+fragen: ['Wie berechnet man Prozente?', 'Was ist der Unterschied zwischen Zinsen und Zinseszins?', 'Was sind Prozentpunkte?', 'Wie lange dauert es, bis sich Geld verdoppelt?']
+werkzeuge: [prozent]
+experimente:
+  - { titel: 'Fünfzehn von hundert', werte: { modus: anteil, g: 240, p: 15 }, auftrag: 'Wie viel sind 15 % von 240? Überlege zuerst, wie viel ein einziges Feld wert ist.', beobachtung: '1 % sind 2,4. Fünfzehn Felder sind 15 · 2,4 = 36.' }
+  - { titel: 'Hin und nicht zurück', werte: { modus: aenderung, g: 250, p: 20 }, auftrag: 'Ein Preis von 250 € steigt um 20 %. Merke dir das Ergebnis. Stelle es als neuen Grundwert ein und senke um 20 %.', beobachtung: 'Aus 250 € werden 300 €, danach aber 240 €. Beim zweiten Mal sind die 20 % von 300 € genommen, also von mehr.' }
+  - { titel: 'Zinsen auf Zinsen', werte: { modus: zinsen, g: 1000, p: 5, jahre: 20, zinseszins: true }, auftrag: 'Vergleiche 1000 € zu 5 % nach 20 Jahren mit und ohne Zinseszins.', beobachtung: 'Ohne Zinseszins sind es genau 2000 €. Mit Zinseszins sind es etwa 2653 €, weil die gutgeschriebenen Zinsen selbst Zinsen bringen.' }
+ebenen:
+  einfach: |
+    **Prozent** heißt „von hundert“. 1 % ist ein Hundertstel, $15\,\% = \frac{15}{100} = 0{,}15$.
+    Stell dir 100 gleiche Felder vor. 25 % sind 25 Felder, also ein Viertel. 50 % sind die Hälfte.
+    Prozente beziehen sich immer auf ein **Ganzes**. 10 % von 20 € sind 2 €, 10 % von 500 € sind 50 €.
+  schule: |
+    - **Grundwert** $G$: das Ganze, 100 %.
+    - **Prozentsatz** $p\,\%$: der Anteil.
+    - **Prozentwert** $W$: was der Anteil ausmacht.
+    Es gilt $W = G \cdot \frac{p}{100}$. Umgestellt: $G = \frac{100 \cdot W}{p}$ und $p = \frac{100 \cdot W}{G}$.
+    Für Veränderungen nimmst du den **Wachstumsfaktor**: 19 % mehr heißt mal $1{,}19$, 30 % weniger heißt mal $0{,}7$.
+    Bei **Zinsen** ist das Kapital der Grundwert. Bleiben die Zinsen auf dem Konto, werden sie im nächsten Jahr mitverzinst. Das ist der **Zinseszins**.
+  fortgeschritten: |
+    Mehrere Änderungen nacheinander multiplizieren sich: $+20\,\%$ und dann $-20\,\%$ ergibt $1{,}2 \cdot 0{,}8 = 0{,}96$, also 4 % weniger. Prozentsätze darf man dabei nicht addieren.
+    Nach $n$ Jahren ist das Kapital $K_n = K_0 \cdot q^n$ mit $q = 1 + \frac{p}{100}$, denn jedes Jahr kommt derselbe Faktor dazu. Das ist [exponentielles Wachstum](thema:potenz-exponential).
+    Die Verdopplungszeit löst $q^n = 2$. Als **Faustregel** gilt $n \approx \frac{70}{p}$ für kleine Zinssätze. Bei 5 % sind das 14 Jahre, genau sind es etwa $14{,}2$.
+    Steigt ein Zinssatz von 4 % auf 5 %, sind das 1 **Prozentpunkt**, aber 25 **Prozent**.
+  universitaet: |
+    Prozentrechnung ist die lineare Abbildung $G \mapsto \frac{p}{100} \cdot G$. Eine relative Änderung ist die Multiplikation mit einem Faktor $q > 0$. Änderungen hintereinander auszuführen entspricht der Gruppe $(\mathbb{R}_{>0}, \cdot)$. Die Umkehrung von $+20\,\%$ ist deshalb $q^{-1} = \frac{5}{6}$, also rund $-16{,}7\,\%$.
+    Der Logarithmus macht daraus eine Addition. Darum rechnet die Finanzmathematik oft mit **logarithmischen Renditen** $\ln q$.
+    Wird der Jahreszins $r$ in $m$ Teilen gutgeschrieben, wächst das Kapital um den Faktor $\left(1 + \frac{r}{m}\right)^m$. Für $m \to \infty$ geht er gegen $e^r$, die **stetige Verzinsung**. Für $r = 1$ entsteht so die Zahl $e$.
+    Die Verdopplungszeit ist $\frac{\ln 2}{\ln(1 + r)}$. Aus $\ln(1 + r) \approx r$ für kleine $r$ und $\ln 2 \approx 0{,}693$ folgt die Faustregel mit der 70.
+formeln:
+  - { name: Prozentwert, latex: 'W = G \cdot \frac{p}{100}', aussage: 'Prozentwert gleich Grundwert mal Prozentsatz.', gilt: 'Der Grundwert $G$ muss das Ganze sein, auf das sich die Prozente beziehen.' }
+  - { name: Wachstumsfaktor, latex: 'q = 1 + \frac{p}{100}', aussage: 'Der neue Wert ist der alte mal $q$. Bei einer Abnahme ist $p$ negativ.', gilt: 'Für $p > -100$.' }
+  - { name: Zinseszins, latex: 'K_n = K_0 \cdot \left(1 + \frac{p}{100}\right)^n', aussage: 'Jedes Jahr wird das ganze Kapital mit demselben Faktor multipliziert.', gilt: 'Bei gleichbleibendem Zinssatz $p\,\%$ pro Jahr, ohne Einzahlungen und Abhebungen.' }
+  - { name: Tageszinsen, latex: 'Z = K \cdot \frac{p}{100} \cdot \frac{t}{360}', aussage: 'Für einen Teil des Jahres bekommt man den entsprechenden Teil der Jahreszinsen.', gilt: 'Nach der kaufmännischen Methode mit 30 Tagen je Monat und 360 Tagen je Jahr. Andere Zählweisen sind üblich.' }
+beispiele:
+  - titel: Der Preis vor dem Rabatt
+    gegeben: 'Ein Fahrrad kostet nach 15 % Rabatt noch 408 €.'
+    gesucht: der ursprüngliche Preis
+    methode: Mit dem Wachstumsfaktor rückwärts rechnen
+    warum: Gesucht ist der Grundwert. Die 408 € sind 85 % davon, nicht 100 %. Darum darf man nicht einfach 15 % von 408 € aufschlagen.
+    schritte:
+      - { text: 'Faktor für 15 % weniger.', latex: 'q = 1 - 0{,}15 = 0{,}85' }
+      - { text: 'Gleichung aufstellen.', latex: 'G \cdot 0{,}85 = 408' }
+      - { text: 'Nach $G$ auflösen.', latex: 'G = 408 : 0{,}85 = 480' }
+    ergebnis: '480 €. Probe: 15 % von 480 € sind 72 €, und $480 - 72 = 408$.'
+  - titel: Sparen mit Zinseszins
+    gegeben: '2000 € werden 4 Jahre zu 3 % angelegt, die Zinsen bleiben auf dem Konto.'
+    gesucht: das Kapital nach 4 Jahren
+    methode: Zinseszinsformel
+    warum: Der Zinssatz ist jedes Jahr gleich, und es wird nichts eingezahlt oder abgehoben. Damit sind alle Voraussetzungen erfüllt.
+    schritte:
+      - { text: 'Wachstumsfaktor bestimmen.', latex: 'q = 1 + \frac{3}{100} = 1{,}03' }
+      - { text: 'Vier Jahre einsetzen.', latex: 'K_4 = 2000 \cdot 1{,}03^4 = 2000 \cdot 1{,}12550881' }
+      - { text: 'Auf Cent runden.', latex: 'K_4 \approx 2251{,}02' }
+    ergebnis: 'Rund 2251,02 €. Ohne Zinseszins wären es $2000 + 4 \cdot 60 = 2240$ €. Mit Zinseszins muss es etwas mehr sein.'
+fehler:
+  - { falsch: 'Erst 20 % mehr, dann 20 % weniger, das hebt sich auf.', richtig: 'Der zweite Prozentsatz bezieht sich auf einen anderen Grundwert. Es bleiben $1{,}2 \cdot 0{,}8 = 0{,}96$, also 96 %.' }
+  - { falsch: 'Von 408 € nach 15 % Rabatt kommt man zurück, indem man 15 % aufschlägt.', richtig: 'Das ergibt $469{,}20$ €. Richtig ist $408 : 0{,}85 = 480$ €.' }
+  - { falsch: 'Die Zustimmung stieg von 40 % auf 50 %, also um 10 %.', richtig: 'Es sind 10 Prozentpunkte. Bezogen auf die alten 40 % sind es 25 %.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'In einer Schule mit 640 Schülern fahren 35 % mit dem Rad. Wie viele sind das?', ergebnis: '640*0,35', hinweise: ['Was ist hier das Ganze?', '10 % sind 64. Wie viel sind dann 5 %?'], loesung: [{ text: 'Grundwert mal Prozentsatz.', latex: '640 \cdot 0{,}35 = 224' }] }
+  - art: schritte
+    grad: 1
+    aufgabe: 'Eine Jacke kostet 80 € und wird um 25 % reduziert.'
+    hinweise: ['25 % sind ein Viertel.', 'Den Rabatt ziehst du vom alten Preis ab.']
+    teile: [{ frage: 'Wie hoch ist der Rabatt?', ergebnis: '80*0,25', einheit: '€' }, { frage: 'Was kostet die Jacke jetzt?', ergebnis: '80*0,75', einheit: '€' }]
+    loesung: [{ text: 'Rabatt.', latex: '80 \cdot 0{,}25 = 20' }, { text: 'Neuer Preis, direkt auch mit dem Faktor 0,75.', latex: '80 - 20 = 80 \cdot 0{,}75 = 60' }]
+  - { art: zahl, grad: 2, aufgabe: '18 Kinder einer Klasse haben ein Haustier. Das sind 60 % der Klasse. Wie viele Kinder sind in der Klasse?', ergebnis: '18/0,6', hinweise: ['Gesucht ist der Grundwert.', 'Wenn 60 % genau 18 sind, wie viel sind dann 10 %?'], loesung: [{ text: 'Durch den Prozentsatz teilen.', latex: 'G = 18 : 0{,}6 = 30' }], irrtum: '$18 \cdot 0{,}6 = 10{,}8$ kann nicht stimmen, denn die ganze Klasse ist größer als 18.' }
+  - art: wahl
+    grad: 2
+    aufgabe: 'Ein Preis steigt um 10 % und sinkt danach um 10 %. Wie ist er am Ende im Vergleich zum Anfang?'
+    hinweise: ['Rechne mit einem Beispiel, etwa 100 €.', 'Die zweiten 10 % beziehen sich auf 110 €.']
+    antworten: [{ t: '1 % niedriger', richtig: true, weil: 'Es gilt $1{,}1 \cdot 0{,}9 = 0{,}99$.' }, { t: gleich, weil: 'Prozentsätze mit verschiedenen Grundwerten heben sich nicht auf.' }, { t: '1 % höher', weil: 'Es werden 11 € abgezogen, aber nur 10 € aufgeschlagen (bei 100 €).' }]
+    loesung: [{ text: 'Die Faktoren multiplizieren.', latex: '1{,}1 \cdot 0{,}9 = 0{,}99' }]
+  - { art: zahl, grad: 2, aufgabe: '1500 € werden 3 Jahre zu 2 % mit Zinseszins angelegt. Wie viel Euro sind es am Ende? Runde auf Cent.', ergebnis: '1500*1,02^3', einheit: '€', toleranz: 0.006, hinweise: ['Der Faktor für ein Jahr ist $1{,}02$.', 'Multipliziere dreimal mit diesem Faktor.'], loesung: [{ text: 'Zinseszinsformel.', latex: 'K_3 = 1500 \cdot 1{,}02^3 = 1500 \cdot 1{,}061208 \approx 1591{,}81' }], irrtum: 'Genau 1590 € ergibt sich ohne Zinseszins.' }
+  - { art: formel, grad: 3, aufgabe: 'Ein Wert $G$ wird erst um $p\,\%$ erhöht und dann um $p\,\%$ gesenkt. Gib den Endwert an.', ergebnis: 'G*(1+p/100)*(1-p/100)', hinweise: ['Schreibe beide Änderungen als Faktor.', 'Der zweite Faktor ist $1 - \frac{p}{100}$.'], loesung: [{ text: 'Faktoren multiplizieren.', latex: 'G \left(1 + \frac{p}{100}\right)\left(1 - \frac{p}{100}\right)' }, { text: 'Mit der dritten binomischen Formel sieht man, dass der Endwert für $p \ne 0$ (und $G > 0$) immer kleiner ist.', latex: '= G \left(1 - \frac{p^2}{10\,000}\right)' }] }
+verbindungen: [{ zu: bruchrechnung, warum: 'Prozente sind Brüche mit dem Nenner 100.' }, { zu: dezimalzahlen, warum: 'Mit Faktoren wie 1,19 rechnet es sich am schnellsten.' }, { zu: proportionalitaet, warum: 'Der Prozentwert ist proportional zum Grundwert.' }, { zu: potenz-exponential, warum: 'Zinseszins ist exponentielles Wachstum.' }]
+quellen:
+  - { titel: 'OpenStax: Contemporary Mathematics', url: 'https://openstax.org/details/books/contemporary-mathematics', hinweis: 'Englisch, mit einem Kapitel zu Geld und Zinsen.' }
+  - { titel: 'Serlo: Mathematik', url: 'https://de.serlo.org/mathe', hinweis: 'Freie Lernplattform auf Deutsch.' }

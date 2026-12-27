@@ -1,0 +1,108 @@
+id: komplexe-zahlen
+titel: Komplexe Zahlen
+fach: algebra
+stufe: 4
+grad: 1
+teaser: Malnehmen heißt drehen. Mit dieser Idee wird die Wurzel aus −1 ganz anschaulich.
+umfasst: [imaginäre Einheit, Realteil, Imaginärteil, Gaußsche Zahlenebene, Betrag, Argument, Konjugierte, Polarform, Eulersche Formel, Satz von de Moivre, Einheitswurzeln, Fundamentalsatz der Algebra]
+fragen: ['Was ist die Wurzel aus −1?', 'Wozu braucht man imaginäre Zahlen?', 'Was passiert beim Multiplizieren komplexer Zahlen?', 'Wie viele dritte Wurzeln hat eine Zahl?']
+werkzeuge: [komplex]
+experimente:
+  - { titel: 'Produkt als Drehstreckung', werte: { op: mal, re: 2, im: 1, re2: 0.5, im2: 1 }, auftrag: 'Vergleiche Beträge und Winkel von z, w und dem Produkt.', beobachtung: 'Die Winkel 26,57° und 63,43° addieren sich zu 90°. Die Beträge multiplizieren sich zu 2,5. Das Ergebnis ist 2,5i, eine rein imaginäre Zahl.' }
+  - { titel: 'Mit i malnehmen', werte: { op: mal, re: 3, im: 1, re2: 0, im2: 1 }, auftrag: 'w ist hier die imaginäre Einheit i. Was macht sie mit z? Was passiert bei zweimal i?', beobachtung: 'Sie dreht z um 90° gegen den Uhrzeigersinn, der Betrag bleibt gleich. Zweimal drehen sind 180°, also Malnehmen mit −1. Deshalb ist i² = −1.' }
+  - { titel: 'Sechs Wurzeln aus 1', werte: { op: wurzel, re: 1, im: 0, n: 6 }, auftrag: 'Welche Figur bilden die Lösungen von w⁶ = 1? Ändere n.', beobachtung: 'Ein regelmäßiges Sechseck auf dem Einheitskreis, eine Ecke liegt bei 1. Allgemein entsteht ein regelmäßiges n-Eck.' }
+  - { titel: 'Auf dem Kreis bleiben', werte: { op: potenz, re: 0.6, im: 0.8, n: 8 }, auftrag: 'Diese Zahl hat den Betrag 1. Wo liegen ihre Potenzen? Ändere dann den Realteil auf 0,5.', beobachtung: 'Bei Betrag 1 bleiben alle Potenzen auf dem Einheitskreis, der Winkel wächst jedes Mal um 53,13°. Bei kleinerem Betrag läuft die Spirale nach innen.' }
+ebenen:
+  einfach: |
+    Auf dem Zahlenstrahl gibt es nur links und rechts. Malnehmen mit $-1$ dreht eine Zahl auf die andere Seite, das ist eine halbe Drehung.
+    Und eine Vierteldrehung? Dafür verlässt man den Strahl und nimmt eine ganze Ebene. Die Zahl, die eine Vierteldrehung macht, heißt **i**. Zweimal eine Vierteldrehung ist eine halbe, also ist $i \cdot i = -1$.
+  schule: |
+    Eine **komplexe Zahl** $z = a + bi$ hat einen Realteil $a$ und einen Imaginärteil $b$. Gerechnet wird wie mit Klammern, dazu gilt $i^2 = -1$.
+    - **Addieren**: Real- und Imaginärteile getrennt, wie bei Vektoren.
+    - **Multiplizieren**: ausmultiplizieren, $i^2$ durch $-1$ ersetzen.
+    - **Dividieren**: mit der **Konjugierten** $\overline{z} = a - bi$ des Nenners erweitern, denn $z \overline{z} = a^2 + b^2$ ist reell.
+    Jede quadratische Gleichung hat jetzt Lösungen. Aus $x^2 - 2x + 5 = 0$ wird $x = 1 \pm \sqrt{-4} = 1 \pm 2i$.
+  fortgeschritten: |
+    In **Polarform** ist $z = r(\cos\varphi + i\sin\varphi)$ mit dem Betrag $r = |z|$ und dem Winkel $\varphi$. Beim Multiplizieren werden Beträge multipliziert und Winkel addiert. Mit der **Eulerschen Formel** $e^{i\varphi} = \cos\varphi + i\sin\varphi$ ist das nur noch ein Potenzgesetz.
+    Daraus folgt der Satz von **de Moivre**: $(\cos\varphi + i\sin\varphi)^n = \cos(n\varphi) + i\sin(n\varphi)$. Vergleicht man Realteile, erhält man Formeln wie $\cos 2\varphi = \cos^2\varphi - \sin^2\varphi$.
+    Jede Zahl $w \ne 0$ hat genau $n$ verschiedene $n$-te Wurzeln. Vorsicht mit dem Wurzelzeichen: Im Komplexen gilt $\sqrt{a}\sqrt{b} = \sqrt{ab}$ nicht allgemein, sonst wäre $-1 = i \cdot i = \sqrt{(-1)(-1)} = 1$.
+  universitaet: |
+    $\mathbb{C}$ ist $\mathbb{R}^2$ mit $(a,b) + (c,d) = (a+c, b+d)$ und $(a,b)(c,d) = (ac - bd, ad + bc)$. Das ist ein Körper, isomorph zu $\mathbb{R}[x]/(x^2+1)$ und zum Ring der Matrizen $\begin{pmatrix} a & -b \\ b & a \end{pmatrix}$. Der Betrag ist multiplikativ: $|zw| = |z||w|$.
+    Es gibt **keine Anordnung**, die $\mathbb{C}$ zu einem angeordneten Körper macht. In einem solchen sind Quadrate nie negativ, also wären $1 = 1^2$ und $-1 = i^2$ beide positiv, ihre Summe aber 0.
+    Der **Fundamentalsatz der Algebra** (hier zitiert): Jedes nicht konstante Polynom mit komplexen Koeffizienten hat eine komplexe Nullstelle. $\mathbb{C}$ ist also **algebraisch abgeschlossen**, und jedes Polynom vom Grad $n \ge 1$ zerfällt in $n$ Linearfaktoren. Ein kurzer Beweis benutzt den Satz von Liouville aus der [Komplexen Analysis](thema:komplexe-analysis).
+    Bei reellen Koeffizienten treten nicht reelle Nullstellen in konjugierten Paaren auf, denn $p(\overline{z}) = \overline{p(z)}$. Darum hat jedes reelle Polynom ungeraden Grades mindestens eine reelle Nullstelle.
+formeln:
+  - { name: Polarform und Eulersche Formel, latex: 'z = a + bi = r(\cos\varphi + i \sin\varphi) = r\,e^{i\varphi}, \qquad r = \sqrt{a^2 + b^2}', aussage: 'Betrag und Winkel beschreiben eine komplexe Zahl genauso wie Real- und Imaginärteil.', gilt: 'Für alle $z \in \mathbb{C}$. Für $z \ne 0$ ist $\varphi$ bis auf Vielfache von $2\pi$ eindeutig.' }
+  - { name: Multiplikation in Polarform, latex: 'r\,e^{i\varphi} \cdot s\,e^{i\psi} = rs\,e^{i(\varphi + \psi)}', aussage: 'Beträge multiplizieren, Winkel addieren.', gilt: 'Für $r, s \ge 0$ und reelle $\varphi, \psi$.' }
+  - { name: Division, latex: '\frac{z}{w} = \frac{z\,\overline{w}}{|w|^2}', aussage: 'Mit der Konjugierten erweitern macht den Nenner reell.', gilt: 'Für $w \ne 0$.' }
+  - { name: Einheitswurzeln, latex: 'z^n = 1 \;\Leftrightarrow\; z = e^{2\pi i k/n}, \quad k = 0, 1, \dots, n-1', aussage: 'Die Lösungen bilden ein regelmäßiges $n$-Eck.', gilt: 'Für jedes $n \ge 1$.' }
+beispiele:
+  - titel: Eine komplexe Division
+    gegeben: '$\frac{3 + 2i}{1 - i}$'
+    gesucht: 'Realteil und Imaginärteil'
+    methode: Mit der Konjugierten erweitern
+    warum: '$(1 - i)(1 + i) = 2$ ist reell. Danach muss man nur noch durch eine reelle Zahl teilen.'
+    schritte:
+      - { text: 'Mit $1 + i$ erweitern.', latex: '\frac{(3 + 2i)(1 + i)}{(1 - i)(1 + i)}' }
+      - { text: 'Zähler ausmultiplizieren.', latex: '3 + 3i + 2i + 2i^2 = 1 + 5i' }
+      - { text: 'Durch den Nenner teilen.', latex: '\frac{1 + 5i}{2} = \tfrac12 + \tfrac52 i' }
+    ergebnis: '$\frac12 + \frac52 i$. Probe: $\left(\frac12 + \frac52 i\right)(1 - i) = \frac12 + \frac52 + \left(\frac52 - \frac12\right)i = 3 + 2i$.'
+  - titel: Eine hohe Potenz
+    gegeben: '$z = 1 + i$'
+    gesucht: '$z^{10}$'
+    methode: Polarform und Satz von de Moivre
+    warum: 'Zehnmal ausmultiplizieren wäre mühsam. In Polarform ist es eine Potenz und eine Multiplikation.'
+    schritte:
+      - { text: 'Betrag und Winkel.', latex: '|z| = \sqrt{2}, \qquad \varphi = \frac{\pi}{4}' }
+      - { text: 'Potenzieren.', latex: 'z^{10} = (\sqrt2)^{10}\, e^{i \cdot 10\pi/4} = 32\, e^{i \cdot 5\pi/2}' }
+      - { text: 'Volle Drehungen abziehen.', latex: '\frac{5\pi}{2} - 2\pi = \frac{\pi}{2} \;\Rightarrow\; z^{10} = 32i' }
+    ergebnis: '$32i$. Probe: $(1+i)^2 = 2i$, also $(2i)^5 = 32 i^5 = 32i$.'
+beweise:
+  - id: multiplikation-drehstreckung
+    titel: Beim Multiplizieren addieren sich die Winkel
+    satz: 'Für $z = r(\cos\varphi + i\sin\varphi)$ und $w = s(\cos\psi + i\sin\psi)$ gilt $zw = rs(\cos(\varphi+\psi) + i\sin(\varphi+\psi))$. Für $n \in \mathbb{N}$ folgt $(\cos\varphi + i\sin\varphi)^n = \cos(n\varphi) + i\sin(n\varphi)$.'
+    voraussetzungen: ['$r, s \ge 0$ und $\varphi, \psi \in \mathbb{R}$', 'Benutzt werden die Additionstheoreme für Sinus und Kosinus.']
+    idee: 'Ausmultiplizieren und in Real- und Imaginärteil die Additionstheoreme wiedererkennen.'
+    schritte:
+      - { aussage: 'Ausmultiplizieren mit $i^2 = -1$.', latex: 'zw = rs\left[(\cos\varphi\cos\psi - \sin\varphi\sin\psi) + i(\sin\varphi\cos\psi + \cos\varphi\sin\psi)\right]', grund: 'Distributivgesetz in $\mathbb{C}$', warum: '$\mathbb{C}$ ist ein Körper, die üblichen Rechenregeln gelten.' }
+      - { aussage: 'Additionstheoreme einsetzen.', latex: 'zw = rs\left(\cos(\varphi+\psi) + i\sin(\varphi+\psi)\right)', grund: 'Additionstheoreme', warum: 'Im Realteil steht genau $\cos(\varphi+\psi)$, im Imaginärteil genau $\sin(\varphi+\psi)$.' }
+      - { aussage: 'Induktionsanfang für die Potenz: $n = 0$.', latex: '(\cos\varphi + i\sin\varphi)^0 = 1 = \cos 0 + i \sin 0', grund: 'Definition der nullten Potenz', warum: 'Der Betrag von $\cos\varphi + i\sin\varphi$ ist 1, die Zahl ist also nicht 0.' }
+      - { aussage: 'Induktionsschritt: Mit einem weiteren Faktor multiplizieren.', latex: '(\cos n\varphi + i\sin n\varphi)(\cos\varphi + i\sin\varphi) = \cos((n+1)\varphi) + i\sin((n+1)\varphi)', grund: 'Induktionsvoraussetzung und Schritt 2 mit $r = s = 1$', warum: 'Der zweite Winkel ist $\varphi$, die Summe also $(n+1)\varphi$.' }
+    schluss: 'Multiplizieren mit $w \ne 0$ streckt die Ebene um $|w|$ und dreht sie um den Winkel von $w$.'
+  - id: n-te-wurzeln
+    titel: Jede Zahl ungleich 0 hat genau n verschiedene n-te Wurzeln
+    satz: 'Sei $w = s\,e^{i\psi}$ mit $s > 0$ und $n \ge 1$. Dann hat $z^n = w$ genau die $n$ verschiedenen Lösungen $z_k = \sqrt[n]{s}\, e^{i(\psi + 2\pi k)/n}$ mit $k = 0, \dots, n-1$.'
+    voraussetzungen: ['$w \in \mathbb{C}$, $w \ne 0$, $n \ge 1$ ganz', 'Zwei Zahlen $r e^{i\varphi}$ und $s e^{i\psi}$ mit $r, s > 0$ sind genau dann gleich, wenn $r = s$ ist und $\varphi - \psi$ ein ganzzahliges Vielfaches von $2\pi$ ist.']
+    idee: 'Setze $z$ in Polarform an und vergleiche Betrag und Winkel.'
+    schritte:
+      - { aussage: 'Jede Lösung ist ungleich 0 und hat eine Polarform.', latex: 'z = r\,e^{i\varphi},\ r > 0, \qquad z^n = r^n e^{i n \varphi}', grund: 'Satz von de Moivre', warum: 'Wäre $z = 0$, so wäre $z^n = 0 \ne w$.' }
+      - { aussage: 'Betrag und Winkel vergleichen.', latex: 'z^n = w \;\Leftrightarrow\; r^n = s \text{ und } n\varphi = \psi + 2\pi k \text{ für ein } k \in \mathbb{Z}', grund: 'Eindeutigkeit der Polarform', warum: 'Der Winkel ist nur bis auf volle Drehungen bestimmt.' }
+      - { aussage: 'Nach $r$ und $\varphi$ auflösen.', latex: 'r = \sqrt[n]{s}, \qquad \varphi = \frac{\psi}{n} + k \cdot \frac{2\pi}{n}', grund: 'Eindeutigkeit der positiven $n$-ten Wurzel', warum: '$r \mapsto r^n$ ist auf den positiven Zahlen bijektiv.' }
+      - { aussage: 'Zwei Werte $k$ und $l$ geben genau dann dieselbe Lösung, wenn $n$ ihre Differenz teilt.', latex: '\frac{2\pi k}{n} - \frac{2\pi l}{n} \in 2\pi\mathbb{Z} \;\Leftrightarrow\; n \mid k - l', grund: 'Eindeutigkeit der Polarform', warum: 'Also liefern $k = 0, \dots, n-1$ lauter verschiedene Lösungen, und jedes andere $k$ wiederholt eine davon.' }
+    schluss: 'Die Lösungen liegen auf einem Kreis mit Radius $\sqrt[n]{s}$ in gleichen Winkelabständen $\frac{2\pi}{n}$.'
+fehler:
+  - { falsch: 'Der Imaginärteil von $3 + 4i$ ist $4i$.', richtig: 'Er ist die reelle Zahl 4.' }
+  - { falsch: '$|3 + 4i| = 3 + 4 = 7$', richtig: 'Der Betrag ist der Abstand vom Nullpunkt: $\sqrt{3^2 + 4^2} = 5$.' }
+  - { falsch: 'Der Winkel ist immer $\arctan\frac{b}{a}$.', richtig: 'Das stimmt nur für $a > 0$. Für $z = -1 - i$ liefert der Arkustangens 45°, richtig sind 225° (oder −135°).' }
+aufgaben:
+  - { art: punkt, grad: 1, aufgabe: 'Markiere $(2 + i)(1 + i)$ in der Zahlenebene. Die waagrechte Achse zeigt den Realteil, die senkrechte den Imaginärteil.', x: [-4, 5], y: [-4, 5], ziele: [[1, 3]], hinweise: ['Multipliziere die Klammern aus.', '$2 + 2i + i + i^2$, und $i^2 = -1$.'], loesung: [{ text: 'Ausmultiplizieren.', latex: '(2+i)(1+i) = 2 + 3i + i^2 = 1 + 3i' }], irrtum: 'Wer nur Realteile und Imaginärteile einzeln multipliziert, erhält $(2 \mid 1)$. So funktioniert die Multiplikation nicht.' }
+  - art: schritte
+    grad: 2
+    aufgabe: 'Schreibe $\frac{5}{2 - i}$ in der Form $a + bi$.'
+    hinweise: ['Erweitere mit der Konjugierten $2 + i$.', 'Der Nenner wird $2^2 + 1^2 = 5$.']
+    teile: [{ frage: 'Wie groß ist der Realteil $a$?', ergebnis: '5*2/5' }, { frage: 'Wie groß ist der Imaginärteil $b$?', ergebnis: '5*1/5' }]
+    loesung: [{ text: 'Erweitern.', latex: '\frac{5(2 + i)}{(2 - i)(2 + i)} = \frac{10 + 5i}{5} = 2 + i' }]
+    irrtum: '$(2-i)(2+i) = 4 - i^2 = 5$, nicht 3.'
+  - { art: punkt, grad: 2, aufgabe: 'Markiere alle Lösungen von $z^4 = 16$.', x: [-3, 3], y: [-3, 3], ziele: [[2, 0], [0, 2], [-2, 0], [0, -2]], hinweise: ['Es gibt vier Lösungen auf einem Kreis.', 'Eine Lösung ist 2. Die anderen entstehen durch Drehen um 90°.'], loesung: [{ text: 'Betrag und Winkel.', latex: '|z| = \sqrt[4]{16} = 2, \qquad \varphi \in \{0°, 90°, 180°, 270°\}' }, { text: 'Die Lösungen sind', latex: '2,\ 2i,\ -2,\ -2i' }], irrtum: 'Im Reellen gibt es nur $\pm 2$. Im Komplexen hat jede Zahl ungleich 0 vier vierte Wurzeln.' }
+  - art: wahl
+    grad: 1
+    aufgabe: 'Was ist $i^{2026}$?'
+    hinweise: ['Die Potenzen von $i$ wiederholen sich nach vier Schritten.', '$2026 = 4 \cdot 506 + 2$']
+    antworten: [{ t: '$-1$', richtig: true, weil: 'Der Rest beim Teilen durch 4 ist 2, und $i^2 = -1$.' }, { t: '$1$', weil: 'Dafür müsste der Exponent durch 4 teilbar sein.' }, { t: '$i$', weil: 'Dafür müsste der Rest 1 sein.' }, { t: '$-i$', weil: 'Dafür müsste der Rest 3 sein.' }]
+    loesung: [{ text: 'Vier Vierteldrehungen sind eine volle Drehung.', latex: 'i^{2026} = (i^4)^{506} \cdot i^2 = -1' }]
+  - { art: zahl, grad: 1, aufgabe: 'Wie groß ist $|5 - 12i|$?', ergebnis: 'sqrt(5^2+12^2)', hinweise: ['Der Betrag ist der Abstand vom Nullpunkt.', 'Verwende den Satz des Pythagoras.'], loesung: [{ text: 'Pythagoras.', latex: '\sqrt{25 + 144} = \sqrt{169} = 13' }], irrtum: 'Das $i$ kommt nicht unter die Wurzel. $\sqrt{5^2 + (12i)^2}$ wäre $\sqrt{-119}$.' }
+  - { art: ordnen, grad: 3, aufgabe: 'Ordne den Beweis, dass $z^n = w$ für $w \ne 0$ genau $n$ Lösungen hat.', teile: ['$z = r e^{i\varphi}$ und $w = s e^{i\psi}$ in Polarform schreiben', '$z^n = r^n e^{in\varphi}$ mit $w$ vergleichen', 'Aus dem Vergleich $r = \sqrt[n]{s}$ und $\varphi = \frac{\psi + 2\pi k}{n}$ gewinnen', 'Feststellen, dass genau $k = 0, \dots, n-1$ verschiedene Zahlen liefern'], hinweise: ['Gezählt wird erst, wenn alle Lösungen bekannt sind.'], loesung: [{ text: 'Ansatz, Vergleich, Auflösen, Zählen.' }] }
+verbindungen: [{ zu: winkelfunktionen, warum: 'Die Additionstheoreme sind die Multiplikation in Polarform.' }, { zu: quadratische-gleichungen, warum: 'Auch bei negativer Diskriminante gibt es jetzt Lösungen.' }, { zu: komplexe-analysis, warum: 'Dort werden Funktionen komplexer Zahlen abgeleitet und integriert.' }, { zu: ringe-koerper, warum: 'Die komplexen Zahlen sind ein Faktorring reeller Polynome.' }]
+quellen:
+  - { titel: 'Wikipedia: Komplexe Zahl', url: 'https://de.wikipedia.org/wiki/Komplexe_Zahl' }
+  - { titel: 'OpenStax Precalculus 2e', url: 'https://openstax.org/details/books/precalculus-2e', hinweis: 'Englisch, mit einem Abschnitt zur Polarform.' }

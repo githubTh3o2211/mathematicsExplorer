@@ -1,0 +1,107 @@
+id: pythagoras
+titel: Satz des Pythagoras
+fach: geometrie
+stufe: 2
+grad: 2
+teaser: Vier gleiche Dreiecke, zweimal in denselben Rahmen gelegt. Mehr braucht der berühmteste Beweis der Geometrie nicht.
+umfasst: [rechtwinkliges Dreieck, Kathete, Hypotenuse, Quadratflächen, Umkehrung, Abstand zweier Punkte, Raumdiagonale, pythagoreische Zahlentripel, Höhensatz, Kathetensatz]
+fragen: ['Was sagt der Satz des Pythagoras?', 'Warum gilt $a^2 + b^2 = c^2$?', 'Wie prüfe ich, ob ein Winkel genau 90 Grad hat?', 'Wie berechnet man den Abstand zweier Punkte?']
+werkzeuge: [pythagoras, geometrie]
+experimente:
+  - { titel: Drei Quadrate, werte: { a: 3, b: 4, ansicht: quadrate }, auftrag: 'Zähle die Kästchen in den Quadraten über den kurzen Seiten. Vergleiche mit dem großen Quadrat.', beobachtung: '9 und 16 ergeben 25. Das große Quadrat hat also die Seitenlänge 5.' }
+  - { titel: Umlegen statt rechnen, werte: { a: 3, b: 4, ansicht: umlegen, t: 0 }, auftrag: 'Schiebe die vier Dreiecke im Rahmen von $t = 0$ bis $t = 1$. Was passiert mit der freien Fläche?', beobachtung: 'Der Rahmen und die vier Dreiecke bleiben gleich groß, also auch die freie Fläche. In der einen Lage ist sie $c^2$, in der anderen $a^2 + b^2$.' }
+  - { titel: Eine Länge jenseits der Brüche, werte: { a: 1, b: 1, ansicht: quadrate }, auftrag: 'Beide Katheten sind 1 lang. Wie lang ist die Hypotenuse?', beobachtung: 'Ihr Quadrat hat die Fläche 2, die Länge ist also $\sqrt{2} \approx 1{,}414$. Das ist keine rationale Zahl.' }
+ebenen:
+  einfach: |
+    Ein Dreieck mit einem rechten Winkel hat zwei kurze Seiten und eine lange. Die lange liegt dem rechten Winkel gegenüber.
+    Zeichne an jede Seite ein Quadrat. Dann passen die beiden kleinen Quadrate zusammen genau in das große. Das klappt bei jedem Dreieck mit rechtem Winkel und bei keinem anderen.
+    So findest du heraus, wie lang eine Abkürzung quer über die Wiese ist: 3 Schritte vor und 4 zur Seite sind auf direktem Weg nur 5.
+  schule: |
+    Die beiden Seiten am rechten Winkel heißen **Katheten** ($a$ und $b$), die Seite gegenüber ist die **Hypotenuse** ($c$), sie ist immer die längste.
+    Es gilt $a^2 + b^2 = c^2$.
+    - Hypotenuse gesucht: $c = \sqrt{a^2 + b^2}$
+    - Kathete gesucht: $a = \sqrt{c^2 - b^2}$
+    Die **Umkehrung** gilt auch: Erfüllen drei Seiten die Gleichung, so ist das Dreieck rechtwinklig. Auf Baustellen prüft man damit rechte Winkel, zum Beispiel mit 3 m, 4 m und 5 m.
+    Der Abstand der Punkte $(x_1 \mid y_1)$ und $(x_2 \mid y_2)$ ist $\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$.
+  fortgeschritten: |
+    Die Höhe auf die Hypotenuse teilt $c$ in die Abschnitte $p$ und $q$, wobei $p$ an $a$ und $q$ an $b$ liegt. Die beiden Teildreiecke sind zum ganzen Dreieck [ähnlich](thema:aehnlichkeit). Daraus folgen der **Kathetensatz** $a^2 = c \cdot p$ und $b^2 = c \cdot q$ sowie der **Höhensatz** $h^2 = p \cdot q$. Addiert man die beiden Kathetensätze, ergibt sich ein zweiter Beweis des Pythagoras: $a^2 + b^2 = c(p + q) = c^2$.
+    Für beliebige Dreiecke gilt der **Kosinussatz** $c^2 = a^2 + b^2 - 2ab \cos \gamma$. Bei $\gamma = 90^\circ$ fällt der letzte Term weg.
+    Ganze Zahlen wie $(3, 4, 5)$ oder $(5, 12, 13)$ heißen **pythagoreische Tripel**. Für natürliche Zahlen $m > n \ge 1$ liefert $(m^2 - n^2,\; 2mn,\; m^2 + n^2)$ immer ein Tripel.
+  universitaet: |
+    In einem Skalarproduktraum gilt für orthogonale Vektoren $\|x + y\|^2 = \|x\|^2 + \|y\|^2$. Das folgt aus $\|x + y\|^2 = \|x\|^2 + 2 \operatorname{Re} \langle x, y \rangle + \|y\|^2$. In reellen Räumen gilt auch die Umkehrung, in komplexen nicht: In $\mathbb{C}$ mit $\langle x, y \rangle = \overline{x} y$ erfüllen $x = 1$ und $y = i$ die Gleichung, sind aber nicht orthogonal.
+    Für eine Orthonormalbasis $(e_k)$ eines Hilbertraums wird daraus die **Parsevalsche Gleichung** $\|x\|^2 = \sum_k |\langle e_k, x \rangle|^2$, die Grundlage der [Fourier-Analyse](thema:fourier-laplace).
+    Der Satz ist innerhalb der absoluten Geometrie gleichwertig zum Parallelenaxiom. Auf der Einheitskugel tritt an seine Stelle $\cos c = \cos a \cos b$, was für kleine Seiten bis auf Terme höherer Ordnung in $c^2 = a^2 + b^2$ übergeht.
+formeln:
+  - { name: Satz des Pythagoras, latex: 'a^2 + b^2 = c^2', aussage: 'Die Quadrate über den Katheten sind zusammen so groß wie das Quadrat über der Hypotenuse.', gilt: 'Nur im rechtwinkligen Dreieck der Ebene, $c$ liegt dem rechten Winkel gegenüber.' }
+  - { name: Abstand zweier Punkte, latex: 'd = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}', aussage: 'Der direkte Weg ist die Hypotenuse, die Unterschiede in $x$ und $y$ sind die Katheten.', gilt: 'In einem rechtwinkligen Koordinatensystem mit gleichen Einheiten.' }
+  - { name: Raumdiagonale des Quaders, latex: 'd = \sqrt{a^2 + b^2 + c^2}', aussage: 'Pythagoras zweimal angewandt: erst am Boden, dann in die Höhe.', gilt: 'Für einen Quader mit den Kanten $a$, $b$, $c$.' }
+beispiele:
+  - titel: Die Leiter an der Wand
+    gegeben: 'Eine 5 m lange Leiter steht unten 1,4 m von der senkrechten Wand entfernt'
+    gesucht: 'Höhe, in der sie anlehnt'
+    methode: 'Satz des Pythagoras, nach einer Kathete aufgelöst'
+    warum: 'Wand und Boden bilden einen rechten Winkel. Die Leiter liegt ihm gegenüber und ist die Hypotenuse.'
+    schritte:
+      - { text: 'Gleichung aufstellen.', latex: 'h^2 + 1{,}4^2 = 5^2' }
+      - { text: 'Nach $h^2$ auflösen.', latex: 'h^2 = 25 - 1{,}96 = 23{,}04' }
+      - { text: 'Positive Wurzel ziehen, denn eine Länge ist nicht negativ.', latex: 'h = \sqrt{23{,}04} = 4{,}8' }
+    ergebnis: '4,8 m. Das ist etwas weniger als die Leiterlänge, wie es bei einer Kathete sein muss.'
+beweise:
+  - id: pythagoras
+    titel: Satz des Pythagoras
+    satz: 'In einem rechtwinkligen Dreieck mit den Katheten $a$, $b$ und der Hypotenuse $c$ gilt $a^2 + b^2 = c^2$.'
+    voraussetzungen: ['Das Dreieck liegt in der Ebene und hat zwischen $a$ und $b$ einen rechten Winkel.', 'Flächeninhalte kongruenter Figuren sind gleich, und Teilflächen darf man addieren.']
+    idee: 'Vier Kopien des Dreiecks in ein Quadrat mit der Seite $a + b$ legen und dessen Fläche auf zwei Arten berechnen.'
+    schritte:
+      - { aussage: 'Zeichne ein Quadrat mit der Seitenlänge $a + b$. Teile jede Seite reihum in die Abschnitte $a$ und $b$ und verbinde benachbarte Teilpunkte.', grund: Konstruktion, warum: 'Reihum heißt: An jeder Ecke des Quadrats stoßen ein Abschnitt $a$ und ein Abschnitt $b$ zusammen.' }
+      - { aussage: 'An den Ecken entstehen vier Dreiecke, die zum gegebenen Dreieck kongruent sind. Ihre dritte Seite ist jeweils $c$.', grund: Kongruenzsatz SWS, warum: 'Jedes hat die Seiten $a$ und $b$ und dazwischen den rechten Winkel des Quadrats.' }
+      - { aussage: 'Das Viereck in der Mitte hat vier Seiten der Länge $c$ und lauter rechte Winkel, ist also ein Quadrat.', latex: '180^\circ - (\alpha + \beta) = 180^\circ - 90^\circ = 90^\circ', grund: '[Winkelsumme im Dreieck](beweis:winkelsumme-dreieck)', warum: 'An jedem Teilpunkt liegen auf der Quadratseite die Winkel $\alpha$, der Innenwinkel des Vierecks und $\beta$ nebeneinander. Im rechtwinkligen Dreieck ist $\alpha + \beta = 90^\circ$.' }
+      - { aussage: 'Berechne die Fläche des großen Quadrats auf zwei Arten.', latex: '(a + b)^2 = c^2 + 4 \cdot \frac{ab}{2}', grund: Additivität des Flächeninhalts, warum: 'Das große Quadrat besteht lückenlos aus dem inneren Quadrat und den vier Dreiecken. Jedes Dreieck hat die Fläche $\frac{ab}{2}$.' }
+      - { aussage: 'Ausmultiplizieren und $2ab$ abziehen.', latex: 'a^2 + 2ab + b^2 = c^2 + 2ab \;\Rightarrow\; a^2 + b^2 = c^2', grund: Erste binomische Formel und Äquivalenzumformung, warum: 'Auf beiden Seiten wird dasselbe subtrahiert.' }
+    schluss: 'Der rechte Winkel wurde zweimal gebraucht: damit die Dreiecke in die Ecken passen und damit die Mitte ein Quadrat ist.'
+  - id: pythagoras-umkehrung
+    titel: Umkehrung des Satzes des Pythagoras
+    satz: 'Gilt für die Seiten eines Dreiecks $a^2 + b^2 = c^2$, so liegt der Seite $c$ ein rechter Winkel gegenüber.'
+    voraussetzungen: ['Ein Dreieck $ABC$ mit den Seitenlängen $a, b, c$ und $a^2 + b^2 = c^2$ ist gegeben.']
+    idee: 'Ein zweites Dreieck bauen, das sicher rechtwinklig ist, und zeigen, dass es zum ersten kongruent ist.'
+    schritte:
+      - { aussage: 'Konstruiere ein rechtwinkliges Dreieck mit den Katheten $a$ und $b$. Seine Hypotenuse sei $d$.', grund: Konstruktion mit SWS, warum: 'Zu zwei beliebigen positiven Längen und einem rechten Winkel dazwischen gibt es immer ein Dreieck.' }
+      - { aussage: 'Auf dieses Dreieck darf man den Satz des Pythagoras anwenden.', latex: 'd^2 = a^2 + b^2 = c^2', grund: 'Satz des Pythagoras und Voraussetzung', warum: 'Das neue Dreieck ist nach Konstruktion rechtwinklig. Das zweite Gleichheitszeichen ist die Voraussetzung.' }
+      - { aussage: 'Also sind die dritten Seiten gleich lang.', latex: 'd = c', grund: Eindeutigkeit der positiven Wurzel, warum: 'Beide Längen sind positiv.' }
+      - { aussage: 'Beide Dreiecke stimmen in allen drei Seiten überein und sind kongruent.', grund: Kongruenzsatz SSS, warum: 'Die Seiten sind $a$, $b$ und $c = d$. Entsprechende Winkel sind dann gleich groß.' }
+    schluss: 'Der Winkel gegenüber von $c$ ist so groß wie der Winkel gegenüber von $d$, also 90°.'
+fehler:
+  - { falsch: '$a^2 + b^2 = c^2$ gilt in jedem Dreieck.', richtig: 'Nur im rechtwinkligen. Bei spitzem Winkel gegenüber von $c$ ist $c^2$ kleiner, bei stumpfem größer.' }
+  - { falsch: 'Aus $c^2 = a^2 + b^2$ folgt $c = a + b$.', richtig: 'Die Wurzel aus einer Summe ist nicht die Summe der Wurzeln. $\sqrt{9 + 16} = 5$ und nicht 7.' }
+  - { falsch: '$c$ ist immer die gesuchte Seite.', richtig: 'Entscheidend ist die Lage. Die Hypotenuse liegt dem rechten Winkel gegenüber, egal wie sie heißt.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Die Katheten eines rechtwinkligen Dreiecks sind 5 cm und 12 cm lang. Wie lang ist die Hypotenuse?', ergebnis: 'sqrt(5^2+12^2)', einheit: cm, hinweise: ['Quadriere beide Katheten und addiere.', '$25 + 144 = 169$'], loesung: [{ text: 'Einsetzen und Wurzel ziehen.', latex: 'c = \sqrt{25 + 144} = \sqrt{169} = 13' }], irrtum: '17 ist die Summe der Katheten, also der Umweg.' }
+  - art: wahl
+    grad: 1
+    aufgabe: Welche Seitenlängen gehören zu einem rechtwinkligen Dreieck?
+    hinweise: ['Quadriere alle drei Zahlen.', 'Die größte Zahl muss die Hypotenuse sein.']
+    antworten: [{ t: '6, 8, 10', richtig: true, weil: '$36 + 64 = 100$, nach der Umkehrung ist das Dreieck rechtwinklig.' }, { t: '5, 6, 8', weil: '$25 + 36 = 61$, aber $8^2 = 64$.' }, { t: '4, 5, 7', weil: '$16 + 25 = 41$, aber $7^2 = 49$.' }, { t: '7, 8, 11', weil: '$49 + 64 = 113$, aber $11^2 = 121$.' }]
+    loesung: [{ text: 'Nur ein Tripel erfüllt die Gleichung. Es ist das Doppelte von 3, 4, 5.', latex: '6^2 + 8^2 = 10^2' }]
+  - art: konstruktion
+    grad: 2
+    aufgabe: 'Ziehe $B$ so, dass das Dreieck bei $C$ einen rechten Winkel hat und $AB$ genau 5 lang ist.'
+    x: [-1, 7]
+    y: [-1, 6]
+    punkte: { A: [0, 0], B: [6, 5], C: [4, 0] }
+    beweglich: [B]
+    strecken: [AB, BC, AC]
+    bedingungen: [{ text: 'Der Winkel bei C ist 90° groß', 'null': '(x_A-x_C)*(x_B-x_C)+(y_A-y_C)*(y_B-y_C)' }, { text: 'AB ist 5 lang', 'null': '(x_B-x_A)^2+(y_B-y_A)^2-25' }]
+    hinweise: ['Wo muss $B$ liegen, damit $BC$ senkrecht auf $AC$ steht?', '$B$ liegt genau über $C$. Wie lang muss $BC$ sein?', '$4^2 + a^2 = 5^2$']
+    loesung: [{ text: '$AC$ ist waagerecht und 4 lang, also liegt $B$ senkrecht über $C$.' }, { text: 'Länge von $BC$ berechnen.', latex: 'a = \sqrt{5^2 - 4^2} = 3 \;\Rightarrow\; B(4 \mid 3)' }]
+  - art: schritte
+    grad: 2
+    aufgabe: 'Eine Kiste ist innen 4 dm lang, 3 dm breit und 12 dm hoch. Passt ein gerader Stab von 12,9 dm Länge hinein?'
+    hinweise: ['Der längste Platz ist die Raumdiagonale.', 'Berechne zuerst die Diagonale des Bodens.', 'Bodendiagonale und Höhe stehen senkrecht aufeinander.']
+    teile: [{ frage: 'Wie lang ist die Diagonale des Bodens?', ergebnis: 'sqrt(4^2+3^2)', einheit: dm }, { frage: 'Wie lang ist die Raumdiagonale?', ergebnis: 'sqrt(4^2+3^2+12^2)', einheit: dm }]
+    loesung: [{ text: 'Pythagoras am Boden.', latex: '\sqrt{4^2 + 3^2} = 5' }, { text: 'Pythagoras im aufrechten Dreieck.', latex: '\sqrt{5^2 + 12^2} = 13' }, { text: 'Ein sehr dünner Stab von 12,9 dm passt gerade noch hinein.' }]
+  - { art: formel, grad: 2, aufgabe: 'Ein gleichseitiges Dreieck hat die Seitenlänge $a$ mit $a > 0$. Gib seine Höhe als Term an.', ergebnis: 'a*sqrt(3)/2', hinweise: ['Die Höhe halbiert die Grundseite.', 'Im halben Dreieck ist $a$ die Hypotenuse und $\frac{a}{2}$ eine Kathete.', '$h^2 = a^2 - \frac{a^2}{4}$'], loesung: [{ text: 'Pythagoras im halben Dreieck.', latex: 'h^2 = a^2 - \left(\frac{a}{2}\right)^2 = \frac{3}{4}a^2' }, { text: 'Wurzel ziehen, $a$ ist positiv.', latex: 'h = \frac{\sqrt{3}}{2}\,a' }], irrtum: '$\frac{a}{2}$ ist die halbe Grundseite und nicht die Höhe.' }
+  - { art: ordnen, grad: 3, aufgabe: 'Ordne den Beweis des Satzes des Pythagoras.', teile: ['Lege vier Kopien des Dreiecks in die Ecken eines Quadrats mit der Seite $a + b$.', 'Zeige, dass das Viereck in der Mitte ein Quadrat mit der Seite $c$ ist.', 'Berechne die große Fläche auf zwei Arten: $(a + b)^2 = c^2 + 4 \cdot \frac{ab}{2}$', 'Multipliziere aus: $a^2 + 2ab + b^2 = c^2 + 2ab$', 'Ziehe $2ab$ ab: $a^2 + b^2 = c^2$'], hinweise: ['Die Fläche in der Mitte darf man erst $c^2$ nennen, wenn man weiß, dass sie ein Quadrat ist.'], loesung: [{ text: 'Figur legen, inneres Quadrat nachweisen, Flächengleichung aufstellen, ausmultiplizieren, vereinfachen.' }] }
+verbindungen: [{ zu: binomische-formeln, warum: 'Der Beweis benutzt $(a + b)^2$.' }, { zu: trigonometrie, warum: 'Aus dem Pythagoras wird dort $\sin^2 \alpha + \cos^2 \alpha = 1$.' }, { zu: vektoren, warum: 'Die Länge eines Vektors ist der Pythagoras in Koordinaten.' }, { zu: potenzen-wurzeln, warum: 'Die Diagonale des Einheitsquadrats ist $\sqrt{2}$, eine irrationale Zahl.' }]
+quellen:
+  - { titel: 'Wikipedia: Satz des Pythagoras', url: 'https://de.wikipedia.org/wiki/Satz_des_Pythagoras', hinweis: 'Mit vielen weiteren Beweisen.' }
+  - { titel: 'Wolfram MathWorld: Pythagorean Theorem', url: 'https://mathworld.wolfram.com/PythagoreanTheorem.html', hinweis: 'Englisch.' }

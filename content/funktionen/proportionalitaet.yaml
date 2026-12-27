@@ -1,0 +1,82 @@
+id: proportionalitaet
+titel: Dreisatz und Proportionalität
+fach: funktionen
+stufe: 2
+grad: 1
+teaser: Doppelt so viele Brötchen kosten doppelt so viel. Doppelt so viele Helfer brauchen aber nur halb so lange.
+umfasst: [Dreisatz, proportionale Zuordnung, antiproportionale Zuordnung, Koordinatensystem, Wertetabelle, Proportionalitätsfaktor, Quotientengleichheit, Produktgleichheit]
+fragen: ['Wie funktioniert der Dreisatz?', 'Woran erkenne ich, ob etwas proportional oder antiproportional ist?', 'Wie trage ich einen Punkt in ein Koordinatensystem ein?', 'Warum ist nicht jede Zuordnung mit „je mehr, desto mehr“ proportional?']
+werkzeuge: [proportional, funktionen]
+experimente:
+  - { titel: Vier Hefte kosten 12 Euro, werte: { art: proportional, x1: 4, y1: 12, x2: 7 }, auftrag: 'Vier Hefte kosten 12 Euro. Was kosten sieben Hefte? Ändere danach die Zahl der Hefte und achte auf den Graphen.', beobachtung: 'Ein Heft kostet 3 Euro, sieben kosten 21 Euro. Alle Punkte liegen auf einer Geraden durch den Ursprung.' }
+  - { titel: Weniger Pumpen brauchen länger, werte: { art: antiproportional, x1: 6, y1: 8, x2: 4 }, auftrag: 'Sechs gleiche Pumpen leeren ein Becken in 8 Stunden. Wie lange brauchen vier Pumpen?', beobachtung: 'Eine Pumpe allein bräuchte 6 · 8 = 48 Stunden, vier Pumpen brauchen 48 : 4 = 12 Stunden. Der Graph ist keine Gerade, sondern fällt immer flacher ab.' }
+  - { titel: Gerade gegen Hyperbel, werkzeug: funktionen, werte: { f: '1,5x', g: '6/x', punkte: true }, auftrag: 'Eine proportionale und eine antiproportionale Zuordnung in einem Bild. Wo treffen sie sich?', beobachtung: 'Bei $x = 2$ und $x = -2$. Der Schnittpunkt $(2 \mid 3)$ passt zu beiden, denn $1{,}5 \cdot 2 = 3$ und $6 : 2 = 3$. Bei Mengen und Zeiten zählt nur der Teil mit positivem $x$.' }
+ebenen:
+  einfach: |
+    Kaufst du doppelt so viele Brötchen, zahlst du doppelt so viel. Beide Größen wachsen im gleichen Verhältnis. Das heißt **proportional**.
+    Helfen doppelt so viele Freunde beim Aufräumen, seid ihr in der halben Zeit fertig. Die eine Größe wächst, die andere schrumpft im gleichen Verhältnis. Das heißt **antiproportional**.
+    Der Trick beim **Dreisatz** ist immer derselbe: Rechne erst aus, was zu **einem** Stück gehört. Von dort kommst du überallhin.
+  schule: |
+    Der **Dreisatz** hat drei Zeilen: das Bekannte, der Schluss auf die Einheit, der Schluss auf das Gesuchte.
+    - **Proportional**: Was du links tust, tust du auch rechts. Links geteilt durch 4 heißt rechts geteilt durch 4. Der **Quotient** $\frac{y}{x}$ ist immer gleich.
+    - **Antiproportional**: Rechts tust du das Umgekehrte. Links geteilt durch 4 heißt rechts mal 4. Das **Produkt** $x \cdot y$ ist immer gleich.
+    Im **Koordinatensystem** gehst du für den Punkt $(x \mid y)$ erst nach rechts, dann nach oben. Bei einer proportionalen Zuordnung liegen alle Punkte auf einer Geraden durch $(0 \mid 0)$.
+    Prüfe vor dem Rechnen, ob die Zuordnung wirklich passt. „Je mehr, desto mehr“ reicht nicht: Ein Taxi mit Grundgebühr kostet für die doppelte Strecke nicht das Doppelte.
+  fortgeschritten: |
+    Proportional heißt $y = m \cdot x$ mit dem **Proportionalitätsfaktor** $m$. Er hat eine Bedeutung und eine Einheit: Preis je Stück, Strecke je Stunde, Masse je Volumen. Der Graph ist eine [Gerade](thema:lineare-funktionen) durch den Ursprung mit Steigung $m$.
+    Antiproportional heißt $y = \frac{k}{x}$ mit dem festen Produkt $k$. Der Graph heißt **Hyperbel**. Er nähert sich beiden Achsen an, ohne sie zu berühren, denn $\frac{k}{x} = 0$ hat für $k \ne 0$ keine Lösung.
+    Größen können auch zu einer Potenz proportional sein. Die Fläche eines Quadrats ist proportional zum Quadrat der Seitenlänge, der Bremsweg näherungsweise proportional zum Quadrat der Geschwindigkeit.
+  universitaet: |
+    Eine Funktion $f \colon (0, \infty) \to (0, \infty)$ ist proportional, wenn $f(kx) = k\,f(x)$ für alle $k, x > 0$ gilt. Das ist genau dann der Fall, wenn $f(x) = mx$ mit $m = f(1)$ ist. Man sagt auch, $f$ ist **homogen vom Grad 1**. Antiproportional heißt homogen vom Grad $-1$, also $f(kx) = k^{-1} f(x)$.
+    Verlangt man auf $\mathbb{R}$ stattdessen nur die Additivität $f(x+y) = f(x) + f(y)$, folgt zunächst nur $f(q) = q\,f(1)$ für rationale $q$. Ist $f$ zusätzlich stetig oder monoton, so gilt $f(x) = f(1)\,x$ für alle reellen $x$. Ohne eine solche Zusatzbedingung gibt es mit dem Auswahlaxiom weitere Lösungen, die man über eine Basis von $\mathbb{R}$ als [Vektorraum](thema:vektorraeume) über $\mathbb{Q}$ konstruiert.
+    In mehreren Dimensionen werden aus proportionalen Zuordnungen die [linearen Abbildungen](thema:lineare-abbildungen).
+formeln:
+  - { name: Proportionale Zuordnung, latex: 'y = m \cdot x, \qquad \frac{y}{x} = m', aussage: 'Der Quotient aus $y$ und $x$ ist immer gleich.', gilt: 'Für $x \ne 0$ beim Quotienten. $m$ ist der Proportionalitätsfaktor.' }
+  - { name: Antiproportionale Zuordnung, latex: 'y = \frac{k}{x}, \qquad x \cdot y = k', aussage: 'Das Produkt aus $x$ und $y$ ist immer gleich.', gilt: 'Für $x \ne 0$ und festes $k \ne 0$.' }
+beispiele:
+  - titel: Farbe für eine Wand
+    gegeben: '3 Liter Farbe reichen für 24 m²'
+    gesucht: 'Farbe für 60 m²'
+    methode: Dreisatz mit Schluss auf 1 m²
+    warum: 'Doppelt so viel Wand braucht doppelt so viel Farbe, solange gleich dick gestrichen wird. Die Zuordnung ist also proportional.'
+    schritte:
+      - { text: 'Bekannt: 24 m² brauchen 3 Liter.', latex: '24 \mapsto 3' }
+      - { text: 'Schluss auf 1 m²: beide Seiten durch 24 teilen.', latex: '1 \mapsto \frac{3}{24} = 0{,}125' }
+      - { text: 'Schluss auf 60 m²: beide Seiten mal 60.', latex: '60 \mapsto 60 \cdot 0{,}125 = 7{,}5' }
+    ergebnis: '7,5 Liter. Das passt, denn 60 m² sind zweieinhalbmal so viel wie 24 m², und zweieinhalbmal 3 Liter sind 7,5 Liter.'
+beweise:
+  - id: proportional-ursprungsgerade
+    titel: Proportional heißt Gerade durch den Ursprung
+    satz: 'Für $f \colon (0, \infty) \to (0, \infty)$ gilt $f(kx) = k\,f(x)$ für alle $k, x > 0$ genau dann, wenn es ein $m > 0$ gibt mit $f(x) = m\,x$ für alle $x > 0$.'
+    voraussetzungen: ['$f$ ist auf allen positiven Zahlen definiert und hat positive Werte.']
+    idee: 'Jede Zahl $x$ ist das $x$-Fache der 1. Der Schluss auf die Einheit im Dreisatz ist genau dieser Gedanke.'
+    schritte:
+      - { aussage: 'Es gelte $f(kx) = k\,f(x)$. Setze $m := f(1)$.', latex: 'm = f(1) > 0', grund: Definition von $m$, warum: 'Die 1 liegt im Definitionsbereich und alle Werte von $f$ sind positiv.' }
+      - { aussage: 'Schreibe $x$ als $x \cdot 1$ und wende die Voraussetzung an.', latex: 'f(x) = f(x \cdot 1) = x \cdot f(1) = m\,x', grund: 'Voraussetzung mit Faktor $x$ und Stelle 1', warum: 'Die Voraussetzung gilt für jeden positiven Faktor, also auch für den Faktor $x$.' }
+      - { aussage: 'Umgekehrt sei $f(x) = m\,x$ für alle $x > 0$. Dann folgt die Verhältnisregel.', latex: 'f(kx) = m(kx) = k(mx) = k\,f(x)', grund: Assoziativ- und Kommutativgesetz, warum: 'In einem Produkt reeller Zahlen darf man die Reihenfolge ändern.' }
+    schluss: 'Beide Beschreibungen bedeuten dasselbe. Deshalb genügt beim Dreisatz ein einziges bekanntes Wertepaar.'
+fehler:
+  - { falsch: 'Je mehr, desto mehr bedeutet proportional.', richtig: 'Entscheidend ist das gleiche Verhältnis: doppelt gehört zu doppelt. Ein Kind wird mit dem Alter größer, ist mit 10 Jahren aber nicht doppelt so groß wie mit 5.' }
+  - { falsch: 'Je mehr, desto weniger bedeutet antiproportional.', richtig: 'Eine Kerze wird mit der Zeit gleichmäßig kürzer. Das Produkt aus Zeit und Länge bleibt dabei nicht gleich, die Zuordnung ist linear und nicht antiproportional.' }
+  - { falsch: 'Beim Punkt $(2 \mid 5)$ gehe ich 2 nach oben und 5 nach rechts.', richtig: 'Die erste Zahl gehört zur waagerechten $x$-Achse, die zweite zur senkrechten $y$-Achse. Also 2 nach rechts und 5 nach oben.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: '5 kg Äpfel kosten 12,50 €. Was kosten 3 kg?', ergebnis: '12,5/5*3', einheit: €, hinweise: ['Was kostet 1 kg?', 'Teile 12,50 durch 5 und nimm das Ergebnis mal 3.'], loesung: [{ text: 'Schluss auf 1 kg.', latex: '12{,}50 : 5 = 2{,}50' }, { text: 'Schluss auf 3 kg.', latex: '2{,}50 \cdot 3 = 7{,}50' }], irrtum: 'Wer 12,50 durch 3 teilt, hat die Einheit übersprungen.' }
+  - art: schritte
+    grad: 2
+    aufgabe: 'Vier Maler streichen eine Schule in 9 Tagen. Alle arbeiten gleich schnell.'
+    hinweise: ['Weniger Maler brauchen länger. Welche Art von Zuordnung ist das?', 'Das Produkt aus Malern und Tagen bleibt gleich.', '4 · 9 ergibt die Tage für einen Maler. Teile danach durch 6.']
+    teile: [{ frage: 'Wie viele Tage bräuchte ein Maler allein?', ergebnis: '4*9', einheit: Tage }, { frage: 'Wie viele Tage brauchen sechs Maler?', ergebnis: '4*9/6', einheit: Tage }]
+    loesung: [{ text: 'Antiproportional: ein Viertel der Maler braucht viermal so lange.', latex: '4 \cdot 9 = 36' }, { text: 'Sechsmal so viele Maler brauchen ein Sechstel der Zeit.', latex: '36 : 6 = 6' }]
+    irrtum: 'Wer 13,5 Tage herausbekommt, hat proportional gerechnet. Mehr Maler sollten aber schneller fertig sein.'
+  - art: wahl
+    grad: 1
+    aufgabe: Welche Zuordnung ist antiproportional?
+    hinweise: ['Verdopple in Gedanken die erste Größe. Was macht die zweite?', 'Bei antiproportional bleibt das Produkt gleich.']
+    antworten: [{ t: 'Geschwindigkeit und Fahrzeit für eine feste Strecke', richtig: true, weil: 'Geschwindigkeit mal Zeit ergibt immer dieselbe Strecke.' }, { t: 'Anzahl der Kinokarten und Gesamtpreis', weil: 'Doppelt so viele Karten kosten doppelt so viel, das ist proportional.' }, { t: 'Alter und Körpergröße', weil: 'Hier bleibt weder ein Quotient noch ein Produkt gleich.' }, { t: 'Brenndauer einer Kerze und ihre Resthöhe', weil: 'Die Kerze wird gleichmäßig kürzer und ist irgendwann ganz weg. Ein festes Produkt gibt es nicht.' }]
+    loesung: [{ text: 'Bei doppelter Geschwindigkeit halbiert sich die Fahrzeit. Das Produkt ist die feste Strecke.', latex: 'v \cdot t = s' }]
+  - { art: punkt, grad: 2, aufgabe: 'Der Graph einer proportionalen Zuordnung geht durch den Punkt $(2 \mid 3)$. Setze den Punkt des Graphen mit $x = 4$.', x: [0, 8], y: [0, 8], ziele: [[4, 6]], hinweise: ['Von 2 bis 4 hat sich $x$ verdoppelt.', 'Dann verdoppelt sich auch $y$.'], loesung: [{ text: 'Der Faktor von $x = 2$ zu $x = 4$ ist 2, also gilt er auch für $y$.', latex: 'y = 2 \cdot 3 = 6' }, { text: 'Der Punkt ist $(4 \mid 6)$.' }], irrtum: 'Der Punkt $(4 \mid 5)$ entsteht, wenn man auf beiden Seiten 2 addiert. Gleich bleibt aber der Faktor, nicht der Unterschied.' }
+  - { art: formel, grad: 3, aufgabe: 'Eine antiproportionale Zuordnung ordnet der 3 die 8 zu. Welcher Term in $x$ beschreibt $y$?', ergebnis: '24/x', hinweise: ['Welches Produkt bleibt gleich?', 'Aus $x \cdot y = 24$ folgt $y$ durch Teilen.'], loesung: [{ text: 'Das feste Produkt berechnen.', latex: 'k = 3 \cdot 8 = 24' }, { text: 'Nach $y$ auflösen.', latex: 'y = \frac{24}{x}' }], irrtum: '$\frac{8}{3}x$ wäre die proportionale Zuordnung durch denselben Punkt.' }
+verbindungen: [{ zu: lineare-funktionen, warum: 'Proportionale Zuordnungen sind lineare Funktionen ohne $y$-Achsenabschnitt.' }, { zu: prozent-zins, warum: 'Prozentrechnung ist ein Dreisatz mit 100 als Zwischenschritt.' }, { zu: aehnlichkeit, warum: 'Maßstab und Strahlensätze sind Proportionalität in der Geometrie.' }]
+quellen:
+  - { titel: 'Wikipedia: Dreisatz', url: 'https://de.wikipedia.org/wiki/Dreisatz', hinweis: 'Mit Beispielen für beide Arten.' }
+  - { titel: 'OpenStax Prealgebra 2e', url: 'https://openstax.org/details/books/prealgebra-2e', hinweis: 'Englisch, frei zugänglich.' }

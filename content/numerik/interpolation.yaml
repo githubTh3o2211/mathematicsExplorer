@@ -1,0 +1,97 @@
+id: interpolation
+titel: Interpolation und Approximation
+fach: numerik
+stufe: 4
+grad: 2
+teaser: Durch n + 1 Punkte passt genau ein Polynom. Mehr Punkte machen es aber nicht immer besser.
+umfasst: [Polynominterpolation, Lagrange-Polynome, Newton-Schema, dividierte Differenzen, Interpolationsfehler, Runge-Phänomen, Tschebyscheff-Stellen, kubische Splines, Approximation]
+fragen: ['Wie legt man eine glatte Kurve durch Messpunkte?', 'Warum schwingt ein Polynom hohen Grades am Rand?', 'Was ist ein Spline?', 'Wie schätzt man Werte zwischen zwei Messungen?']
+werkzeuge: [interpolation, taylor]
+experimente:
+  - { titel: 'Das Runge-Phänomen', werte: { f: '1/(1+x^2)', n: 11, stellen: gleich, spline: false }, auftrag: 'Erhöhe die Zahl der gleichmäßig verteilten Stützstellen. Wird das Polynom überall besser?', beobachtung: 'In der Mitte ja, am Rand nein. Dort schwingt es mit jeder weiteren Stelle stärker aus, obwohl es alle Punkte trifft.' }
+  - { titel: 'Stellen klug verteilen', werte: { f: '1/(1+x^2)', n: 11, stellen: tschebyscheff, spline: false }, auftrag: 'Gleiche Funktion, gleiche Anzahl, andere Stellen. Wo liegen sie, und was macht das Polynom?', beobachtung: 'Die Tschebyscheff-Stellen liegen am Rand dichter. Die großen Ausschläge verschwinden, das Polynom bleibt überall in der Nähe der Funktion.' }
+  - { titel: 'Viele kleine Stücke', werte: { f: '1/(1+x^2)', n: 11, stellen: gleich, spline: true }, auftrag: 'Schalte den Spline dazu und zieh eine Stützstelle nach oben. Wie weit wirkt die Änderung?', beobachtung: 'Der Spline ändert sich vor allem in der Nähe, das Polynom überall. Stückweise Polynome dritten Grades schwingen kaum über.' }
+  - { titel: 'Ein Punkt statt vieler', werkzeug: taylor, werte: { f: 'sin(x)', x0: 0, n: 5 }, auftrag: 'Auch ein Taylorpolynom nähert eine Funktion an. Wo ist es gut, wo schlecht?', beobachtung: 'Es ist nahe der Entwicklungsstelle hervorragend und wird nach außen schnell schlechter. Interpolation verteilt den Fehler auf das ganze Intervall.' }
+ebenen:
+  einfach: |
+    Um 8 Uhr sind es 12 Grad, um 10 Uhr 16 Grad. Wie warm war es um 9 Uhr? Vermutlich etwa 14 Grad. Du hast einen Zwischenwert geschätzt, das heißt **interpolieren**.
+    Mit mehr Punkten kann man eine geschwungene Linie durch alle legen. Sie soll aber zwischen den Punkten nicht wild hin und her springen.
+  schule: |
+    Durch zwei Punkte geht genau eine Gerade, durch drei Punkte mit verschiedenen $x$-Werten genau ein Polynom vom Grad höchstens 2. Allgemein legen $n + 1$ Punkte genau ein Polynom vom Grad höchstens $n$ fest.
+    - **Newton-Ansatz**: $p(x) = c_0 + c_1(x - x_0) + c_2(x - x_0)(x - x_1) + \dots$ Die Koeffizienten findet man nacheinander durch Einsetzen.
+    - Kommt ein Punkt dazu, bleibt alles Bisherige stehen.
+    Außerhalb der Punkte heißt es **Extrapolation**. Das ist meist unzuverlässig.
+  fortgeschritten: |
+    Der **Interpolationsfehler** ist $\frac{f^{(n+1)}(\xi)}{(n+1)!}\prod_{i=0}^{n}(x - x_i)$. Zwei Größen entscheiden also: wie stark die hohen Ableitungen wachsen und wo die Stützstellen liegen.
+    Bei gleichen Abständen ist das Produkt am Rand viel größer als in der Mitte. **Tschebyscheff-Stellen** $x_k = \cos\frac{(2k+1)\pi}{2n+2}$ auf $[-1, 1]$ machen sein größtes Betragsmaximum so klein wie möglich, nämlich $2^{-n}$.
+    **Splines** gehen einen anderen Weg: Zwischen je zwei Stellen liegt ein kubisches Polynom, und an den Nahtstellen stimmen Wert, erste und zweite Ableitung überein. Unter allen zweimal stetig differenzierbaren Kurven durch die Punkte hat der natürliche kubische Spline das kleinste $\int (s'')^2\,dx$.
+  universitaet: |
+    Seien $x_0, \dots, x_n$ paarweise verschieden und $\Pi_n$ der Raum der Polynome vom Grad höchstens $n$. Die Auswertung $\Pi_n \to \mathbb{R}^{n+1}$, $p \mapsto (p(x_0), \dots, p(x_n))$ ist linear und injektiv, wegen gleicher Dimension also ein **Isomorphismus**. Ihre Matrix in der Monombasis ist die Vandermonde-Matrix mit Determinante $\prod_{i<j}(x_j - x_i)$. Sie ist schon für mittlere $n$ meist schlecht konditioniert, deshalb rechnet man mit der Newton- oder der baryzentrischen Form.
+    **Lebesgue-Konstante.** Mit $\Lambda_n = \max_x \sum_k |L_k(x)|$ gilt $\|f - p\|_\infty \le (1 + \Lambda_n) \min_{q \in \Pi_n} \|f - q\|_\infty$. Für gleichabständige Stellen wächst $\Lambda_n$ exponentiell, für Tschebyscheff-Stellen nur logarithmisch.
+    **Satz von Faber** (zitiert): Zu jeder Folge von Stützstellensystemen gibt es eine stetige Funktion, deren Interpolationspolynome nicht gleichmäßig konvergieren. Der **Satz von Weierstraß** sagt dagegen: Jede stetige Funktion auf $[a,b]$ ist gleichmäßiger Grenzwert von Polynomen. Das ist kein Widerspruch, denn diese Polynome interpolieren nicht an vorgegebenen Stellen.
+formeln:
+  - { name: Lagrange-Darstellung, latex: 'p(x) = \sum_{k=0}^{n} y_k L_k(x), \qquad L_k(x) = \prod_{\substack{i=0 \\ i \ne k}}^{n} \frac{x - x_i}{x_k - x_i}', aussage: '$L_k$ ist an der Stelle $x_k$ gleich 1 und an allen anderen Stützstellen 0.', gilt: 'Für paarweise verschiedene Stützstellen $x_0, \dots, x_n$.' }
+  - { name: Interpolationsfehler, latex: 'f(x) - p(x) = \frac{f^{(n+1)}(\xi)}{(n+1)!} \prod_{i=0}^{n} (x - x_i)', aussage: 'Der Fehler hängt von der nächsten Ableitung und vom Abstand zu den Stützstellen ab.', gilt: 'Für $f \in C^{n+1}[a,b]$, Stützstellen und $x$ in $[a,b]$. Die Stelle $\xi \in [a,b]$ hängt von $x$ ab.' }
+  - { name: Fehler der linearen Interpolation, latex: '|f(x) - p(x)| \le \frac{h^2}{8} \max |f''''|', aussage: 'Halber Abstand bedeutet ein Viertel des Fehlers.', gilt: 'Zwischen zwei Stützstellen mit Abstand $h$ und $f \in C^2$.' }
+beispiele:
+  - titel: Ein Polynom durch drei Punkte
+    gegeben: '$(0 \mid 1)$, $(1 \mid 3)$, $(2 \mid 2)$'
+    gesucht: 'das Polynom vom Grad höchstens 2 durch alle drei Punkte'
+    methode: Newton-Schema mit dividierten Differenzen
+    warum: 'Die Koeffizienten ergeben sich nacheinander, ohne ein Gleichungssystem zu lösen.'
+    schritte:
+      - { text: 'Erste Differenzen.', latex: '\frac{3-1}{1-0} = 2, \qquad \frac{2-3}{2-1} = -1' }
+      - { text: 'Zweite Differenz.', latex: '\frac{-1-2}{2-0} = -\frac32' }
+      - { text: 'Newton-Form aufstellen.', latex: 'p(x) = 1 + 2x - \tfrac32 x(x-1)' }
+      - { text: 'Ausmultiplizieren.', latex: 'p(x) = -\tfrac32 x^2 + \tfrac72 x + 1' }
+    ergebnis: '$p(x) = -\frac32 x^2 + \frac72 x + 1$. Probe: $p(0) = 1$, $p(1) = 3$, $p(2) = -6 + 7 + 1 = 2$.'
+beweise:
+  - id: interpolation-eindeutig
+    titel: Genau ein Interpolationspolynom
+    satz: 'Zu $n + 1$ paarweise verschiedenen Stellen $x_0, \dots, x_n$ und beliebigen Werten $y_0, \dots, y_n$ gibt es genau ein Polynom $p$ vom Grad höchstens $n$ mit $p(x_k) = y_k$ für alle $k$.'
+    voraussetzungen: ['Die Stellen $x_0, \dots, x_n \in \mathbb{R}$ sind paarweise verschieden.', 'Bekannt: Ein Polynom vom Grad höchstens $n$, das nicht das Nullpolynom ist, hat höchstens $n$ Nullstellen.']
+    idee: 'Existenz durch Angabe einer Formel, Eindeutigkeit durch Zählen von Nullstellen.'
+    schritte:
+      - { aussage: 'Baue Polynome, die an genau einer Stützstelle 1 und an allen anderen 0 sind.', latex: 'L_k(x) = \prod_{i \ne k} \frac{x - x_i}{x_k - x_i}, \qquad L_k(x_j) = \begin{cases} 1 & j = k \\ 0 & j \ne k \end{cases}', grund: 'Einsetzen', warum: 'Die Nenner sind nicht 0, weil die Stellen verschieden sind. Jedes $L_k$ hat den Grad $n$.' }
+      - { aussage: 'Mit den Werten gewichten und addieren.', latex: 'p(x) = \sum_{k=0}^{n} y_k L_k(x) \;\Rightarrow\; p(x_j) = y_j', grund: 'Schritt 1', warum: 'An der Stelle $x_j$ bleibt nur der Summand $k = j$ übrig. Der Grad ist höchstens $n$. Damit existiert ein solches Polynom.' }
+      - { aussage: 'Seien $p$ und $q$ zwei Lösungen. Ihre Differenz hat viele Nullstellen.', latex: 'd = p - q, \qquad d(x_k) = y_k - y_k = 0 \quad (k = 0, \dots, n)', grund: 'Beide erfüllen die Bedingungen', warum: '$d$ hat den Grad höchstens $n$, aber $n + 1$ verschiedene Nullstellen.' }
+      - { aussage: 'Also ist die Differenz das Nullpolynom.', latex: 'd = 0 \;\Rightarrow\; p = q', grund: 'Satz über die Anzahl der Nullstellen', warum: 'Ein anderes Polynom vom Grad höchstens $n$ hätte höchstens $n$ Nullstellen.' }
+    schluss: 'Ob man mit Lagrange, Newton oder einem Gleichungssystem rechnet, ist gleichgültig: Es kommt immer dasselbe Polynom heraus.'
+  - id: interpolationsfehler
+    titel: Die Fehlerformel der Polynominterpolation
+    satz: 'Sei $f \in C^{n+1}[a,b]$ und $p$ das Interpolationspolynom zu paarweise verschiedenen Stellen $x_0, \dots, x_n \in [a,b]$. Zu jedem $x \in [a,b]$ gibt es ein $\xi \in [a,b]$ mit $f(x) - p(x) = \frac{f^{(n+1)}(\xi)}{(n+1)!} \omega(x)$, wobei $\omega(x) = \prod_{i=0}^n (x - x_i)$.'
+    voraussetzungen: ['$f$ ist auf $[a,b]$ mindestens $(n+1)$-mal stetig differenzierbar.', '$p$ hat den Grad höchstens $n$ und stimmt an den $n + 1$ Stellen mit $f$ überein.']
+    idee: 'Konstruiere eine Hilfsfunktion mit $n + 2$ Nullstellen und wende den Satz von Rolle immer wieder an.'
+    schritte:
+      - { aussage: 'Ist $x$ eine Stützstelle, sind beide Seiten 0. Sei nun $x$ keine Stützstelle.', latex: 'K := \frac{f(x) - p(x)}{\omega(x)}, \qquad g(t) := f(t) - p(t) - K\,\omega(t)', grund: 'Definition der Hilfsfunktion', warum: '$\omega(x) \ne 0$, weil $x$ mit keiner Stelle $x_i$ übereinstimmt. $x$ ist fest, die Variable ist $t$.' }
+      - { aussage: '$g$ hat mindestens $n + 2$ verschiedene Nullstellen in $[a,b]$.', latex: 'g(x_0) = \dots = g(x_n) = 0, \qquad g(x) = 0', grund: 'Interpolationsbedingung und Wahl von $K$', warum: 'An den Stützstellen verschwinden $f - p$ und $\omega$. In $x$ hebt $K\,\omega(x)$ die Differenz gerade auf.' }
+      - { aussage: 'Zwischen zwei Nullstellen von $g$ liegt eine von $g''$. Also verliert jede Ableitung höchstens eine Nullstelle.', latex: 'g'' \text{ hat} \ge n+1, \quad g'''' \text{ hat} \ge n, \quad \dots, \quad g^{(n+1)} \text{ hat} \ge 1 \text{ Nullstelle } \xi', grund: 'Satz von Rolle, $(n+1)$-mal angewandt', warum: '$g$ ist $(n+1)$-mal stetig differenzierbar, weil $f$ es ist und $p$, $\omega$ Polynome sind.' }
+      - { aussage: 'Die $(n+1)$-te Ableitung ausrechnen.', latex: 'g^{(n+1)}(t) = f^{(n+1)}(t) - 0 - K\,(n+1)!', grund: 'Ableitungsregeln für Polynome', warum: '$p$ hat höchstens den Grad $n$, seine $(n+1)$-te Ableitung ist 0. $\omega$ ist normiert vom Grad $n + 1$.' }
+      - { aussage: 'In $\xi$ einsetzen und nach $K$ auflösen.', latex: '0 = f^{(n+1)}(\xi) - K\,(n+1)! \;\Rightarrow\; \frac{f(x) - p(x)}{\omega(x)} = K = \frac{f^{(n+1)}(\xi)}{(n+1)!}', grund: 'Schritt 3 und 4', warum: '$(n+1)! \ne 0$. Multiplizieren mit $\omega(x)$ gibt die Behauptung.' }
+    schluss: 'Die Formel erklärt das Runge-Phänomen: Bei gleichen Abständen ist $|\omega|$ am Rand groß, und die Ableitungen von $\frac{1}{1+x^2}$ wachsen fast so schnell wie $(n+1)!$.'
+fehler:
+  - { falsch: 'Mehr Stützstellen machen das Interpolationspolynom immer genauer.', richtig: 'Bei gleichen Abständen kann der Fehler am Rand sogar unbegrenzt wachsen. Besser sind Tschebyscheff-Stellen oder Splines.' }
+  - { falsch: 'Durch $n + 1$ Punkte geht nur eine einzige Kurve.', richtig: 'Es gibt unendlich viele. Eindeutig wird sie erst durch die Forderung „Polynom vom Grad höchstens $n$“.' }
+  - { falsch: 'Bei verrauschten Messdaten sollte die Kurve durch alle Punkte gehen.', richtig: 'Dann bildet sie auch die Messfehler ab. Hier passt eine [Ausgleichskurve](thema:regression-korrelation) besser.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Um 8 Uhr sind es 12 °C, um 11 Uhr 18 °C. Welche Temperatur ergibt lineare Interpolation für 9 Uhr?', ergebnis: '12+(18-12)/(11-8)*1', einheit: '°C', hinweise: ['Um wie viel Grad steigt die Temperatur je Stunde?', 'Es sind 6 Grad in 3 Stunden.'], loesung: [{ text: 'Steigung mal vergangene Zeit.', latex: '12 + \frac{18-12}{3} \cdot 1 = 14' }], irrtum: '15 °C ist der Mittelwert. Er gehört zu 9:30 Uhr.' }
+  - { art: punkt, grad: 2, aufgabe: 'Eine Parabel geht durch $(0 \mid 2)$, $(1 \mid 0)$ und $(2 \mid 0)$. Markiere ihren Punkt an der Stelle $x = 3$.', x: [-1, 5], y: [-2, 6], ziele: [[3, 2]], hinweise: ['Die Nullstellen sind 1 und 2, also $p(x) = c(x-1)(x-2)$.', 'Aus $p(0) = 2$ folgt $c = 1$.'], loesung: [{ text: 'Polynom bestimmen.', latex: 'p(x) = (x-1)(x-2)' }, { text: 'Einsetzen.', latex: 'p(3) = 2 \cdot 1 = 2' }], irrtum: 'Auch die Symmetrie hilft: Der Scheitel liegt bei $x = 1{,}5$, also ist $p(3) = p(0)$.' }
+  - { art: formel, grad: 2, aufgabe: 'Bestimme das Polynom vom Grad höchstens 2 durch $(0 \mid 0)$, $(1 \mid 1)$ und $(2 \mid 8)$.', ergebnis: '3x^2-2x', hinweise: ['Newton-Ansatz: $p(x) = c_0 + c_1 x + c_2 x(x-1)$.', 'Aus den ersten beiden Punkten folgt $c_0 = 0$, $c_1 = 1$.', 'Setze $x = 2$ ein: $8 = 2 + 2c_2$.'], loesung: [{ text: 'Koeffizienten.', latex: 'c_0 = 0, \quad c_1 = 1, \quad c_2 = 3' }, { text: 'Ausmultiplizieren.', latex: 'p(x) = x + 3x(x-1) = 3x^2 - 2x' }], irrtum: '$x^3$ geht auch durch die drei Punkte, hat aber den Grad 3.' }
+  - art: schritte
+    grad: 2
+    aufgabe: 'Eine Tabelle enthält $\sin x$ im Abstand $h = 0{,}1$. Zwischen den Werten wird linear interpoliert.'
+    hinweise: ['$|(x - x_0)(x - x_0 - h)|$ ist in der Mitte am größten.', 'Die zweite Ableitung von $\sin x$ ist betragsmäßig höchstens 1.']
+    teile: [{ frage: 'Wie groß ist $|(x - x_0)(x - x_1)|$ höchstens zwischen zwei Stellen?', ergebnis: '0,05*0,05' }, { frage: 'Welche Fehlerschranke folgt daraus?', ergebnis: '0,1^2/8' }]
+    loesung: [{ text: 'Maximum in der Mitte.', latex: '\frac{h}{2} \cdot \frac{h}{2} = \frac{h^2}{4} = 0{,}0025' }, { text: 'Fehlerformel mit $n = 1$.', latex: '\frac{1}{2!} \cdot 0{,}0025 = 0{,}00125' }]
+    irrtum: 'Der Faktor $\frac{1}{2!}$ wird leicht vergessen.'
+  - art: wahl
+    grad: 1
+    aufgabe: 'Ein Polynom durch 15 gleichmäßig verteilte Punkte schwingt am Rand stark. Was hilft?'
+    hinweise: ['Schau dir das Produkt $\prod (x - x_i)$ in der Fehlerformel an.']
+    antworten: [{ t: 'Die Stützstellen zum Rand hin dichter legen', richtig: true, weil: 'Das verkleinert das Produkt dort, wo es am größten ist. Die Tschebyscheff-Stellen tun genau das.' }, { t: 'Noch mehr gleichmäßig verteilte Punkte nehmen', weil: 'Die Ausschläge am Rand werden dadurch noch größer.' }, { t: 'Statt der Newton-Form die Lagrange-Form verwenden', weil: 'Beide stellen dasselbe Polynom dar.' }]
+    loesung: [{ text: 'Eine Alternative sind stückweise Polynome, also Splines.' }]
+  - { art: ordnen, grad: 3, aufgabe: 'Ordne den Beweis der Fehlerformel.', teile: ['$K$ so wählen, dass $g(t) = f(t) - p(t) - K\omega(t)$ auch in $x$ verschwindet', 'Feststellen: $g$ hat mindestens $n + 2$ Nullstellen', 'Satz von Rolle $(n+1)$-mal anwenden: $g^{(n+1)}(\xi) = 0$', '$g^{(n+1)}(t) = f^{(n+1)}(t) - K(n+1)!$ an der Stelle $\xi$ auswerten', 'Nach $K$ auflösen'], hinweise: ['Rolle braucht Nullstellen, die man vorher gezählt hat.'], loesung: [{ text: 'Hilfsfunktion, Nullstellen zählen, Rolle, Ableitung auswerten, auflösen.' }] }
+verbindungen: [{ zu: mittelwertsaetze, warum: 'Der Satz von Rolle trägt den Beweis der Fehlerformel.' }, { zu: taylor, warum: 'Das Taylorpolynom nutzt Ableitungen in einem Punkt statt Werte in vielen.' }, { zu: numerische-integration, warum: 'Trapez- und Simpsonregel integrieren Interpolationspolynome.' }, { zu: regression-korrelation, warum: 'Bei Messfehlern ist Ausgleichen besser als Interpolieren.' }]
+quellen:
+  - { titel: 'Wikipedia: Polynominterpolation', url: 'https://de.wikipedia.org/wiki/Polynominterpolation' }
+  - { titel: 'Wikipedia: Runges Phänomen', url: 'https://de.wikipedia.org/wiki/Runges_Ph%C3%A4nomen' }

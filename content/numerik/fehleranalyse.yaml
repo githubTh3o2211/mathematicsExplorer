@@ -1,0 +1,99 @@
+id: fehleranalyse
+titel: Fehleranalyse
+fach: numerik
+stufe: 4
+grad: 1
+teaser: Ein Computer rundet bei fast jeder Rechnung. Meist merkt man nichts davon, manchmal ist das Ergebnis völlig falsch.
+umfasst: [Gleitkommazahlen, Rundungsfehler, Maschinengenauigkeit, absoluter Fehler, relativer Fehler, Auslöschung, Kondition, Konditionszahl, Stabilität, Rückwärtsanalyse, Verfahrensfehler]
+fragen: ['Warum ist 0,1 + 0,2 im Computer nicht genau 0,3?', 'Was ist Auslöschung?', 'Was sagt die Konditionszahl?', 'Warum wird eine numerische Ableitung mit kleinerem h irgendwann schlechter?']
+werkzeuge: [konditionierung, lgs]
+experimente:
+  - { titel: 'Ziffern verschwinden', werte: { beispiel: ausloeschung, stellen: 6 }, auftrag: 'Ein Rechner mit 6 Ziffern berechnet (1 − cos x)/x² für immer kleinere x. Vergleiche die rote mit der grünen Formel. Erhöhe dann die Stellen.', beobachtung: 'Direkt gerechnet wächst der Fehler, weil 1 und cos x fast gleich sind. Für sehr kleine x rundet der Rechner cos x auf 1, das Ergebnis ist 0 und damit völlig falsch. Die umgeformte Formel zieht nichts ab und bleibt genau. Mehr Stellen verschieben das Problem nur.' }
+  - { titel: 'Zu klein ist auch falsch', werte: { beispiel: ableitung, stellen: 10 }, auftrag: 'Die Ableitung von sin x bei 1 wird mit Differenzenquotienten angenähert, nach rechts wird h kleiner. Wird das Ergebnis immer besser?', beobachtung: 'Zuerst ja, dann wieder schlechter. Der Verfahrensfehler sinkt mit h, der Rundungsfehler wächst wie 1/h. Dazwischen liegt eine beste Schrittweite.' }
+  - { titel: 'Kleine Ursache, große Wirkung', werkzeug: lgs, werte: { a1: 9, b1: 8, c1: 9, a2: 8, b2: 7, c2: 8 }, auftrag: 'Die Lösung ist x = 1, y = 0. Ändere nur die rechte Seite c₁ von 9 auf 8. Wo liegt die neue Lösung?', beobachtung: 'Bei x = 8, y = −8. Die Geraden sind fast parallel. Eine kleine Verschiebung bewegt den Schnittpunkt weit.' }
+ebenen:
+  einfach: |
+    Ein Computer hat für jede Zahl nur begrenzt Platz. Was nicht hineinpasst, wird gerundet. Ein Drittel kann er zum Beispiel nicht genau speichern.
+    Die Fehler sind winzig. Manche Rechnungen vergrößern sie aber. Deshalb muss man wissen, wann man einem Ergebnis trauen darf.
+  schule: |
+    - Der **absolute Fehler** ist $|\tilde x - x|$, der **relative Fehler** ist $\frac{|\tilde x - x|}{|x|}$. Ein Zentimeter Fehler ist beim Schrank viel, beim Marathon nichts.
+    - Beim Multiplizieren und Dividieren addieren sich die relativen Fehler ungefähr.
+    - Beim **Subtrahieren fast gleicher Zahlen** kann der relative Fehler riesig werden. Das heißt **Auslöschung**.
+    Oft hilft eine andere Formel. Statt $\sqrt{x+1} - \sqrt{x}$ rechnet man für große $x$ besser $\frac{1}{\sqrt{x+1} + \sqrt{x}}$. Beide sind gleich, aber nur die zweite vermeidet die Differenz.
+  fortgeschritten: |
+    Zwei Dinge muss man trennen:
+    - **Kondition** gehört zum Problem: Wie stark ändert sich das exakte Ergebnis, wenn die Eingabe leicht gestört wird? Für $f$ in $x$ ist der Verstärkungsfaktor des relativen Fehlers ungefähr $\left|\frac{x f'(x)}{f(x)}\right|$.
+    - **Stabilität** gehört zum Verfahren: Fügt der Rechenweg unnötige Fehler hinzu?
+    Ein schlecht konditioniertes Problem rettet kein Verfahren. Ein gut konditioniertes kann man durch ein instabiles Verfahren verderben.
+    Dazu kommt der **Verfahrensfehler**, wenn man einen Grenzwert durch eine endliche Rechnung ersetzt. Beim Differenzenquotienten arbeiten Verfahrensfehler und Rundungsfehler gegeneinander.
+  universitaet: |
+    Im Format binary64 (IEEE 754) hat eine Zahl 53 Binärstellen. Für jedes $x$ im normalisierten Bereich gilt $\operatorname{fl}(x) = x(1 + \delta)$ mit $|\delta| \le u = 2^{-53} \approx 1{,}1 \cdot 10^{-16}$. Jede Grundrechenart liefert das korrekt gerundete exakte Ergebnis: $\operatorname{fl}(x \circ y) = (x \circ y)(1 + \delta)$, solange weder Überlauf noch Unterlauf eintritt.
+    Für eine invertierbare Matrix $A$ und eine induzierte Norm heißt $\kappa(A) = \|A\|\,\|A^{-1}\|$ **Konditionszahl**. Wegen $1 = \|I\| \le \|A\|\,\|A^{-1}\|$ ist sie mindestens 1.
+    Ein Verfahren $\tilde f$ heißt **rückwärtsstabil**, wenn $\tilde f(x) = f(\tilde x)$ für eine Eingabe $\tilde x$ mit $\frac{\|\tilde x - x\|}{\|x\|} = O(u)$ gilt. Der Vorwärtsfehler ist dann in erster Ordnung höchstens Kondition mal $O(u)$.
+    Die Addition ist nicht assoziativ: In binary64 ist $(1 + 2^{-53}) + 2^{-53} = 1$, aber $1 + (2^{-53} + 2^{-53}) = 1 + 2^{-52}$.
+formeln:
+  - { name: Relativer Fehler, latex: '\varepsilon_{\text{rel}} = \frac{|\tilde x - x|}{|x|}', aussage: 'Fehler im Verhältnis zur Größe des wahren Werts.', gilt: 'Für $x \ne 0$.' }
+  - { name: Fehlerverstärkung bei linearen Systemen, latex: '\frac{\|\Delta x\|}{\|x\|} \le \kappa(A)\, \frac{\|\Delta b\|}{\|b\|}, \qquad \kappa(A) = \|A\|\,\|A^{-1}\|', aussage: 'Der relative Fehler der Lösung ist höchstens um die Konditionszahl größer als der der rechten Seite.', gilt: 'Für $Ax = b$ mit invertierbarem $A$ und $b \ne 0$, in einer Vektornorm mit zugehöriger Matrixnorm.' }
+  - { name: Beste Schrittweite des Differenzenquotienten, latex: 'h_{\text{opt}} = 2\sqrt{\frac{\varepsilon}{M}}', aussage: 'Bei dieser Schrittweite ist die Fehlerschranke am kleinsten.', gilt: 'Für $\frac{f(x+h) - f(x)}{h}$ mit $|f''''| \le M$, $M > 0$, und Fehlern der Funktionswerte bis $\varepsilon > 0$.' }
+beispiele:
+  - titel: Eine quadratische Gleichung mit fünf Stellen
+    gegeben: '$x^2 - 100x + 1 = 0$, gerechnet wird mit 5 gültigen Ziffern'
+    gesucht: 'die kleinere Lösung möglichst genau'
+    methode: 'Satz von Vieta statt pq-Formel für die kleine Lösung'
+    warum: 'In der pq-Formel stehen bei der kleineren Lösung zwei fast gleiche Zahlen. Vieta liefert sie ohne Differenz.'
+    schritte:
+      - { text: 'Wurzel mit 5 Ziffern.', latex: '\sqrt{50^2 - 1} = \sqrt{2499} \approx 49{,}990' }
+      - { text: 'pq-Formel für die kleinere Lösung: Es bleiben kaum Ziffern übrig.', latex: 'x_2 \approx 50{,}000 - 49{,}990 = 0{,}010' }
+      - { text: 'Größere Lösung, hier wird addiert.', latex: 'x_1 \approx 50{,}000 + 49{,}990 = 99{,}990' }
+      - { text: 'Nach Vieta ist das Produkt der Lösungen 1.', latex: 'x_2 = \frac{1}{x_1} \approx \frac{1}{99{,}990} \approx 0{,}010001' }
+    ergebnis: '$x_2 \approx 0{,}010001$. Der exakte Wert ist $0{,}0100010002\dots$ Alle fünf Ziffern stimmen, bei der pq-Formel war es nur die Näherung 0,010.'
+beweise:
+  - id: konditionszahl-lgs
+    titel: Die Konditionszahl begrenzt die Fehlerverstärkung
+    satz: 'Ist $A$ invertierbar, $Ax = b \ne 0$ und $A(x + \Delta x) = b + \Delta b$, so gilt $\frac{\|\Delta x\|}{\|x\|} \le \|A\|\,\|A^{-1}\| \cdot \frac{\|\Delta b\|}{\|b\|}$.'
+    voraussetzungen: ['$A \in \mathbb{R}^{n \times n}$ ist invertierbar und $b \neq 0$.', '$\|\cdot\|$ ist eine Vektornorm, für Matrizen die induzierte Norm $\|A\| = \max_{\|v\| = 1} \|Av\|$.']
+    idee: 'Schätze $\Delta x$ mit $A^{-1}$ nach oben und $x$ mit $A$ nach unten ab.'
+    schritte:
+      - { aussage: 'Für alle Vektoren $v$ ist die induzierte Norm verträglich.', latex: '\|Av\| \le \|A\|\,\|v\|', grund: 'Definition der induzierten Matrixnorm', warum: 'Für $v \ne 0$ wendet man die Definition auf $\frac{v}{\|v\|}$ an, für $v = 0$ sind beide Seiten 0.' }
+      - { aussage: 'Die beiden Gleichungen voneinander abziehen.', latex: 'A\,\Delta x = \Delta b \;\Rightarrow\; \Delta x = A^{-1} \Delta b \;\Rightarrow\; \|\Delta x\| \le \|A^{-1}\|\,\|\Delta b\|', grund: 'Linearität und Schritt 1 für $A^{-1}$', warum: '$A$ ist invertierbar.' }
+      - { aussage: 'Die Lösung selbst ist nicht zu klein.', latex: '\|b\| = \|Ax\| \le \|A\|\,\|x\| \;\Rightarrow\; \frac{1}{\|x\|} \le \frac{\|A\|}{\|b\|}', grund: 'Schritt 1', warum: 'Aus $b \ne 0$ folgt $x \ne 0$, also sind beide Nenner positiv.' }
+      - { aussage: 'Beide Ungleichungen multiplizieren.', latex: '\frac{\|\Delta x\|}{\|x\|} \le \|A^{-1}\|\,\|\Delta b\| \cdot \frac{\|A\|}{\|b\|} = \kappa(A)\,\frac{\|\Delta b\|}{\|b\|}', grund: 'Monotonie der Multiplikation', warum: 'Alle beteiligten Größen sind nichtnegativ.' }
+    schluss: 'Bei $\kappa(A) \approx 10^k$ können etwa $k$ Dezimalstellen verloren gehen. Die Schranke gilt für jedes Rechenverfahren, denn sie betrifft das Problem selbst.'
+  - id: optimale-schrittweite
+    titel: Die beste Schrittweite beim Differenzenquotienten
+    satz: 'Sind die Funktionswerte nur bis auf Fehler $\le \varepsilon$ bekannt und ist $|f''''| \le M$, so gilt für den berechneten Differenzenquotienten $\tilde D(h)$: $|\tilde D(h) - f''(x)| \le \frac{Mh}{2} + \frac{2\varepsilon}{h}$. Diese Schranke ist minimal für $h = 2\sqrt{\varepsilon/M}$ und hat dort den Wert $2\sqrt{\varepsilon M}$.'
+    voraussetzungen: ['$f$ ist auf $[x, x+h]$ zweimal stetig differenzierbar mit $|f''''| \le M$ und $M > 0$.', '$h > 0$ und $\tilde f(x) = f(x) + e_0$, $\tilde f(x+h) = f(x+h) + e_1$ mit $|e_0|, |e_1| \le \varepsilon$, $\varepsilon > 0$.', 'Der Fehler beim Subtrahieren und Teilen selbst wird vernachlässigt.']
+    idee: 'Zerlege den Fehler in Verfahrensfehler (Taylor) und Datenfehler. Die Summe minimiert man mit der Ungleichung vom arithmetischen und geometrischen Mittel.'
+    schritte:
+      - { aussage: 'Der berechnete Wert zerfällt in zwei Teile.', latex: '\tilde D(h) = \frac{f(x+h) - f(x)}{h} + \frac{e_1 - e_0}{h}', grund: 'Einsetzen der gestörten Werte', warum: 'Die Störungen sind additiv.' }
+      - { aussage: 'Der Verfahrensfehler folgt aus der Taylorformel.', latex: '\frac{f(x+h) - f(x)}{h} - f''(x) = \frac{h}{2} f''''(\xi), \qquad \xi \in (x, x+h)', grund: 'Satz von Taylor mit Lagrange-Restglied', warum: '$f$ ist zweimal stetig differenzierbar.' }
+      - { aussage: 'Beide Teile abschätzen.', latex: '|\tilde D(h) - f''(x)| \le \frac{Mh}{2} + \frac{2\varepsilon}{h}', grund: 'Dreiecksungleichung', warum: '$|f''''(\xi)| \le M$ und $|e_1 - e_0| \le 2\varepsilon$.' }
+      - { aussage: 'Die Schranke ist nie kleiner als ein fester Wert.', latex: '\frac{Mh}{2} + \frac{2\varepsilon}{h} \ge 2 \sqrt{\frac{Mh}{2} \cdot \frac{2\varepsilon}{h}} = 2\sqrt{\varepsilon M}', grund: 'Ungleichung vom arithmetischen und geometrischen Mittel', warum: 'Beide Summanden sind positiv, und $h$ kürzt sich im Produkt.' }
+      - { aussage: 'Gleichheit gilt genau, wenn beide Summanden gleich sind.', latex: '\frac{Mh}{2} = \frac{2\varepsilon}{h} \;\Leftrightarrow\; h^2 = \frac{4\varepsilon}{M} \;\Leftrightarrow\; h = 2\sqrt{\frac{\varepsilon}{M}}', grund: 'Gleichheitsfall derselben Ungleichung', warum: '$h > 0$, also gibt es nur eine Lösung.' }
+    schluss: 'Für $\varepsilon \approx 10^{-16}$ und $M \approx 1$ ist $h \approx 10^{-8}$ am besten, und mehr als etwa acht richtige Stellen sind mit dieser Formel nicht garantiert.'
+fehler:
+  - { falsch: 'Mehr Nachkommastellen in der Ausgabe bedeuten ein genaueres Ergebnis.', richtig: 'Nach Auslöschung sind die hinteren Ziffern wertlos, auch wenn der Computer sie anzeigt.' }
+  - { falsch: 'Ein kleiner Rest $b - A\tilde x$ beweist, dass $\tilde x$ nahe an der Lösung liegt.', richtig: 'Das gilt nur bei kleiner Konditionszahl. Im Experiment ändert sich die rechte Seite um 1, die Lösung aber um 7 und um 8.' }
+  - { falsch: 'Rundungsfehler heben sich im Schnitt auf, man kann sie ignorieren.', richtig: 'Oft ist das so, garantiert ist es nicht. Bei Auslöschung genügt eine einzige Subtraktion, um fast alle Ziffern zu verlieren.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Man nähert $\pi$ durch $\frac{22}{7}$ an. Wie groß ist der relative Fehler? Gib ihn als Dezimalzahl mit mindestens fünf Nachkommastellen an.', ergebnis: '(22/7-pi)/pi', toleranz: 0.00001, hinweise: ['Teile den absoluten Fehler durch den wahren Wert.', '$\frac{22}{7} \approx 3{,}142857$ und $\pi \approx 3{,}141593$.'], loesung: [{ text: 'Absoluter Fehler.', latex: '\left|\tfrac{22}{7} - \pi\right| \approx 0{,}001264' }, { text: 'Durch $\pi$ teilen.', latex: '\frac{0{,}001264}{3{,}141593} \approx 0{,}000402' }], irrtum: 'Etwa 0,0013 ist der absolute Fehler.' }
+  - art: wahl
+    grad: 1
+    aufgabe: 'Welche Formel berechnet $1 - \cos x$ für sehr kleine $x$ am zuverlässigsten?'
+    hinweise: ['Wo werden zwei fast gleiche Zahlen abgezogen?', 'Alle Formeln sind exakt gleich. Es geht nur um die Rundung.']
+    antworten: [{ t: '$2 \sin^2\left(\frac{x}{2}\right)$', richtig: true, weil: 'Es kommt keine Differenz vor, nur Multiplikationen.' }, { t: '$1 - \cos x$', weil: '$\cos x$ liegt nahe bei 1, es kommt zur Auslöschung.' }, { t: '$(1 - \cos^2 x) : (1 + \cos x)$', weil: 'Auch hier werden im Zähler fast gleiche Zahlen abgezogen.' }]
+    loesung: [{ text: 'Aus dem Additionstheorem $\cos x = 1 - 2\sin^2 \frac{x}{2}$ folgt', latex: '1 - \cos x = 2\sin^2\tfrac{x}{2}' }]
+  - art: schritte
+    grad: 2
+    aufgabe: 'Für $A = \begin{pmatrix} 9 & 8 \\ 8 & 7 \end{pmatrix}$ soll die Konditionszahl in der Maximumsnorm bestimmt werden. Die Matrixnorm ist dann die größte Zeilensumme der Beträge.'
+    hinweise: ['Die Determinante ist $63 - 64 = -1$.', '$A^{-1} = \begin{pmatrix} -7 & 8 \\ 8 & -9 \end{pmatrix}$', 'Multipliziere beide Normen.']
+    teile: [{ frage: 'Wie groß ist $\|A\|_\infty$?', ergebnis: '9+8' }, { frage: 'Wie groß ist $\|A^{-1}\|_\infty$?', ergebnis: '8+9' }, { frage: 'Wie groß ist $\kappa_\infty(A)$?', ergebnis: '17*17' }]
+    loesung: [{ text: 'Zeilensummen von $A$: 17 und 15.', latex: '\|A\|_\infty = 17' }, { text: 'Zeilensummen der Beträge von $A^{-1}$: 15 und 17.', latex: '\|A^{-1}\|_\infty = 17' }, { text: 'Produkt.', latex: '\kappa_\infty(A) = 289' }]
+    irrtum: 'Eine kleine Determinante allein sagt nichts über die Kondition. Entscheidend ist das Produkt der Normen.'
+  - { art: zahl, grad: 2, aufgabe: 'Der Verstärkungsfaktor für relative Fehler ist $\left|\frac{x f''(x)}{f(x)}\right|$. Wie groß ist er für $f(x) = \ln x$ an der Stelle $x = 1{,}01$? Runde auf eine Nachkommastelle.', ergebnis: '1/ln(1,01)', toleranz: 0.06, hinweise: ['Setze $f''(x) = \frac{1}{x}$ ein.', 'Es bleibt $\frac{1}{|\ln x|}$.'], loesung: [{ text: 'Vereinfachen.', latex: '\left|\frac{x \cdot \frac1x}{\ln x}\right| = \frac{1}{|\ln x|}' }, { text: 'Einsetzen.', latex: '\frac{1}{\ln 1{,}01} \approx 100{,}5' }], irrtum: 'Der Logarithmus ist nicht überall schlecht konditioniert, nur nahe seiner Nullstelle 1.' }
+  - { art: formel, grad: 3, aufgabe: 'Für den zentralen Differenzenquotienten gilt die Fehlerschranke $\frac{K h^2}{6} + \frac{\varepsilon}{h}$ mit $K = \max |f''''''|$. Für welches $h > 0$ ist sie minimal? Gib $h^3$ als Ausdruck in $K$ und $u$ an, wobei $u$ für $\varepsilon$ steht.', ergebnis: '3u/K', hinweise: ['Leite nach $h$ ab.', '$\frac{K h}{3} - \frac{\varepsilon}{h^2} = 0$'], loesung: [{ text: 'Ableitung null setzen.', latex: '\frac{Kh}{3} = \frac{\varepsilon}{h^2} \;\Leftrightarrow\; h^3 = \frac{3\varepsilon}{K}' }, { text: 'Für kleinere $h$ ist die Ableitung negativ, für größere positiv. Es ist also das Minimum.' }], irrtum: 'Gefragt ist $h^3$, nicht $h$. Das beste $h$ liegt bei $\varepsilon \approx 10^{-16}$ in der Größenordnung $10^{-5}$.' }
+  - { art: ordnen, grad: 2, aufgabe: 'Ordne den Beweis der Fehlerabschätzung $\frac{\|\Delta x\|}{\|x\|} \le \kappa(A) \frac{\|\Delta b\|}{\|b\|}$.', teile: ['$Ax = b$ von $A(x + \Delta x) = b + \Delta b$ abziehen: $A \Delta x = \Delta b$', 'Nach $\Delta x$ auflösen und abschätzen: $\|\Delta x\| \le \|A^{-1}\|\,\|\Delta b\|$', 'Durch $\|x\|$ teilen und $\frac{1}{\|x\|} \le \frac{\|A\|}{\|b\|}$ einsetzen', 'Die Faktoren $\|A\|\,\|A^{-1}\|$ zu $\kappa(A)$ zusammenfassen'], hinweise: ['Beginne mit der Gleichung für die Störung.'], loesung: [{ text: 'Abziehen, auflösen, durch $\|x\|$ teilen, zusammenfassen.' }] }
+verbindungen: [{ zu: dezimalzahlen, warum: 'Runden ist die Quelle aller Rundungsfehler.' }, { zu: numerische-lineare-algebra, warum: 'Die Konditionszahl entscheidet, wie viel eine berechnete Lösung wert ist.' }, { zu: numerische-integration, warum: 'Dort treten Verfahrensfehler und Rundungsfehler gemeinsam auf.' }, { zu: taylor, warum: 'Die Taylorformel liefert den Verfahrensfehler.' }]
+quellen:
+  - { titel: 'Wikipedia: Kondition (Mathematik)', url: 'https://de.wikipedia.org/wiki/Kondition_(Mathematik)' }
+  - { titel: 'Wikipedia: IEEE 754', url: 'https://de.wikipedia.org/wiki/IEEE_754' }

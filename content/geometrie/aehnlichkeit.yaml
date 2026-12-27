@@ -1,0 +1,95 @@
+id: aehnlichkeit
+titel: Ähnlichkeit und Strahlensätze
+fach: geometrie
+stufe: 2
+grad: 2
+teaser: Mit einem Stab und seinem Schatten misst du die Höhe eines Baums, ohne hinaufzuklettern.
+umfasst: [Ähnlichkeit, Kongruenz, Maßstab, zentrische Streckung, Streckfaktor, erster Strahlensatz, zweiter Strahlensatz, Ähnlichkeitssätze, Flächenverhältnis, Volumenverhältnis]
+fragen: ['Was ist der Unterschied zwischen ähnlich und kongruent?', 'Wie rechne ich mit dem Maßstab auf einer Karte?', 'Wie misst man die Höhe eines Baums mit seinem Schatten?', 'Warum ist die Fläche viermal so groß, wenn man alles verdoppelt?']
+werkzeuge: [strahlensatz, geometrie]
+experimente:
+  - { titel: Strecken vom Zentrum aus, werte: { k: 1.5, zeige: dreiecke }, auftrag: 'Vergleiche die Seiten, die Winkel und die Flächen beider Dreiecke.', beobachtung: 'Jede Seite wird 1,5-mal so lang, die Winkel bleiben gleich. Die Fläche wird $1{,}5^2 = 2{,}25$-mal so groß.' }
+  - { titel: Negativer Faktor, werte: { k: -1, zeige: dreiecke }, auftrag: 'Schiebe $k$ von 1 über 0 nach $-1$. Was passiert mit dem Dreieck?', beobachtung: 'Es schrumpft bis zum Zentrum und wächst auf der anderen Seite weiter. Bei $k = -1$ ist es gleich groß und um 180° gedreht, also kongruent zum Original.' }
+  - { titel: Zwei Strahlen und zwei Parallelen, werte: { k: 2, zeige: strahlen }, auftrag: 'Vergleiche auf beiden Strahlen den Abstand vom Zentrum zur ersten und zur zweiten Parallelen. Verändere dann $k$.', beobachtung: 'Auf beiden Strahlen ist das Verhältnis gleich, hier 2. Auch die Abschnitte auf den Parallelen stehen im Verhältnis 2.' }
+ebenen:
+  einfach: |
+    Vergrößerst du ein Foto, sieht alles noch gleich aus. Alle Längen werden mit derselben Zahl malgenommen, die Winkel ändern sich nicht. Solche Figuren heißen **ähnlich**.
+    Sind sie dazu noch gleich groß, heißen sie **kongruent**, also deckungsgleich.
+    Eine Landkarte ist ein verkleinertes Bild der Welt. Der **Maßstab** 1 : 1000 sagt: 1 cm auf der Karte sind 1000 cm in Wirklichkeit, also 10 m.
+  schule: |
+    Zwei Figuren sind **ähnlich**, wenn entsprechende Winkel gleich sind und alle entsprechenden Seiten im selben Verhältnis $k$ stehen. Bei Dreiecken genügt es, wenn sie in **zwei Winkeln** übereinstimmen.
+    **Strahlensätze**: Zwei Strahlen mit gemeinsamem Anfang $S$ werden von zwei Parallelen geschnitten.
+    - Erster Strahlensatz: Die Abschnitte auf dem einen Strahl verhalten sich wie die auf dem anderen, $\frac{|SA'|}{|SA|} = \frac{|SB'|}{|SB|}$.
+    - Zweiter Strahlensatz: Die Abschnitte auf den Parallelen verhalten sich wie die von $S$ aus gemessenen Strecken, $\frac{|A'B'|}{|AB|} = \frac{|SA'|}{|SA|}$.
+    Bei einer Vergrößerung mit $k$ wächst jede Länge mit $k$, jede Fläche mit $k^2$ und jedes Volumen mit $k^3$.
+  fortgeschritten: |
+    Eine **zentrische Streckung** mit Zentrum $S$ und Faktor $k \ne 0$ bildet jeden Punkt $P$ so ab, dass $\overrightarrow{SP'} = k \cdot \overrightarrow{SP}$ ist. Geraden gehen dabei in parallele Geraden über. Zwei Figuren sind ähnlich, wenn eine zentrische Streckung zusammen mit Drehungen, Verschiebungen und Spiegelungen die eine auf die andere abbildet.
+    Der erste Strahlensatz hat eine **Umkehrung**: Liegen $A$, $A'$ und $B$, $B'$ jeweils auf derselben Seite von $S$ und stimmen die Verhältnisse auf den Strahlen überein, dann sind $AB$ und $A'B'$ parallel. Für den zweiten Strahlensatz gilt das nicht, denn zu gegebener Länge $|A'B'|$ kann es zwei Lagen von $B'$ geben.
+    Die Regel $k^2$ und $k^3$ erklärt, warum es keine Riesenameisen gibt: Bei zehnfacher Größe wächst das Gewicht auf das Tausendfache, der Querschnitt der Beine aber nur auf das Hundertfache.
+  universitaet: |
+    Eine **Ähnlichkeitsabbildung** des $\mathbb{R}^n$ ist eine Abbildung $f$ mit $\|f(x) - f(y)\| = r \|x - y\|$ für ein festes $r > 0$. Jede solche Abbildung hat die Form $f(x) = r\,Qx + b$ mit einer orthogonalen Matrix $Q$. Die Ähnlichkeitsabbildungen bilden unter Verkettung eine [Gruppe](thema:gruppen), die Isometrien darin einen Normalteiler, denn $f \mapsto r$ ist ein Homomorphismus nach $(\mathbb{R}_{>0}, \cdot)$ mit den Isometrien als Kern.
+    Eine messbare Menge vom Maß $V$ hat unter $f$ das Bildmaß $r^n V$. Kennt man den Skalierungsfaktor und die Zahl der Kopien einer selbstähnlichen Menge, kommt man auf gebrochene Dimensionen: Bei $N$ Kopien im Maßstab $\frac{1}{s}$ ist die Ähnlichkeitsdimension $\frac{\ln N}{\ln s}$, bei der Koch-Kurve $\frac{\ln 4}{\ln 3} \approx 1{,}26$. Mehr dazu bei den [Fraktalen](thema:fraktale).
+    In der hyperbolischen Ebene und auf der Kugel gibt es keine ähnlichen Dreiecke verschiedener Größe. Dort legen drei Winkel ein Dreieck schon bis auf Kongruenz fest.
+formeln:
+  - { name: Erster Strahlensatz, latex: '\frac{|SA''|}{|SA|} = \frac{|SB''|}{|SB|}', aussage: 'Parallelen teilen beide Strahlen im selben Verhältnis.', gilt: 'Wenn $AB$ und $A''B''$ parallel sind und nicht durch $S$ gehen.' }
+  - { name: Zweiter Strahlensatz, latex: '\frac{|A''B''|}{|AB|} = \frac{|SA''|}{|SA|}', aussage: 'Die Abschnitte auf den Parallelen wachsen mit der Entfernung vom Schnittpunkt.', gilt: 'Wenn $AB$ und $A''B''$ parallel sind. Gemessen wird immer von $S$ aus.' }
+  - { name: 'Längen, Flächen, Volumen', latex: 's'' = k\,s, \qquad A'' = k^2 A, \qquad V'' = k^3 V', aussage: 'Beim Vergrößern mit $k$ wachsen Flächen mit $k^2$ und Volumen mit $k^3$.', gilt: 'Für ähnliche Figuren mit Faktor $k > 0$.' }
+beispiele:
+  - titel: Wie hoch ist der Baum?
+    gegeben: 'Ein 1,5 m langer senkrechter Stab wirft einen 2 m langen Schatten. Der Schatten des Baums ist zur selben Zeit 12 m lang.'
+    gesucht: die Höhe des Baums
+    methode: Ähnliche Dreiecke
+    warum: 'Die Sonnenstrahlen sind praktisch parallel. Stab und Baum bilden mit Boden und Lichtstrahl Dreiecke mit denselben Winkeln, also ähnliche Dreiecke.'
+    schritte:
+      - { text: 'Gleiche Verhältnisse von Höhe zu Schatten.', latex: '\frac{h}{12} = \frac{1{,}5}{2}' }
+      - { text: 'Nach $h$ auflösen.', latex: 'h = 12 \cdot 0{,}75 = 9' }
+    ergebnis: '9 m. Der Schatten des Baums ist sechsmal so lang wie der des Stabs, also ist auch der Baum sechsmal so hoch.'
+beweise:
+  - id: strahlensatz
+    titel: Erster Strahlensatz
+    satz: 'Auf zwei Strahlen mit gemeinsamem Anfang $S$ liegen $A$, $A''$ und $B$, $B''$. Sind $AB$ und $A''B''$ parallel, so gilt $\frac{|SA''|}{|SA|} = \frac{|SB''|}{|SB|}$.'
+    voraussetzungen: ['Die Strahlen liegen nicht auf einer gemeinsamen Geraden, und keiner der Punkte ist $S$.', '$A$ liegt zwischen $S$ und $A''$. Sonst vertauscht man die Rollen der beiden Parallelen.', 'Die Dreiecksfläche ist $\frac{1}{2} \cdot$ Grundseite $\cdot$ Höhe.']
+    idee: 'Streckenverhältnisse als Flächenverhältnisse schreiben. Zwei Dreiecke mit gleicher Grundseite und gleicher Höhe sind gleich groß.'
+    schritte:
+      - { aussage: 'Verbinde $A''$ mit $B$ und $A$ mit $B''$. Die Dreiecke $ABA''$ und $ABB''$ haben gleichen Flächeninhalt.', latex: 'F(ABA'') = F(ABB'')', grund: 'Gleiche Grundseite $AB$, gleiche Höhe', warum: '$A''$ und $B''$ haben von der Geraden $AB$ denselben Abstand, weil $A''B''$ parallel zu $AB$ ist. Hier und im nächsten Schritt wird die Parallelität gebraucht.' }
+      - { aussage: 'Zu beiden Flächen das Dreieck $SAB$ hinzufügen.', latex: 'F(SA''B) = F(SAB) + F(ABA'') = F(SAB) + F(ABB'') = F(SAB'')', grund: Additivität des Flächeninhalts, warum: '$A$ liegt zwischen $S$ und $A''$. Wegen der Parallelität liegt dann auch $B$ zwischen $S$ und $B''$.' }
+      - { aussage: 'Vergleiche $SA''B$ mit $SAB$. Beide haben dieselbe Höhe von $B$ auf den ersten Strahl.', latex: '\frac{F(SA''B)}{F(SAB)} = \frac{|SA''|}{|SA|}', grund: Formel für die Dreiecksfläche, warum: 'Die gemeinsame Höhe kürzt sich. Sie ist nicht 0, weil $B$ nicht auf dem ersten Strahl liegt.' }
+      - { aussage: 'Ebenso haben $SAB''$ und $SAB$ dieselbe Höhe von $A$ auf den zweiten Strahl.', latex: '\frac{F(SAB'')}{F(SAB)} = \frac{|SB''|}{|SB|}', grund: Formel für die Dreiecksfläche, warum: 'Dasselbe Argument mit vertauschten Rollen.' }
+      - { aussage: 'Die linken Seiten sind nach Schritt 2 gleich, also auch die rechten.', latex: '\frac{|SA''|}{|SA|} = \frac{|SB''|}{|SB|}', grund: Schritt 2, warum: 'Zähler und Nenner der beiden Flächenverhältnisse stimmen überein.' }
+    schluss: 'Dieser Beweis steht schon bei Euklid. Er kommt ohne Koordinaten aus und gilt auch für irrationale Verhältnisse.'
+fehler:
+  - { falsch: 'Beim zweiten Strahlensatz nimmt man das Stück zwischen den Parallelen.', richtig: 'Beide Strecken müssen bei $S$ beginnen. $\frac{|A''B''|}{|AB|}$ gehört zu $\frac{|SA''|}{|SA|}$ und nicht zu $\frac{|AA''|}{|SA|}$.' }
+  - { falsch: 'Doppelte Größe heißt doppelte Fläche.', richtig: 'Beide Richtungen werden verdoppelt, die Fläche vervierfacht sich.' }
+  - { falsch: 'Alle Rechtecke sind ähnlich, denn alle haben vier rechte Winkel.', richtig: 'Nur bei Dreiecken reichen gleiche Winkel. Ein schmaler Streifen und ein Quadrat haben verschiedene Seitenverhältnisse.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Auf einer Wanderkarte im Maßstab 1 : 25 000 ist ein Weg 6 cm lang. Wie viele Kilometer sind das?', ergebnis: '6*25000/100000', einheit: km, hinweise: ['1 cm auf der Karte sind 25 000 cm in Wirklichkeit.', '100 000 cm sind 1 km.'], loesung: [{ text: 'Mit dem Maßstab malnehmen und umrechnen.', latex: '6 \cdot 25\,000\,\text{cm} = 150\,000\,\text{cm} = 1{,}5\,\text{km}' }] }
+  - art: schritte
+    grad: 2
+    aufgabe: 'Ein Bild ist 8 cm breit und hat eine Fläche von 48 cm². Es wird mit dem Faktor 1,5 vergrößert.'
+    hinweise: ['Längen wachsen mit $k$.', 'Flächen wachsen mit $k^2 = 2{,}25$.']
+    teile: [{ frage: 'Wie breit ist das neue Bild?', ergebnis: '8*1,5', einheit: cm }, { frage: 'Wie groß ist die neue Fläche?', ergebnis: '48*1,5^2', einheit: cm² }]
+    loesung: [{ text: 'Breite.', latex: '8 \cdot 1{,}5 = 12' }, { text: 'Fläche.', latex: '48 \cdot 1{,}5^2 = 108' }, { text: 'Probe: Das alte Bild war 6 cm hoch, das neue ist 9 cm hoch.', latex: '12 \cdot 9 = 108' }]
+    irrtum: '72 cm² entsteht, wenn man die Fläche nur mit 1,5 malnimmt.'
+  - art: wahl
+    grad: 1
+    aufgabe: Welche Figuren sind immer zueinander ähnlich?
+    hinweise: ['Sind alle Winkel festgelegt? Und die Verhältnisse der Seiten?', 'Suche zu jeder Antwort zwei möglichst verschiedene Beispiele.']
+    antworten: [{ t: Zwei gleichseitige Dreiecke, richtig: true, weil: 'Alle Winkel sind 60°, und alle Seiten eines Dreiecks sind gleich lang.' }, { t: Zwei Rechtecke, weil: 'Das Verhältnis von Länge zu Breite kann verschieden sein.' }, { t: Zwei Rauten, weil: 'Die Winkel können verschieden sein.' }, { t: Zwei gleichschenklige Dreiecke, weil: 'Der Winkel an der Spitze ist nicht festgelegt.' }]
+    loesung: [{ text: 'Beim gleichseitigen Dreieck liegen Winkel und Seitenverhältnisse vollständig fest.' }]
+  - art: konstruktion
+    grad: 2
+    aufgabe: 'Strecke das Dreieck $ABC$ von $A$ aus mit dem Faktor 2. Ziehe $P$ zum Bild von $B$ und $Q$ zum Bild von $C$.'
+    x: [-1, 8]
+    y: [-1, 6]
+    punkte: { A: [0, 0], B: [3, 0], C: [1, 2], P: [5, 2], Q: [4, 5] }
+    beweglich: [P, Q]
+    strecken: [AB, BC, AC, AP, PQ, AQ]
+    bedingungen: [{ text: 'P ist das Bild von B', 'null': '(x_P-x_A-2*(x_B-x_A))^2+(y_P-y_A-2*(y_B-y_A))^2' }, { text: 'Q ist das Bild von C', 'null': '(x_Q-x_A-2*(x_C-x_A))^2+(y_Q-y_A-2*(y_C-y_A))^2' }]
+    hinweise: ['Jeder Bildpunkt liegt auf dem Strahl von $A$ durch das Original.', 'Der Abstand zu $A$ verdoppelt sich.', 'Von $A$ nach $C$ geht es 1 nach rechts und 2 nach oben. Verdopple beide Schritte.']
+    loesung: [{ text: 'Beide Koordinaten verdoppeln, weil das Zentrum im Ursprung liegt.', latex: 'P(6 \mid 0), \qquad Q(2 \mid 4)' }, { text: '$PQ$ ist parallel zu $BC$ und doppelt so lang.' }]
+  - { art: formel, grad: 2, aufgabe: 'Zwei Parallelen schneiden zwei Strahlen von $S$ aus. Es ist $|SA| = 4$, $|SA''| = 10$ und $|AB| = x$. Gib $|A''B''|$ als Term in $x$ an.', ergebnis: '10x/4', hinweise: ['Welcher Strahlensatz enthält Abschnitte auf den Parallelen?', '$\frac{|A''B''|}{x} = \frac{10}{4}$'], loesung: [{ text: 'Zweiten Strahlensatz aufstellen und auflösen.', latex: '|A''B''| = \frac{10}{4}\,x = 2{,}5\,x' }], irrtum: '$1{,}5x$ entsteht, wenn man mit $|AA''| = 6$ statt mit $|SA''| = 10$ rechnet.' }
+  - { art: ordnen, grad: 3, aufgabe: 'Ordne den Beweis des ersten Strahlensatzes.', teile: ['$ABA''$ und $ABB''$ haben gleiche Grundseite und wegen der Parallelen gleiche Höhe, also gleiche Fläche.', 'Mit dem Dreieck $SAB$ dazu folgt: $SA''B$ und $SAB''$ sind gleich groß.', 'Bei gleicher Höhe verhalten sich Flächen wie Grundseiten. $SA''B$ zu $SAB$ steht also wie $|SA''|$ zu $|SA|$, und $SAB''$ zu $SAB$ wie $|SB''|$ zu $|SB|$.', 'Beide Flächenverhältnisse sind gleich, also auch beide Streckenverhältnisse.'], hinweise: ['Beginne dort, wo die Parallelität gebraucht wird.'], loesung: [{ text: 'Flächengleichheit durch die Parallele, gemeinsames Dreieck ergänzen, Flächen in Strecken übersetzen, vergleichen.' }] }
+verbindungen: [{ zu: proportionalitaet, warum: 'Ähnliche Figuren haben proportionale Seitenlängen.' }, { zu: trigonometrie, warum: 'Sinus und Kosinus sind Seitenverhältnisse, die für alle ähnlichen Dreiecke gleich sind.' }, { zu: winkel-dreiecke, warum: 'Kongruenz ist Ähnlichkeit mit dem Faktor 1.' }, { zu: fraktale, warum: 'Fraktale enthalten ähnliche Kopien von sich selbst.' }]
+quellen:
+  - { titel: 'Wikipedia: Strahlensatz', url: 'https://de.wikipedia.org/wiki/Strahlensatz' }
+  - { titel: 'Serlo Mathematik', url: 'https://de.serlo.org/mathe', hinweis: 'Freie Lernplattform auf Deutsch.' }

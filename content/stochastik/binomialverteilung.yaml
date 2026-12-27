@@ -1,0 +1,96 @@
+id: binomialverteilung
+titel: Binomialverteilung
+fach: stochastik
+stufe: 3
+grad: 2
+teaser: Wie oft klappt es bei n Versuchen? Die Antwort ist keine Zahl, sondern ein Berg aus Säulen.
+umfasst: [Bernoulli-Experiment, Bernoulli-Kette, Binomialverteilung, Trefferwahrscheinlichkeit, kumulierte Wahrscheinlichkeit, Erwartungswert, Varianz, Standardabweichung, Galtonbrett]
+fragen: ['Wie wahrscheinlich sind genau k Treffer bei n Versuchen?', 'Mit wie vielen Treffern kann ich rechnen?', 'Wie stark schwankt die Trefferzahl?', 'Wie oft muss ich würfeln, um ziemlich sicher eine Sechs zu bekommen?']
+werkzeuge: [binomial, galton]
+experimente:
+  - { titel: 'Der Berg der Möglichkeiten', werte: { n: 20, p: 0.4, von: 6, bis: 10 }, auftrag: 'Wo steht die höchste Säule? Wie wahrscheinlich sind 6 bis 10 Treffer?', beobachtung: 'Die höchste Säule steht beim Erwartungswert $20 \cdot 0{,}4 = 8$ und hat etwa 18 %. Der Bereich von 6 bis 10 hat etwa 74,7 %.' }
+  - { titel: 'Schiefe Verteilung', werte: { n: 20, p: 0.1, von: 0, bis: 3 }, auftrag: 'Was ändert sich an der Form, wenn Treffer selten sind?', beobachtung: 'Der Berg rückt nach links und wird schief. Am wahrscheinlichsten sind 2 Treffer. Nur für $p = 0{,}5$ ist die Verteilung symmetrisch.' }
+  - { titel: 'Viele Versuche', werte: { n: 100, p: 0.5, von: 40, bis: 60, normal: true }, auftrag: 'Wie gut passt die Glockenkurve? Wie viel Prozent liegen zwischen 40 und 60?', beobachtung: 'Sie passt sehr gut. Etwa 96,5 % liegen in diesem Bereich. Das sind zwei Standardabweichungen von je 5 auf jeder Seite.' }
+  - { titel: 'Kugeln statt Formeln', werkzeug: galton, werte: { reihen: 10, p: 0.5 }, auftrag: 'Lass viele Kugeln fallen. Welcher Anteil landet ungefähr im mittleren Fach?', beobachtung: 'Ungefähr jede vierte Kugel. Genau ist die Wahrscheinlichkeit $\binom{10}{5} \cdot 0{,}5^{10} = \frac{252}{1024} \approx 24{,}6\,\%$.' }
+ebenen:
+  einfach: |
+    Du wirfst zehnmal auf einen Korb. Jeder Wurf ist ein **Treffer** oder ein **Fehlwurf**. Wie viele Treffer werden es?
+    Das weiß niemand vorher. Aber manche Anzahlen sind wahrscheinlicher als andere. Triffst du meistens jeden zweiten Wurf, sind 5 Treffer wahrscheinlicher als 10.
+    Zeichnet man für jede Anzahl eine Säule, entsteht ein Berg. Seine Mitte liegt bei der Anzahl, die du im Durchschnitt erwartest.
+  schule: |
+    Ein **Bernoulli-Experiment** hat nur zwei Ausgänge: Treffer mit Wahrscheinlichkeit $p$, Niete mit $1 - p$. Führt man es $n$ mal **unabhängig** und mit **gleichem** $p$ durch, ist die Trefferzahl $X$ binomialverteilt.
+    - $p^k (1-p)^{n-k}$ ist die Wahrscheinlichkeit eines einzelnen Pfads mit $k$ Treffern.
+    - $\binom{n}{k}$ zählt, wie viele solcher Pfade es gibt.
+    - **Erwartungswert** $\mu = np$, **Standardabweichung** $\sigma = \sqrt{np(1-p)}$.
+    Für „mindestens ein Treffer“ rechnet man mit dem Gegenereignis: $1 - (1-p)^n$.
+  fortgeschritten: |
+    **Sigma-Regeln**: Ist $\sigma > 3$, liegen ungefähr 68 % der Werte im Bereich $\mu \pm \sigma$, etwa 95 % in $\mu \pm 2\sigma$ und etwa 99,7 % in $\mu \pm 3\sigma$. Das sind Näherungen aus der [Normalverteilung](thema:normalverteilung).
+    Der Erwartungswert wächst proportional zu $n$, die Standardabweichung nur proportional zu $\sqrt{n}$. Deshalb schwankt die **relative** Häufigkeit $\frac{X}{n}$ immer weniger.
+    Beim Ziehen **ohne** Zurücklegen ändert sich $p$ von Zug zu Zug. Dann gilt die hypergeometrische Verteilung. Ist die Stichprobe klein gegen die Gesamtmenge, ist die Binomialverteilung eine gute Näherung.
+  universitaet: |
+    Sind $X_1, \dots, X_n$ unabhängig und $\operatorname{Ber}(p)$-verteilt, so hat $X = \sum_i X_i$ die Verteilung $\operatorname{Bin}(n, p)$ mit $\mathbb{P}(X = k) = \binom{n}{k} p^k (1-p)^{n-k}$ für $k = 0, \dots, n$. Dass die Summe 1 ergibt, ist der binomische Lehrsatz.
+    Die erzeugende Funktion ist $\mathbb{E}[s^X] = (1 - p + ps)^n$. Daraus folgt: Für unabhängige $X \sim \operatorname{Bin}(n,p)$ und $Y \sim \operatorname{Bin}(m,p)$ ist $X + Y \sim \operatorname{Bin}(n+m, p)$. Bei verschiedenen $p \in (0,1)$ ist das falsch.
+    **Poissonscher Grenzwertsatz**: Gilt $np_n \to \lambda > 0$, so konvergiert $\operatorname{Bin}(n, p_n)(\{k\}) \to e^{-\lambda} \frac{\lambda^k}{k!}$ für jedes $k$. Für festes $p \in (0,1)$ führt der Satz von de Moivre und Laplace zur Normalverteilung.
+formeln:
+  - { name: Binomialverteilung, latex: 'P(X = k) = \binom{n}{k}\, p^k\, (1-p)^{n-k}', aussage: 'Anzahl der Pfade mit $k$ Treffern mal Wahrscheinlichkeit eines solchen Pfads.', gilt: 'Bei $n$ unabhängigen Versuchen mit gleicher Trefferwahrscheinlichkeit $p$ und $0 \le k \le n$.' }
+  - { name: Erwartungswert, latex: '\mu = E(X) = n \cdot p', aussage: 'So viele Treffer erhält man im Mittel über viele Wiederholungen.', gilt: 'Für binomialverteiltes $X$.' }
+  - { name: Varianz und Standardabweichung, latex: '\operatorname{Var}(X) = np(1-p), \qquad \sigma = \sqrt{np(1-p)}', aussage: 'Die Streuung ist bei $p = \frac{1}{2}$ am größten.', gilt: 'Für binomialverteiltes $X$. Hier geht die Unabhängigkeit der Versuche ein.' }
+beispiele:
+  - titel: Genau zwei Sechsen
+    gegeben: 'Ein fairer Würfel wird 10 mal geworfen.'
+    gesucht: die Wahrscheinlichkeit für genau zwei Sechsen
+    methode: Binomialverteilung
+    warum: 'Jeder Wurf hat die Ausgänge „Sechs“ und „keine Sechs“, die Würfe beeinflussen sich nicht, und $p$ bleibt gleich.'
+    schritte:
+      - { text: 'Größen bestimmen.', latex: 'n = 10, \quad k = 2, \quad p = \tfrac{1}{6}' }
+      - { text: 'In die Formel einsetzen.', latex: 'P(X = 2) = \binom{10}{2} \cdot \left(\tfrac{1}{6}\right)^2 \cdot \left(\tfrac{5}{6}\right)^8' }
+      - { text: 'Ausrechnen.', latex: '= 45 \cdot \tfrac{1}{36} \cdot \left(\tfrac{5}{6}\right)^8 \approx 0{,}291' }
+    ergebnis: 'Etwa 29,1 %. Das passt: Erwartet werden $\frac{10}{6} \approx 1{,}7$ Sechsen, also liegt 2 nahe am Gipfel.'
+  - titel: Wie oft muss man würfeln?
+    gegeben: 'fairer Würfel, gewünscht ist mindestens eine Sechs'
+    gesucht: 'die kleinste Wurfzahl $n$, bei der das mit mindestens 95 % Wahrscheinlichkeit gelingt'
+    methode: Gegenereignis und Logarithmus
+    warum: '„Mindestens eine“ umfasst viele Fälle, das Gegenteil „keine“ nur einen. Die Unbekannte steht dann im Exponenten.'
+    schritte:
+      - { text: 'Bedingung mit dem Gegenereignis.', latex: '1 - \left(\tfrac{5}{6}\right)^n \ge 0{,}95 \iff \left(\tfrac{5}{6}\right)^n \le 0{,}05' }
+      - { text: 'Logarithmieren. Weil $\ln\frac{5}{6}$ negativ ist, dreht sich das Zeichen um.', latex: 'n \ge \frac{\ln 0{,}05}{\ln \frac{5}{6}} \approx 16{,}43' }
+      - { text: 'Aufrunden.', latex: 'n = 17' }
+    ergebnis: 'Man braucht 17 Würfe. Probe: $1 - (\frac{5}{6})^{17} \approx 0{,}955$, bei 16 Würfen sind es nur etwa 0,946.'
+beweise:
+  - id: erwartungswert-binomial
+    titel: Erwartungswert und Varianz der Binomialverteilung
+    satz: 'Ist $X$ binomialverteilt mit den Parametern $n$ und $p$, so gilt $E(X) = np$ und $\operatorname{Var}(X) = np(1-p)$.'
+    voraussetzungen: ['$X$ zählt die Treffer in $n$ unabhängigen Versuchen mit Trefferwahrscheinlichkeit $p$.', 'Der Erwartungswert ist linear: $E(Y + Z) = E(Y) + E(Z)$, auch ohne Unabhängigkeit.', 'Für unabhängige Zufallsgrößen gilt $\operatorname{Var}(Y + Z) = \operatorname{Var}(Y) + \operatorname{Var}(Z)$.']
+    idee: 'Die Trefferzahl in einzelne Versuche zerlegen, die nur 0 oder 1 liefern.'
+    schritte:
+      - { aussage: 'Setze $X_i = 1$, wenn der $i$-te Versuch ein Treffer ist, sonst $X_i = 0$.', latex: 'X = X_1 + X_2 + \dots + X_n', grund: 'Definition der Trefferzahl', warum: 'Jeder Treffer trägt genau 1 zur Summe bei, jede Niete 0.' }
+      - { aussage: 'Der Erwartungswert eines einzelnen Versuchs.', latex: 'E(X_i) = 1 \cdot p + 0 \cdot (1-p) = p', grund: 'Definition des Erwartungswerts', warum: 'Es gibt nur die beiden Werte 1 und 0.' }
+      - { aussage: 'Alle Erwartungswerte addieren.', latex: 'E(X) = E(X_1) + \dots + E(X_n) = np', grund: 'Linearität des Erwartungswerts', warum: 'Dafür müssen die Versuche nicht unabhängig sein, nur $p$ muss gleich bleiben.' }
+      - { aussage: 'Die Varianz eines einzelnen Versuchs.', latex: '\operatorname{Var}(X_i) = E(X_i^2) - E(X_i)^2 = p - p^2 = p(1-p)', grund: 'Verschiebungssatz', warum: 'Wegen $0^2 = 0$ und $1^2 = 1$ ist $X_i^2 = X_i$, also $E(X_i^2) = p$.' }
+      - { aussage: 'Alle Varianzen addieren.', latex: '\operatorname{Var}(X) = \operatorname{Var}(X_1) + \dots + \operatorname{Var}(X_n) = np(1-p)', grund: 'Additivität der Varianz bei Unabhängigkeit', warum: 'Hier geht wesentlich ein, dass die Versuche unabhängig sind.' }
+    schluss: 'Ohne eine einzige Summe mit Binomialkoeffizienten auszurechnen, sind beide Formeln bewiesen. Die Zerlegung in Nullen und Einsen ist ein Standardtrick der Stochastik.'
+fehler:
+  - { falsch: 'Bei 100 Münzwürfen kommen genau 50 mal Kopf.', richtig: '50 ist nur der Erwartungswert. Genau 50 mal Kopf hat eine Wahrscheinlichkeit von etwa 8 %. Werte zwischen 40 und 60 sind normal.' }
+  - { falsch: 'Man kann den Binomialkoeffizienten weglassen, wenn man $k$ Treffer berechnet.', richtig: 'Dann berechnet man nur einen einzigen Pfad, zum Beispiel erst alle Treffer, dann alle Nieten. Die Treffer dürfen aber an beliebigen Stellen liegen.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Eine faire Münze wird 5 mal geworfen. Wie wahrscheinlich ist genau 3 mal Kopf?', ergebnis: '10*(1/2)^5', toleranz: 0.001, hinweise: ['Wie viele Reihenfolgen mit 3 mal Kopf gibt es?', '$\binom{5}{3} = 10$, und jeder Pfad hat die Wahrscheinlichkeit $\frac{1}{32}$.'], loesung: [{ text: 'Pfade zählen und mit der Pfadwahrscheinlichkeit malnehmen.', latex: 'P(X = 3) = \binom{5}{3} \cdot \left(\tfrac{1}{2}\right)^5 = \frac{10}{32} = 0{,}3125' }], irrtum: '$\frac{1}{8}$ ist die Wahrscheinlichkeit für dreimal Kopf bei nur drei Würfen.' }
+  - art: schritte
+    grad: 1
+    aufgabe: 'Ein Test hat 100 Fragen mit je 5 Antworten, genau eine ist richtig. Jemand rät immer. $X$ zählt die richtigen Antworten.'
+    hinweise: ['Bestimme zuerst $n$ und $p$.', 'Es ist $p = \frac{1}{5}$.', 'Die Standardabweichung ist die Wurzel der Varianz.']
+    teile: [{ frage: 'Wie groß ist der Erwartungswert?', ergebnis: '100*0,2' }, { frage: 'Wie groß ist die Varianz?', ergebnis: '100*0,2*0,8' }, { frage: 'Wie groß ist die Standardabweichung?', ergebnis: 'sqrt(100*0,2*0,8)' }]
+    loesung: [{ text: 'Erwartungswert.', latex: '\mu = 100 \cdot 0{,}2 = 20' }, { text: 'Varianz und Standardabweichung.', latex: '\sigma^2 = 100 \cdot 0{,}2 \cdot 0{,}8 = 16, \quad \sigma = 4' }]
+    irrtum: 'Wer 60 richtige Antworten hat, liegt 10 Standardabweichungen über dem Mittel. Das ist mit Raten praktisch nicht zu erklären.'
+  - art: wahl
+    grad: 2
+    aufgabe: Welche Zufallsgröße ist nicht binomialverteilt?
+    hinweise: ['Prüfe: zwei Ausgänge, gleiches $p$, unabhängige Versuche.', 'Bei welchem Beispiel ändert ein Zug die Chancen des nächsten?']
+    antworten: [{ t: 'Zahl der Asse, wenn man 5 Karten ohne Zurücklegen aus einem Kartenspiel zieht', richtig: true, weil: 'Nach jedem Zug ändert sich die Wahrscheinlichkeit für ein Ass. Hier gilt die hypergeometrische Verteilung.' }, { t: 'Zahl der Sechsen bei 20 Würfen mit einem Würfel', weil: 'Die Würfe sind unabhängig mit festem $p = \frac{1}{6}$. Das ist binomialverteilt.' }, { t: 'Zahl der Köpfe, wenn man 8 gleiche Münzen gleichzeitig wirft', weil: 'Ob gleichzeitig oder nacheinander, ist egal. Das ist binomialverteilt.' }]
+    loesung: [{ text: 'Ohne Zurücklegen sind die Züge nicht unabhängig. Damit fehlt eine Voraussetzung.' }]
+  - { art: zahl, grad: 2, aufgabe: 'In jeder zehnten Packung steckt ein Gewinn, unabhängig voneinander. Wie wahrscheinlich ist mindestens ein Gewinn bei 10 Packungen?', ergebnis: '1-0,9^10', toleranz: 0.002, hinweise: ['Es ist nicht 100 %.', 'Berechne die Wahrscheinlichkeit, gar nichts zu gewinnen.', 'Sie ist $0{,}9^{10}$.'], loesung: [{ text: 'Gegenereignis benutzen.', latex: 'P(X \ge 1) = 1 - 0{,}9^{10} \approx 0{,}651' }], irrtum: '$10 \cdot 0{,}1 = 1$ ist der Erwartungswert, keine Wahrscheinlichkeit.' }
+  - { art: formel, grad: 2, aufgabe: 'Gib die Wahrscheinlichkeit für genau einen Treffer bei $n$ Versuchen mit Trefferwahrscheinlichkeit $p$ an.', ergebnis: 'n*p*(1-p)^(n-1)', hinweise: ['Setze $k = 1$ in die Formel ein.', '$\binom{n}{1} = n$'], loesung: [{ text: 'Einsetzen.', latex: 'P(X = 1) = \binom{n}{1} p^1 (1-p)^{n-1} = np(1-p)^{n-1}' }], irrtum: 'Ohne den Faktor $n$ hat man nur den Pfad, bei dem der Treffer an einer bestimmten Stelle kommt.' }
+  - { art: ordnen, grad: 2, aufgabe: 'Ordne die Herleitung von $\operatorname{Var}(X) = np(1-p)$.', teile: ['Schreibe $X = X_1 + \dots + X_n$ mit $X_i \in \{0, 1\}$.', 'Es gilt $X_i^2 = X_i$, also $E(X_i^2) = E(X_i) = p$.', 'Mit dem Verschiebungssatz folgt $\operatorname{Var}(X_i) = p - p^2 = p(1-p)$.', 'Wegen der Unabhängigkeit addieren sich die Varianzen zu $np(1-p)$.'], hinweise: ['Erst zerlegen, dann einen einzelnen Versuch untersuchen.'], loesung: [{ text: 'Zerlegen, zweites Moment, Varianz eines Versuchs, addieren.' }] }
+verbindungen: [{ zu: kombinatorik, warum: 'Der Binomialkoeffizient zählt die Pfade.' }, { zu: normalverteilung, warum: 'Für große $n$ nähert sich der Säulenberg der Glockenkurve.' }, { zu: hypothesentest, warum: 'Viele Tests beruhen auf der Binomialverteilung.' }, { zu: wahrscheinlichkeitsraeume, warum: 'Dort werden Erwartungswert und Varianz allgemein definiert.' }]
+quellen:
+  - { titel: 'Wikipedia: Binomialverteilung', url: 'https://de.wikipedia.org/wiki/Binomialverteilung', hinweis: 'Mit Beweisen und Beispielen.' }
+  - { titel: 'OpenStax Introductory Statistics 2e', url: 'https://openstax.org/details/books/introductory-statistics-2e', hinweis: 'Englisch, frei zugänglich.' }

@@ -1,0 +1,99 @@
+id: mathematische-physik
+titel: Mathematische Physik
+fach: vertiefung
+stufe: 5
+grad: 3
+teaser: Aus einer einzigen Funktion folgt die Bewegung eines Pendels, und aus der Cauchy-Schwarz-Ungleichung die Unschärfe der Quantenwelt.
+umfasst: [Lagrange-Formalismus, Hamilton-Gleichungen, Phasenraum, Energieerhaltung, Satz von Noether, Schrödingergleichung, Unschärferelation, Navier-Stokes-Gleichungen, symplektische Geometrie]
+fragen: ['Warum bleibt Energie erhalten?', 'Was hat Symmetrie mit Erhaltung zu tun?', 'Woher kommt die Unschärferelation?', 'Was ist am Navier-Stokes-Problem offen?']
+werkzeuge: [dgl-system, waerme]
+experimente:
+  - { titel: 'Schwingen ohne Reibung', werte: { modell: linear, a: 0, b: 1, c: -1, d: 0, x0: 3, y0: 0 }, auftrag: 'x ist die Auslenkung, y die Geschwindigkeit. Welche Bahn entsteht?', beobachtung: 'Ein Kreis mit dem Radius 3. Die Größe $x^2 + y^2$ bleibt gleich. Bis auf einen Faktor ist das die Energie.' }
+  - { titel: 'Mit Reibung', werte: { modell: linear, a: 0, b: 1, c: -1, d: -0.3, x0: 3, y0: 0 }, auftrag: 'Jetzt bremst ein Term die Geschwindigkeit. Was wird aus dem Kreis?', beobachtung: 'Eine Spirale, die in den Nullpunkt läuft. Die Energie nimmt ab. Dieses System ist kein Hamilton-System mehr.' }
+  - { titel: 'Stehende Welle', werkzeug: waerme, werte: { gleichung: welle, anfang: sinus, k: 1 }, auftrag: 'Beobachte die Form der Welle. Wandert sie?', beobachtung: 'Nein. Die Form bleibt ein Sinus, nur die Höhe schwingt. Solche Eigenschwingungen sind das Vorbild für die stationären Zustände der Quantenmechanik.' }
+ebenen:
+  einfach: |
+    Eine Schaukel wird oben langsam und unten schnell. Etwas bleibt dabei gleich, solange nichts bremst: die **Energie**. Oben steckt sie in der Höhe, unten im Schwung.
+    Warum gibt es solche Größen, die sich nie ändern? Emmy Noether fand 1918 den Grund: Hinter jeder steckt eine **Symmetrie**. Die Naturgesetze sind heute dieselben wie gestern, deshalb bleibt die Energie erhalten. Sie sind hier dieselben wie dort, deshalb bleibt der Impuls erhalten.
+  schule: |
+    Für eine Masse an einer Feder gilt $m x'' = -k x$. Die Energie $E = \frac{1}{2} m v^2 + \frac{1}{2} k x^2$ ändert sich nicht. Das kannst du nachrechnen: $E' = m v v' + k x v = v \, (m x'' + k x) = 0$.
+    Statt Kräfte zu addieren, kann man die ganze Bewegung aus der Energie ablesen. Man schreibt sie mit Ort $x$ und Impuls $p = mv$ als $H = \frac{p^2}{2m} + \frac{k x^2}{2}$. Die Ableitung nach $p$ gibt die Geschwindigkeit, die Ableitung nach $x$ mit Minuszeichen die Kraft.
+    Jeder Zustand ist ein Punkt $(x, p)$ im **Phasenraum**. Die Bewegung ist eine Kurve, auf der $H$ konstant ist, hier eine Ellipse.
+  fortgeschritten: |
+    Die **Lagrange-Funktion** $L = T - V$ ist kinetische minus potentielle Energie. Die tatsächliche Bahn macht die Wirkung $\int L \, dt$ stationär. Die [Variationsrechnung](thema:variationsrechnung) liefert daraus die Bewegungsgleichungen, in beliebigen Koordinaten.
+    Mit den Impulsen $p_i = \frac{\partial L}{\partial \dot{q}_i}$ entstehen die **Hamilton-Gleichungen** erster Ordnung. Ihr Fluss erhält das Volumen im Phasenraum (Satz von Liouville).
+    In der **Quantenmechanik** ist ein Zustand ein Einheitsvektor $\psi$ in einem Hilbertraum. Messgrößen sind selbstadjungierte Operatoren, mögliche Messwerte ihre Spektralwerte. Ort und Impuls vertauschen nicht: $[X, P] = i\hbar$. Daraus folgt, dass nicht beide zugleich beliebig genau festliegen können.
+  universitaet: |
+    Sei $(M, \omega)$ eine **symplektische Mannigfaltigkeit**, also $\omega$ eine geschlossene, nicht ausgeartete 2-Form. Zu $H \in C^\infty(M)$ gehört das Hamiltonsche Vektorfeld $X_H$ mit $\omega(X_H, \cdot) = dH$. Sein Fluss erhält $H$ und $\omega$. Mit der Poisson-Klammer gilt $\dot{f} = \{f, H\}$ längs der Bewegung.
+    **Satz von Noether** (zitiert, Fassung der Mechanik): Ist $L(q, \dot{q})$ invariant unter einer einparametrigen Gruppe von Diffeomorphismen $h_s$ des Konfigurationsraums, so ist $\sum_i \frac{\partial L}{\partial \dot{q}_i} \left.\frac{d}{ds}\right|_{s=0} h_s(q)_i$ längs jeder Lösung konstant.
+    Quantenzustände entwickeln sich nach $i\hbar \, \partial_t \psi = H\psi$ mit selbstadjungiertem $H$. Nach dem **Satz von Stone** ist $U(t) = e^{-itH/\hbar}$ eine stark stetige unitäre Gruppe, und jede solche Gruppe entsteht so. Selbstadjungiert ist mehr als symmetrisch: $-i \frac{d}{dx}$ auf $C_c^\infty(0, \infty)$ ist symmetrisch und besitzt keine selbstadjungierte Fortsetzung.
+    **Offenes Problem**: Die inkompressiblen Navier-Stokes-Gleichungen in drei Dimensionen haben nach Leray globale schwache Lösungen. Ob es zu allen glatten, schnell abfallenden, divergenzfreien Anfangsdaten auch globale **glatte** Lösungen gibt, ist unbewiesen. Es ist eines der Millennium-Probleme des Clay-Instituts. In zwei Dimensionen ist die Antwort ja.
+formeln:
+  - { name: Hamilton-Gleichungen, latex: '\dot{q}_i = \frac{\partial H}{\partial p_i}, \qquad \dot{p}_i = -\frac{\partial H}{\partial q_i}', aussage: 'Die Energiefunktion bestimmt die gesamte Bewegung.', gilt: 'Für $H \in C^2$ in kanonischen Koordinaten, ohne Reibung.' }
+  - { name: Schrödingergleichung, latex: 'i\hbar \, \frac{\partial \psi}{\partial t} = -\frac{\hbar^2}{2m} \Delta \psi + V \psi', aussage: 'Sie beschreibt, wie sich ein Quantenzustand mit der Zeit ändert.', gilt: 'Für ein nichtrelativistisches Teilchen der Masse $m$ ohne Spin im Potential $V$.' }
+  - { name: Unschärferelation, latex: '\Delta A \cdot \Delta B \ge \frac{1}{2} \, \left|\langle [A, B] \psi, \psi \rangle\right|', aussage: 'Zwei nicht vertauschbare Größen streuen nie beide beliebig wenig. Für Ort und Impuls ist die Schranke $\hbar / 2$.', gilt: 'Für symmetrische Operatoren und normierte $\psi$, auf die $AB$ und $BA$ anwendbar sind.' }
+  - { name: Navier-Stokes-Gleichungen, latex: '\partial_t u + (u \cdot \nabla) u = -\frac{1}{\rho} \nabla p + \nu \Delta u + f, \quad \operatorname{div} u = 0', aussage: 'Newtons Gesetz für strömende Flüssigkeiten.', gilt: 'Für inkompressible Fluide mit konstanter Dichte $\rho$ und Zähigkeit $\nu > 0$. Existenz glatter Lösungen in 3D ist offen.' }
+beispiele:
+  - titel: Teilchen im Kasten
+    gegeben: 'ein Teilchen der Masse $m$ auf $[0, L]$ mit $V = 0$ und $\psi(0) = \psi(L) = 0$'
+    gesucht: 'die möglichen Energien'
+    methode: 'Eigenwertproblem $H\psi = E\psi$ lösen'
+    warum: 'Stationäre Zustände sind genau die Eigenvektoren des Energieoperators. Mit $V = 0$ bleibt eine lineare Differentialgleichung mit konstanten Koeffizienten.'
+    schritte:
+      - { text: 'Gleichung aufstellen und umformen.', latex: '-\frac{\hbar^2}{2m} \psi'''' = E \psi \;\Rightarrow\; \psi'''' = -\kappa^2 \psi, \quad \kappa^2 = \frac{2mE}{\hbar^2}' }
+      - { text: 'Der Rand bei 0 lässt nur den Sinus übrig. Für $E \le 0$ gibt es nur die Nullfunktion.', latex: '\psi(x) = A \sin(\kappa x)' }
+      - { text: 'Der Rand bei $L$ erlaubt nur bestimmte $\kappa$.', latex: '\sin(\kappa L) = 0 \;\Rightarrow\; \kappa = \frac{n\pi}{L}, \quad n = 1, 2, 3, \dots' }
+      - { text: 'Nach der Energie auflösen.', latex: 'E_n = \frac{\hbar^2 \pi^2 n^2}{2 m L^2}' }
+    ergebnis: 'Die Energien sind gequantelt und wachsen wie $n^2$. Die kleinste ist nicht 0. Das passt zur Unschärferelation: Ein eingesperrtes Teilchen kann nicht ruhen.'
+beweise:
+  - id: hamilton-energieerhaltung
+    titel: Energieerhaltung in Hamilton-Systemen
+    satz: 'Sei $H(q, p)$ stetig differenzierbar und hänge nicht ausdrücklich von der Zeit ab. Dann ist $H$ längs jeder Lösung der Hamilton-Gleichungen konstant.'
+    voraussetzungen: ['$q(t)$ und $p(t)$ erfüllen $\dot{q}_i = \frac{\partial H}{\partial p_i}$ und $\dot{p}_i = -\frac{\partial H}{\partial q_i}$.', '$\frac{\partial H}{\partial t} = 0$.']
+    idee: 'Ableiten und einsetzen. Die Terme heben sich paarweise auf.'
+    schritte:
+      - { aussage: 'Leite $H(q(t), p(t))$ nach der Zeit ab.', latex: '\frac{d}{dt} H = \sum_i \left(\frac{\partial H}{\partial q_i} \dot{q}_i + \frac{\partial H}{\partial p_i} \dot{p}_i\right)', grund: Mehrdimensionale Kettenregel, warum: '$H$ ist stetig differenzierbar. Ein Term $\frac{\partial H}{\partial t}$ tritt nach Voraussetzung nicht auf.' }
+      - { aussage: 'Setze die Hamilton-Gleichungen ein.', latex: '\frac{d}{dt} H = \sum_i \left(\frac{\partial H}{\partial q_i} \frac{\partial H}{\partial p_i} - \frac{\partial H}{\partial p_i} \frac{\partial H}{\partial q_i}\right) = 0', grund: Hamilton-Gleichungen, warum: 'Die partiellen Ableitungen sind Zahlen und vertauschen miteinander. Das Minuszeichen stammt aus der zweiten Gleichung.' }
+    schluss: 'Also bleibt $H$ konstant. Mit Reibung gelten die Gleichungen in dieser Form nicht, und die Energie nimmt ab.'
+  - id: unschaerferelation
+    titel: Allgemeine Unschärferelation
+    satz: 'Seien $A$, $B$ symmetrische Operatoren auf einem komplexen Hilbertraum und $\|\psi\| = 1$. Mit $\Delta A = \|(A - a)\psi\|$, $a = \langle A\psi, \psi \rangle$, und entsprechend $\Delta B$ gilt $\Delta A \cdot \Delta B \ge \frac{1}{2} |\langle [A, B]\psi, \psi \rangle|$.'
+    voraussetzungen: ['$\psi$ liegt in den Definitionsbereichen von $AB$ und $BA$.', 'Symmetrisch bedeutet $\langle Ax, y \rangle = \langle x, Ay \rangle$.', '$[A, B] = AB - BA$.']
+    idee: 'Cauchy-Schwarz anwenden und nur den Imaginärteil behalten.'
+    schritte:
+      - { aussage: 'Die Mittelwerte $a$ und $b$ sind reell. Setze $A_0 = A - a$ und $B_0 = B - b$.', latex: '\overline{\langle A\psi, \psi \rangle} = \langle \psi, A\psi \rangle = \langle A\psi, \psi \rangle', grund: 'Symmetrie von $A$ und $B$', warum: 'Weil $a$ und $b$ reell sind, sind auch $A_0$ und $B_0$ symmetrisch.' }
+      - { aussage: 'Schätze das Produkt der Streuungen ab.', latex: '\Delta A \cdot \Delta B = \|A_0\psi\| \, \|B_0\psi\| \ge |\langle A_0\psi, B_0\psi \rangle| \ge |\operatorname{Im} \langle A_0\psi, B_0\psi \rangle|', grund: Cauchy-Schwarz-Ungleichung, warum: 'Der Betrag einer komplexen Zahl ist mindestens der Betrag ihres Imaginärteils.' }
+      - { aussage: 'Drücke den Imaginärteil durch die Vertauschung aus.', latex: '2i \operatorname{Im} \langle A_0\psi, B_0\psi \rangle = \langle A_0\psi, B_0\psi \rangle - \langle B_0\psi, A_0\psi \rangle = \langle (B_0 A_0 - A_0 B_0)\psi, \psi \rangle', grund: '$z - \bar{z} = 2i \operatorname{Im} z$ und Symmetrie', warum: '$\psi$ liegt in den Definitionsbereichen von $AB$ und $BA$, daher darf man die Operatoren hinüberziehen.' }
+      - { aussage: 'Die Konstanten fallen in der Vertauschung heraus.', latex: 'A_0 B_0 - B_0 A_0 = AB - BA = [A, B]', grund: Ausmultiplizieren, warum: 'Zahlen vertauschen mit jedem Operator.' }
+      - { aussage: 'Beträge nehmen und einsetzen.', latex: '\Delta A \cdot \Delta B \ge \frac{1}{2} \, |\langle [A, B]\psi, \psi \rangle|', grund: 'Schritte 2 bis 4', warum: 'Es ist $|2i| = 2$, und das Vorzeichen verschwindet im Betrag.' }
+    schluss: 'Für Ort und Impuls ist $[X, P] = i\hbar$, also $\Delta X \cdot \Delta P \ge \frac{\hbar}{2}$. Die Unschärfe ist keine Schwäche der Messgeräte, sie folgt aus der Mathematik der Zustände.'
+fehler:
+  - { falsch: 'Die Unschärferelation beschreibt nur Störungen durch das Messen.', richtig: 'Sie ist eine Aussage über den Zustand selbst. Im Beweis kommt keine Messapparatur vor.' }
+  - { falsch: 'Die Lagrange-Funktion ist die Gesamtenergie.', richtig: 'Es ist $L = T - V$. Die Gesamtenergie ist in einfachen Fällen $H = T + V$.' }
+  - { falsch: 'Das Navier-Stokes-Problem fragt nach einer Lösungsformel.', richtig: 'Gefragt ist, ob zu glatten Anfangsdaten immer eine glatte Lösung für alle Zeiten existiert. Eine Formel wäre viel mehr.' }
+aufgaben:
+  - { art: formel, grad: 1, aufgabe: 'Sei $H = \frac{p^2}{2m} + \frac{k x^2}{2}$. Berechne $\frac{\partial H}{\partial p}$.', ergebnis: 'p/m', hinweise: ['Nur der erste Summand enthält $p$.', 'Die Ableitung von $p^2$ ist $2p$.'], loesung: [{ text: 'Ableiten.', latex: '\frac{\partial H}{\partial p} = \frac{2p}{2m} = \frac{p}{m} = v' }], irrtum: 'Der zweite Summand fällt weg, denn $x$ und $p$ sind unabhängige Variablen.' }
+  - art: schritte
+    grad: 2
+    aufgabe: 'Eine Masse $m = 2$ hängt an einer Feder mit $k = 8$ (passende Einheiten). Sie wird bei $x = 3$ aus der Ruhe losgelassen.'
+    hinweise: ['Am Start ist nur Federenergie vorhanden.', 'Im Nullpunkt ist alles Bewegungsenergie.', 'Löse $\frac{1}{2} m v^2 = E$ nach $v$ auf.']
+    teile: [{ frage: 'Wie groß ist die Energie?', ergebnis: '1/2*8*3^2' }, { frage: 'Wie groß ist das höchste Tempo?', ergebnis: 'sqrt(2*36/2)' }, { frage: 'Wie groß ist die Kreisfrequenz $\omega = \sqrt{k/m}$?', ergebnis: 'sqrt(8/2)' }]
+    loesung: [{ text: 'Energie am Start.', latex: 'E = \frac{1}{2} \cdot 8 \cdot 3^2 = 36' }, { text: 'Im Nullpunkt.', latex: '\frac{1}{2} \cdot 2 \cdot v^2 = 36 \;\Rightarrow\; v = 6' }, { text: 'Kreisfrequenz und Probe.', latex: '\omega = \sqrt{8/2} = 2, \qquad v_{\max} = \omega \cdot 3 = 6' }]
+  - art: wahl
+    grad: 1
+    aufgabe: Ein physikalisches System sieht überall im Raum gleich aus. Welche Größe bleibt nach dem Satz von Noether erhalten?
+    hinweise: ['Die Symmetrie ist eine Verschiebung im Raum.', 'Verschiebung in der Zeit gehört zur Energie, Drehung zum Drehimpuls.']
+    antworten: [{ t: der Impuls, richtig: true, weil: 'Verschiebungen im Raum gehören zum Impuls.' }, { t: die Energie, weil: 'Sie gehört zur Verschiebung in der Zeit.' }, { t: der Drehimpuls, weil: 'Er gehört zu Drehungen.' }]
+    loesung: [{ text: 'Zu jeder stetigen Symmetrie gehört eine Erhaltungsgröße. Zur räumlichen Verschiebung gehört der Impuls.' }]
+  - { art: zahl, grad: 2, aufgabe: 'Für ein Teilchen im Kasten ist $E_n = n^2 E_1$. Um wie viele Einheiten $E_1$ unterscheiden sich die Energien für $n = 2$ und $n = 3$?', ergebnis: '3^2-2^2', hinweise: ['Berechne $E_2$ und $E_3$ in Einheiten von $E_1$.'], loesung: [{ text: 'Differenz bilden.', latex: 'E_3 - E_2 = (9 - 4) E_1 = 5 E_1' }], irrtum: 'Die Stufen sind nicht gleich hoch. Der Wert 1 wäre nur bei gleichen Abständen richtig.' }
+  - art: wahl
+    grad: 2
+    aufgabe: Was ist bei den inkompressiblen Navier-Stokes-Gleichungen in drei Dimensionen offen?
+    hinweise: ['Schwache Lösungen kennt man seit Leray (1934).', 'Es geht um glatte Lösungen für alle Zeiten.']
+    antworten: [{ t: 'Ob zu allen glatten, schnell abfallenden Anfangsdaten globale glatte Lösungen existieren', richtig: true, weil: 'Weder ein Beweis noch ein Gegenbeispiel ist bekannt.' }, { t: 'Ob es überhaupt Lösungen gibt', weil: 'Schwache Lösungen existieren global, glatte zumindest für kurze Zeit.' }, { t: 'Ob glatte Lösungen in zwei Dimensionen existieren', weil: 'In zwei Dimensionen ist die Existenz globaler glatter Lösungen bewiesen.' }]
+    loesung: [{ text: 'Das Millennium-Problem fragt in drei Dimensionen nach globaler Existenz und Glattheit. Es ist ungelöst.' }]
+  - { art: ordnen, grad: 3, aufgabe: 'Ordne den Beweis der Unschärferelation.', teile: ['Setze $A_0 = A - a$ und $B_0 = B - b$ mit den reellen Mittelwerten $a$, $b$.', 'Cauchy-Schwarz liefert $\Delta A \cdot \Delta B \ge |\langle A_0\psi, B_0\psi \rangle|$.', 'Der Betrag ist mindestens der Betrag des Imaginärteils.', 'Der Imaginärteil ist bis auf den Faktor $\frac{1}{2}$ und eine Phase gleich $\langle [A_0, B_0]\psi, \psi \rangle$.', 'Wegen $[A_0, B_0] = [A, B]$ folgt die Behauptung.'], hinweise: ['Zuerst werden die Mittelwerte abgezogen.', 'Die Vertauschung taucht erst beim Imaginärteil auf.'], loesung: [{ text: 'Mittelwerte abziehen, Cauchy-Schwarz, Imaginärteil, Kommutator, Konstanten entfernen.' }] }
+verbindungen: [{ zu: variationsrechnung, warum: 'Die Bewegungsgleichungen folgen aus dem Prinzip der stationären Wirkung.' }, { zu: funktionalanalysis, warum: 'Quantenzustände leben in Hilberträumen.' }, { zu: dgl-systeme, warum: 'Hamilton-Gleichungen sind Systeme erster Ordnung.' }, { zu: partielle-dgl, warum: 'Schrödinger- und Navier-Stokes-Gleichungen sind partielle Differentialgleichungen.' }]
+quellen:
+  - { titel: 'Wikipedia: Hamiltonsche Mechanik', url: 'https://de.wikipedia.org/wiki/Hamiltonsche_Mechanik' }
+  - { titel: 'Clay Mathematics Institute: Millennium Problems', url: 'https://www.claymath.org/millennium-problems/', hinweis: 'Englisch, mit der genauen Problemstellung zu Navier-Stokes.' }

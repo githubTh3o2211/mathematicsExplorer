@@ -1,0 +1,98 @@
+id: mengen-relationen
+titel: Mengen und Relationen
+fach: diskret
+stufe: 4
+grad: 2
+teaser: Es gibt verschieden große Unendlichkeiten. Ein Trick mit einer Diagonalen beweist es.
+umfasst: [Menge, Schnitt, Vereinigung, Differenz, Komplement, Potenzmenge, kartesisches Produkt, Relation, Äquivalenzrelation, Äquivalenzklasse, Partition, Ordnungsrelation, Abbildung, Mächtigkeit, Abzählbarkeit, Cantor-Diagonalbeweis]
+fragen: ['Gibt es mehr reelle als natürliche Zahlen?', 'Was ist eine Äquivalenzrelation?', 'Wie viele Teilmengen hat eine Menge?', 'Was bedeutet abzählbar unendlich?']
+werkzeuge: [venn, modulo]
+experimente:
+  - { titel: 'De Morgan als Bild', werte: { ausdruck: '!(A | B)', mengen: '2' }, auftrag: 'Merke dir das gefärbte Gebiet. Gib dann !A & !B ein.', beobachtung: 'Es ist dasselbe Gebiet: alles, was weder in A noch in B liegt. Das Komplement einer Vereinigung ist der Schnitt der Komplemente.' }
+  - { titel: 'Klammern sind wichtig', werte: { ausdruck: 'A & (B | C)', mengen: '3' }, auftrag: 'Vergleiche mit (A & B) | C. Welches Gebiet kommt dazu?', beobachtung: 'Der Teil von C außerhalb von A. Dagegen färbt (A & B) | (A & C) genau dasselbe wie der erste Ausdruck, das ist das Distributivgesetz.' }
+  - { titel: 'Zahlen mit gleichem Rest', werkzeug: modulo, werte: { m: 7, k: 3, ansicht: addition }, auftrag: 'Auf der Uhr mit 7 Punkten liegen 2, 9 und 16 an derselben Stelle. Wie viele verschiedene Klassen gibt es?', beobachtung: 'Sieben. „Gleicher Rest beim Teilen durch 7“ ist eine Äquivalenzrelation. Jede ganze Zahl gehört zu genau einem Punkt der Uhr.' }
+ebenen:
+  einfach: |
+    Eine **Menge** fasst Dinge zusammen: alle Kinder der Klasse, alle geraden Zahlen. Wichtig ist nur, was dazugehört. Reihenfolge und Wiederholung zählen nicht.
+    Zwei Mengen sind gleich groß, wenn man ihre Dinge paarweise verbinden kann und nichts übrig bleibt. Das funktioniert auch ohne Zählen und sogar bei unendlichen Mengen.
+  schule: |
+    - $A \cap B$: was in beiden liegt
+    - $A \cup B$: was in mindestens einer liegt
+    - $A \setminus B$: was in $A$, aber nicht in $B$ liegt
+    - $A \times B$: alle Paare $(a, b)$ mit $a \in A$ und $b \in B$
+    Eine Menge mit $n$ Elementen hat $2^n$ Teilmengen, denn jedes Element ist entweder dabei oder nicht. Die leere Menge und die ganze Menge zählen mit.
+    Eine **Relation** gibt an, welche Paare zusammengehören, etwa „ist kleiner als“ oder „hat denselben Geburtstag wie“.
+  fortgeschritten: |
+    Eine **Äquivalenzrelation** ist reflexiv ($a \sim a$), symmetrisch (aus $a \sim b$ folgt $b \sim a$) und transitiv (aus $a \sim b$ und $b \sim c$ folgt $a \sim c$). Sie teilt eine Menge in Klassen ein, die sich nicht überlappen. So entstehen Brüche, Restklassen und Vektoren als Pfeilklassen.
+    Eine Menge heißt **abzählbar unendlich**, wenn man ihre Elemente als $a_0, a_1, a_2, \dots$ auflisten kann. Für $\mathbb{Z}$ geht das: $0, 1, -1, 2, -2, \dots$ Auch $\mathbb{Q}$ ist abzählbar, obwohl zwischen zwei Brüchen immer noch unendlich viele liegen.
+    $\mathbb{R}$ ist **nicht** abzählbar. Jede Liste reeller Zahlen lässt mindestens eine aus.
+  universitaet: |
+    Eine **Relation** zwischen $A$ und $B$ ist eine Teilmenge $R \subseteq A \times B$. Eine **Abbildung** $f: A \to B$ ist eine Relation, bei der zu jedem $a \in A$ genau ein $b \in B$ mit $(a, b) \in f$ existiert.
+    Zu einer Äquivalenzrelation $\sim$ auf $X$ gehört die **Quotientenmenge** $X/{\sim} = \{[x] : x \in X\}$ und die surjektive Projektion $\pi: X \to X/{\sim}$. Eine Abbildung $f: X \to Y$ steigt genau dann zu $\bar f: X/{\sim} \to Y$ mit $\bar f \circ \pi = f$ ab, wenn aus $x \sim y$ stets $f(x) = f(y)$ folgt. Das ist die Frage nach der **Wohldefiniertheit**.
+    $A$ und $B$ sind **gleichmächtig**, wenn es eine Bijektion $A \to B$ gibt. Nach dem **Satz von Cantor, Schröder und Bernstein** genügen Injektionen in beide Richtungen. Der **Satz von Cantor** sagt $|X| < |\mathcal{P}(X)|$ für jede Menge $X$. Für $f: X \to \mathcal{P}(X)$ liegt $D = \{x : x \notin f(x)\}$ nie im Bild, denn aus $D = f(d)$ folgte $d \in D \Leftrightarrow d \notin D$.
+    Die **Kontinuumshypothese** (es gibt keine Mächtigkeit echt zwischen $|\mathbb{N}|$ und $|\mathbb{R}|$) ist nach Gödel und Cohen aus den ZFC-Axiomen weder widerlegbar noch beweisbar, falls ZFC widerspruchsfrei ist.
+formeln:
+  - { name: Zahl der Teilmengen, latex: '|\mathcal{P}(A)| = 2^{|A|}', aussage: 'Jedes Element ist entweder dabei oder nicht.', gilt: 'Für endliche Mengen $A$. Die leere Menge und $A$ selbst zählen mit.' }
+  - { name: Siebformel für zwei Mengen, latex: '|A \cup B| = |A| + |B| - |A \cap B|', aussage: 'Was in beiden Mengen liegt, wird sonst doppelt gezählt.', gilt: 'Für endliche Mengen.' }
+  - { name: De Morgan für Mengen, latex: '\overline{A \cup B} = \overline{A} \cap \overline{B}, \qquad \overline{A \cap B} = \overline{A} \cup \overline{B}', aussage: 'Beim Komplement tauschen Vereinigung und Schnitt.', gilt: 'Für Teilmengen $A, B$ einer festen Grundmenge.' }
+beispiele:
+  - titel: Eine Äquivalenzrelation prüfen
+    gegeben: 'Auf $\mathbb{Z}$ sei $a \sim b$, wenn $a - b$ durch 3 teilbar ist.'
+    gesucht: 'Ist das eine Äquivalenzrelation, und welche Klassen gibt es?'
+    methode: Die drei Eigenschaften nachweisen
+    warum: 'Nur wenn alle drei gelten, zerfällt $\mathbb{Z}$ sauber in Klassen.'
+    schritte:
+      - { text: 'Reflexiv: Die Differenz ist 0.', latex: 'a - a = 0 = 3 \cdot 0' }
+      - { text: 'Symmetrisch: Das Vorzeichen ändert die Teilbarkeit nicht.', latex: 'a - b = 3k \;\Rightarrow\; b - a = 3(-k)' }
+      - { text: 'Transitiv: Differenzen addieren.', latex: 'a - b = 3k,\ b - c = 3l \;\Rightarrow\; a - c = 3(k + l)' }
+      - { text: 'Klassen aufschreiben.', latex: '[0] = \{\dots, -3, 0, 3, 6, \dots\}, \quad [1] = \{\dots, -2, 1, 4, \dots\}, \quad [2] = \{\dots, -1, 2, 5, \dots\}' }
+    ergebnis: 'Ja, mit genau drei Klassen, eine je Rest beim Teilen durch 3. Jede ganze Zahl kommt in genau einer davon vor.'
+beweise:
+  - id: aequivalenzklassen-partition
+    titel: Äquivalenzklassen zerlegen die Menge
+    satz: 'Ist $\sim$ eine Äquivalenzrelation auf $X$, so liegt jedes $x \in X$ in genau einer Äquivalenzklasse. Zwei Klassen sind entweder gleich oder disjunkt.'
+    voraussetzungen: ['$\sim$ ist reflexiv, symmetrisch und transitiv auf $X$.', '$[a] = \{x \in X : x \sim a\}$']
+    idee: 'Zeige: Haben zwei Klassen auch nur ein gemeinsames Element, sind sie schon gleich.'
+    schritte:
+      - { aussage: 'Jedes Element liegt in einer Klasse, nämlich in seiner eigenen.', latex: 'x \sim x \;\Rightarrow\; x \in [x]', grund: 'Reflexivität', warum: 'Damit überdecken die Klassen ganz $X$, und keine Klasse ist leer.' }
+      - { aussage: 'Angenommen, $[a]$ und $[b]$ haben ein gemeinsames Element $c$. Dann sind $a$ und $b$ äquivalent.', latex: 'c \sim a,\ c \sim b \;\Rightarrow\; a \sim c \sim b \;\Rightarrow\; a \sim b', grund: 'Symmetrie und Transitivität', warum: 'Die Symmetrie dreht $c \sim a$ um, die Transitivität verbindet beide.' }
+      - { aussage: 'Dann ist jedes Element von $[a]$ auch in $[b]$.', latex: 'x \in [a] \;\Rightarrow\; x \sim a \sim b \;\Rightarrow\; x \in [b]', grund: 'Transitivität', warum: 'Hier wird $a \sim b$ aus Schritt 2 benutzt.' }
+      - { aussage: 'Umgekehrt genauso, also sind die Klassen gleich.', latex: '[a] \subseteq [b] \text{ und } [b] \subseteq [a] \;\Rightarrow\; [a] = [b]', grund: 'Symmetrie und Gleichheit von Mengen', warum: 'Wegen $b \sim a$ darf man die Rollen von $a$ und $b$ vertauschen.' }
+    schluss: 'Klassen ohne gemeinsames Element sind disjunkt, alle anderen sind gleich. Umgekehrt definiert jede Zerlegung durch „liegt im selben Teil“ eine Äquivalenzrelation.'
+  - id: cantor-diagonal
+    titel: Die reellen Zahlen sind nicht abzählbar
+    satz: 'Es gibt keine Folge $r_0, r_1, r_2, \dots$, die alle reellen Zahlen zwischen 0 und 1 enthält.'
+    voraussetzungen: ['Jede reelle Zahl $r$ mit $0 < r < 1$ hat eine Dezimaldarstellung $r = 0{,}d_0 d_1 d_2 \dots$', 'Zwei verschiedene Ziffernfolgen stellen nur dann dieselbe Zahl dar, wenn die eine auf lauter Neunen und die andere auf lauter Nullen endet.']
+    idee: 'Zu jeder Liste baut man eine Zahl, die sich von der $n$-ten Zahl der Liste in der $n$-ten Ziffer unterscheidet.'
+    schritte:
+      - { aussage: 'Sei $r_0, r_1, r_2, \dots$ eine beliebige Folge von Zahlen zwischen 0 und 1. Schreibe jede als Dezimalzahl.', latex: 'r_n = 0{,}d_{n0}\,d_{n1}\,d_{n2}\,\dots', grund: 'Dezimaldarstellung reeller Zahlen', warum: 'Gibt es zwei Darstellungen, wähle eine davon.' }
+      - { aussage: 'Bilde aus den Ziffern der Diagonalen neue Ziffern.', latex: 'b_n = \begin{cases} 4 & d_{nn} = 5 \\ 5 & d_{nn} \ne 5 \end{cases}', grund: 'Konstruktion', warum: 'In jedem Fall gilt $b_n \ne d_{nn}$.' }
+      - { aussage: 'Setze die Ziffern zu einer Zahl zusammen.', latex: 'b = 0{,}b_0\,b_1\,b_2\,\dots, \qquad 0 < b < 1', grund: 'Jede Ziffernfolge definiert eine reelle Zahl', warum: 'Die Vollständigkeit von $\mathbb{R}$ sichert, dass die Reihe $\sum b_n 10^{-n-1}$ konvergiert. Alle Ziffern sind 4 oder 5.' }
+      - { aussage: '$b$ ist von jeder Zahl der Liste verschieden.', latex: 'b_n \ne d_{nn} \;\Rightarrow\; b \ne r_n \quad \text{für alle } n', grund: 'Eindeutigkeit der Dezimaldarstellung', warum: '$b$ enthält keine 0 und keine 9, hat also nur eine Darstellung. Eine andere Ziffer an einer Stelle bedeutet daher eine andere Zahl.' }
+      - { aussage: 'Also enthält die Folge nicht alle reellen Zahlen zwischen 0 und 1.', grund: 'Schritt 4', warum: 'Die Folge war beliebig. Damit gibt es keine vollständige Liste.' }
+    schluss: 'Nimmt man $b$ in die Liste auf, liefert dasselbe Verfahren wieder eine fehlende Zahl. Auch ganz $\mathbb{R}$ ist damit nicht abzählbar, denn eine Liste aller reellen Zahlen würde eine Liste des Intervalls enthalten.'
+fehler:
+  - { falsch: 'Unendlich ist unendlich, größer geht nicht.', richtig: 'Zwischen $\mathbb{N}$ und $\mathbb{R}$ gibt es keine Bijektion. Es gibt sogar unendlich viele verschiedene unendliche Mächtigkeiten.' }
+  - { falsch: 'Es gibt mehr ganze als natürliche Zahlen, denn $\mathbb{N}$ ist eine echte Teilmenge.', richtig: 'Bei unendlichen Mengen kann eine echte Teilmenge gleichmächtig sein. Die Liste $0, 1, -1, 2, -2, \dots$ nummeriert alle ganzen Zahlen.' }
+  - { falsch: '$\{1, 2\}$ ist ein Element von $\{1, 2, 3\}$.', richtig: 'Es ist eine Teilmenge. Elemente sind nur 1, 2 und 3. Element wäre es in $\{\{1, 2\}, 3\}$.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'In einer Klasse mit 28 Kindern spielen 15 Fußball, 12 ein Instrument und 6 beides. Wie viele tun nichts davon?', ergebnis: '28-(15+12-6)', hinweise: ['Wie viele tun mindestens eines? Zähle niemanden doppelt.', 'Siebformel: $15 + 12 - 6$.'], loesung: [{ text: 'Vereinigung.', latex: '|F \cup I| = 15 + 12 - 6 = 21' }, { text: 'Rest der Klasse.', latex: '28 - 21 = 7' }], irrtum: '$28 - 15 - 12 = 1$ zieht die 6 Kinder, die beides tun, doppelt ab.' }
+  - { art: zahl, grad: 1, aufgabe: 'Wie viele Teilmengen von $\{a, b, c, d, e\}$ enthalten das Element $a$?', ergebnis: '2^4', hinweise: ['Über $a$ ist schon entschieden.', 'Für die anderen vier gibt es je zwei Möglichkeiten.'], loesung: [{ text: 'Vier freie Entscheidungen.', latex: '2^4 = 16' }], irrtum: '$2^5 = 32$ zählt auch die Teilmengen ohne $a$.' }
+  - art: wahl
+    grad: 2
+    aufgabe: 'Welche Relation auf der Menge aller Menschen ist eine Äquivalenzrelation?'
+    hinweise: ['Prüfe Reflexivität, Symmetrie und Transitivität.', 'Bei „kennt“ scheitert die Transitivität.']
+    antworten: [{ t: 'ist im selben Jahr geboren wie', richtig: true, weil: 'Alle drei Eigenschaften gelten. Die Klassen sind die Jahrgänge.' }, { t: 'ist mindestens so alt wie', weil: 'Nicht symmetrisch: Ist A älter als B, gilt die Umkehrung nicht.' }, { t: 'kennt', weil: 'Nicht transitiv: Freunde meiner Freunde kenne ich nicht unbedingt.' }, { t: 'wohnt höchstens 1 km entfernt von', weil: 'Nicht transitiv: Zwei Strecken von 1 km können 2 km ergeben.' }]
+    loesung: [{ text: '„Hat denselben Wert unter einer Abbildung“ ist immer eine Äquivalenzrelation. Hier ist die Abbildung das Geburtsjahr.' }]
+  - art: schritte
+    grad: 2
+    aufgabe: 'Auf $\{1, 2, \dots, 20\}$ sei $a \sim b$, wenn $a - b$ durch 6 teilbar ist.'
+    hinweise: ['Zwei Zahlen sind äquivalent, wenn sie denselben Rest beim Teilen durch 6 haben.', 'Schreibe die Klasse von 2 auf: 2, 8, …']
+    teile: [{ frage: 'Wie viele Klassen gibt es?', ergebnis: '6' }, { frage: 'Wie viele Elemente hat die Klasse von 2?', ergebnis: '4' }, { frage: 'Wie viele Elemente hat die Klasse von 3?', ergebnis: '3' }]
+    loesung: [{ text: 'Es kommen alle sechs Reste vor, also 6 Klassen.' }, { text: 'Zwei Klassen vergleichen.', latex: '[2] = \{2, 8, 14, 20\}, \qquad [3] = \{3, 9, 15\}' }]
+    irrtum: 'Äquivalenzklassen müssen nicht gleich groß sein. Probe: Zwei Klassen mit 4 und vier mit 3 Elementen ergeben 20.'
+  - { art: ordnen, grad: 2, aufgabe: 'Ordne Cantors Diagonalbeweis.', teile: ['Eine beliebige Liste $r_0, r_1, r_2, \dots$ von Zahlen zwischen 0 und 1 annehmen und dezimal aufschreiben', 'Aus der $n$-ten Ziffer von $r_n$ eine andere Ziffer $b_n \in \{4, 5\}$ machen', 'Die Zahl $b = 0{,}b_0 b_1 b_2 \dots$ bilden', 'Feststellen: $b$ unterscheidet sich von jedem $r_n$ in der $n$-ten Ziffer', 'Schließen: Die Liste war unvollständig'], hinweise: ['Man beginnt mit der Liste, nicht mit der neuen Zahl.'], loesung: [{ text: 'Liste, neue Ziffern, neue Zahl, Vergleich, Schluss.' }] }
+verbindungen: [{ zu: logik, warum: 'Mengenoperationen sind Junktoren in anderer Schreibweise.' }, { zu: bruchrechnung, warum: 'Brüche sind Äquivalenzklassen von Zahlenpaaren.' }, { zu: homomorphismen, warum: 'Faktorgruppen entstehen aus Äquivalenzklassen.' }, { zu: zahlentheorie, warum: 'Mit Restklassen wird dort gerechnet.' }]
+quellen:
+  - { titel: 'Wikipedia: Äquivalenzrelation', url: 'https://de.wikipedia.org/wiki/%C3%84quivalenzrelation' }
+  - { titel: 'Wikipedia: Cantors zweites Diagonalargument', url: 'https://de.wikipedia.org/wiki/Cantors_zweites_Diagonalargument' }

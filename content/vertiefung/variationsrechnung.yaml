@@ -1,0 +1,96 @@
+id: variationsrechnung
+titel: Variationsrechnung
+fach: vertiefung
+stufe: 5
+grad: 2
+teaser: Der kürzeste Weg ist nicht der schnellste. Gesucht ist hier keine beste Zahl, sondern eine beste Kurve.
+umfasst: [Funktional, Euler-Lagrange-Gleichung, Fundamentallemma, Brachistochrone, Zykloide, Kettenlinie, Beltrami-Identität, Prinzip der kleinsten Wirkung, Minimalflächen]
+fragen: ['Auf welcher Bahn rollt eine Kugel am schnellsten nach unten?', 'Warum ist die Strecke die kürzeste Verbindung?', 'Welche Form hat eine hängende Kette?', 'Was ist ein Funktional?']
+werkzeuge: [brachistochrone, funktionen]
+experimente:
+  - { titel: 'Das Kugelrennen', werte: { breite: 4, hoehe: 2 }, auftrag: 'Gerade, Kreisbogen, Parabel und Zykloide starten gleichzeitig. Welche Bahn gewinnt?', beobachtung: 'Die Zykloide. Sie ist länger als die Gerade, fällt aber am Anfang steil ab. Die Kugel gewinnt früh Tempo und holt den Umweg mehr als auf.' }
+  - { titel: 'Umweg nach unten', werte: { breite: 6, hoehe: 1 }, auftrag: 'Das Ziel liegt weit weg und kaum tiefer. Verläuft die schnellste Bahn immer oberhalb des Ziels?', beobachtung: 'Nein. Sie taucht unter die Höhe des Ziels und steigt am Ende wieder an. Das passiert immer, wenn die Breite größer als $\frac{\pi}{2}$ mal die Höhe ist.' }
+  - { titel: 'Kette oder Parabel?', werkzeug: funktionen, werte: { modus: funktion, f: 'cosh(x)', g: 'x^2/2+1' }, auftrag: 'Der erste Graph ist die Form einer hängenden Kette, der zweite eine Parabel. Wie weit stimmen sie überein?', beobachtung: 'Nahe am tiefsten Punkt sind beide kaum zu unterscheiden. Bei $x = 2$ steht die Kettenlinie schon bei etwa 3,76, die Parabel bei 3.' }
+ebenen:
+  einfach: |
+    Eine Kugel soll von oben links nach unten rechts rollen, so schnell wie möglich. Eine gerade Rampe ist der **kürzeste** Weg. Der **schnellste** ist sie nicht. Besser ist eine Bahn, die am Anfang steil abfällt. Die Kugel hat dann früh viel Schwung.
+    Bei solchen Fragen sucht man nicht die beste Zahl, sondern die beste **Form**. Seifenblasen lösen das von allein: Sie nehmen die Form mit der kleinsten Oberfläche an, die ihre Luft umschließt. Das ist die Kugel.
+  schule: |
+    In der Kurvendiskussion hat eine Funktion $f(x)$ ein Minimum, wenn ihre Ableitung dort 0 ist. Kleine Änderungen von $x$ ändern den Wert dann fast nicht.
+    In der Variationsrechnung ist die Unbekannte selbst eine Funktion $y(x)$. Jeder Kurve wird eine Zahl zugeordnet, zum Beispiel ihre Länge $\int_a^b \sqrt{1 + y'(x)^2} \, dx$. Eine solche Zuordnung heißt **Funktional**.
+    Die Idee bleibt dieselbe: Bei der besten Kurve ändert ein kleines Wackeln, das die Endpunkte festhält, den Wert fast nicht. Daraus entsteht eine Differentialgleichung für die gesuchte Kurve.
+  fortgeschritten: |
+    Gegeben ist $J[y] = \int_a^b F(x, y, y') \, dx$ mit festen Randwerten. Störe die Lösung $y$ zu $y + \varepsilon \eta$ mit $\eta(a) = \eta(b) = 0$. Die Funktion $\varepsilon \mapsto J[y + \varepsilon \eta]$ hat bei $\varepsilon = 0$ ein Minimum, ihre Ableitung ist dort 0.
+    Nach partieller Integration folgt die **Euler-Lagrange-Gleichung** $\frac{\partial F}{\partial y} - \frac{d}{dx} \frac{\partial F}{\partial y'} = 0$.
+    Hängt $F$ nicht von $x$ ab, vereinfacht sie sich zu $F - y' \frac{\partial F}{\partial y'} = C$. Damit findet man die Zykloide als schnellste Bahn und $y = c \cosh\left(\frac{x - x_0}{c}\right)$ als Profil der Rotationsfläche mit kleinstem Inhalt zwischen zwei Ringen, sofern die Ringe nicht zu weit auseinander liegen.
+  universitaet: |
+    Sei $F \in C^2([a, b] \times \mathbb{R} \times \mathbb{R})$ und $M = \{y \in C^2[a, b] : y(a) = \alpha, \; y(b) = \beta\}$. Ist $y \in M$ ein lokales Minimum von $J$ bezüglich der $C^1$-Norm, so erfüllt $y$ die [Euler-Lagrange-Gleichung](beweis:euler-lagrange). Lösungen heißen **Extremalen**. Die Bedingung ist notwendig, nicht hinreichend.
+    Notwendig ist weiter die **Legendre-Bedingung** $F_{y'y'} \ge 0$ längs $y$. Ist $F$ für jedes $x$ konvex in $(y, y')$, so ist jede Extremale ein globales Minimum in $M$.
+    Ein Minimum muss nicht existieren. Bei $J[y] = \int_{-1}^{1} x^2 y'(x)^2 \, dx$ mit $y(-1) = -1$, $y(1) = 1$ (Beispiel von Weierstraß) ist das Infimum 0. Der Wert 0 würde $y' = 0$ für $x \ne 0$ verlangen, also eine konstante Funktion, die nicht zu den Randwerten passt.
+    Die **direkte Methode** sichert Existenz: Eine Minimalfolge in einem Sobolev-Raum hat bei Koerzivität eine schwach konvergente Teilfolge. Ist $J$ schwach unterhalbstetig, etwa durch Konvexität in $y'$, ist deren Grenzwert ein Minimum.
+    In der Mechanik ist $F = L = T - V$. Die Euler-Lagrange-Gleichungen sind die Bewegungsgleichungen, siehe [Mathematische Physik](thema:mathematische-physik).
+formeln:
+  - { name: Euler-Lagrange-Gleichung, latex: '\frac{\partial F}{\partial y} - \frac{d}{dx} \frac{\partial F}{\partial y''} = 0', aussage: 'Diese Gleichung erfüllt jede Kurve, bei der kleines Wackeln den Wert in erster Ordnung nicht ändert.', gilt: 'Für $F \in C^2$, $y \in C^2$ und feste Randwerte. Notwendig, nicht hinreichend.' }
+  - { name: Beltrami-Identität, latex: 'F - y'' \, \frac{\partial F}{\partial y''} = C', aussage: 'Hängt $F$ nicht ausdrücklich von $x$ ab, bleibt diese Größe längs der Kurve gleich.', gilt: 'Für Extremalen von $J = \int F(y, y'') \, dx$.' }
+  - { name: Bogenlänge, latex: 'L[y] = \int_a^b \sqrt{1 + y''(x)^2} \, dx', aussage: 'Die Länge eines Graphen als Funktional.', gilt: 'Für stetig differenzierbares $y$.' }
+  - { name: Laufzeit im Schwerefeld, latex: 'T[y] = \int_0^b \sqrt{\frac{1 + y''(x)^2}{2 g \, y(x)}} \, dx', aussage: 'Die Zeit ist Weglänge durch Tempo, das Tempo kommt aus der verlorenen Höhe.', gilt: 'Start in Ruhe bei $(0,0)$, $y$ zeigt nach unten, keine Reibung. Gleitender Körper ohne Drehung.' }
+beispiele:
+  - titel: Ein Minimum berechnen
+    gegeben: '$J[y] = \int_0^1 \left(y''(x)^2 + y(x)^2\right) dx$ mit $y(0) = 0$ und $y(1) = 1$'
+    gesucht: die Funktion mit dem kleinsten Wert
+    methode: Euler-Lagrange-Gleichung
+    warum: 'Der Integrand hängt glatt von $y$ und $y''$ ab, die Randwerte sind fest. Weil er in beiden Variablen konvex ist, liefert die Gleichung hier sicher das Minimum.'
+    schritte:
+      - { text: 'Partielle Ableitungen von $F = y''^2 + y^2$.', latex: 'F_y = 2y, \qquad F_{y''} = 2y''' }
+      - { text: 'Euler-Lagrange-Gleichung aufstellen.', latex: '2y - 2y'''' = 0 \;\Rightarrow\; y'''' = y' }
+      - { text: 'Allgemeine Lösung an die Randwerte anpassen.', latex: 'y = A \sinh x + B \cosh x, \quad B = 0, \quad A = \frac{1}{\sinh 1}' }
+      - { text: 'Den Wert mit partieller Integration berechnen.', latex: 'J = \big[y \, y''\big]_0^1 = \frac{\cosh 1}{\sinh 1} \approx 1{,}313' }
+    ergebnis: '$y(x) = \frac{\sinh x}{\sinh 1}$. Zum Vergleich: Die Gerade $y = x$ ergibt $1 + \frac{1}{3} \approx 1{,}333$, also etwas mehr.'
+beweise:
+  - id: strecke-kuerzeste-kurve
+    titel: Die Strecke ist die kürzeste Verbindung
+    satz: 'Seien $p \ne q$ Punkte im $\mathbb{R}^n$. Jede stetig differenzierbare Kurve $\gamma: [0, 1] \to \mathbb{R}^n$ mit $\gamma(0) = p$ und $\gamma(1) = q$ hat mindestens die Länge $|q - p|$.'
+    voraussetzungen: ['$\gamma$ ist stetig differenzierbar.', 'Die Länge ist $L(\gamma) = \int_0^1 |\gamma''(t)| \, dt$.']
+    idee: 'Nur der Anteil der Geschwindigkeit in Richtung des Ziels bringt voran.'
+    schritte:
+      - { aussage: 'Sei $e$ der Einheitsvektor in Richtung von $p$ nach $q$.', latex: 'e = \frac{q - p}{|q - p|}, \qquad |e| = 1', grund: 'Normieren eines Vektors ungleich 0', warum: 'Es ist $p \ne q$.' }
+      - { aussage: 'Der Anteil der Geschwindigkeit in Richtung $e$ ist höchstens das Tempo.', latex: '\langle \gamma''(t), e \rangle \le |\gamma''(t)| \cdot |e| = |\gamma''(t)|', grund: Cauchy-Schwarz-Ungleichung, warum: 'Sie gilt für je zwei Vektoren im $\mathbb{R}^n$.' }
+      - { aussage: 'Integrieren.', latex: 'L(\gamma) \ge \int_0^1 \langle \gamma''(t), e \rangle \, dt = \langle \gamma(1) - \gamma(0), e \rangle = \langle q - p, e \rangle = |q - p|', grund: Hauptsatz der Differential- und Integralrechnung, warum: '$t \mapsto \langle \gamma(t), e \rangle$ ist stetig differenzierbar mit der Ableitung $\langle \gamma''(t), e \rangle$.' }
+    schluss: 'Die Strecke $t \mapsto p + t(q - p)$ hat genau die Länge $|q - p|$. Sie ist also eine kürzeste Verbindung.'
+  - id: euler-lagrange
+    titel: Euler-Lagrange-Gleichung
+    satz: 'Sei $F \in C^2$ und $y \in C^2[a, b]$ ein Minimum von $J[y] = \int_a^b F(x, y, y'') \, dx$ unter allen $C^2$-Funktionen mit denselben Randwerten. Dann gilt $F_y - \frac{d}{dx} F_{y''} = 0$ auf $[a, b]$.'
+    voraussetzungen: ['$F$ ist zweimal stetig differenzierbar.', '$y$ ist zweimal stetig differenzierbar.', 'Die Randwerte $y(a)$ und $y(b)$ sind fest.']
+    idee: 'Ein Problem über Funktionen auf eine Funktion einer Zahl $\varepsilon$ zurückführen und dort die Ableitung 0 setzen.'
+    schritte:
+      - { aussage: 'Wähle $\eta \in C^2[a, b]$ mit $\eta(a) = \eta(b) = 0$ und betrachte $\varphi(\varepsilon)$. Diese Funktion hat bei 0 ein Minimum.', latex: '\varphi(\varepsilon) = J[y + \varepsilon \eta], \qquad \varphi''(0) = 0', grund: Notwendige Bedingung für ein Minimum einer Funktion einer Variablen, warum: '$y + \varepsilon \eta$ hat dieselben Randwerte und ist zum Vergleich zugelassen.' }
+      - { aussage: 'Unter dem Integral nach $\varepsilon$ ableiten.', latex: '0 = \int_a^b \left(F_y \, \eta + F_{y''} \, \eta''\right) dx', grund: Kettenregel und Ableiten unter dem Integral, warum: 'Der Integrand ist nach $\varepsilon$ stetig differenzierbar auf einer kompakten Menge.' }
+      - { aussage: 'Den zweiten Summanden partiell integrieren.', latex: '0 = \int_a^b \underbrace{\left(F_y - \frac{d}{dx} F_{y''}\right)}_{=: \, g(x)} \eta \, dx', grund: Partielle Integration, warum: 'Der Randterm $[F_{y''} \eta]_a^b$ ist 0, weil $\eta$ an den Enden verschwindet. $F_{y''}$ ist längs $y$ stetig differenzierbar, weil $F$ und $y$ aus $C^2$ sind.' }
+      - { aussage: 'Angenommen, $g(x_0) > 0$ für ein $x_0 \in (a, b)$. Dann ist $g > 0$ auf einem Intervall $(c, d) \subset (a, b)$ um $x_0$. Wähle ein spezielles $\eta$.', latex: '\eta(x) = \begin{cases} (x - c)^3 (d - x)^3 & c < x < d \\ 0 & \text{sonst} \end{cases}', grund: 'Stetigkeit von $g$', warum: 'Durch die dritten Potenzen ist $\eta$ auch bei $c$ und $d$ zweimal stetig differenzierbar, also zugelassen.' }
+      - { aussage: 'Dann ist das Integral positiv, ein Widerspruch.', latex: '\int_a^b g \, \eta \, dx = \int_c^d g \, \eta \, dx > 0', grund: Integral einer stetigen positiven Funktion, warum: 'Auf $(c, d)$ sind $g$ und $\eta$ beide positiv. Den Fall $g(x_0) < 0$ erledigt man mit $-g$.' }
+    schluss: 'Also ist $g = 0$ auf $(a, b)$ und wegen der Stetigkeit auch auf $[a, b]$. Die letzten beiden Schritte heißen Fundamentallemma der Variationsrechnung.'
+fehler:
+  - { falsch: 'Jede Lösung der Euler-Lagrange-Gleichung ist ein Minimum.', richtig: 'Die Gleichung ist nur notwendig. Auf der Kugel erfüllt auch der lange Bogen eines Großkreises die Gleichung, kürzeste Verbindung ist er nicht.' }
+  - { falsch: 'Der kürzeste Weg ist auch der schnellste.', richtig: 'Das gilt nur bei konstantem Tempo. Im Schwerefeld lohnt es sich, zuerst steil zu fallen.' }
+  - { falsch: 'Eine hängende Kette bildet eine Parabel.', richtig: 'Sie bildet eine Kettenlinie $a \cosh(x/a)$. Eine Parabel entsteht, wenn die Last gleichmäßig über die Breite verteilt ist, näherungsweise bei Hängebrücken.' }
+aufgaben:
+  - { art: formel, grad: 1, aufgabe: 'Sei $F(x, y, y'') = y^2 \sin(x) + y''^2$. Berechne $\frac{\partial F}{\partial y}$.', ergebnis: '2y*sin(x)', hinweise: ['Behandle $x$, $y$ und $y''$ als unabhängige Variablen.', 'Der Summand $y''^2$ hängt nicht von $y$ ab.'], loesung: [{ text: 'Nur der erste Summand trägt bei.', latex: '\frac{\partial F}{\partial y} = 2y \sin(x)' }], irrtum: 'Wer auch $y''^2$ ableitet, behandelt $y''$ als Funktion von $y$.' }
+  - art: schritte
+    grad: 1
+    aufgabe: 'Vergleiche zwei Kurven von $(0,0)$ nach $(1,1)$ im Funktional $J[y] = \int_0^1 y''(x)^2 \, dx$.'
+    hinweise: ['Leite zuerst ab, dann quadriere.', 'Für $y = x^2$ ist $y''^2 = 4x^2$.']
+    teile: [{ frage: 'Welchen Wert hat $J$ für $y = x$?', ergebnis: '1' }, { frage: 'Welchen Wert hat $J$ für $y = x^2$?', ergebnis: '4/3' }]
+    loesung: [{ text: 'Für die Gerade ist $y'' = 1$.', latex: 'J[x] = \int_0^1 1 \, dx = 1' }, { text: 'Für die Parabel ist $y'' = 2x$.', latex: 'J[x^2] = \int_0^1 4x^2 \, dx = \frac{4}{3}' }, { text: 'Die Euler-Lagrange-Gleichung $y'''' = 0$ bestätigt die Gerade als beste Wahl.' }]
+  - { art: zahl, grad: 2, aufgabe: 'Bestimme die Extremale von $J[y] = \int_0^2 \left(y''^2 + 4y\right) dx$ mit $y(0) = 0$ und $y(2) = 0$. Wie groß ist $y(1)$?', ergebnis: '1^2-2*1', hinweise: ['Es ist $F_y = 4$ und $F_{y''} = 2y''$.', 'Die Gleichung lautet $y'''' = 2$, also $y = x^2 + bx + c$.', 'Aus den Randwerten folgt $c = 0$ und $b = -2$.'], loesung: [{ text: 'Euler-Lagrange-Gleichung.', latex: '4 - 2y'''' = 0 \;\Rightarrow\; y'''' = 2' }, { text: 'Randwerte einsetzen.', latex: 'y = x^2 - 2x, \qquad y(1) = -1' }], irrtum: 'Der Wert 1 entsteht durch einen Vorzeichenfehler beim Umstellen von $4 - 2y'''' = 0$.' }
+  - art: wahl
+    grad: 2
+    aufgabe: 'Welche Gleichung folgt aus $F = \frac{1}{2} y''^2 - V(y)$?'
+    hinweise: ['Berechne $F_y$ und $F_{y''}$ getrennt.', 'Es ist $F_y = -V''(y)$ und $F_{y''} = y''$.']
+    antworten: [{ t: '$y'''' = -V''(y)$', richtig: true, weil: 'Aus $-V''(y) - y'''' = 0$ folgt genau das. Es ist Newtons Bewegungsgleichung für Masse 1.' }, { t: '$y'''' = V''(y)$', weil: 'Hier fehlt das Vorzeichen aus $F_y = -V''(y)$.' }, { t: '$y'' = -V(y)$', weil: 'Die Ableitung $\frac{d}{dx} F_{y''}$ macht aus $y''$ ein $y''''$.' }]
+    loesung: [{ text: 'Einsetzen in die Euler-Lagrange-Gleichung.', latex: 'F_y - \frac{d}{dx} F_{y''} = -V''(y) - y'''' = 0' }]
+  - { art: text, grad: 1, aufgabe: 'Wie heißt die Kurve, auf der eine Kugel ohne Reibung am schnellsten von einem Punkt zu einem tieferen, seitlich versetzten Punkt gleitet?', akzeptiert: [Zykloide, Brachistochrone, Zykloid, Cycloide], hinweise: ['Ein Punkt auf einem rollenden Rad beschreibt dieselbe Kurve.', 'Der Name beginnt mit Zy.'], loesung: [{ text: 'Die Lösung ist ein Bogen einer Zykloide. Als Lösung dieses Problems heißt sie auch Brachistochrone.' }] }
+  - { art: ordnen, grad: 3, aufgabe: 'Ordne die Herleitung der Euler-Lagrange-Gleichung.', teile: ['Störe das Minimum zu $y + \varepsilon \eta$ mit $\eta(a) = \eta(b) = 0$.', 'Die Funktion $\varphi(\varepsilon) = J[y + \varepsilon \eta]$ erfüllt $\varphi''(0) = 0$.', 'Ableiten unter dem Integral ergibt $\int (F_y \eta + F_{y''} \eta'') \, dx = 0$.', 'Partielle Integration ergibt $\int (F_y - \frac{d}{dx} F_{y''}) \, \eta \, dx = 0$.', 'Das Fundamentallemma liefert $F_y - \frac{d}{dx} F_{y''} = 0$.'], hinweise: ['Zuerst braucht man eine Vergleichsfunktion.', 'Die partielle Integration macht aus $\eta''$ ein $\eta$.'], loesung: [{ text: 'Stören, Ableitung 0 setzen, unter dem Integral ableiten, partiell integrieren, Fundamentallemma anwenden.' }] }
+verbindungen: [{ zu: kurvendiskussion, warum: 'Dort sucht man beste Zahlen, hier beste Funktionen. Die Idee der verschwindenden Ableitung ist dieselbe.' }, { zu: mathematische-physik, warum: 'Die Mechanik folgt aus dem Prinzip der stationären Wirkung.' }, { zu: riemannsche-geometrie, warum: 'Geodätische sind die Extremalen des Energiefunktionals.' }, { zu: optimierung, warum: 'Optimierung in endlich vielen Variablen ist das Gegenstück.' }]
+quellen:
+  - { titel: 'Wikipedia: Variationsrechnung', url: 'https://de.wikipedia.org/wiki/Variationsrechnung' }
+  - { titel: 'Wikipedia: Brachistochrone', url: 'https://de.wikipedia.org/wiki/Brachistochrone' }

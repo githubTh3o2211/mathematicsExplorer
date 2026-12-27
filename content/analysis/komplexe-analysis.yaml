@@ -1,0 +1,112 @@
+id: komplexe-analysis
+titel: Komplexe Analysis
+fach: analysis
+stufe: 5
+grad: 2
+teaser: Wer im Komplexen einmal ableiten kann, kann es unendlich oft. Und schwierige reelle Integrale lösen sich durch einen Umweg.
+umfasst: [holomorphe Funktionen, Cauchy-Riemann-Gleichungen, Winkeltreue, Cauchyscher Integralsatz, Cauchysche Integralformel, Potenzreihen, Singularitäten, Residuensatz, Satz von Liouville, Fundamentalsatz der Algebra]
+fragen: ['Was bedeutet Ableiten im Komplexen?', 'Warum bleiben Winkel erhalten?', 'Wie berechnet man reelle Integrale mit Residuen?', 'Warum hat jedes Polynom eine Nullstelle?']
+werkzeuge: [komplexe-abbildung, komplex]
+experimente:
+  - { titel: 'Quadrieren verbiegt das Gitter', werte: { f: quadrat, t: 1 }, auftrag: 'Schau auf die Kreuzungen der Gitterlinien. In welchem Winkel schneiden sie sich nach der Abbildung?', beobachtung: 'Weiterhin im rechten Winkel, obwohl die Linien jetzt Parabeln sind. Nur im Nullpunkt nicht: Dort ist die Ableitung 0, und Winkel verdoppeln sich.' }
+  - { titel: 'Die Exponentialfunktion', werte: { f: exp, t: 1 }, auftrag: 'Was wird aus senkrechten und waagrechten Linien?', beobachtung: 'Senkrechte Linien werden zu Kreisen um 0, waagrechte zu Strahlen von 0 aus. Denn $e^{x + iy}$ hat den Betrag $e^x$ und den Winkel $y$.' }
+  - { titel: 'Kehrwert', werte: { f: kehrwert, t: 1 }, auftrag: 'Gitterlinien, die nicht durch 0 gehen, werden zu welcher Figur?', beobachtung: 'Zu Kreisen durch 0. Linien durch 0 bleiben Geraden. Auch hier bleiben rechte Winkel erhalten.' }
+ebenen:
+  einfach: |
+    Zeichne ein Gitter auf ein Gummituch und verforme es. Meist werden die Kästchen schief. Es gibt aber besondere Verformungen, bei denen jedes winzige Kästchen **fast ein Quadrat** bleibt: Es wird nur gedreht und vergrößert oder verkleinert.
+    Genau das machen die Funktionen der komplexen Analysis. Ihre Regeln sind so streng, dass ein kleines Stück die ganze Funktion festlegt. Kennst du sie auf einem winzigen Fleck, kennst du sie überall, so als könntest du aus einem Puzzleteil das ganze Bild ablesen.
+  schule: |
+    [Komplexe Zahlen](thema:komplexe-zahlen) $z = x + iy$ sind Punkte der Ebene. Eine komplexe Funktion ordnet jedem Punkt einen anderen zu, zum Beispiel $f(z) = z^2$.
+    Die Ableitung ist definiert wie gewohnt: $f'(z) = \lim_{h \to 0} \frac{f(z + h) - f(z)}{h}$. Für $z^2$ ergibt sich wieder $2z$. Der Unterschied: $h$ darf aus **jeder Richtung** gegen 0 gehen, und immer muss dasselbe herauskommen. Das ist viel verlangt. Bei $f(z) = \bar{z}$ (Spiegelung an der reellen Achse) klappt es nirgends: Entlang der reellen Achse ist der Quotient 1, entlang der imaginären $-1$.
+    Multiplizieren mit einer komplexen Zahl dreht und streckt. Ist $f'(z) \ne 0$, wirkt $f$ im Kleinen wie eine Drehstreckung. Deshalb bleiben Winkel erhalten.
+  fortgeschritten: |
+    Für $f = u + iv$ ist komplexe Differenzierbarkeit gleichbedeutend mit reeller Differenzierbarkeit und den **Cauchy-Riemann-Gleichungen** $u_x = v_y$, $u_y = -v_x$. Daraus folgt $\Delta u = \Delta v = 0$, siehe [partielle Differentialgleichungen](thema:partielle-dgl).
+    Integriert man eine holomorphe Funktion längs einer geschlossenen Kurve und hat das Innere keine Lücke, kommt 0 heraus. Lücken tragen bei: Für $\frac{1}{z}$ und einen Umlauf um 0 ist das Ergebnis $2\pi i$. Der Beitrag einer isolierten Lücke steckt in einer einzigen Zahl, dem **Residuum**.
+    Damit berechnet man reelle Integrale: Man schließt die reelle Achse durch einen großen Halbkreis und zählt die Residuen im Inneren.
+  universitaet: |
+    Sei $U \subset \mathbb{C}$ offen. $f: U \to \mathbb{C}$ heißt **holomorph**, wenn $f$ in jedem Punkt von $U$ komplex differenzierbar ist.
+    **Cauchyscher Integralsatz** (zitiert): Ist $U$ einfach zusammenhängend und $f$ holomorph auf $U$, so gilt $\oint_\gamma f \, dz = 0$ für jede geschlossene stückweise glatte Kurve $\gamma$ in $U$. Daraus folgt die **Cauchysche Integralformel**. Sie zeigt, dass holomorphe Funktionen beliebig oft differenzierbar und lokal durch ihre Taylorreihe dargestellt sind. Im Reellen ist das falsch: $e^{-1/x^2}$, in 0 durch 0 ergänzt, ist unendlich oft differenzierbar, hat aber in 0 die Taylorreihe 0.
+    **Identitätssatz**: Stimmen zwei holomorphe Funktionen auf einem Gebiet auf einer Menge mit Häufungspunkt im Gebiet überein, sind sie gleich.
+    Eine isolierte Singularität ist **hebbar**, ein **Pol** oder **wesentlich**. Nahe einer wesentlichen Singularität kommt $f$ jedem Wert beliebig nahe (Casorati-Weierstraß).
+    **Riemannscher Abbildungssatz** (zitiert): Jedes einfach zusammenhängende Gebiet $\emptyset \ne G \subsetneq \mathbb{C}$ lässt sich biholomorph auf die offene Einheitskreisscheibe abbilden. Für $G = \mathbb{C}$ scheitert das am [Satz von Liouville](beweis:satz-von-liouville).
+formeln:
+  - { name: Cauchy-Riemann-Gleichungen, latex: 'u_x = v_y, \qquad u_y = -v_x', aussage: 'Real- und Imaginärteil sind aneinander gekoppelt.', gilt: 'Für $f = u + iv$ komplex differenzierbar. Umgekehrt genügen sie, wenn $f$ reell differenzierbar ist.' }
+  - { name: Cauchysche Integralformel, latex: 'f^{(n)}(z_0) = \frac{n!}{2\pi i} \oint_{|z - z_0| = r} \frac{f(z)}{(z - z_0)^{n+1}} \, dz', aussage: 'Die Werte auf einem Kreis bestimmen die Funktion und alle Ableitungen im Mittelpunkt.', gilt: 'Für $f$ holomorph auf einer Umgebung der abgeschlossenen Kreisscheibe, $n \ge 0$.' }
+  - { name: Residuensatz, latex: '\oint_\gamma f(z) \, dz = 2\pi i \sum_{k} \operatorname{Res}(f, z_k)', aussage: 'Ein Kurvenintegral zählt die Residuen im Inneren.', gilt: 'Für eine einfach geschlossene, positiv durchlaufene Kurve und endlich viele isolierte Singularitäten $z_k$ im Inneren, sonst $f$ holomorph.' }
+  - { name: Residuum an einem einfachen Pol, latex: '\operatorname{Res}\left(\frac{g}{h}, z_0\right) = \frac{g(z_0)}{h''(z_0)}', aussage: 'Bei einfachen Nullstellen des Nenners genügt Ableiten.', gilt: 'Für $g, h$ holomorph bei $z_0$, $h(z_0) = 0$, $h''(z_0) \ne 0$.' }
+beispiele:
+  - titel: Ein reelles Integral mit Residuen
+    gegeben: '$\int_{-\infty}^{\infty} \frac{dx}{x^4 + 5x^2 + 4}$'
+    gesucht: der exakte Wert
+    methode: Residuensatz mit großem Halbkreis
+    warum: 'Der Nenner hat keine reelle Nullstelle und wächst wie $x^4$. Der Beitrag des Halbkreises verschwindet deshalb für große Radien.'
+    schritte:
+      - { text: 'Nenner zerlegen. In der oberen Halbebene liegen die Pole $i$ und $2i$.', latex: 'z^4 + 5z^2 + 4 = (z^2 + 1)(z^2 + 4)' }
+      - { text: 'Residuen mit der Ableitung des Nenners $h''(z) = 4z^3 + 10z$.', latex: '\operatorname{Res}_{i} = \frac{1}{-4i + 10i} = \frac{1}{6i}, \qquad \operatorname{Res}_{2i} = \frac{1}{-32i + 20i} = -\frac{1}{12i}' }
+      - { text: 'Halbkreis abschätzen für $R > 2$.', latex: '\left| \int_{\text{Bogen}} \right| \le \frac{\pi R}{(R^2 - 1)(R^2 - 4)} \to 0' }
+      - { text: 'Residuensatz anwenden.', latex: '\int_{-\infty}^{\infty} \frac{dx}{x^4 + 5x^2 + 4} = 2\pi i \left(\frac{1}{6i} - \frac{1}{12i}\right) = \frac{\pi}{6}' }
+    ergebnis: '$\frac{\pi}{6} \approx 0{,}524$. Probe mit Partialbruchzerlegung: $\frac{1}{3}\left(\frac{1}{x^2+1} - \frac{1}{x^2+4}\right)$ ergibt $\frac{1}{3}\left(\pi - \frac{\pi}{2}\right) = \frac{\pi}{6}$.'
+beweise:
+  - id: cauchy-riemann
+    titel: Cauchy-Riemann-Gleichungen
+    satz: 'Ist $f = u + iv$ in $z_0 = x_0 + iy_0$ komplex differenzierbar, so gilt dort $u_x = v_y$ und $u_y = -v_x$.'
+    voraussetzungen: ['$f$ ist auf einer Umgebung von $z_0$ definiert.', 'Der Grenzwert $f''(z_0) = \lim_{h \to 0} \frac{f(z_0 + h) - f(z_0)}{h}$ existiert für $h \in \mathbb{C}$.']
+    idee: 'Denselben Grenzwert auf zwei Wegen berechnen.'
+    schritte:
+      - { aussage: 'Lass $h$ reell gegen 0 gehen.', latex: 'f''(z_0) = \lim_{h \to 0} \frac{f(x_0 + h + iy_0) - f(x_0 + iy_0)}{h} = u_x + i v_x', grund: Definition der partiellen Ableitung, warum: 'Der Grenzwert existiert für jede Annäherung, also auch für diese. Real- und Imaginärteil konvergieren einzeln.' }
+      - { aussage: 'Lass $h = ik$ mit reellem $k$ gegen 0 gehen.', latex: 'f''(z_0) = \lim_{k \to 0} \frac{f(x_0 + i(y_0 + k)) - f(x_0 + iy_0)}{ik} = \frac{1}{i}(u_y + i v_y) = v_y - i u_y', grund: 'Definition der partiellen Ableitung und $\frac{1}{i} = -i$', warum: 'Auch das ist eine zulässige Annäherung an 0.' }
+      - { aussage: 'Vergleiche Real- und Imaginärteil.', latex: 'u_x + i v_x = v_y - i u_y \;\Rightarrow\; u_x = v_y, \quad v_x = -u_y', grund: Eindeutigkeit des Grenzwerts, warum: 'Zwei komplexe Zahlen sind genau dann gleich, wenn Real- und Imaginärteil übereinstimmen.' }
+    schluss: 'Die Gleichungen sind notwendig. Sie sind auch hinreichend, wenn $f$ in $z_0$ reell differenzierbar ist.'
+  - id: satz-von-liouville
+    titel: Satz von Liouville
+    satz: 'Jede beschränkte holomorphe Funktion $f: \mathbb{C} \to \mathbb{C}$ ist konstant.'
+    voraussetzungen: ['$f$ ist auf ganz $\mathbb{C}$ holomorph.', 'Es gibt $M$ mit $|f(z)| \le M$ für alle $z$.', 'Benutzt wird die Cauchysche Integralformel für $n = 1$ (zitiert).']
+    idee: 'Die Ableitung mit immer größeren Kreisen abschätzen.'
+    schritte:
+      - { aussage: 'Sei $z_0 \in \mathbb{C}$ und $R > 0$ beliebig.', latex: 'f''(z_0) = \frac{1}{2\pi i} \oint_{|z - z_0| = R} \frac{f(z)}{(z - z_0)^2} \, dz', grund: Cauchysche Integralformel, warum: '$f$ ist auf ganz $\mathbb{C}$ holomorph, also ist jeder Radius erlaubt.' }
+      - { aussage: 'Schätze das Integral ab.', latex: '|f''(z_0)| \le \frac{1}{2\pi} \cdot 2\pi R \cdot \frac{M}{R^2} = \frac{M}{R}', grund: 'Standardabschätzung: Betrag des Integrals höchstens Länge mal größter Betrag', warum: 'Auf dem Kreis ist $|z - z_0| = R$ und $|f(z)| \le M$.' }
+      - { aussage: 'Lass $R$ gegen unendlich gehen.', latex: 'f''(z_0) = 0', grund: '$\frac{M}{R} \to 0$', warum: 'Die linke Seite hängt nicht von $R$ ab.' }
+      - { aussage: 'Also ist $f$ konstant.', latex: 'f(z) - f(0) = \int_0^z f''(\zeta) \, d\zeta = 0', grund: Hauptsatz für Kurvenintegrale, warum: '$z_0$ war beliebig, daher ist $f''$ überall 0. Man integriert längs der Strecke von 0 nach $z$.' }
+    schluss: 'Nichtkonstante ganze Funktionen wie $\sin z$ sind also im Komplexen immer unbeschränkt.'
+  - id: fundamentalsatz-mit-liouville
+    titel: Fundamentalsatz der Algebra
+    satz: 'Jedes Polynom $p(z) = a_n z^n + \dots + a_1 z + a_0$ mit komplexen Koeffizienten, $n \ge 1$ und $a_n \ne 0$ hat eine Nullstelle in $\mathbb{C}$.'
+    voraussetzungen: ['Der Grad $n$ ist mindestens 1.', 'Benutzt wird der Satz von Liouville.']
+    idee: 'Ohne Nullstelle wäre $1/p$ eine beschränkte ganze Funktion.'
+    schritte:
+      - { aussage: 'Angenommen, $p$ hat keine Nullstelle. Dann ist $f = 1/p$ auf ganz $\mathbb{C}$ holomorph.', grund: Quotientenregel, warum: 'Der Nenner wird nach Annahme nie 0.' }
+      - { aussage: 'Für große $|z|$ überwiegt der höchste Term.', latex: '|p(z)| \ge |z|^n \left(|a_n| - \frac{|a_{n-1}|}{|z|} - \dots - \frac{|a_0|}{|z|^n}\right) \ge \frac{|a_n|}{2} |z|^n \quad \text{für } |z| \ge R', grund: Umgekehrte Dreiecksungleichung, warum: 'Die abgezogenen Terme gehen gegen 0. Es gibt also ein $R \ge 1$, ab dem ihre Summe höchstens $\frac{|a_n|}{2}$ ist.' }
+      - { aussage: 'Also ist $f$ beschränkt.', latex: '|f(z)| \le \frac{2}{|a_n| R^n} \text{ für } |z| \ge R, \qquad |f| \text{ hat ein Maximum auf } |z| \le R', grund: Satz vom Maximum für stetige Funktionen auf kompakten Mengen, warum: 'Die abgeschlossene Kreisscheibe ist kompakt und $|f|$ ist stetig.' }
+      - { aussage: 'Nach Liouville ist $f$ konstant, also auch $p$. Das ist ein Widerspruch.', grund: '[Satz von Liouville](beweis:satz-von-liouville)', warum: 'Nach Schritt 2 gilt $|p(z)| \to \infty$ für $|z| \to \infty$, weil $n \ge 1$ und $a_n \ne 0$ ist.' }
+    schluss: 'Also hat $p$ eine Nullstelle. Durch wiederholtes Abspalten von Linearfaktoren zerfällt $p$ vollständig in $n$ Faktoren.'
+fehler:
+  - { falsch: 'Sind $u$ und $v$ glatt, ist $f = u + iv$ holomorph.', richtig: '$\bar{z} = x - iy$ hat glatte Teile, aber $u_x = 1$ und $v_y = -1$. Die Cauchy-Riemann-Gleichungen sind verletzt.' }
+  - { falsch: 'Ein Integral über eine geschlossene Kurve ist immer 0.', richtig: 'Nur wenn die Funktion im ganzen Inneren holomorph ist. Es gilt $\oint_{|z|=1} \frac{dz}{z} = 2\pi i$.' }
+  - { falsch: 'Man muss alle Pole der Funktion aufsummieren.', richtig: 'Nur die Pole innerhalb der Kurve zählen. Beim oberen Halbkreis sind das die Pole mit positivem Imaginärteil.' }
+aufgaben:
+  - art: wahl
+    grad: 1
+    aufgabe: Welche Funktion ist auf ganz $\mathbb{C}$ holomorph?
+    hinweise: ['Prüfe die Cauchy-Riemann-Gleichungen.', 'Eine nur reellwertige holomorphe Funktion auf $\mathbb{C}$ ist konstant.']
+    antworten: [{ t: '$z^3$', richtig: true, weil: 'Polynome in $z$ sind überall komplex differenzierbar, die Ableitung ist $3z^2$.' }, { t: '$\bar{z}$', weil: 'Es ist $u_x = 1 \ne -1 = v_y$.' }, { t: '$|z|^2$', weil: 'Diese Funktion ist nur im Nullpunkt komplex differenzierbar.' }, { t: '$\operatorname{Re} z$', weil: 'Es ist $u_x = 1$, aber $v = 0$, also $v_y = 0$.' }]
+    loesung: [{ text: 'Nur $z^3$ kommt ohne $\bar{z}$ aus. Die anderen lassen sich nicht allein durch $z$ holomorph ausdrücken.' }]
+  - { art: formel, grad: 2, aufgabe: 'Finde $v(x, y)$ mit $v(0,0) = 0$, sodass $f = u + iv$ mit $u = x^2 - y^2$ holomorph ist.', ergebnis: '2x*y', hinweise: ['Aus $v_y = u_x = 2x$ folgt $v = 2xy + g(x)$.', 'Aus $v_x = -u_y = 2y$ folgt $g''(x) = 0$.'], loesung: [{ text: 'Integrieren und vergleichen.', latex: 'v = 2xy' }, { text: 'Probe.', latex: 'f = x^2 - y^2 + 2ixy = (x + iy)^2 = z^2' }], irrtum: 'Ein Minuszeichen vor $2xy$ entsteht, wenn man das Vorzeichen in $u_y = -v_x$ übersieht. Dann erhält man $\bar{z}^2$.' }
+  - art: schritte
+    grad: 2
+    aufgabe: 'Berechne $\oint_{|z| = 2} \frac{dz}{z(z - 1)}$ mit dem Residuensatz.'
+    hinweise: ['Beide Pole 0 und 1 liegen im Kreis.', 'Am einfachen Pol $z_0$ berechnest du $\lim_{z \to z_0} (z - z_0) f(z)$.']
+    teile: [{ frage: 'Wie groß ist das Residuum bei 0?', ergebnis: '1/(0-1)' }, { frage: 'Wie groß ist das Residuum bei 1?', ergebnis: '1/1' }, { frage: 'Welchen Wert hat das Integral?', ergebnis: '0' }]
+    loesung: [{ text: 'Residuen.', latex: '\operatorname{Res}_0 = \frac{1}{0 - 1} = -1, \qquad \operatorname{Res}_1 = \frac{1}{1} = 1' }, { text: 'Summe.', latex: '2\pi i \, (-1 + 1) = 0' }]
+    irrtum: 'Das Ergebnis 0 bedeutet nicht, dass die Funktion im Kreis holomorph ist. Hier heben sich zwei Beiträge auf.'
+  - { art: zahl, grad: 3, aufgabe: 'Berechne $\int_{-\infty}^{\infty} \frac{dx}{x^2 + 4}$.', ergebnis: 'pi/2', toleranz: 0.005, hinweise: ['In der oberen Halbebene liegt nur der Pol $2i$.', 'Das Residuum ist $\frac{1}{2 \cdot 2i} = \frac{1}{4i}$.'], loesung: [{ text: 'Residuensatz.', latex: '2\pi i \cdot \frac{1}{4i} = \frac{\pi}{2} \approx 1{,}571' }, { text: 'Probe mit der Stammfunktion.', latex: '\left[\frac{1}{2} \arctan \frac{x}{2}\right]_{-\infty}^{\infty} = \frac{1}{2} \cdot \pi' }], irrtum: 'Wer beide Pole $\pm 2i$ nimmt, erhält 0.' }
+  - art: wahl
+    grad: 2
+    aufgabe: 'Welche Singularität hat $\frac{\sin z}{z}$ in $z = 0$?'
+    hinweise: ['Setze die Potenzreihe des Sinus ein.', '$\frac{\sin z}{z} = 1 - \frac{z^2}{6} + \dots$']
+    antworten: [{ t: hebbar, richtig: true, weil: 'Die Reihe hat keine negativen Potenzen. Mit dem Wert 1 in 0 wird die Funktion holomorph.' }, { t: einfacher Pol, weil: 'Dafür müsste der Betrag nahe 0 unbeschränkt wachsen.' }, { t: wesentlich, weil: 'Dafür müssten unendlich viele negative Potenzen auftreten, wie bei $e^{1/z}$.' }]
+    loesung: [{ text: 'Reihe einsetzen.', latex: '\frac{\sin z}{z} = 1 - \frac{z^2}{3!} + \frac{z^4}{5!} - \dots' }]
+  - { art: ordnen, grad: 3, aufgabe: 'Ordne den Beweis des Satzes von Liouville.', teile: ['Drücke $f''(z_0)$ durch ein Integral über den Kreis $|z - z_0| = R$ aus.', 'Schätze ab: $|f''(z_0)| \le \frac{M}{R}$.', 'Lass $R \to \infty$ gehen, also $f''(z_0) = 0$.', 'Da $z_0$ beliebig war, ist $f'' = 0$ überall.', 'Also ist $f$ konstant.'], hinweise: ['Am Anfang steht die Cauchysche Integralformel.', 'Der Grenzübergang kommt erst nach der Abschätzung.'], loesung: [{ text: 'Integralformel, Abschätzung, Grenzübergang, beliebiger Punkt, Folgerung.' }] }
+verbindungen: [{ zu: komplexe-zahlen, warum: 'Multiplikation als Drehstreckung erklärt die Winkeltreue.' }, { zu: taylor, warum: 'Holomorphe Funktionen sind lokal gleich ihrer Taylorreihe.' }, { zu: analytische-zahlentheorie, warum: 'Die Verteilung der Primzahlen steckt in Nullstellen einer komplexen Funktion.' }, { zu: fourier-laplace, warum: 'Rücktransformationen berechnet man oft mit Residuen.' }]
+quellen:
+  - { titel: 'Wikipedia: Funktionentheorie', url: 'https://de.wikipedia.org/wiki/Funktionentheorie' }
+  - { titel: 'Wikipedia: Residuensatz', url: 'https://de.wikipedia.org/wiki/Residuensatz' }

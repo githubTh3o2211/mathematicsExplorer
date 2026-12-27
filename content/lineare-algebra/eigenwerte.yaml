@@ -1,0 +1,88 @@
+id: eigenwerte
+titel: Eigenwerte und Diagonalisierung
+fach: lineare-algebra
+stufe: 4
+grad: 2
+teaser: Fast jeder Pfeil wird von einer Matrix gedreht. Einige wenige bleiben auf ihrer Geraden, und die verraten alles.
+umfasst: [Eigenwert, Eigenvektor, Eigenraum, charakteristisches Polynom, algebraische Vielfachheit, geometrische Vielfachheit, Diagonalisierbarkeit, Spur, Matrixpotenzen, Satz von Cayley-Hamilton]
+fragen: ['Was ist ein Eigenvektor anschaulich?', 'Wie berechnet man Eigenwerte?', 'Wann ist eine Matrix diagonalisierbar?', 'Wozu braucht man Eigenwerte?']
+werkzeuge: [matrix, dgl-system]
+experimente:
+  - { titel: 'Richtungen, die bleiben', werte: { vorlage: frei, a: 2, b: 1, c: 1, d: 2, t: 1, eigen: true }, auftrag: 'Welche Richtungen ändern sich nicht? Um welchen Faktor werden sie gestreckt?', beobachtung: 'Die Richtung (1|1) wird mit dem Faktor 3 gestreckt, die Richtung (1|−1) bleibt mit dem Faktor 1 unverändert. Alle anderen Richtungen drehen sich.' }
+  - { titel: 'Keine Richtung übrig', werte: { vorlage: drehung, winkel: 90, t: 1, eigen: true }, auftrag: 'Gibt es bei einer Vierteldrehung eine Richtung, die gleich bleibt?', beobachtung: 'Nein. Das charakteristische Polynom ist $\lambda^2 + 1$ und hat keine reelle Nullstelle. Die Eigenwerte sind $i$ und $-i$, also nicht reell.' }
+  - { titel: 'Eine Richtung zu wenig', werte: { vorlage: frei, a: 1, b: 1, c: 0, d: 1, t: 1, eigen: true }, auftrag: 'Die Scherung hat nur den Eigenwert 1. Wie viele Eigenrichtungen siehst du?', beobachtung: 'Nur eine, die x-Achse. Für eine Basis aus Eigenvektoren bräuchte man zwei. Diese Matrix ist nicht diagonalisierbar.' }
+  - { titel: 'Wohin läuft das System?', werkzeug: dgl-system, werte: { modell: linear, a: -1, b: 1, c: 1, d: -1, x0: 3, y0: 0 }, auftrag: 'Zwei Größen gleichen sich an. Wo endet die Bewegung, die bei (3|0) startet?', beobachtung: 'Sie nähert sich (1,5|1,5). Die Richtung (1|1) hat den Eigenwert 0 und bleibt stehen, die Richtung (1|−1) hat den Eigenwert −2 und klingt ab.' }
+ebenen:
+  einfach: |
+    Zieh ein Gummituch nach rechts in die Länge. Ein Pfeil, der schräg darauf gemalt ist, zeigt danach in eine andere Richtung.
+    Ein Pfeil genau nach rechts wird nur länger. Ein Pfeil genau nach oben bleibt, wie er ist. Solche Pfeile heißen **Eigenvektoren**.
+    Der Faktor, um den sie länger werden, heißt **Eigenwert**.
+  schule: |
+    Gesucht sind Vektoren $\vec v \neq \vec 0$ mit $A\vec v = \lambda \vec v$. So findet man sie:
+    - Schreibe die Gleichung um zu $(A - \lambda E)\vec v = \vec 0$.
+    - Lösungen außer $\vec 0$ gibt es genau dann, wenn $\det(A - \lambda E) = 0$. Das liefert die **Eigenwerte**.
+    - Setze jeden Eigenwert ein und löse das Gleichungssystem. Das liefert die **Eigenvektoren**.
+    Für $2 \times 2$-Matrizen ist es eine [quadratische Gleichung](thema:quadratische-gleichungen): $\lambda^2 - (a + d)\lambda + (ad - bc) = 0$.
+  fortgeschritten: |
+    Gibt es eine Basis aus Eigenvektoren, schreibt man sie in die Spalten von $S$ und erhält $S^{-1}AS = D$ mit den Eigenwerten auf der Diagonalen. Dann ist $A^n = S D^n S^{-1}$ leicht zu berechnen.
+    Eine $n \times n$-Matrix mit $n$ **verschiedenen** Eigenwerten ist immer diagonalisierbar. Bei mehrfachen Eigenwerten kommt es darauf an, ob es genug Eigenvektoren gibt.
+    Zwei schnelle Proben: Die Summe der Eigenwerte ist die **Spur** (Summe der Diagonale), ihr Produkt ist die **Determinante**. Dabei zählt man komplexe Eigenwerte mit und jeden so oft wie seine Vielfachheit.
+  universitaet: |
+    Für $f \in \operatorname{End}(V)$, $\dim V = n$, ist $\chi_f(x) = \det(x \cdot \mathrm{id} - f)$ das **charakteristische Polynom**. Seine Nullstellen in $K$ sind genau die Eigenwerte. Für jeden Eigenwert gilt $1 \le \dim E_\lambda \le \mu_\lambda$, wobei $\dim E_\lambda$ die geometrische und $\mu_\lambda$ die algebraische Vielfachheit ist.
+    $f$ ist genau dann **diagonalisierbar**, wenn $\chi_f$ über $K$ in Linearfaktoren zerfällt und für jeden Eigenwert beide Vielfachheiten gleich sind. Gleichwertig: Das Minimalpolynom zerfällt in paarweise verschiedene Linearfaktoren.
+    **Cayley-Hamilton**: $\chi_f(f) = 0$. Der Scheinbeweis „$x$ durch $A$ ersetzen, also $\det(A - A) = 0$“ ist falsch, weil er eine Zahl mit einer Matrix verwechselt.
+    Diagonalisierbare Endomorphismen sind genau dann **simultan** diagonalisierbar, wenn sie paarweise kommutieren. Fehlt die Diagonalisierbarkeit über $\mathbb{C}$, hilft die [Jordan-Normalform](thema:jordan-normalform).
+formeln:
+  - { name: Eigenwertgleichung, latex: 'A v = \lambda v, \qquad v \neq 0', aussage: 'Die Matrix wirkt auf $v$ wie eine einfache Zahl.', gilt: 'Definition für quadratische Matrizen. $\lambda = 0$ ist erlaubt, $v = 0$ nicht.' }
+  - { name: Charakteristische Gleichung, latex: '\det(A - \lambda E) = 0', aussage: 'Genau dann ist $A - \lambda E$ nicht invertierbar und es gibt einen Eigenvektor.', gilt: 'Für jede quadratische Matrix. Für $n \times n$ gibt es höchstens $n$ Lösungen.' }
+  - { name: Diagonalisierung, latex: 'A = S D S^{-1} \;\Rightarrow\; A^n = S D^n S^{-1}', aussage: 'In der Basis aus Eigenvektoren muss man nur Zahlen potenzieren.', gilt: 'Wenn die Spalten von $S$ eine Basis aus Eigenvektoren bilden und $D$ die passenden Eigenwerte enthält. $n \in \mathbb{N}$.' }
+beispiele:
+  - titel: Eine Matrix diagonalisieren
+    gegeben: '$A = \begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix}$'
+    gesucht: 'Eigenwerte, Eigenvektoren und $A^n \begin{pmatrix} 1 \\ 0 \end{pmatrix}$'
+    methode: Charakteristisches Polynom, dann lineare Gleichungssysteme
+    warum: 'Potenzen direkt auszurechnen ist mühsam. In Richtung der Eigenvektoren wirkt $A$ nur als Zahl.'
+    schritte:
+      - { text: 'Charakteristische Gleichung.', latex: '(4 - \lambda)(3 - \lambda) - 2 = \lambda^2 - 7\lambda + 10 = (\lambda - 5)(\lambda - 2) = 0' }
+      - { text: 'Eigenvektor zu 5: $-v_1 + v_2 = 0$. Eigenvektor zu 2: $2v_1 + v_2 = 0$.', latex: 'v = \begin{pmatrix} 1 \\ 1 \end{pmatrix}, \qquad w = \begin{pmatrix} 1 \\ -2 \end{pmatrix}' }
+      - { text: 'Startvektor zerlegen.', latex: '\begin{pmatrix} 1 \\ 0 \end{pmatrix} = \tfrac{2}{3} v + \tfrac{1}{3} w' }
+      - { text: '$A^n$ anwenden.', latex: 'A^n \begin{pmatrix} 1 \\ 0 \end{pmatrix} = \tfrac{2}{3} \cdot 5^n \begin{pmatrix} 1 \\ 1 \end{pmatrix} + \tfrac{1}{3} \cdot 2^n \begin{pmatrix} 1 \\ -2 \end{pmatrix}' }
+    ergebnis: 'Probe für $n = 1$: $\frac{10}{3} + \frac{2}{3} = 4$ und $\frac{10}{3} - \frac{4}{3} = 2$. Das ist die erste Spalte von $A$. Auch Spur $5 + 2 = 7$ und Determinante $5 \cdot 2 = 10$ stimmen.'
+beweise:
+  - id: eigenvektoren-unabhaengig
+    titel: Eigenvektoren zu verschiedenen Eigenwerten sind unabhängig
+    satz: 'Sind $v_1, \dots, v_r$ Eigenvektoren von $A$ zu paarweise verschiedenen Eigenwerten $\lambda_1, \dots, \lambda_r$, so sind sie linear unabhängig.'
+    voraussetzungen: ['$A \in K^{n \times n}$, $Av_i = \lambda_i v_i$ und $v_i \neq 0$ für alle $i$.', '$\lambda_i \neq \lambda_j$ für $i \neq j$.']
+    idee: 'Induktion nach $r$. Man vergleicht zwei Gleichungen: einmal $A$ angewandt, einmal mit dem letzten Eigenwert multipliziert. Die Differenz enthält $v_r$ nicht mehr.'
+    schritte:
+      - { aussage: 'Induktionsanfang: Ein einzelner Eigenvektor ist linear unabhängig.', latex: 'c_1 v_1 = 0 \;\Rightarrow\; c_1 = 0', grund: 'Definition des Eigenvektors', warum: 'Eigenvektoren sind nicht der Nullvektor. In einem Vektorraum folgt aus $c\,v = 0$ mit $v \neq 0$ stets $c = 0$.' }
+      - { aussage: 'Sei $r \ge 2$, und die Aussage gelte für $r - 1$ Vektoren. Betrachte eine Linearkombination, die 0 ergibt.', latex: 'c_1 v_1 + \dots + c_r v_r = 0 \qquad (1)', grund: 'Ansatz für lineare Unabhängigkeit', warum: 'Zu zeigen ist, dass alle $c_i = 0$ sind.' }
+      - { aussage: 'Wende $A$ auf (1) an.', latex: 'c_1 \lambda_1 v_1 + \dots + c_r \lambda_r v_r = 0 \qquad (2)', grund: 'Linearität und Eigenwertgleichung', warum: 'Es ist $A \cdot 0 = 0$, und auf jeden Eigenvektor wirkt $A$ als Zahl.' }
+      - { aussage: 'Ziehe das $\lambda_r$-Fache von (1) von (2) ab.', latex: 'c_1(\lambda_1 - \lambda_r)v_1 + \dots + c_{r-1}(\lambda_{r-1} - \lambda_r)v_{r-1} = 0', grund: 'Rechnen in Vektorräumen', warum: 'Der Summand mit $v_r$ fällt heraus, weil $c_r\lambda_r - \lambda_r c_r = 0$ ist.' }
+      - { aussage: 'Also sind $c_1, \dots, c_{r-1}$ gleich 0.', latex: 'c_i(\lambda_i - \lambda_r) = 0 \;\Rightarrow\; c_i = 0 \quad (i < r)', grund: 'Induktionsvoraussetzung', warum: '$v_1, \dots, v_{r-1}$ sind linear unabhängig. Hier geht ein, dass die Eigenwerte verschieden sind, also $\lambda_i - \lambda_r \neq 0$.' }
+      - { aussage: 'Dann ist auch $c_r = 0$.', latex: 'c_r v_r = 0 \;\Rightarrow\; c_r = 0', grund: 'Einsetzen in (1)', warum: '$v_r$ ist nicht der Nullvektor.' }
+    schluss: 'Hat eine $n \times n$-Matrix $n$ verschiedene Eigenwerte, bilden zugehörige Eigenvektoren eine Basis, und die Matrix ist diagonalisierbar.'
+fehler:
+  - { falsch: 'Jede Matrix ist diagonalisierbar, wenn man komplexe Zahlen erlaubt.', richtig: 'Die Scherung $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ hat auch über $\mathbb{C}$ nur eine Eigenrichtung.' }
+  - { falsch: 'Der Nullvektor ist ein Eigenvektor, denn $A \cdot 0 = \lambda \cdot 0$.', richtig: 'Er ist ausdrücklich ausgeschlossen. Sonst wäre jede Zahl ein Eigenwert.' }
+aufgaben:
+  - art: schritte
+    grad: 1
+    aufgabe: 'Bestimme die Eigenwerte von $A = \begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}$.'
+    hinweise: ['Stelle $\det(A - \lambda E) = 0$ auf.', '$(1 - \lambda)^2 - 4 = 0$', 'Ziehe die Wurzel: $1 - \lambda = \pm 2$.']
+    teile: [{ frage: 'Wie heißt der größere Eigenwert?', ergebnis: '1+2' }, { frage: 'Wie heißt der kleinere Eigenwert?', ergebnis: '1-2' }]
+    loesung: [{ text: 'Charakteristische Gleichung lösen.', latex: '(1 - \lambda)^2 = 4 \;\Rightarrow\; \lambda = 3 \text{ oder } \lambda = -1' }, { text: 'Probe: Spur $3 - 1 = 2$, Determinante $3 \cdot (-1) = -3$.' }]
+  - { art: formel, grad: 2, aufgabe: 'Berechne das charakteristische Polynom $\det(xE - A)$ für $A = \begin{pmatrix} 2 & 3 \\ 1 & 4 \end{pmatrix}$ als Ausdruck in $x$.', ergebnis: 'x^2-6x+5', hinweise: ['$xE - A = \begin{pmatrix} x - 2 & -3 \\ -1 & x - 4 \end{pmatrix}$', 'Rechne $(x-2)(x-4) - 3$.'], loesung: [{ text: 'Determinante ausrechnen.', latex: '(x - 2)(x - 4) - (-3)(-1) = x^2 - 6x + 8 - 3 = x^2 - 6x + 5' }, { text: 'Die Eigenwerte sind 1 und 5.' }], irrtum: 'Vor dem $x$ steht das Negative der Spur, also $-6$.' }
+  - { art: zahl, grad: 2, aufgabe: 'Eine $3 \times 3$-Matrix hat die Spur 6 und die Eigenwerte 1 und 2 sowie einen dritten. Wie groß ist ihre Determinante?', ergebnis: '1*2*(6-1-2)', hinweise: ['Die Summe der Eigenwerte ist die Spur.', 'Der dritte Eigenwert ist 3.', 'Die Determinante ist das Produkt der Eigenwerte.'], loesung: [{ text: 'Dritter Eigenwert.', latex: '\lambda_3 = 6 - 1 - 2 = 3' }, { text: 'Determinante.', latex: '1 \cdot 2 \cdot 3 = 6' }] }
+  - art: wahl
+    grad: 2
+    aufgabe: Welche Matrix ist nicht diagonalisierbar, auch nicht über den komplexen Zahlen?
+    hinweise: ['Verschiedene Eigenwerte garantieren Diagonalisierbarkeit.', 'Prüfe bei doppelten Eigenwerten die Zahl der Eigenrichtungen.']
+    antworten: [{ t: '$\begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix}$', richtig: true, weil: 'Der einzige Eigenwert ist 2, und $(A - 2E)v = 0$ liefert nur Vielfache von $(1, 0)$.' }, { t: '$\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$', weil: 'Über $\mathbb{C}$ gibt es zwei verschiedene Eigenwerte, $i$ und $-i$.' }, { t: '$\begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix}$', weil: 'Sie ist schon diagonal. Jeder Vektor außer 0 ist ein Eigenvektor.' }, { t: '$\begin{pmatrix} 2 & 1 \\ 0 & 3 \end{pmatrix}$', weil: 'Die Eigenwerte 2 und 3 sind verschieden.' }]
+    loesung: [{ text: 'Doppelter Eigenwert mit nur einer Eigenrichtung: Es gibt keine Basis aus Eigenvektoren.' }]
+  - { art: zahl, grad: 1, aufgabe: '$v = \begin{pmatrix} 1 \\ 3 \end{pmatrix}$ ist ein Eigenvektor von $\begin{pmatrix} 1 & 1 \\ 3 & 3 \end{pmatrix}$. Zu welchem Eigenwert?', ergebnis: '1*1+1*3', hinweise: ['Berechne $Av$.', 'Vergleiche $Av$ mit $v$.'], loesung: [{ text: 'Multiplizieren und vergleichen.', latex: 'A v = \begin{pmatrix} 4 \\ 12 \end{pmatrix} = 4 \begin{pmatrix} 1 \\ 3 \end{pmatrix}' }] }
+  - { art: ordnen, grad: 2, aufgabe: 'Ordne den Beweis, dass zwei Eigenvektoren $v, w$ zu verschiedenen Eigenwerten $\lambda \neq \mu$ linear unabhängig sind.', teile: ['Setze $c\,v + d\,w = 0$ an.', 'Wende $A$ an: $c\lambda\,v + d\mu\,w = 0$.', 'Ziehe das $\mu$-Fache der ersten Gleichung ab: $c(\lambda - \mu)v = 0$.', 'Wegen $\lambda \neq \mu$ und $v \neq 0$ ist $c = 0$.', 'Dann ist $d\,w = 0$ und wegen $w \neq 0$ auch $d = 0$.'], hinweise: ['Zuerst der Ansatz mit dem Nullvektor.', 'Das Abziehen entfernt $w$, also wird $c$ zuerst bestimmt.'], loesung: [{ text: 'Ansatz, $A$ anwenden, abziehen, $c = 0$, $d = 0$.' }] }
+verbindungen: [{ zu: determinanten, warum: 'Eigenwerte sind Nullstellen von $\det(A - \lambda E)$.' }, { zu: spektralsatz, warum: 'Symmetrische Matrizen haben immer eine Orthonormalbasis aus Eigenvektoren.' }, { zu: jordan-normalform, warum: 'Der Ersatz, wenn das Diagonalisieren scheitert.' }, { zu: dgl-systeme, warum: 'Eigenwerte entscheiden, ob Lösungen wachsen, abklingen oder schwingen.' }]
+quellen:
+  - { titel: 'Wikipedia: Eigenwerte und Eigenvektoren', url: 'https://de.wikipedia.org/wiki/Eigenwerte_und_Eigenvektoren', hinweis: 'Berechnung und Anwendungen.' }
+  - { titel: 'MathWorld: Eigenvalue', url: 'https://mathworld.wolfram.com/Eigenvalue.html', hinweis: 'Englisch, kompakte Übersicht.' }

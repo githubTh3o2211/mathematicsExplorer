@@ -1,0 +1,97 @@
+id: vektorraeume
+titel: Vektorräume
+fach: lineare-algebra
+stufe: 4
+grad: 1
+teaser: Polynome, Schwingungen und Pfeile haben etwas gemeinsam. Man kann sie addieren und strecken, und mehr braucht es nicht.
+umfasst: [Vektorraum, Untervektorraum, Linearkombination, lineare Hülle, lineare Unabhängigkeit, Erzeugendensystem, Basis, Dimension, Austauschsatz von Steinitz, Koordinaten, Dimensionsformel]
+fragen: ['Was ist ein Vektorraum?', 'Wann sind Vektoren linear unabhängig?', 'Was ist eine Basis?', 'Warum haben alle Basen gleich viele Elemente?']
+werkzeuge: [vektor2d, vektor3d]
+experimente:
+  - { titel: 'Zwei Pfeile, eine Gerade', werte: { op: abhaengigkeit, ax: 2, ay: 1, bx: 4, by: 2 }, auftrag: 'Welche Punkte erreichst du mit Vielfachen und Summen von a und b?', beobachtung: 'Nur die Punkte auf einer Geraden durch den Ursprung. Es ist b = 2a, der zweite Pfeil bringt nichts Neues. Die Vektoren sind linear abhängig.' }
+  - { titel: 'Die ganze Ebene', werte: { op: abhaengigkeit, ax: 2, ay: 1, bx: -1, by: 2 }, auftrag: 'Jetzt zeigen die Pfeile in verschiedene Richtungen. Kommst du überall hin? Auf wie viele Arten?', beobachtung: 'Ja, zu jedem Punkt und immer auf genau eine Art. Die beiden Vektoren bilden eine Basis der Ebene.' }
+  - { titel: 'Flach im Raum', werkzeug: vektor3d, werte: { op: spat, ax: 1, ay: 0, az: 1, bx: 0, by: 1, bz: 1, cx: 1, cy: 1, cz: 2 }, auftrag: 'Drehe das Bild. Warum hat der Spat kein Volumen?', beobachtung: 'Es ist c = a + b. Alle drei Vektoren liegen in einer Ebene, das Volumen ist 0. Drei Vektoren im Raum sind genau dann eine Basis, wenn das Volumen nicht 0 ist.' }
+ebenen:
+  einfach: |
+    Auf einem Stadtplan reichen zwei Angaben, um jeden Ort zu finden: wie weit nach Osten und wie weit nach Norden.
+    Die beiden Richtungen nennt man **Basis**. Es müssen zwei verschiedene sein. „Nach Osten“ und „ein bisschen weiter nach Osten“ reichen nicht.
+    Wie viele Angaben man braucht, heißt **Dimension**. Auf einer Straße ist es eine, auf dem Plan zwei, im Raum drei.
+  schule: |
+    - Eine **Linearkombination** ist eine Summe von Vielfachen, etwa $2\vec a - 3\vec b$.
+    - Vektoren sind **linear unabhängig**, wenn keiner von ihnen eine Linearkombination der anderen ist.
+    - Eine **Basis** ist ein Satz linear unabhängiger Vektoren, aus denen man alle anderen kombinieren kann.
+    - Die **Dimension** ist die Anzahl der Basisvektoren.
+    Prüfen kann man Unabhängigkeit mit einem Gleichungssystem: Setze $r\vec a + s\vec b + t\vec c = \vec 0$. Gibt es nur die Lösung $r = s = t = 0$, sind die Vektoren unabhängig.
+  fortgeschritten: |
+    Vektoren müssen keine Pfeile sein. Auch Polynome, Folgen, Matrizen und Funktionen kann man addieren und mit Zahlen vervielfachen. Alles, was man allein mit diesen Rechenregeln beweist, gilt dann für alle diese Beispiele zugleich.
+    Ein **Untervektorraum** ist eine Teilmenge, die die 0 enthält und unter Addition und Vielfachen abgeschlossen ist. Geraden und Ebenen durch den Ursprung sind Untervektorräume, verschobene nicht.
+    Die Polynome vom Grad höchstens $n$ haben die Basis $1, x, \dots, x^n$ und damit die Dimension $n + 1$.
+    Für Untervektorräume endlicher Dimension gilt $\dim(U + W) = \dim U + \dim W - \dim(U \cap W)$.
+  universitaet: |
+    Ein **Vektorraum** über einem [Körper](thema:ringe-koerper) $K$ ist eine abelsche Gruppe $(V, +)$ mit einer Abbildung $K \times V \to V$, die für alle $\lambda, \mu \in K$ und $v, w \in V$ erfüllt: $\lambda(v + w) = \lambda v + \lambda w$, $(\lambda + \mu)v = \lambda v + \mu v$, $(\lambda\mu)v = \lambda(\mu v)$ und $1 \cdot v = v$.
+    Eine Familie $(v_i)_{i \in I}$ heißt **linear unabhängig**, wenn aus $\sum_{i \in I} \lambda_i v_i = 0$ mit nur endlich vielen $\lambda_i \neq 0$ stets folgt, dass alle $\lambda_i = 0$ sind. Eine **Basis** ist ein linear unabhängiges Erzeugendensystem, gleichwertig: ein minimales Erzeugendensystem oder eine maximale linear unabhängige Familie.
+    Jeder Vektorraum hat eine Basis. Im unendlichdimensionalen Fall braucht man dafür das Zornsche Lemma. Je zwei Basen haben dieselbe Mächtigkeit. $\mathbb{R}$ als Vektorraum über $\mathbb{Q}$ hat eine überabzählbare Basis (Hamelbasis).
+    Endlichdimensionale Vektorräume über $K$ sind genau dann isomorph, wenn ihre Dimensionen gleich sind. Der **Quotientenraum** $V/U$ hat für endliche Dimension $\dim V/U = \dim V - \dim U$.
+formeln:
+  - { name: Lineare Unabhängigkeit, latex: '\lambda_1 v_1 + \dots + \lambda_n v_n = 0 \;\Rightarrow\; \lambda_1 = \dots = \lambda_n = 0', aussage: 'Der Nullvektor lässt sich nur auf die langweilige Art kombinieren.', gilt: 'Definition für endlich viele Vektoren $v_1, \dots, v_n$ eines Vektorraums.' }
+  - { name: Unterraumkriterium, latex: 'U \neq \emptyset \;\text{ und }\; \forall u, w \in U,\ \lambda \in K\colon\; u + \lambda w \in U', aussage: 'Eine nichtleere Teilmenge, die unter Summen und Vielfachen abgeschlossen ist, ist ein Untervektorraum.', gilt: 'Für Teilmengen $U$ eines $K$-Vektorraums. Die Bedingung ist notwendig und hinreichend.' }
+  - { name: Dimensionsformel für Unterräume, latex: '\dim(U + W) = \dim U + \dim W - \dim(U \cap W)', aussage: 'Was in beiden Räumen liegt, würde sonst doppelt gezählt.', gilt: 'Für endlichdimensionale Untervektorräume $U$ und $W$ eines gemeinsamen Vektorraums.' }
+beispiele:
+  - titel: Abhängig oder unabhängig?
+    gegeben: '$a = (1, 2, 1)$, $b = (2, 1, 3)$, $c = (1, -4, 3)$ in $\mathbb{R}^3$'
+    gesucht: 'ob $a, b, c$ linear unabhängig sind'
+    methode: Lineares Gleichungssystem
+    warum: '$a$ und $b$ sind keine Vielfachen voneinander. Die Frage ist also nur, ob $c$ eine Linearkombination von $a$ und $b$ ist.'
+    schritte:
+      - { text: 'Ansatz $c = xa + yb$, je Koordinate eine Gleichung.', latex: 'x + 2y = 1, \quad 2x + y = -4, \quad x + 3y = 3' }
+      - { text: 'Dritte minus erste Gleichung.', latex: 'y = 2, \quad x = 1 - 4 = -3' }
+      - { text: 'In der zweiten Gleichung prüfen.', latex: '2 \cdot (-3) + 2 = -4' }
+    ergebnis: 'Es ist $c = -3a + 2b$, die Vektoren sind linear abhängig. Sie spannen nur eine Ebene auf.'
+  - titel: Basis eines Lösungsraums
+    gegeben: '$U = \{(x_1, x_2, x_3) \in \mathbb{R}^3 : x_1 + x_2 - x_3 = 0\}$'
+    gesucht: 'eine Basis und die Dimension von $U$'
+    methode: Nach einer Variablen auflösen, freie Variablen als Parameter
+    warum: 'Zwei Variablen sind frei wählbar, die dritte ist dann festgelegt. Jede freie Variable liefert einen Basisvektor.'
+    schritte:
+      - { text: 'Auflösen und einsetzen.', latex: 'x_3 = x_1 + x_2 \;\Rightarrow\; (x_1, x_2, x_1 + x_2)' }
+      - { text: 'Nach Parametern sortieren.', latex: '= x_1\,(1, 0, 1) + x_2\,(0, 1, 1)' }
+      - { text: 'Die beiden Vektoren sind unabhängig: Aus $x_1(1,0,1) + x_2(0,1,1) = 0$ folgt mit den ersten beiden Koordinaten $x_1 = x_2 = 0$.' }
+    ergebnis: '$(1,0,1), (0,1,1)$ ist eine Basis, $\dim U = 2$. Das passt: Eine Gleichung im $\mathbb{R}^3$ beschreibt eine Ebene.'
+beweise:
+  - id: basen-gleich-lang
+    titel: Alle Basen haben gleich viele Elemente
+    satz: 'Wird $V$ von $w_1, \dots, w_m$ erzeugt und sind $v_1, \dots, v_n \in V$ linear unabhängig, so ist $n \le m$. Insbesondere haben zwei endliche Basen von $V$ gleich viele Elemente.'
+    voraussetzungen: ['$V$ ist ein Vektorraum über einem Körper $K$.', '$w_1, \dots, w_m$ erzeugen $V$: Jeder Vektor ist eine Linearkombination von ihnen.', '$v_1, \dots, v_n$ sind linear unabhängig.']
+    idee: 'Nacheinander je einen Vektor $w$ durch einen Vektor $v$ ersetzen, ohne dass das Erzeugen verloren geht (Austauschsatz von Steinitz). Die Vektoren $w$ dürfen nicht vor den $v$ ausgehen.'
+    schritte:
+      - { aussage: 'Behauptung $A(k)$ für $0 \le k \le n$: Es ist $k \le m$, und nach passender Nummerierung der $w_j$ erzeugen $v_1, \dots, v_k, w_{k+1}, \dots, w_m$ den Raum $V$. Für $k = 0$ stimmt sie.', latex: 'A(0)\colon\; w_1, \dots, w_m \text{ erzeugen } V', grund: 'Voraussetzung, Beginn einer Induktion nach $k$', warum: 'Für $k = 0$ wurde noch nichts ausgetauscht.' }
+      - { aussage: 'Es gelte $A(k)$ mit $k < n$. Dann lässt sich $v_{k+1}$ kombinieren.', latex: 'v_{k+1} = \sum_{i=1}^{k} a_i v_i + \sum_{j=k+1}^{m} b_j w_j', grund: 'Induktionsvoraussetzung', warum: 'Die Vektoren aus $A(k)$ erzeugen $V$, also auch $v_{k+1}$.' }
+      - { aussage: 'Mindestens ein $b_j$ ist nicht 0. Insbesondere ist $k + 1 \le m$.', latex: 'b_{k+1} \neq 0 \quad \text{(nach Umnummerieren)}', grund: 'Lineare Unabhängigkeit der $v_i$', warum: 'Wären alle $b_j = 0$ oder gäbe es keine $w_j$ mehr, so wäre $v_{k+1}$ eine Linearkombination von $v_1, \dots, v_k$. Das ist bei linear unabhängigen Vektoren unmöglich.' }
+      - { aussage: 'Nach $w_{k+1}$ auflösen.', latex: 'w_{k+1} = b_{k+1}^{-1} \Bigl( v_{k+1} - \sum_{i=1}^{k} a_i v_i - \sum_{j=k+2}^{m} b_j w_j \Bigr)', grund: 'Division in einem Körper', warum: 'Erlaubt, weil $b_{k+1} \neq 0$ ist. In einem Körper hat jedes Element außer 0 ein Inverses.' }
+      - { aussage: 'Also erzeugen $v_1, \dots, v_{k+1}, w_{k+2}, \dots, w_m$ den Raum $V$, und $A(k+1)$ gilt.', grund: 'Einsetzen in Linearkombinationen', warum: 'In jeder Darstellung mit den alten Vektoren kann man $w_{k+1}$ durch den Ausdruck aus Schritt 4 ersetzen.' }
+      - { aussage: 'Für $k = n$ folgt $n \le m$. Für zwei endliche Basen mit $n$ und $m$ Elementen wendet man das in beide Richtungen an.', latex: 'n \le m \;\text{ und }\; m \le n \;\Rightarrow\; n = m', grund: 'Prinzip der vollständigen Induktion', warum: 'Jede Basis ist linear unabhängig und zugleich ein Erzeugendensystem. Die Rollen lassen sich also vertauschen.' }
+    schluss: 'Erst dieser Satz macht den Begriff Dimension sinnvoll. Die Anzahl der Basisvektoren gehört zum Raum und hängt nicht davon ab, welche Basis man wählt.'
+fehler:
+  - { falsch: 'Drei Vektoren sind linear unabhängig, wenn keine zwei davon parallel sind.', richtig: 'Paarweise reicht nicht. $(1,0)$, $(0,1)$ und $(1,1)$ sind paarweise nicht parallel, aber der dritte ist die Summe der ersten beiden.' }
+  - { falsch: 'Jede Gerade ist ein Untervektorraum.', richtig: 'Nur wenn sie durch den Ursprung geht. Jeder Untervektorraum enthält den Nullvektor.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Für welches $t$ sind $(1, 2)$ und $(3, t)$ linear abhängig?', ergebnis: '3*2', hinweise: ['Zwei Vektoren sind abhängig, wenn einer ein Vielfaches des anderen ist.', 'Der Faktor muss 3 sein.'], loesung: [{ text: 'Faktor aus der ersten Koordinate.', latex: '(3, t) = 3 \cdot (1, 2) \;\Rightarrow\; t = 6' }] }
+  - art: schritte
+    grad: 1
+    aufgabe: 'Bestimme die Koordinaten von $(5, 1)$ bezüglich der Basis $b_1 = (1, 1)$, $b_2 = (1, -1)$.'
+    hinweise: ['Setze $(5, 1) = \lambda b_1 + \mu b_2$ an.', 'Es entstehen $\lambda + \mu = 5$ und $\lambda - \mu = 1$.']
+    teile: [{ frage: 'Wie groß ist $\lambda$?', ergebnis: '(5+1)/2' }, { frage: 'Wie groß ist $\mu$?', ergebnis: '(5-1)/2' }]
+    loesung: [{ text: 'Gleichungen addieren und subtrahieren.', latex: '2\lambda = 6, \quad 2\mu = 4' }, { text: 'Probe.', latex: '3\,(1, 1) + 2\,(1, -1) = (5, 1)' }]
+  - { art: zahl, grad: 2, aufgabe: 'Welche Dimension hat $U = \{x \in \mathbb{R}^4 : x_1 + x_2 + x_3 + x_4 = 0 \text{ und } x_1 = x_2\}$?', ergebnis: '4-2', hinweise: ['Jede unabhängige lineare Gleichung verringert die Dimension um 1.', 'Sind die beiden Gleichungen Vielfache voneinander?'], loesung: [{ text: 'Zwei unabhängige Gleichungen, vier Variablen.', latex: '\dim U = 4 - 2 = 2' }, { text: 'Eine Basis ist zum Beispiel $(1, 1, -2, 0)$ und $(0, 0, 1, -1)$.' }] }
+  - art: wahl
+    grad: 2
+    aufgabe: 'Welche Menge ist ein Untervektorraum des Raums aller Polynome mit reellen Koeffizienten?'
+    hinweise: ['Liegt das Nullpolynom in der Menge?', 'Bleibt man beim Addieren in der Menge?']
+    antworten: [{ t: 'alle Polynome $p$ mit $p(1) = 0$', richtig: true, weil: 'Das Nullpolynom gehört dazu, und mit $p(1) = q(1) = 0$ ist auch $(p + \lambda q)(1) = 0$.' }, { t: 'alle Polynome $p$ mit $p(0) = 1$', weil: 'Das Nullpolynom fehlt.' }, { t: 'alle Polynome vom Grad genau 2', weil: 'Die Summe von $x^2$ und $-x^2 + x$ hat den Grad 1.' }, { t: 'alle Polynome $p$ mit $p(1) \ge 0$', weil: 'Multiplizieren mit $-1$ führt aus der Menge heraus.' }]
+    loesung: [{ text: 'Nur die Bedingung $p(1) = 0$ übersteht Summen und beliebige Vielfache.' }]
+  - { art: text, grad: 1, aufgabe: 'Wie heißt ein linear unabhängiges Erzeugendensystem eines Vektorraums?', akzeptiert: [Basis, eine Basis], hinweise: ['Die Anzahl seiner Elemente ist die Dimension.'], loesung: [{ text: 'Es heißt Basis. Jeder Vektor lässt sich damit auf genau eine Weise darstellen.' }] }
+  - { art: ordnen, grad: 3, aufgabe: 'Ordne den Austauschschritt im Beweis des Satzes von Steinitz.', teile: ['Voraussetzung: $v_1, \dots, v_k, w_{k+1}, \dots, w_m$ erzeugen $V$.', 'Schreibe $v_{k+1}$ als Linearkombination dieser Vektoren.', 'Wegen der Unabhängigkeit der $v_i$ hat mindestens ein $w_j$ einen Koeffizienten ungleich 0.', 'Löse die Gleichung nach diesem $w_j$ auf.', 'Ersetze $w_j$ durch $v_{k+1}$. Der Raum wird immer noch erzeugt.'], hinweise: ['Auflösen darf man erst, wenn der Koeffizient sicher nicht 0 ist.'], loesung: [{ text: 'Voraussetzung, darstellen, Koeffizient ungleich 0, auflösen, austauschen.' }] }
+verbindungen: [{ zu: vektoren, warum: 'Die Pfeile der Schule sind das erste Beispiel.' }, { zu: lineare-abbildungen, warum: 'Die passenden Abbildungen zwischen Vektorräumen.' }, { zu: ringe-koerper, warum: 'Die Skalare bilden einen Körper.' }, { zu: funktionalanalysis, warum: 'Dort sind die Räume unendlichdimensional.' }]
+quellen:
+  - { titel: 'Wikibooks: Mathe für Nicht-Freaks, Lineare Algebra', url: 'https://de.wikibooks.org/wiki/Mathe_für_Nicht-Freaks', hinweis: 'Freies Lehrbuchprojekt mit ausführlichen Beweisen.' }
+  - { titel: 'Wikipedia: Vektorraum', url: 'https://de.wikipedia.org/wiki/Vektorraum', hinweis: 'Axiome und viele Beispiele.' }

@@ -1,0 +1,98 @@
+id: teilbarkeit-primzahlen
+titel: Teiler und Primzahlen
+fach: zahlen
+stufe: 2
+grad: 2
+teaser: Es gibt unendlich viele Primzahlen. Euklid hat das schon vor über 2000 Jahren bewiesen.
+umfasst: [Teiler, Vielfache, Teilbarkeitsregeln, Quersumme, Primzahlen, Primfaktorzerlegung, ggT, kgV, Sieb des Eratosthenes, euklidischer Algorithmus]
+fragen: ['Wann ist eine Zahl durch 3 teilbar?', 'Warum ist 1 keine Primzahl?', 'Wie berechnet man den größten gemeinsamen Teiler?', 'Gibt es eine größte Primzahl?']
+werkzeuge: [zahl, primzahlen, euklid]
+experimente:
+  - { titel: 'Rechtecke legen', werte: { n: 60, ansicht: teiler }, auftrag: 'Auf wie viele Arten kannst du 60 Kästchen als Rechteck legen? Stelle danach 59 ein.', beobachtung: 'Bei 60 gibt es sechs Rechtecke: 1·60, 2·30, 3·20, 4·15, 5·12 und 6·10. Bei 59 gibt es nur 1·59, denn 59 ist eine Primzahl.' }
+  - { titel: 'Das Sieb', werkzeug: primzahlen, werte: { ansicht: sieb, n: 100 }, auftrag: 'Streiche nacheinander die Vielfachen von 2, 3, 5 und 7. Warum darfst du danach aufhören?', beobachtung: 'Übrig bleiben 25 Primzahlen. Eine zusammengesetzte Zahl bis 100 hat immer einen Primteiler bis 10, denn 11 · 11 ist schon 121.' }
+  - { titel: 'Quadrate auslegen', werkzeug: euklid, werte: { a: 48, b: 18 }, auftrag: 'Ein Boden misst 48 mal 18. Wie groß sind die größten quadratischen Fliesen, die ohne Schneiden passen?', beobachtung: 'Zwei Quadrate mit Seite 18, dann eins mit 12, dann zwei mit 6. Es geht auf. Die Fliesen haben die Seitenlänge ggT(48, 18) = 6.' }
+ebenen:
+  einfach: |
+    3 ist ein **Teiler** von 12, weil 12 : 3 ohne Rest aufgeht. 12 ist dann ein **Vielfaches** von 3.
+    Eine **Primzahl** hat genau zwei Teiler: die 1 und sich selbst. Die ersten sind 2, 3, 5, 7, 11 und 13.
+    Die 1 ist keine Primzahl, denn sie hat nur einen Teiler.
+    Jede größere Zahl kannst du aus Primzahlen zusammensetzen: $12 = 2 \cdot 2 \cdot 3$.
+  schule: |
+    Eine Zahl ist teilbar durch
+    - **2**, wenn die letzte Ziffer gerade ist, **5**, wenn sie 0 oder 5 ist, **10**, wenn sie 0 ist.
+    - **4**, wenn die Zahl aus den letzten zwei Ziffern durch 4 teilbar ist.
+    - **3**, wenn die Quersumme durch 3 teilbar ist, **9**, wenn die Quersumme durch 9 teilbar ist.
+    Der **ggT** ist der größte gemeinsame Teiler, das **kgV** das kleinste gemeinsame Vielfache. Beide liest du aus der **Primfaktorzerlegung** ab: Beim ggT nimmst du jeden Primfaktor mit dem kleineren Exponenten, beim kgV mit dem größeren.
+  fortgeschritten: |
+    Um zu prüfen, ob $n$ eine Primzahl ist, reichen Teiler bis $\sqrt{n}$. Ist nämlich $n = a \cdot b$, können nicht beide Faktoren größer als $\sqrt{n}$ sein.
+    Der ggT geht auch ohne Primfaktoren, mit dem **euklidischen Algorithmus**: Teile mit Rest und mache mit Divisor und Rest weiter. Der letzte Rest, der nicht 0 ist, ist der ggT. Das klappt, weil jeder gemeinsame Teiler von $a$ und $b$ auch den Rest $a - q \cdot b$ teilt.
+    Ist $n = p_1^{e_1} \cdots p_k^{e_k}$, so hat $n$ genau $(e_1 + 1) \cdots (e_k + 1)$ Teiler. Für $60 = 2^2 \cdot 3 \cdot 5$ sind es $3 \cdot 2 \cdot 2 = 12$.
+    Dass es [unendlich viele Primzahlen](beweis:unendlich-viele-primzahlen) gibt, zeigt ein kurzer Beweis.
+  universitaet: |
+    **Fundamentalsatz der Arithmetik.** Jede natürliche Zahl $n \ge 2$ ist ein Produkt von Primzahlen, und diese Darstellung ist bis auf die Reihenfolge eindeutig.
+    Die Existenz folgt durch starke Induktion. Die Eindeutigkeit beruht auf dem **Lemma von Euklid**: Teilt eine Primzahl $p$ ein Produkt $ab$, so teilt sie $a$ oder $b$. Das folgt aus dem **Satz von Bézout**: Zu $a, b \in \mathbb{Z}$ gibt es $x, y \in \mathbb{Z}$ mit $\operatorname{ggT}(a, b) = xa + yb$.
+    Eindeutigkeit ist nicht selbstverständlich. In $\mathbb{Z}[\sqrt{-5}]$ gilt $6 = 2 \cdot 3 = (1 + \sqrt{-5})(1 - \sqrt{-5})$, und alle vier Faktoren sind unzerlegbar. Dieser Ring ist nicht [faktoriell](thema:ringe-koerper).
+    Wie dicht die Primzahlen liegen, sagt der **Primzahlsatz**: Für die Anzahl $\pi(x)$ der Primzahlen bis $x$ gilt $\pi(x) \sim \frac{x}{\ln x}$. Mehr dazu unter [Primzahlverteilung](thema:analytische-zahlentheorie).
+formeln:
+  - { name: Primfaktorzerlegung, latex: 'n = p_1^{e_1} \cdot p_2^{e_2} \cdots p_k^{e_k}', aussage: 'Jede Zahl ist auf genau eine Weise ein Produkt von Primzahlen, abgesehen von der Reihenfolge.', gilt: 'Für natürliche Zahlen $n \ge 2$.' }
+  - { name: Zusammenhang von ggT und kgV, latex: '\operatorname{ggT}(a,b) \cdot \operatorname{kgV}(a,b) = a \cdot b', aussage: 'Kennt man den ggT, bekommt man das kgV durch eine Division.', gilt: 'Für zwei positive ganze Zahlen. Für drei Zahlen gilt es im Allgemeinen nicht.' }
+  - { name: Schritt im euklidischen Algorithmus, latex: '\operatorname{ggT}(a, b) = \operatorname{ggT}(b, r), \quad a = q \cdot b + r', aussage: 'Man darf die größere Zahl durch den Rest ersetzen.', gilt: 'Für ganze Zahlen $a$ und $b > 0$, $r$ ist der Rest von $a$ bei Division durch $b$.' }
+beispiele:
+  - titel: ggT und kgV aus Primfaktoren
+    gegeben: '84 und 120'
+    gesucht: ggT und kgV
+    methode: Beide Zahlen in Primfaktoren zerlegen
+    warum: Aus der Zerlegung liest man ggT und kgV gleichzeitig ab. Bei großen Zahlen wäre der euklidische Algorithmus schneller.
+    schritte:
+      - { text: 'Zerlegen.', latex: '84 = 2^2 \cdot 3 \cdot 7, \qquad 120 = 2^3 \cdot 3 \cdot 5' }
+      - { text: 'Für den ggT die kleineren Exponenten nehmen.', latex: '\operatorname{ggT} = 2^2 \cdot 3 = 12' }
+      - { text: 'Für das kgV die größeren Exponenten nehmen.', latex: '\operatorname{kgV} = 2^3 \cdot 3 \cdot 5 \cdot 7 = 840' }
+    ergebnis: 'Der ggT ist 12, das kgV ist 840. Probe: $12 \cdot 840 = 10\,080 = 84 \cdot 120$.'
+beweise:
+  - id: unendlich-viele-primzahlen
+    titel: Es gibt unendlich viele Primzahlen
+    satz: 'Zu jeder endlichen Liste von Primzahlen $p_1, \dots, p_n$ gibt es eine Primzahl, die nicht in der Liste steht.'
+    voraussetzungen: ['Eine Primzahl ist eine natürliche Zahl mit genau zwei Teilern, 1 und sich selbst.', 'Die Liste ist endlich und enthält mindestens eine Primzahl.']
+    idee: Aus der Liste eine Zahl bauen, die bei Division durch jede Primzahl der Liste den Rest 1 lässt.
+    schritte:
+      - { aussage: 'Bilde das Produkt aller Primzahlen der Liste und addiere 1.', latex: 'N = p_1 \cdot p_2 \cdots p_n + 1', grund: Definition von $N$, warum: 'Das Produkt gibt es, weil die Liste endlich ist. Es ist $N \ge 2 + 1 = 3$.' }
+      - { aussage: 'Sei $q$ der kleinste Teiler von $N$, der größer als 1 ist. Dann ist $q$ eine Primzahl.', grund: 'Jeder Teiler von $q$ ist auch ein Teiler von $N$.', warum: '$q$ gibt es, weil $N$ selbst ein Teiler größer als 1 ist. Hätte $q$ einen Teiler $d$ mit $1 < d < q$, wäre $d$ ein kleinerer Teiler von $N$. Das widerspricht der Wahl von $q$.' }
+      - { aussage: 'Angenommen, $q$ steht in der Liste. Dann teilt $q$ sowohl $N$ als auch das Produkt.', latex: 'q \mid N \quad \text{und} \quad q \mid p_1 \cdots p_n', grund: 'Ein Faktor teilt jedes Produkt, in dem er vorkommt.', warum: 'Das ist die Annahme, die zum Widerspruch führen soll.' }
+      - { aussage: 'Dann teilt $q$ auch die Differenz, also 1. Das ist unmöglich.', latex: 'q \mid N - p_1 \cdots p_n = 1', grund: 'Teilt eine Zahl zwei andere, so teilt sie deren Differenz.', warum: 'Der einzige positive Teiler von 1 ist 1, aber $q > 1$. Die Annahme war falsch.' }
+    schluss: 'Die Primzahl $q$ steht nicht in der Liste. Keine endliche Liste ist vollständig, es gibt also unendlich viele Primzahlen. Achtung: $N$ selbst muss keine Primzahl sein, zum Beispiel ist $2 \cdot 3 \cdot 5 \cdot 7 \cdot 11 \cdot 13 + 1 = 30\,031 = 59 \cdot 509$.'
+  - id: quersummenregel
+    titel: Die Quersummenregel für 3 und 9
+    satz: 'Eine natürliche Zahl ist genau dann durch 9 teilbar, wenn ihre Quersumme durch 9 teilbar ist. Dasselbe gilt für 3.'
+    voraussetzungen: ['Die Zahl hat die Ziffern $a_k, \dots, a_1, a_0$ im Zehnersystem.', 'Die Quersumme ist $Q(n) = a_k + \dots + a_1 + a_0$.']
+    idee: Jede Zehnerpotenz ist um 1 größer als eine Zahl aus lauter Neunen.
+    schritte:
+      - { aussage: 'Schreibe die Zahl mit Stellenwerten.', latex: 'n = a_k \cdot 10^k + \dots + a_1 \cdot 10 + a_0', grund: 'Bedeutung der Ziffern im Zehnersystem', warum: 'Jede natürliche Zahl hat diese Darstellung.' }
+      - { aussage: 'Ziehe die Quersumme ab und fasse gleiche Ziffern zusammen.', latex: 'n - Q(n) = a_k (10^k - 1) + \dots + a_1 (10 - 1)', grund: Distributivgesetz, warum: 'Der Summand $a_0$ fällt weg.' }
+      - { aussage: 'Die rechte Seite ist durch 9 teilbar, also auch durch 3.', latex: '10^i - 1 = 99\dots9 = 9 \cdot 11\dots1', grund: 'Jeder Summand enthält einen Faktor $10^i - 1$ aus $i$ Neunen.', warum: 'Eine Summe von Vielfachen von 9 ist ein Vielfaches von 9.' }
+      - { aussage: 'Also unterscheiden sich $n$ und $Q(n)$ um ein Vielfaches von 9.', latex: 'n = Q(n) + 9m, \quad m \in \mathbb{N}', grund: 'Schritte 2 und 3', warum: 'Teilt 9 eine der Zahlen $n$ und $Q(n)$, dann auch die andere. Für 3 gilt dasselbe, denn $9m$ ist auch durch 3 teilbar.' }
+    schluss: Die Zahl und ihre Quersumme lassen bei Division durch 9 sogar immer denselben Rest, ebenso bei Division durch 3.
+fehler:
+  - { falsch: '1 ist die kleinste Primzahl.', richtig: '1 hat nur einen Teiler. Wäre sie prim, wäre die Zerlegung nicht mehr eindeutig: $6 = 2 \cdot 3 = 1 \cdot 2 \cdot 3$.' }
+  - { falsch: 'Alle ungeraden Zahlen, die nicht durch 3 oder 5 teilbar sind, sind prim.', richtig: 'Gegenbeispiele sind $49 = 7 \cdot 7$ und $91 = 7 \cdot 13$.' }
+  - { falsch: 'Eine Zahl, die durch 2 und durch 4 teilbar ist, ist durch 8 teilbar.', richtig: '12 ist ein Gegenbeispiel. Teiler darf man nur multiplizieren, wenn sie teilerfremd sind, etwa 3 und 4.' }
+aufgaben:
+  - art: wahl
+    grad: 1
+    aufgabe: 'Welche Zahl ist durch 3 und durch 4 teilbar?'
+    hinweise: ['Prüfe die Quersumme und die letzten zwei Ziffern.', 'Die Quersumme von 132 ist 6.']
+    antworten: [{ t: '132', richtig: true, weil: 'Die Quersumme 6 ist durch 3 teilbar, und 32 ist durch 4 teilbar.' }, { t: '134', weil: 'Die Quersumme ist 8, also nicht durch 3 teilbar.' }, { t: '138', weil: 'Die Quersumme 12 passt, aber 38 ist nicht durch 4 teilbar.' }]
+    loesung: [{ text: 'Beide Regeln anwenden.', latex: '132 = 3 \cdot 44 = 4 \cdot 33' }]
+  - { art: zahl, grad: 2, aufgabe: 'Zwei Buslinien fahren um 8:00 Uhr gleichzeitig ab. Die eine fährt alle 12 Minuten, die andere alle 18 Minuten. Nach wie vielen Minuten fahren sie zum ersten Mal wieder gleichzeitig ab?', ergebnis: '36', einheit: 'min', hinweise: ['Gesucht ist ein gemeinsames Vielfaches.', 'Zähle in 18er-Schritten: 18, 36, … Welche Zahl ist auch durch 12 teilbar?'], loesung: [{ text: 'Das kgV bestimmen.', latex: '12 = 2^2 \cdot 3, \quad 18 = 2 \cdot 3^2, \quad \operatorname{kgV} = 2^2 \cdot 3^2 = 36' }], irrtum: '216 ist auch ein gemeinsames Vielfaches, aber nicht das kleinste.' }
+  - art: schritte
+    grad: 2
+    aufgabe: 'Bestimme ggT(126, 90) mit dem euklidischen Algorithmus.'
+    hinweise: ['Teile die größere Zahl mit Rest durch die kleinere.', 'Mache mit Divisor und Rest weiter, bis der Rest 0 ist.']
+    teile: [{ frage: 'Welcher Rest bleibt bei 126 : 90?', ergebnis: '126-90' }, { frage: 'Welcher Rest bleibt bei 90 : 36?', ergebnis: '90-2*36' }, { frage: 'Wie groß ist der ggT?', ergebnis: '18' }]
+    loesung: [{ text: 'Erster Schritt.', latex: '126 = 1 \cdot 90 + 36' }, { text: 'Zweiter Schritt.', latex: '90 = 2 \cdot 36 + 18' }, { text: 'Dritter Schritt, der Rest ist 0. Der letzte Rest davor war 18.', latex: '36 = 2 \cdot 18 + 0' }]
+  - { art: zahl, grad: 3, aufgabe: 'Wie viele Teiler hat 360?', ergebnis: '(3+1)*(2+1)*(1+1)', hinweise: ['Zerlege 360 in Primfaktoren.', '$360 = 2^3 \cdot 3^2 \cdot 5$. Jeder Teiler enthält die 2 null- bis dreimal.', 'Multipliziere die Möglichkeiten für jeden Primfaktor.'], loesung: [{ text: 'Zerlegen.', latex: '360 = 2^3 \cdot 3^2 \cdot 5^1' }, { text: 'Für die Exponenten gibt es 4, 3 und 2 Möglichkeiten.', latex: '4 \cdot 3 \cdot 2 = 24' }], irrtum: 'Wer $3 \cdot 2 \cdot 1 = 6$ rechnet, vergisst jeweils den Exponenten 0.' }
+  - { art: ordnen, grad: 3, aufgabe: 'Bringe Euklids Beweis in die richtige Reihenfolge.', teile: ['Nimm eine beliebige endliche Liste von Primzahlen $p_1, \dots, p_n$.', 'Bilde $N = p_1 \cdots p_n + 1$.', '$N$ hat einen Primteiler $q$.', 'Stünde $q$ in der Liste, würde $q$ auch $N - p_1 \cdots p_n = 1$ teilen.', 'Das ist unmöglich, also fehlt $q$ in der Liste.'], hinweise: ['Am Anfang steht die Liste.', 'Der Widerspruch entsteht, wenn man annimmt, dass $q$ schon in der Liste steht.'], loesung: [{ text: 'Liste, neue Zahl, Primteiler, Annahme, Widerspruch.' }] }
+verbindungen: [{ zu: einmaleins, warum: 'Teiler findest du mit dem Einmaleins und Teilen mit Rest.' }, { zu: bruchrechnung, warum: 'Mit ggT kürzt du, mit kgV findest du den Hauptnenner.' }, { zu: zahlentheorie, warum: 'Dort werden Primzahlen zum Schlüssel der Verschlüsselung.' }, { zu: analytische-zahlentheorie, warum: 'Dort geht es darum, wie die Primzahlen verteilt sind.' }]
+quellen:
+  - { titel: 'Wikipedia: Satz des Euklid', url: 'https://de.wikipedia.org/wiki/Satz_des_Euklid', hinweis: 'Mehrere Beweise für die Unendlichkeit der Primzahlen.' }
+  - { titel: 'Wikipedia: Primzahl', url: 'https://de.wikipedia.org/wiki/Primzahl' }
+  - { titel: 'OpenStax: Prealgebra 2e', url: 'https://openstax.org/details/books/prealgebra-2e', hinweis: 'Englisch, frei zugänglich.' }

@@ -1,0 +1,83 @@
+id: bruchrechnung
+titel: Bruchrechnung
+fach: zahlen
+stufe: 2
+grad: 2
+teaser: Warum man beim Addieren einen gemeinsamen Nenner braucht und beim Multiplizieren nicht.
+umfasst: [Brüche, Erweitern, Kürzen, Hauptnenner, Brüche addieren, Brüche subtrahieren, Brüche multiplizieren, Brüche dividieren, Kehrwert, gemischte Zahlen, rationale Zahlen]
+fragen: ['Wie addiert man Brüche?', 'Warum teilt man durch einen Bruch, indem man mit dem Kehrwert malnimmt?', 'Wie kürzt man einen Bruch?', 'Was ist der Hauptnenner?']
+werkzeuge: [brueche, zahlenstrahl]
+experimente:
+  - { titel: 'Ungleiche Stücke', werte: { op: plus, z1: 1, n1: 2, z2: 1, n2: 3, bild: kreis }, auftrag: 'Eine halbe und eine drittel Pizza. Wie viele Stücke sind es, und wie groß sind sie?', beobachtung: 'Die Stücke sind verschieden groß, deshalb kann man sie nicht einfach zählen. Erst in Sechsteln passt es: drei Sechstel und zwei Sechstel sind fünf Sechstel.' }
+  - { titel: 'Gleich und doch anders', werte: { op: erweitern, z1: 3, n1: 4, faktor: 3, bild: rechteck }, auftrag: 'Erweitere drei Viertel mit 3. Ändert sich die gefärbte Fläche?', beobachtung: 'Nein. Es gibt dreimal so viele Stücke, jedes ist aber nur ein Drittel so groß.' }
+  - { titel: 'Die Hälfte von drei Vierteln', werte: { op: mal, z1: 1, n1: 2, z2: 3, n2: 4 }, auftrag: 'Lies das Ergebnis an der doppelt gefärbten Fläche ab.', beobachtung: 'Das Rechteck zerfällt in 2 · 4 = 8 Felder, 1 · 3 = 3 davon sind doppelt gefärbt. Das Ergebnis ist drei Achtel.' }
+  - { titel: 'Wie oft passt es hinein?', werte: { op: geteilt, z1: 3, n1: 2, z2: 1, n2: 4 }, auftrag: 'Wie oft passt ein Viertel in eineinhalb?', beobachtung: 'Sechsmal. Teilen durch einen kleinen Bruch ergibt ein großes Ergebnis.' }
+ebenen:
+  einfach: |
+    Ein Bruch beschreibt **Teile eines Ganzen**. Die Zahl unten sagt, in wie viele gleich große Stücke geteilt wurde. Die Zahl oben sagt, wie viele davon du nimmst.
+    Stücke kannst du nur zusammenzählen, wenn sie **gleich groß** sind. Eine halbe und eine drittel Pizza sind nicht „zwei Fünftel“. Schneidest du beide in Sechstel, zählst du einfach: 3 Stücke und 2 Stücke sind 5 Stücke.
+  schule: |
+    - **Erweitern** und **Kürzen**: Zähler und Nenner mit derselben Zahl malnehmen oder durch dieselbe Zahl teilen. Der Wert bleibt gleich.
+    - **Addieren und Subtrahieren**: auf einen gemeinsamen Nenner bringen, dann nur die Zähler verrechnen.
+    - **Multiplizieren**: Zähler mal Zähler, Nenner mal Nenner.
+    - **Dividieren**: mit dem **Kehrwert** des zweiten Bruchs malnehmen.
+    Rechne am Ende immer nach, ob du noch kürzen kannst. Eine **gemischte Zahl** wie $2\frac{1}{3}$ bedeutet $2 + \frac{1}{3} = \frac{7}{3}$.
+  fortgeschritten: |
+    Der kleinste gemeinsame Nenner ist das **kgV** der Nenner. Vollständig gekürzt ist ein Bruch, wenn Zähler und Nenner den ggT 1 haben. Diese Darstellung ist bei positivem Nenner eindeutig.
+    Die Kehrwertregel folgt daraus, dass Division die Umkehrung der Multiplikation ist: Gesucht ist die Zahl $x$ mit $x \cdot \frac{c}{d} = \frac{a}{b}$. Multipliziert man beide Seiten mit $\frac{d}{c}$, steht da $x = \frac{a}{b} \cdot \frac{d}{c}$.
+    Zwischen zwei verschiedenen Brüchen liegt immer noch einer, etwa ihr Mittelwert. Die rationalen Zahlen liegen also **dicht** auf dem Zahlenstrahl, füllen ihn aber nicht aus. $\sqrt{2}$ ist zum Beispiel kein Bruch.
+  universitaet: |
+    Auf $\mathbb{Z} \times (\mathbb{Z} \setminus \{0\})$ ist $(a,b) \sim (c,d) :\Leftrightarrow ad = bc$ eine Äquivalenzrelation. Die Klasse von $(a,b)$ heißt $\frac{a}{b}$, die Menge aller Klassen ist $\mathbb{Q}$.
+    Die Verknüpfungen $\frac{a}{b} + \frac{c}{d} := \frac{ad+bc}{bd}$ und $\frac{a}{b} \cdot \frac{c}{d} := \frac{ac}{bd}$ sind **wohldefiniert**, hängen also nicht von den gewählten Vertretern ab. Damit ist $\mathbb{Q}$ ein Körper, nämlich der Quotientenkörper von $\mathbb{Z}$. Mit der üblichen Ordnung ist er archimedisch angeordnet, aber nicht vollständig.
+    Dieselbe Konstruktion funktioniert für jeden [Integritätsring](thema:ringe-koerper). Aus Polynomen entstehen so die rationalen Funktionen.
+formeln:
+  - { name: Addition von Brüchen, latex: '\frac{a}{b} + \frac{c}{d} = \frac{ad + cb}{bd}', aussage: 'Beide Brüche auf den Nenner $bd$ bringen, dann die Zähler addieren.', gilt: 'Für $b \ne 0$ und $d \ne 0$. Mit dem kgV als Nenner bleiben die Zahlen kleiner.' }
+  - { name: Multiplikation von Brüchen, latex: '\frac{a}{b} \cdot \frac{c}{d} = \frac{ac}{bd}', aussage: 'Zähler mal Zähler, Nenner mal Nenner.', gilt: 'Für $b \ne 0$ und $d \ne 0$.' }
+  - { name: Division von Brüchen, latex: '\frac{a}{b} : \frac{c}{d} = \frac{a}{b} \cdot \frac{d}{c}', aussage: 'Durch einen Bruch teilt man, indem man mit seinem Kehrwert malnimmt.', gilt: 'Für $b, c, d \ne 0$.' }
+beispiele:
+  - titel: Zwei Brüche addieren
+    gegeben: '$\frac{5}{6}$ und $\frac{3}{8}$'
+    gesucht: die Summe als vollständig gekürzter Bruch
+    methode: Auf den Hauptnenner erweitern
+    warum: Die Nenner sind verschieden. Sechstel und Achtel lassen sich erst zählen, wenn beide in gleich große Stücke zerlegt sind.
+    schritte:
+      - { text: 'Der Hauptnenner ist das kgV von 6 und 8.', latex: '\operatorname{kgV}(6, 8) = 24' }
+      - { text: 'Beide Brüche erweitern.', latex: '\frac{5 \cdot 4}{6 \cdot 4} + \frac{3 \cdot 3}{8 \cdot 3} = \frac{20}{24} + \frac{9}{24}' }
+      - { text: 'Zähler addieren, der Nenner bleibt.', latex: '\frac{20 + 9}{24} = \frac{29}{24} = 1\frac{5}{24}' }
+    ergebnis: '$\frac{29}{24}$. Das passt zur Schätzung, denn $\frac{5}{6}$ ist fast 1 und $\frac{3}{8}$ etwas weniger als die Hälfte.'
+beweise:
+  - id: bruchaddition-wohldefiniert
+    titel: Die Addition von Brüchen ist wohldefiniert
+    satz: 'Ist $\frac{a}{b} = \frac{a''}{b''}$ und $\frac{c}{d} = \frac{c''}{d''}$, so ist auch $\frac{ad+bc}{bd} = \frac{a''d''+b''c''}{b''d''}$.'
+    voraussetzungen: ['$a, a'', c, c''$ sind ganze Zahlen, $b, b'', d, d''$ ganze Zahlen ungleich 0.', 'Gleichheit von Brüchen bedeutet $\frac{a}{b} = \frac{a''}{b''} \Leftrightarrow ab'' = a''b$.']
+    idee: Gleichheit von Brüchen in Gleichheit ganzer Zahlen übersetzen und dort nachrechnen.
+    schritte:
+      - { aussage: 'Nach Voraussetzung gelten zwei Gleichungen in ganzen Zahlen.', latex: 'ab'' = a''b, \qquad cd'' = c''d', grund: 'Definition der Gleichheit von Brüchen', warum: 'Genau das bedeutet, dass die Brüche paarweise gleich sind.' }
+      - { aussage: 'Zu zeigen ist eine einzige Gleichung.', latex: '(ad+bc)\,b''d'' = (a''d''+b''c'')\,bd', grund: 'Definition der Gleichheit von Brüchen', warum: 'Die Nenner $bd$ und $b''d''$ sind nicht 0, weil ein Produkt ganzer Zahlen ungleich 0 nie 0 ist.' }
+      - { aussage: 'Linke Seite ausmultiplizieren und die Voraussetzung einsetzen.', latex: '(ab'')dd'' + (cd'')bb'' = (a''b)dd'' + (c''d)bb''', grund: 'Distributiv- und Kommutativgesetz in $\mathbb{Z}$, danach Schritt 1', warum: 'Jeder Summand enthält genau eines der Produkte aus Schritt 1.' }
+      - { aussage: 'Den gemeinsamen Faktor $bd$ ausklammern.', latex: '= (a''d'' + b''c'')\,bd', grund: Distributivgesetz, warum: 'Damit steht die rechte Seite aus Schritt 2 da.' }
+    schluss: Das Ergebnis hängt nicht davon ab, mit welchen Vertretern man rechnet. Man darf also vor dem Addieren kürzen oder erweitern.
+fehler:
+  - { falsch: 'Beim Addieren rechnet man Zähler plus Zähler und Nenner plus Nenner.', richtig: 'Dann wäre $\frac{1}{2} + \frac{1}{2} = \frac{2}{4} = \frac{1}{2}$. Der Nenner nennt die Größe der Stücke, er wird nicht mitgezählt.' }
+  - { falsch: 'Man darf in $\frac{2 + 3}{2}$ die 2 kürzen.', richtig: 'Kürzen geht nur bei Faktoren, nicht bei Summanden. Richtig ist $\frac{5}{2}$.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Berechne $\frac{3}{4} + \frac{1}{6}$.', ergebnis: '3/4+1/6', hinweise: ['Sind die Stücke gleich groß?', 'Das kgV von 4 und 6 ist 12.', '$\frac{3}{4} = \frac{9}{12}$. Wie viele Zwölftel sind $\frac{1}{6}$?'], loesung: [{ text: 'Beide Brüche auf Zwölftel erweitern.', latex: '\frac{3}{4} + \frac{1}{6} = \frac{9}{12} + \frac{2}{12}' }, { text: 'Zähler addieren.', latex: '= \frac{11}{12}' }], irrtum: '$\frac{4}{10}$ entsteht, wenn man auch die Nenner addiert.' }
+  - art: wahl
+    grad: 1
+    aufgabe: Welcher Bruch ist am größten?
+    hinweise: ['Vergleiche jeden Bruch mit $1$.', 'Wie viel fehlt jeweils bis zum Ganzen?']
+    antworten: [{ t: '$\frac{7}{8}$', richtig: true, weil: 'Es fehlt nur ein Achtel, und das ist das kleinste fehlende Stück.' }, { t: '$\frac{4}{5}$', weil: 'Hier fehlt ein Fünftel, also mehr als ein Achtel.' }, { t: '$\frac{5}{6}$', weil: 'Hier fehlt ein Sechstel, also mehr als ein Achtel.' }]
+    loesung: [{ text: 'Bis zum Ganzen fehlen $\frac{1}{8}$, $\frac{1}{5}$ und $\frac{1}{6}$. Am wenigsten fehlt bei $\frac{7}{8}$.' }]
+  - art: schritte
+    grad: 2
+    aufgabe: 'Teile $\frac{5}{6}$ durch $\frac{10}{9}$.'
+    hinweise: [Teilen heißt mit dem Kehrwert malnehmen., 'Kürze vor dem Ausrechnen über Kreuz.']
+    teile: [{ frage: 'Wie lautet der Kehrwert von $\frac{10}{9}$?', ergebnis: '9/10' }, { frage: 'Und das gekürzte Ergebnis?', ergebnis: '(5/6)/(10/9)' }]
+    loesung: [{ text: 'Mit dem Kehrwert malnehmen.', latex: '\frac{5}{6} \cdot \frac{9}{10}' }, { text: 'Über Kreuz kürzen: 5 und 10 durch 5, 9 und 6 durch 3.', latex: '\frac{1}{2} \cdot \frac{3}{2} = \frac{3}{4}' }]
+    irrtum: 'Wer den ersten Bruch umdreht, erhält $\frac{4}{3}$, also den Kehrwert des richtigen Ergebnisses.'
+  - { art: formel, grad: 3, aufgabe: 'Fasse zu einem Bruch zusammen: $\frac{1}{x} + \frac{1}{x+1}$.', ergebnis: '(2x+1)/(x(x+1))', hinweise: ['Der Hauptnenner ist das Produkt der beiden Nenner.', 'Erweitere den ersten Bruch mit $x+1$ und den zweiten mit $x$.'], loesung: [{ text: 'Auf den Hauptnenner bringen.', latex: '\frac{x+1}{x(x+1)} + \frac{x}{x(x+1)} = \frac{2x+1}{x(x+1)}' }], irrtum: '$\frac{2}{2x+1}$ entsteht durch Addieren der Nenner.' }
+  - { art: ordnen, grad: 2, aufgabe: 'Bringe die Schritte zur Berechnung von $\frac{2}{3} - \frac{1}{4}$ in die richtige Reihenfolge.', teile: ['Hauptnenner bestimmen: kgV(3, 4) = 12', 'Erweitern: $\frac{8}{12} - \frac{3}{12}$', 'Zähler subtrahieren: $\frac{5}{12}$', 'Prüfen, ob man kürzen kann: ggT(5, 12) = 1'], hinweise: ['Vor dem Erweitern muss man wissen, worauf.'], loesung: [{ text: 'Erst der Hauptnenner, dann erweitern, dann subtrahieren und zuletzt kürzen.' }] }
+verbindungen: [{ zu: erste-brueche, warum: 'Dort beginnt die Vorstellung von Teilen eines Ganzen.' }, { zu: prozent-zins, warum: 'Prozente sind Brüche mit dem Nenner 100.' }, { zu: teilbarkeit-primzahlen, warum: 'ggT und kgV helfen beim Kürzen und beim Hauptnenner.' }, { zu: ringe-koerper, warum: 'Die rationalen Zahlen sind das Urbild eines Quotientenkörpers.' }]
+quellen:
+  - { titel: 'OpenStax Prealgebra 2e, Kapitel 4: Fractions', url: 'https://openstax.org/books/prealgebra-2e/pages/4-introduction-to-fractions', hinweis: 'Englisch, frei zugänglich.' }
+  - { titel: 'Serlo: Brüche', url: 'https://de.serlo.org/mathe', hinweis: 'Freie Lernplattform auf Deutsch.' }

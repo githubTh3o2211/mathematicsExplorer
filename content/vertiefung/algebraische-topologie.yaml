@@ -1,0 +1,98 @@
+id: algebraische-topologie
+titel: Algebraische Topologie
+fach: vertiefung
+stufe: 5
+grad: 3
+teaser: Eine Tasse und ein Ring sind für Topologen dasselbe. Zahlen und Gruppen beweisen, was man nicht ineinander verformen kann.
+umfasst: [Homotopie, Fundamentalgruppe, einfach zusammenhängend, Umlaufzahl, Euler-Charakteristik, Geschlecht, Klassifikation der Flächen, Homologie, Brouwerscher Fixpunktsatz, platonische Körper]
+fragen: ['Warum ist eine Tasse dasselbe wie ein Donut?', 'Wie beweist man, dass zwei Formen verschieden sind?', 'Was ist die Euler-Charakteristik?', 'Warum gibt es genau fünf platonische Körper?']
+werkzeuge: [topologie, koerper]
+experimente:
+  - { titel: 'Kugel im Netz', werte: { flaeche: kugel, netz: true }, auftrag: 'Ecken minus Kanten plus Flächen: Welche Zahl ergibt sich auf der Kugel?', beobachtung: 'Immer 2, egal wie das Netz aussieht.' }
+  - { titel: 'Vom Rechteck zum Ring', werte: { flaeche: torus, netz: true, t: 0 }, auftrag: 'Schiebe $t$ von 0 nach 1. Welche Kanten werden verklebt, und was wird aus der Zahl?', beobachtung: 'Je zwei gegenüberliegende Kanten werden verklebt. Aus den vier Ecken des Rechtecks wird ein Punkt. Zählt man nur das Rechteck selbst, bleiben 1 Ecke, 2 Kanten und 1 Fläche, also $1 - 2 + 1 = 0$. Das feinere Netz im Bild ergibt ebenfalls 0.' }
+  - { titel: 'Zwei Löcher', werte: { flaeche: doppeltorus, netz: true }, auftrag: 'Wie ändert ein weiteres Loch die Euler-Charakteristik?', beobachtung: 'Sie sinkt um 2 auf $-2$. Für orientierbare Flächen mit $g$ Löchern ist sie $2 - 2g$.' }
+  - { titel: 'Zwanzig Dreiecke', werkzeug: koerper, werte: { koerper: ikosaeder, kanten: true }, auftrag: 'Zähle Ecken, Kanten und Flächen des Ikosaeders.', beobachtung: '12 Ecken, 30 Kanten, 20 Flächen: $12 - 30 + 20 = 2$. Seine Oberfläche ist eine eckige Kugel.' }
+ebenen:
+  einfach: |
+    Stell dir vor, alles wäre aus Knete. Du darfst ziehen und drücken, aber nichts zerreißen und nichts zusammenkleben. Dann kannst du aus einer Tasse einen Ring formen: Das Loch im Henkel wird zum Loch im Ring. Eine Kugel kannst du so nicht zum Ring machen.
+    Wie beweist man, dass etwas **nicht** geht? Man sucht eine Zahl, die sich beim Kneten nicht ändert. Zeichne ein Netz auf die Oberfläche und rechne Ecken minus Kanten plus Flächen. Bei der Kugel kommt immer 2 heraus, beim Ring immer 0. Also sind sie verschieden.
+  schule: |
+    Beim Würfel gibt es 8 Ecken, 12 Kanten und 6 Flächen: $8 - 12 + 6 = 2$. Beim Tetraeder ist es $4 - 6 + 4 = 2$. Für jeden Körper ohne Löcher und Einbuchtungen gilt $E - K + F = 2$, der **Eulersche Polyedersatz**.
+    Eine zweite Idee sind **Schlingen**. Lege ein Gummiband auf eine Kugel. Du kannst es immer zu einem Punkt zusammenziehen. Liegt es auf einem Ring um das Loch, geht das nicht. Beim Kreis zählt man, wie oft und in welche Richtung das Band herumläuft. Diese ganze Zahl ändert sich beim Verschieben nicht.
+  fortgeschritten: |
+    Zwei Schleifen mit gleichem Startpunkt heißen **homotop**, wenn man sie stetig ineinander überführen kann. Schleifen kann man hintereinander durchlaufen. Damit bilden ihre Klassen eine Gruppe, die **Fundamentalgruppe** $\pi_1(X, x_0)$. Für den Kreis ist sie $\mathbb{Z}$, für die Kugeloberfläche trivial, für den Torus $\mathbb{Z} \times \mathbb{Z}$.
+    Stetige Abbildungen erzeugen Homomorphismen der Gruppen. So wird aus einer geometrischen Frage eine algebraische. Haben zwei wegzusammenhängende Räume verschiedene Fundamentalgruppen, sind sie nicht homöomorph.
+    Die Umkehrung ist falsch: $\mathbb{R}^2$ und die Kugeloberfläche $S^2$ haben beide die triviale Gruppe, aber nur $S^2$ ist kompakt.
+  universitaet: |
+    Eine **Homotopie** zwischen $f, g: X \to Y$ ist eine stetige Abbildung $H: X \times [0,1] \to Y$ mit $H(\cdot, 0) = f$ und $H(\cdot, 1) = g$. $\pi_1$ ist ein Funktor von punktierten Räumen in Gruppen: $(g \circ f)_* = g_* \circ f_*$ und $\mathrm{id}_* = \mathrm{id}$. Homotopieäquivalente wegzusammenhängende Räume haben isomorphe Fundamentalgruppen.
+    Grundlegend sind drei zitierte Sätze:
+    - $\pi_1(S^1) \cong \mathbb{Z}$. Der Beweis benutzt die Überlagerung $\mathbb{R} \to S^1$, $t \mapsto e^{2\pi i t}$.
+    - **Seifert-van Kampen** berechnet $\pi_1(U \cup V)$ als amalgamiertes Produkt für offene wegzusammenhängende $U$, $V$ mit wegzusammenhängendem, nicht leerem Durchschnitt.
+    - **Klassifikation**: Jede zusammenhängende geschlossene Fläche ist homöomorph zur Sphäre, zu einer zusammenhängenden Summe von $g \ge 1$ Tori oder von $k \ge 1$ projektiven Ebenen. Euler-Charakteristik und Orientierbarkeit bestimmen sie vollständig.
+    Die **Homologiegruppen** $H_n(X)$ sind abelsch und leichter zu berechnen. Für einen endlichen Zellkomplex gilt $\chi(X) = \sum_n (-1)^n c_n = \sum_n (-1)^n \operatorname{rang} H_n(X)$, wobei $c_n$ die Zahl der $n$-Zellen ist. Deshalb hängt $\chi$ nicht von der Zerlegung ab. $H_1$ ist für wegzusammenhängende Räume die Abelisierung von $\pi_1$.
+    Die Poincaré-Vermutung (jede geschlossene einfach zusammenhängende 3-Mannigfaltigkeit ist homöomorph zu $S^3$) wurde 2002 und 2003 von Perelman bewiesen.
+formeln:
+  - { name: Euler-Charakteristik, latex: '\chi = E - K + F', aussage: 'Ecken minus Kanten plus Flächen.', gilt: 'Für jede endliche Zerlegung einer Fläche in Vielecke. Der Wert hängt nur von der Fläche ab.' }
+  - { name: Geschlecht und Euler-Charakteristik, latex: '\chi = 2 - 2g', aussage: 'Jedes Loch senkt die Euler-Charakteristik um 2.', gilt: 'Für zusammenhängende geschlossene orientierbare Flächen vom Geschlecht $g$.' }
+  - { name: Fundamentalgruppe des Kreises, latex: '\pi_1(S^1) \cong \mathbb{Z}', aussage: 'Eine Schleife im Kreis ist durch ihre Umlaufzahl bestimmt.', gilt: 'Bis auf Homotopie mit festem Start- und Endpunkt.' }
+  - { name: Fundamentalgruppe eines Produkts, latex: '\pi_1(X \times Y) \cong \pi_1(X) \times \pi_1(Y)', aussage: 'Schleifen in einem Produkt sind Paare von Schleifen.', gilt: 'Für wegzusammenhängende Räume $X$ und $Y$.' }
+beispiele:
+  - titel: Der Torus
+    gegeben: 'das Quadrat, dessen gegenüberliegende Seiten gleichsinnig verklebt sind'
+    gesucht: 'Euler-Charakteristik und Fundamentalgruppe'
+    methode: 'Zellen zählen, danach die Darstellung $T = S^1 \times S^1$ benutzen'
+    warum: 'Die Zerlegung mit den wenigsten Zellen macht das Zählen kurz. Für die Fundamentalgruppe gibt es eine Produktformel.'
+    schritte:
+      - { text: 'Nach dem Verkleben sind alle vier Ecken derselbe Punkt, je zwei Kanten fallen zusammen.', latex: 'E = 1, \quad K = 2, \quad F = 1' }
+      - { text: 'Euler-Charakteristik.', latex: '\chi = 1 - 2 + 1 = 0' }
+      - { text: 'Produktformel.', latex: '\pi_1(S^1 \times S^1) \cong \mathbb{Z} \times \mathbb{Z}' }
+    ergebnis: '$\chi = 0$ und $\pi_1 \cong \mathbb{Z}^2$. Das passt zur Formel $2 - 2g$ mit $g = 1$. Die Sphäre hat $\chi = 2$ und triviale Gruppe, beide Flächen sind also nicht homöomorph.'
+beweise:
+  - id: brouwer-fixpunkt
+    titel: Brouwerscher Fixpunktsatz in der Ebene
+    satz: 'Jede stetige Abbildung $f: D \to D$ der abgeschlossenen Kreisscheibe $D = \{x \in \mathbb{R}^2 : |x| \le 1\}$ in sich hat einen Punkt $x$ mit $f(x) = x$.'
+    voraussetzungen: ['$f$ ist stetig.', 'Benutzt wird $\pi_1(S^1) \cong \mathbb{Z}$ (zitiert) und $\pi_1(D) = 0$, weil sich $D$ auf einen Punkt zusammenziehen lässt.']
+    idee: 'Ohne Fixpunkt könnte man die Scheibe stetig auf ihren Rand schieben. Das verbietet die Fundamentalgruppe.'
+    schritte:
+      - { aussage: 'Angenommen, $f(x) \ne x$ für alle $x \in D$. Dann ist $u(x)$ nie 0.', latex: 'u(x) = x - f(x) \ne 0', grund: Widerspruchsannahme, warum: 'Die Annahme gilt für jeden Punkt der Scheibe.' }
+      - { aussage: 'Lass von $f(x)$ aus einen Strahl durch $x$ laufen. Er trifft hinter $x$ den Rand in $r(x)$.', latex: 'r(x) = x + t u, \quad t = \frac{-\langle x, u \rangle + \sqrt{\langle x, u \rangle^2 + |u|^2 (1 - |x|^2)}}{|u|^2} \ge 0', grund: 'Auflösen von $|x + tu|^2 = 1$ nach der größeren Lösung', warum: 'Wegen $|x| \le 1$ ist die Zahl unter der Wurzel nicht negativ. Der Nenner ist nach Schritt 1 nie 0. Also ist $r$ stetig.' }
+      - { aussage: 'Randpunkte bleiben liegen.', latex: '|x| = 1 \;\Rightarrow\; r(x) = x', grund: 'Einsetzen in die Formel für $t$', warum: 'Für $|x| = 1$ ist $\langle x, u \rangle = 1 - \langle x, f(x) \rangle \ge 0$, also ist $t = 0$.' }
+      - { aussage: 'Mit der Einbettung $i: S^1 \to D$ gilt $r \circ i = \mathrm{id}$. Das überträgt sich auf die Gruppen.', latex: 'r_* \circ i_* = \mathrm{id}: \pi_1(S^1) \to \pi_1(D) \to \pi_1(S^1)', grund: 'Funktorialität von $\pi_1$', warum: 'Stetige Abbildungen erzeugen Homomorphismen, und Verkettung bleibt erhalten.' }
+      - { aussage: 'Das ist unmöglich.', latex: '\mathbb{Z} \to 0 \to \mathbb{Z}', grund: '$\pi_1(S^1) \cong \mathbb{Z}$ und $\pi_1(D) = 0$', warum: 'Eine Abbildung, die über die triviale Gruppe läuft, bildet alles auf 0 ab. Sie kann nicht die Identität auf $\mathbb{Z}$ sein.' }
+    schluss: 'Die Annahme ist falsch, also hat $f$ einen Fixpunkt. Der Satz gilt auch in jeder höheren Dimension, dort beweist man ihn zum Beispiel mit Homologie.'
+  - id: fuenf-platonische-koerper
+    titel: Es gibt höchstens fünf Typen platonischer Körper
+    satz: 'Stoßen bei einem konvexen Körper in jeder Ecke $q$ Flächen zusammen und sind alle Flächen $p$-Ecke, so ist $(p, q)$ eines der Paare $(3,3), (4,3), (3,4), (5,3), (3,5)$.'
+    voraussetzungen: ['Es gilt der Eulersche Polyedersatz $E - K + F = 2$ (zitiert).', '$p \ge 3$ und $q \ge 3$.']
+    idee: 'Kanten auf zwei Arten zählen und in die Eulersche Formel einsetzen.'
+    schritte:
+      - { aussage: 'Zähle die Kanten über die Flächen und über die Ecken.', latex: 'pF = 2K, \qquad qE = 2K', grund: Doppeltes Abzählen, warum: 'Jede Kante gehört zu genau zwei Flächen und hat genau zwei Endpunkte. An jeder Ecke treffen sich so viele Kanten wie Flächen, also $q$.' }
+      - { aussage: 'Setze in den Polyedersatz ein und teile durch $2K$.', latex: '\frac{2K}{q} - K + \frac{2K}{p} = 2 \;\Rightarrow\; \frac{1}{p} + \frac{1}{q} = \frac{1}{2} + \frac{1}{K}', grund: Eulerscher Polyedersatz, warum: 'Die Zahl der Kanten $K$ ist positiv.' }
+      - { aussage: 'Also ist die linke Seite größer als $\frac{1}{2}$. Umformen ergibt eine Ungleichung in ganzen Zahlen.', latex: '\frac{1}{p} + \frac{1}{q} > \frac{1}{2} \;\Leftrightarrow\; (p - 2)(q - 2) < 4', grund: 'Multiplikation mit $2pq > 0$', warum: 'Aus $2q + 2p > pq$ folgt $pq - 2p - 2q + 4 < 4$.' }
+      - { aussage: 'Beide Faktoren sind mindestens 1. Es bleiben nur die Produkte 1, 2 und 3.', latex: '(p-2, \, q-2) \in \{(1,1), (2,1), (1,2), (3,1), (1,3)\}', grund: Durchprobieren, warum: 'Wegen $p, q \ge 3$ sind beide Faktoren natürliche Zahlen ab 1.' }
+    schluss: 'Das sind Tetraeder, Würfel, Oktaeder, Dodekaeder und Ikosaeder. Alle fünf gibt es wirklich, man kann sie konstruieren.'
+fehler:
+  - { falsch: 'Stimmen zwei Kennzahlen überein, sind die Räume gleich.', richtig: 'Gleiche Invarianten beweisen meist nichts. Torus und Kleinsche Flasche haben beide $\chi = 0$ und sind trotzdem verschieden. Verschiedene Invarianten beweisen dagegen Verschiedenheit.' }
+  - { falsch: 'Eine einfach zusammenhängende Menge hat keine Löcher irgendeiner Art.', richtig: 'Gemeint ist nur: Jede Schleife lässt sich zusammenziehen. Die Kugeloberfläche ist einfach zusammenhängend, umschließt aber einen Hohlraum.' }
+  - { falsch: 'Fundamentalgruppen sind immer kommutativ.', richtig: 'Für die Figur Acht ist $\pi_1$ die freie Gruppe mit zwei Erzeugern. Erst links, dann rechts herum ist etwas anderes als umgekehrt.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Ein Dodekaeder hat 20 Ecken und 30 Kanten. Wie viele Flächen hat er?', ergebnis: '2-20+30', hinweise: ['Es gilt $E - K + F = 2$.', 'Stelle nach $F$ um.'], loesung: [{ text: 'Umstellen und einsetzen.', latex: 'F = 2 - E + K = 2 - 20 + 30 = 12' }], irrtum: 'Wer das Vorzeichen der Kanten verwechselt, erhält eine negative Zahl.' }
+  - art: schritte
+    grad: 2
+    aufgabe: 'Eine geschlossene orientierbare Fläche ist in 24 Dreiecke mit 36 Kanten und 10 Ecken zerlegt.'
+    hinweise: ['Berechne zuerst $E - K + F$.', 'Löse dann $\chi = 2 - 2g$ nach $g$ auf.']
+    teile: [{ frage: 'Wie groß ist die Euler-Charakteristik?', ergebnis: '10-36+24' }, { frage: 'Welches Geschlecht $g$ hat die Fläche?', ergebnis: '(2-(10-36+24))/2' }]
+    loesung: [{ text: 'Zählen.', latex: '\chi = 10 - 36 + 24 = -2' }, { text: 'Geschlecht berechnen.', latex: 'g = \frac{2 - \chi}{2} = \frac{4}{2} = 2' }]
+  - art: wahl
+    grad: 2
+    aufgabe: 'Welcher Raum hat die Fundamentalgruppe $\mathbb{Z}$?'
+    hinweise: ['Gesucht ist ein Raum, in dem es genau eine Sorte von Umlauf gibt.', 'Welche Räume lassen sich auf einen Kreis zusammenziehen?']
+    antworten: [{ t: 'ein Kreisring in der Ebene', richtig: true, weil: 'Er lässt sich auf einen Kreis zusammenziehen, also gilt $\pi_1 \cong \pi_1(S^1) \cong \mathbb{Z}$.' }, { t: 'die Kreisscheibe', weil: 'Sie lässt sich auf einen Punkt zusammenziehen, ihre Gruppe ist trivial.' }, { t: 'die Kugeloberfläche', weil: 'Jede Schleife lässt sich dort zusammenziehen.' }, { t: 'der Torus', weil: 'Dort gibt es zwei unabhängige Umlaufrichtungen, die Gruppe ist $\mathbb{Z}^2$.' }]
+    loesung: [{ text: 'Der Kreisring ist homotopieäquivalent zum Kreis.', latex: '\pi_1 \cong \mathbb{Z}' }]
+  - { art: zahl, grad: 1, aufgabe: 'Eine Schleife läuft fünfmal links herum um ein Loch, danach zweimal rechts herum. Welche Umlaufzahl hat sie, wenn links herum positiv zählt?', ergebnis: '5-2', hinweise: ['Rechtsrum zählt negativ.', 'In $\pi_1(S^1) \cong \mathbb{Z}$ wird addiert.'], loesung: [{ text: 'Addieren mit Vorzeichen.', latex: '5 + (-2) = 3' }], irrtum: '7 zählt die Umläufe ohne Richtung.' }
+  - { art: text, grad: 1, aufgabe: 'Zu welcher geschlossenen Fläche ist die Oberfläche einer Tasse mit einem Henkel homöomorph?', akzeptiert: [Torus, zum Torus, Donut, Ring, Ringfläche], hinweise: ['Wie viele Löcher hat die Tasse?', 'Gesucht ist die Fläche mit $\chi = 0$, die orientierbar ist.'], loesung: [{ text: 'Der Henkel erzeugt genau ein Loch, also ist das Geschlecht 1. Die Fläche ist ein Torus.' }], irrtum: 'Der Hohlraum für den Kaffee ist kein Loch, nur eine Delle.' }
+  - { art: ordnen, grad: 3, aufgabe: 'Ordne den Beweis des Brouwerschen Fixpunktsatzes.', teile: ['Angenommen, $f$ hat keinen Fixpunkt.', 'Der Strahl von $f(x)$ durch $x$ trifft den Rand in $r(x)$, und $r$ ist stetig.', 'Auf dem Rand gilt $r(x) = x$, also $r \circ i = \mathrm{id}$.', 'Auf Fundamentalgruppen folgt $r_* \circ i_* = \mathrm{id}$ auf $\mathbb{Z}$.', 'Diese Abbildung läuft aber über $\pi_1(D) = 0$, ein Widerspruch.'], hinweise: ['Es ist ein Widerspruchsbeweis.', 'Der Strahl ist nur definiert, wenn $f(x) \ne x$ ist.'], loesung: [{ text: 'Annahme, Konstruktion von $r$, Verhalten am Rand, Übersetzung in Gruppen, Widerspruch.' }] }
+verbindungen: [{ zu: kompaktheit-zusammenhang, warum: 'Stetigkeit und Homöomorphismen sind die Grundbegriffe.' }, { zu: gruppen, warum: 'Die Fundamentalgruppe übersetzt Formen in Gruppen.' }, { zu: graphentheorie, warum: 'Die Eulersche Formel gilt auch für ebene Graphen.' }, { zu: koerper, warum: 'Ecken, Kanten und Flächen zählt man schon in der Grundschule.' }]
+quellen:
+  - { titel: 'Wikipedia: Algebraische Topologie', url: 'https://de.wikipedia.org/wiki/Algebraische_Topologie' }
+  - { titel: 'Wikipedia: Fundamentalgruppe', url: 'https://de.wikipedia.org/wiki/Fundamentalgruppe' }

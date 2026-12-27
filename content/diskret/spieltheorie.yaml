@@ -1,0 +1,97 @@
+id: spieltheorie
+titel: Spieltheorie
+fach: diskret
+stufe: 5
+grad: 1
+teaser: Zwei handeln vernünftig, und am Ende geht es beiden schlechter. Die Spieltheorie erklärt, warum.
+umfasst: [Normalform, Auszahlungsmatrix, dominante Strategie, beste Antwort, Nash-Gleichgewicht, gemischte Strategien, Nullsummenspiele, Minimax-Satz, Pareto-Optimum, Gefangenendilemma]
+fragen: ['Was ist das Gefangenendilemma?', 'Was ist ein Nash-Gleichgewicht?', 'Warum soll man beim Elfmeter zufällig schießen?', 'Führt Eigennutz immer zum besten Ergebnis?']
+werkzeuge: [spieltheorie]
+experimente:
+  - { titel: 'Das Dilemma', werte: { spiel: gefangene, x: 0.5, y: 0.5 }, auftrag: 'Was ist für einen Gefangenen besser, egal was der andere tut? Und wie geht es beiden, wenn beide so denken?', beobachtung: 'Gestehen ist für jeden immer die beste Antwort. Tun es beide, ist das ein Gleichgewicht. Beiden ginge es aber besser, wenn beide schweigen würden.' }
+  - { titel: 'Wer weicht aus?', werte: { spiel: feigling, x: 0.5, y: 0.5 }, auftrag: 'Suche alle Felder, in denen keiner allein etwas verbessern kann.', beobachtung: 'Es gibt zwei: Genau einer weicht aus. Wer das ist, sagt die Theorie nicht. Dazu kommt ein drittes Gleichgewicht, in dem beide zufällig entscheiden.' }
+  - { titel: 'Elfmeter', werte: { spiel: elfmeter, x: 0.5, y: 0.5 }, auftrag: 'Gibt es ein Feld, in dem Schütze und Torwart beide zufrieden sind?', beobachtung: 'Nein. Einer von beiden möchte immer wechseln. Ein Gleichgewicht gibt es nur, wenn beide ihre Ecke zufällig wählen.' }
+ebenen:
+  einfach: |
+    Bei Schere, Stein, Papier gibt es keinen besten Zug. Nimmst du immer Stein, merkt das der andere und nimmt Papier. Am besten bist du **unberechenbar**.
+    Die Spieltheorie untersucht Situationen, in denen dein Ergebnis auch von anderen abhängt. Eine Lage heißt **Gleichgewicht**, wenn niemand einen Grund hat, allein etwas zu ändern. Das ist nicht immer gut für alle: Wenn im Stadion einer aufsteht, um besser zu sehen, stehen bald alle. Keiner sieht mehr als vorher, aber niemand setzt sich allein wieder hin.
+  schule: |
+    Ein Spiel für zwei schreibt man als Tabelle. Zeilen sind die Möglichkeiten des einen, Spalten die des anderen. In jedem Feld stehen beide Auszahlungen.
+    So findest du ein **Nash-Gleichgewicht**: Markiere in jeder Spalte die beste Zeile für Spieler 1 und in jeder Zeile die beste Spalte für Spieler 2. Ein Feld mit zwei Markierungen ist ein Gleichgewicht.
+    Manchmal gibt es kein solches Feld. Dann hilft Zufall: Man wählt jede Möglichkeit mit einer bestimmten Wahrscheinlichkeit. Diese stellt man so ein, dass der andere **keinen Vorteil** aus einer bestimmten Wahl ziehen kann.
+  fortgeschritten: |
+    Eine Strategie ist **dominant**, wenn sie gegen jedes Verhalten der anderen mindestens so gut ist wie alle Alternativen. Im Gefangenendilemma führt das zu einem Ergebnis, das nicht **Pareto-optimal** ist: Beide könnten sich gemeinsam verbessern.
+    In einem **Nullsummenspiel** gewinnt der eine, was der andere verliert. Mit gemischten Strategien kann sich Spieler 1 einen Wert $v$ sichern, und Spieler 2 kann verhindern, dass er mehr bekommt. Beide Zahlen stimmen überein (Minimax-Satz, von Neumann 1928).
+    Im gemischten Gleichgewicht ist jede benutzte reine Strategie gleich gut. Dieses **Indifferenzprinzip** macht das Rechnen leicht: Man setzt die erwarteten Auszahlungen des Gegners gleich.
+  universitaet: |
+    Ein endliches Spiel in **Normalform** besteht aus Spielern $1, \dots, N$, endlichen nicht leeren Strategiemengen $A_i$ und Auszahlungen $u_i: A_1 \times \dots \times A_N \to \mathbb{R}$. Gemischte Strategien sind Wahrscheinlichkeitsverteilungen $\sigma_i \in \Delta(A_i)$, die unabhängig gezogen werden. Die Auszahlungen setzt man als Erwartungswerte fort, sie sind dann in jedem $\sigma_i$ linear.
+    $\sigma$ heißt **Nash-Gleichgewicht**, wenn $u_i(\sigma) \ge u_i(a, \sigma_{-i})$ für alle $i$ und alle $a \in A_i$ gilt. Es genügt, reine Abweichungen zu prüfen, denn gemischte sind Mittelwerte davon.
+    **Satz von Nash** (1950): Jedes endliche Spiel hat ein Gleichgewicht in gemischten Strategien. [Beweis](beweis:nash-existenz) mit dem Brouwerschen Fixpunktsatz. Bei unendlichen Strategiemengen ist das falsch: Nennen zwei Spieler je eine natürliche Zahl und die größere gewinnt, gibt es kein Gleichgewicht.
+    Bei Nullsummenspielen mit Matrix $A$ ist $\max_x \min_y x^T A y = \min_y \max_x x^T A y$. Das ist gleichwertig zur starken Dualität der [linearen Optimierung](thema:optimierung), Lösungen findet man daher effizient. Für allgemeine Spiele mit zwei Spielern ist das Finden eines Gleichgewichts PPAD-vollständig, ein Algorithmus mit polynomieller Laufzeit ist nicht bekannt.
+    In Spielen mit Zeitablauf verschärft man den Begriff: **Teilspielperfekte** Gleichgewichte schließen leere Drohungen aus und werden bei endlichen Spielen mit vollkommener Information durch Rückwärtsinduktion gefunden.
+formeln:
+  - { name: Nash-Gleichgewicht, latex: 'u_i(\sigma_i, \sigma_{-i}) \ge u_i(a, \sigma_{-i}) \quad \text{für alle } i \text{ und } a \in A_i', aussage: 'Niemand kann sich durch einseitiges Ändern verbessern.', gilt: 'Für endliche Spiele in Normalform. $\sigma_{-i}$ sind die Strategien aller anderen.' }
+  - { name: Erwartete Auszahlung, latex: 'u(x, y) = x^T A y = \sum_{i,j} x_i \, a_{ij} \, y_j', aussage: 'Jede Kombination wird mit ihrer Wahrscheinlichkeit gewichtet.', gilt: 'Für zwei Spieler, die unabhängig mit $x$ und $y$ mischen.' }
+  - { name: Minimax-Satz, latex: '\max_{x} \min_{y} x^T A y = \min_{y} \max_{x} x^T A y', aussage: 'Was der eine sichern kann, ist genau das, worauf der andere ihn drücken kann.', gilt: 'Für endliche Nullsummenspiele mit gemischten Strategien. Mit reinen Strategien gilt nur „≤“.' }
+beispiele:
+  - titel: Die richtige Mischung beim Elfmeter
+    gegeben: 'Trefferwahrscheinlichkeiten: Schuss links gegen Sprung links 0,4, gegen rechts 0,9. Schuss rechts gegen Sprung links 0,8, gegen rechts 0,3.'
+    gesucht: 'das gemischte Gleichgewicht und die Trefferquote'
+    methode: Indifferenzprinzip
+    warum: 'In reinen Strategien gibt es kein Gleichgewicht. Mischt ein Spieler beide Ecken, müssen beide für ihn gleich gut sein. Das ergibt je eine lineare Gleichung.'
+    schritte:
+      - { text: 'Der Torwart springt mit Wahrscheinlichkeit $y$ nach links. Der Schütze ist gleichgültig, wenn beide Ecken gleich gut sind.', latex: '0{,}4y + 0{,}9(1 - y) = 0{,}8y + 0{,}3(1 - y)' }
+      - { text: 'Auflösen.', latex: '0{,}9 - 0{,}5y = 0{,}3 + 0{,}5y \;\Rightarrow\; y = 0{,}6' }
+      - { text: 'Der Schütze schießt mit Wahrscheinlichkeit $x$ nach links. Der Torwart ist gleichgültig, wenn beide Sprünge gleich viele Treffer zulassen.', latex: '0{,}4x + 0{,}8(1 - x) = 0{,}9x + 0{,}3(1 - x) \;\Rightarrow\; x = 0{,}5' }
+      - { text: 'Trefferquote im Gleichgewicht.', latex: '0{,}4 \cdot 0{,}6 + 0{,}9 \cdot 0{,}4 = 0{,}6' }
+    ergebnis: 'Der Schütze zielt je zur Hälfte nach links und rechts, der Torwart springt zu 60 Prozent nach links. Die Quote ist 0,6. Probe mit der anderen Ecke: $0{,}8 \cdot 0{,}6 + 0{,}3 \cdot 0{,}4 = 0{,}6$.'
+beweise:
+  - id: indifferenzprinzip
+    titel: Indifferenzprinzip
+    satz: 'Ist $\sigma$ ein Nash-Gleichgewicht, so haben alle reinen Strategien $a$, die Spieler $i$ mit positiver Wahrscheinlichkeit benutzt, dieselbe Auszahlung $u_i(a, \sigma_{-i}) = \max_b u_i(b, \sigma_{-i})$.'
+    voraussetzungen: ['Das Spiel ist endlich.', 'Auszahlungen gemischter Strategien sind Erwartungswerte.']
+    idee: 'Ein gewichtetes Mittel ist nur dann gleich dem Maximum, wenn jeder beteiligte Wert das Maximum ist.'
+    schritte:
+      - { aussage: 'Setze $v = \max_b u_i(b, \sigma_{-i})$. Im Gleichgewicht erhält Spieler $i$ genau $v$.', latex: 'u_i(\sigma) \ge v \quad \text{und} \quad u_i(\sigma) = \sum_a \sigma_i(a) \, u_i(a, \sigma_{-i}) \le v', grund: 'Definition des Gleichgewichts und Mittelwertbildung', warum: 'Die Gewichte $\sigma_i(a)$ sind nicht negativ und haben die Summe 1.' }
+      - { aussage: 'Also ist die Summe der gewichteten Abstände zum Maximum 0.', latex: '\sum_a \sigma_i(a) \, \big(v - u_i(a, \sigma_{-i})\big) = 0', grund: 'Schritt 1 und $\sum_a \sigma_i(a) = 1$', warum: 'Man schreibt $v = \sum_a \sigma_i(a) \, v$.' }
+      - { aussage: 'Jeder Summand ist mindestens 0, also ist jeder gleich 0.', latex: '\sigma_i(a) > 0 \;\Rightarrow\; u_i(a, \sigma_{-i}) = v', grund: Summe nichtnegativer Zahlen, warum: 'Aus $v \ge u_i(a, \sigma_{-i})$ folgt, dass kein Summand negativ ist.' }
+    schluss: 'Beim Ausrechnen gemischter Gleichgewichte darf man die Auszahlungen aller benutzten Strategien gleichsetzen.'
+  - id: nash-existenz
+    titel: Satz von Nash
+    satz: 'Jedes endliche Spiel in Normalform hat mindestens ein Nash-Gleichgewicht in gemischten Strategien.'
+    voraussetzungen: ['Es gibt endlich viele Spieler mit je endlich vielen Strategien.', 'Benutzt wird der Brouwersche Fixpunktsatz (zitiert): Jede stetige Selbstabbildung einer nicht leeren kompakten konvexen Menge im $\mathbb{R}^m$ hat einen Fixpunkt.']
+    idee: 'Eine stetige Abbildung bauen, die lohnende Strategien häufiger macht. Wo sie nichts ändert, liegt ein Gleichgewicht.'
+    schritte:
+      - { aussage: 'Die Menge $\Delta$ aller Profile gemischter Strategien ist kompakt und konvex.', latex: '\Delta = \Delta(A_1) \times \dots \times \Delta(A_N)', grund: Produkte von Simplizes, warum: 'Jeder Faktor ist durch endlich viele lineare Bedingungen gegeben und beschränkt.' }
+      - { aussage: 'Miss für jeden Spieler $i$ und jede reine Strategie $a$ den möglichen Vorteil.', latex: 'g_{i,a}(\sigma) = \max\{0, \; u_i(a, \sigma_{-i}) - u_i(\sigma)\}', grund: Definition, warum: '$u_i$ ist ein Polynom in den Wahrscheinlichkeiten, daher ist $g_{i,a}$ stetig.' }
+      - { aussage: 'Definiere $F: \Delta \to \Delta$ durch Umverteilen.', latex: 'F(\sigma)_i(a) = \frac{\sigma_i(a) + g_{i,a}(\sigma)}{1 + \sum_{b} g_{i,b}(\sigma)}', grund: Konstruktion, warum: 'Die Werte sind nicht negativ und haben für jeden Spieler die Summe 1. Der Nenner ist mindestens 1, also ist $F$ stetig.' }
+      - { aussage: 'Nach Brouwer gibt es $\sigma$ mit $F(\sigma) = \sigma$.', grund: Brouwerscher Fixpunktsatz, warum: 'Schritt 1 und Schritt 3 liefern die Voraussetzungen.' }
+      - { aussage: 'Jeder Spieler $i$ hat eine benutzte Strategie $a$ ohne Vorteil.', latex: '\sigma_i(a) > 0, \qquad u_i(a, \sigma_{-i}) \le u_i(\sigma) \;\Rightarrow\; g_{i,a}(\sigma) = 0', grund: '$u_i(\sigma)$ ist das gewichtete Mittel der Werte $u_i(a, \sigma_{-i})$', warum: 'Nicht alle beteiligten Werte können über ihrem Mittelwert liegen.' }
+      - { aussage: 'Für dieses $a$ lautet die Fixpunktgleichung besonders einfach.', latex: '\sigma_i(a) = \frac{\sigma_i(a)}{1 + \sum_b g_{i,b}(\sigma)} \;\Rightarrow\; \sum_b g_{i,b}(\sigma) = 0', grund: 'Einsetzen von $g_{i,a} = 0$', warum: 'Wegen $\sigma_i(a) > 0$ darf man kürzen.' }
+      - { aussage: 'Also hat keine reine Strategie einen Vorteil.', latex: 'u_i(b, \sigma_{-i}) \le u_i(\sigma) \quad \text{für alle } b \text{ und alle } i', grund: Summe nichtnegativer Zahlen, warum: 'Alle $g_{i,b}$ sind mindestens 0, ihre Summe ist 0.' }
+    schluss: 'Das ist die Definition eines Nash-Gleichgewichts. Der Beweis zeigt Existenz, liefert aber kein schnelles Rechenverfahren.'
+fehler:
+  - { falsch: 'Ein Nash-Gleichgewicht ist das beste Ergebnis für alle.', richtig: 'Im Gefangenendilemma ist es für beide schlechter als gemeinsames Schweigen. Gleichgewicht heißt nur, dass niemand allein abweichen will.' }
+  - { falsch: 'Jedes Spiel hat genau ein Gleichgewicht.', richtig: 'Es können mehrere sein. Beim Ausweichspiel gibt es drei.' }
+  - { falsch: 'Im gemischten Gleichgewicht mischt man so, dass man selbst möglichst viel gewinnt.', richtig: 'Man mischt so, dass der andere gleichgültig wird. Die eigenen Wahrscheinlichkeiten folgen aus den Auszahlungen des Gegners.' }
+aufgaben:
+  - art: wahl
+    grad: 1
+    aufgabe: 'Schweigen beide Gefangenen, bekommt jeder 1 Jahr. Gestehen beide, bekommt jeder 5 Jahre. Gesteht nur einer, geht er frei und der andere bekommt 10 Jahre. Was ist das Nash-Gleichgewicht?'
+    hinweise: ['Was ist besser, wenn der andere schweigt: 0 oder 1 Jahr?', 'Was ist besser, wenn der andere gesteht: 5 oder 10 Jahre?']
+    antworten: [{ t: Beide gestehen., richtig: true, weil: 'Allein zu schweigen würde aus 5 Jahren 10 machen. Niemand weicht ab.' }, { t: Beide schweigen., weil: 'Jeder könnte durch Gestehen aus 1 Jahr 0 Jahre machen. Das ist kein Gleichgewicht.' }, { t: Einer gesteht und einer schweigt., weil: 'Der Schweigende verbessert sich durch Gestehen von 10 auf 5 Jahre.' }]
+    loesung: [{ text: 'Gestehen ist in beiden Fällen besser, also dominant. Damit ist nur das Feld, in dem beide gestehen, stabil.' }]
+  - { art: text, grad: 1, aufgabe: 'Wie heißt ein Zustand, in dem kein Spieler sich allein verbessern kann?', akzeptiert: [Nash-Gleichgewicht, Nashgleichgewicht, Gleichgewicht, Nash Gleichgewicht], hinweise: ['Er ist nach einem Nobelpreisträger benannt.'], loesung: [{ text: 'Das ist ein Nash-Gleichgewicht, benannt nach John Nash.' }] }
+  - art: schritte
+    grad: 3
+    aufgabe: 'Im Nullsummenspiel mit der Matrix $\begin{pmatrix} 3 & -1 \\ -2 & 1 \end{pmatrix}$ erhält der Zeilenspieler die Einträge. Er wählt Zeile 1 mit Wahrscheinlichkeit $x$, der andere Spalte 1 mit Wahrscheinlichkeit $y$.'
+    hinweise: ['Für $x$ müssen beide Spalten denselben Wert ergeben: $3x - 2(1 - x) = -x + (1 - x)$.', 'Für $y$ müssen beide Zeilen denselben Wert ergeben: $3y - (1 - y) = -2y + (1 - y)$.']
+    teile: [{ frage: 'Wie groß ist $x$ im Gleichgewicht?', ergebnis: '3/7' }, { frage: 'Wie groß ist $y$ im Gleichgewicht?', ergebnis: '2/7' }, { frage: 'Wie groß ist der Wert des Spiels?', ergebnis: '1-2*3/7' }]
+    loesung: [{ text: 'Spalten gleichsetzen.', latex: '5x - 2 = 1 - 2x \;\Rightarrow\; x = \frac{3}{7}' }, { text: 'Zeilen gleichsetzen.', latex: '4y - 1 = 1 - 3y \;\Rightarrow\; y = \frac{2}{7}' }, { text: 'Wert einsetzen.', latex: 'v = 1 - 2 \cdot \frac{3}{7} = \frac{1}{7}' }]
+    irrtum: 'Wer für $x$ die Zeilen gleichsetzt, vertauscht die Rollen: Die eigene Mischung macht den Gegner gleichgültig.'
+  - { art: zahl, grad: 2, aufgabe: 'Zwei Firmen bieten die Mengen $q_1$ und $q_2$ an. Der Preis ist $12 - q_1 - q_2$, Kosten gibt es nicht. Welche Menge bietet jede Firma im Nash-Gleichgewicht an?', ergebnis: '12/3', hinweise: ['Der Gewinn von Firma 1 ist $q_1 (12 - q_1 - q_2)$. Leite nach $q_1$ ab.', 'Die beste Antwort ist $q_1 = \frac{12 - q_2}{2}$. Für Firma 2 gilt dasselbe.'], loesung: [{ text: 'Beide besten Antworten zugleich.', latex: 'q = \frac{12 - q}{2} \;\Rightarrow\; 3q = 12 \;\Rightarrow\; q = 4' }, { text: 'Der Preis ist dann $12 - 8 = 4$, jede Firma verdient 16.' }], irrtum: 'Bei Absprache würde jede nur 3 anbieten und 18 verdienen. Das ist aber kein Gleichgewicht.' }
+  - { art: ordnen, grad: 3, aufgabe: 'Ordne den Beweis des Satzes von Nash.', teile: ['Die Menge aller gemischten Profile ist kompakt und konvex.', 'Definiere den Vorteil $g_{i,a}$ jeder reinen Strategie.', 'Baue daraus die stetige Abbildung $F$, die lohnende Strategien verstärkt.', 'Nach Brouwer hat $F$ einen Fixpunkt $\sigma$.', 'Im Fixpunkt sind alle Vorteile 0, also ist $\sigma$ ein Gleichgewicht.'], hinweise: ['Brouwer braucht eine Menge und eine stetige Abbildung.', 'Der Fixpunkt wird erst zuletzt gedeutet.'], loesung: [{ text: 'Menge, Vorteile, Abbildung, Fixpunkt, Deutung.' }] }
+verbindungen: [{ zu: wahrscheinlichkeit, warum: 'Gemischte Strategien und erwartete Auszahlungen brauchen Wahrscheinlichkeiten.' }, { zu: optimierung, warum: 'Nullsummenspiele sind lineare Programme.' }, { zu: algebraische-topologie, warum: 'Der Brouwersche Fixpunktsatz liefert die Existenz von Gleichgewichten.' }, { zu: gleichungssysteme, warum: 'Gemischte Gleichgewichte berechnet man mit linearen Gleichungen.' }]
+quellen:
+  - { titel: 'Wikipedia: Spieltheorie', url: 'https://de.wikipedia.org/wiki/Spieltheorie' }
+  - { titel: 'Wikipedia: Nash-Gleichgewicht', url: 'https://de.wikipedia.org/wiki/Nash-Gleichgewicht' }

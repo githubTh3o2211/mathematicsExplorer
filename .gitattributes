@@ -1,0 +1,3 @@
+# Startdateien brauchen feste Zeilenenden, sonst laufen sie auf dem anderen System nicht.
+*.sh text eol=lf
+*.cmd text eol=crlf

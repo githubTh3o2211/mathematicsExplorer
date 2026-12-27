@@ -1,0 +1,88 @@
+id: fibonacci-goldener-schnitt
+titel: Fibonacci und Goldener Schnitt
+fach: zahlen
+stufe: 3
+grad: 2
+teaser: Zähle die Spiralen einer Sonnenblume. Meist findest du 34 und 55 oder 55 und 89, und das ist kein Zufall.
+umfasst: [Fibonacci-Folge, Rekursion, Goldener Schnitt, Goldene Zahl, Goldenes Rechteck, Goldene Spirale, Goldener Winkel, Formel von Binet, Kettenbruch, vollständige Induktion]
+fragen: ['Wie entsteht die Fibonacci-Folge?', 'Was ist der Goldene Schnitt?', 'Was haben Fibonacci-Zahlen mit dem Goldenen Schnitt zu tun?', 'Warum findet man sie in Sonnenblumen?']
+werkzeuge: [fibonacci, euklid]
+experimente:
+  - { titel: Quadrate anlegen, werte: { n: 9, ansicht: spirale }, auftrag: 'Jedes neue Quadrat ist so breit wie die beiden vorigen zusammen. Welche Maße hat das große Rechteck?', beobachtung: '34 mal 55. Die Quadrate haben die Seiten 1, 1, 2, 3, 5, 8, 13, 21, 34. Ihre Flächen ergeben zusammen genau $34 \cdot 55 = 1870$.' }
+  - { titel: Quotienten pendeln sich ein, werte: { n: 12, ansicht: quotienten }, auftrag: 'Teile jede Fibonacci-Zahl durch ihre Vorgängerin. Wie nähern sich die Werte?', beobachtung: 'Sie springen abwechselnd über und unter $\varphi \approx 1{,}61803$ und kommen immer näher. $\frac{144}{89} \approx 1{,}61798$ weicht nur noch um etwa 0,00006 ab.' }
+  - { titel: Der Winkel der Sonnenblume, werte: { ansicht: sonnenblume, winkel: 137.508 }, auftrag: 'Jeder Kern wird um denselben Winkel weitergedreht. Ändere den Winkel ein wenig, etwa auf 135°.', beobachtung: 'Beim Goldenen Winkel von etwa 137,5° liegen die Kerne überall gleichmäßig dicht. Bei 135° stehen sie in 8 Strahlen mit großen Lücken, denn 135° sind genau $\frac{3}{8}$ einer Umdrehung.' }
+  - { titel: Der längste Weg zum ggT, werkzeug: euklid, werte: { a: 89, b: 55 }, auftrag: 'Lege das Rechteck 89 mal 55 mit möglichst großen Quadraten aus. Wie viele passen jeweils hinein?', beobachtung: 'Immer nur eines, erst ganz am Ende zwei. Der ggT ist 1. Benachbarte Fibonacci-Zahlen sind für den Euklidischen Algorithmus der ungünstigste Fall.' }
+ebenen:
+  einfach: |
+    Die Folge beginnt mit 1 und 1. Jede neue Zahl ist die Summe der beiden davor: 1, 1, 2, 3, 5, 8, 13, 21, 34 und so weiter.
+    Leonardo von Pisa, genannt Fibonacci, stellte sie 1202 als Aufgabe über Kaninchen vor. Man findet solche Zahlen auch bei Tannenzapfen und Sonnenblumen, wenn man die Spiralen zählt.
+    Teilst du eine dieser Zahlen durch die davor, kommst du immer näher an 1,618. Dieses Verhältnis heißt **Goldener Schnitt**.
+  schule: |
+    Die **Fibonacci-Folge** ist rekursiv erklärt: $F_1 = F_2 = 1$ und $F_{n+2} = F_{n+1} + F_n$.
+    Eine Strecke ist im **Goldenen Schnitt** geteilt, wenn sich der größere Teil $a$ zum kleineren $b$ so verhält wie die ganze Strecke zum größeren Teil: $\frac{a}{b} = \frac{a + b}{a}$.
+    Mit $\varphi = \frac{a}{b}$ wird daraus $\varphi = 1 + \frac{1}{\varphi}$, also $\varphi^2 = \varphi + 1$. Die positive Lösung ist $\varphi = \frac{1 + \sqrt{5}}{2} \approx 1{,}618$.
+    Der größere Teil macht etwa 61,8 % der Strecke aus, der kleinere 38,2 %. Im regelmäßigen Fünfeck stehen Diagonale und Seite genau in diesem Verhältnis.
+    Vorsicht bei Legenden: Dass der Parthenon oder das menschliche Auge dem Goldenen Schnitt folgen, ist nicht belegt.
+  fortgeschritten: |
+    Mit der **Formel von Binet** berechnet man $F_n$ direkt: $F_n = \frac{\varphi^n - \psi^n}{\sqrt{5}}$ mit $\psi = \frac{1 - \sqrt{5}}{2} \approx -0{,}618$. Weil $|\psi| < 1$ ist, ist der zweite Teil klein. $F_n$ ist deshalb die ganze Zahl, die $\frac{\varphi^n}{\sqrt{5}}$ am nächsten liegt.
+    Daraus folgt $\lim_{n \to \infty} \frac{F_{n+1}}{F_n} = \varphi$. Das Wachstum ist also näherungsweise [exponentiell](thema:exponential-logarithmus) mit dem Faktor $\varphi$.
+    Aus $\varphi = 1 + \frac{1}{\varphi}$ entsteht durch wiederholtes Einsetzen der **Kettenbruch** $\varphi = 1 + \cfrac{1}{1 + \cfrac{1}{1 + \cdots}}$. Er besteht nur aus Einsen. Deshalb lässt sich $\varphi$ besonders schlecht durch Brüche mit kleinem Nenner annähern.
+    Das erklärt auch die Sonnenblume: Bei einem Drehwinkel, der nahe an einem einfachen Bruch der vollen Umdrehung liegt, entstünden Strahlen mit Lücken.
+  universitaet: |
+    Die Rekursion ist linear, ihre reellen Lösungen bilden einen zweidimensionalen [Vektorraum](thema:vektorraeume). Mit der Matrix $M = \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}$ gilt $M^n = \begin{pmatrix} F_{n+1} & F_n \\ F_n & F_{n-1} \end{pmatrix}$ für $n \ge 1$ mit $F_0 = 0$. Die [Eigenwerte](thema:eigenwerte) sind $\varphi$ und $\psi$, Binets Formel ist die Diagonalisierung von $M$.
+    Aus $\det M = -1$ folgt durch Bilden der Determinante die **Identität von Cassini** $F_{n+1} F_{n-1} - F_n^2 = (-1)^n$. Insbesondere sind aufeinanderfolgende Fibonacci-Zahlen teilerfremd.
+    Nach dem **Satz von Hurwitz** gibt es zu jeder irrationalen Zahl $\alpha$ unendlich viele Brüche $\frac{p}{q}$ mit $\left|\alpha - \frac{p}{q}\right| < \frac{1}{\sqrt{5}\, q^2}$. Die Konstante $\sqrt{5}$ ist optimal, und das liegt genau an $\varphi$: Für $\alpha = \varphi$ wird die Aussage mit jeder größeren Konstanten falsch.
+    $\varphi$ ist die Fundamentaleinheit des Ganzheitsrings $\mathbb{Z}[\varphi]$ von $\mathbb{Q}(\sqrt{5})$, seine Einheiten sind genau die Zahlen $\pm \varphi^k$ mit $k \in \mathbb{Z}$.
+formeln:
+  - { name: Fibonacci-Rekursion, latex: 'F_{n+2} = F_{n+1} + F_n, \qquad F_1 = F_2 = 1', aussage: 'Jede Zahl ist die Summe der beiden vorigen.', gilt: 'Für $n \ge 1$. Mit $F_0 = 0$ auch für $n = 0$.' }
+  - { name: Goldene Zahl, latex: '\varphi = \frac{1 + \sqrt{5}}{2} \approx 1{,}618, \qquad \varphi^2 = \varphi + 1', aussage: 'Das Verhältnis, bei dem der größere Teil zum kleineren steht wie das Ganze zum größeren.', gilt: 'Die Näherung ist gerundet, $\varphi$ ist irrational.' }
+  - { name: Formel von Binet, latex: 'F_n = \frac{\varphi^n - \psi^n}{\sqrt{5}}, \qquad \psi = \frac{1 - \sqrt{5}}{2}', aussage: 'Direkte Berechnung ohne die Vorgänger.', gilt: 'Für alle $n \in \mathbb{N}$, mit $F_0 = 0$.' }
+beispiele:
+  - titel: Eine Leiste im Goldenen Schnitt teilen
+    gegeben: Eine 80 cm lange Leiste
+    gesucht: die Länge des größeren und des kleineren Stücks
+    methode: Ganzes durch $\varphi$ teilen
+    warum: 'Nach Definition ist das Ganze geteilt durch das größere Stück gleich $\varphi$. Daraus folgt das größere Stück durch Umstellen.'
+    schritte:
+      - { text: 'Größeres Stück.', latex: 'a = \frac{80}{\varphi} \approx \frac{80}{1{,}618} \approx 49{,}4' }
+      - { text: 'Kleineres Stück als Rest.', latex: 'b \approx 80 - 49{,}4 = 30{,}6' }
+      - { text: 'Verhältnis prüfen.', latex: '\frac{49{,}4}{30{,}6} \approx 1{,}61' }
+    ergebnis: 'Etwa 49,4 cm und 30,6 cm. Die kleine Abweichung in der Probe kommt vom Runden.'
+beweise:
+  - id: binet-formel
+    titel: Formel von Binet
+    satz: 'Für alle $n \ge 1$ gilt $F_n = \frac{\varphi^n - \psi^n}{\sqrt{5}}$ mit $\varphi = \frac{1 + \sqrt{5}}{2}$ und $\psi = \frac{1 - \sqrt{5}}{2}$.'
+    voraussetzungen: ['$F_1 = F_2 = 1$ und $F_{n+2} = F_{n+1} + F_n$ für $n \ge 1$.', 'Beweisprinzip der vollständigen Induktion.']
+    idee: '$\varphi$ und $\psi$ lösen beide die Gleichung $x^2 = x + 1$. Deshalb erfüllen ihre Potenzen dieselbe Rekursion wie die Fibonacci-Zahlen.'
+    schritte:
+      - { aussage: '$\varphi$ und $\psi$ sind die beiden Lösungen von $x^2 = x + 1$.', latex: 'x^2 - x - 1 = 0 \;\Leftrightarrow\; x = \frac{1 \pm \sqrt{5}}{2}', grund: pq-Formel, warum: 'Unter der Wurzel steht $\frac{1}{4} + 1 = \frac{5}{4} > 0$.' }
+      - { aussage: 'Multipliziere $x^2 = x + 1$ mit $x^n$.', latex: '\varphi^{n+2} = \varphi^{n+1} + \varphi^n, \qquad \psi^{n+2} = \psi^{n+1} + \psi^n', grund: Potenzgesetze, warum: 'Eine Gleichung bleibt richtig, wenn man beide Seiten mit derselben Zahl multipliziert.' }
+      - { aussage: 'Induktionsanfang: Die Formel stimmt für $n = 1$ und $n = 2$.', latex: '\frac{\varphi - \psi}{\sqrt{5}} = \frac{\sqrt{5}}{\sqrt{5}} = 1, \qquad \frac{\varphi^2 - \psi^2}{\sqrt{5}} = \frac{(\varphi + 1) - (\psi + 1)}{\sqrt{5}} = 1', grund: 'Definition von $\varphi$ und $\psi$, Schritt 1', warum: 'Es ist $\varphi - \psi = \sqrt{5}$. Zwei Anfangswerte sind nötig, weil die Rekursion zwei Vorgänger braucht.' }
+      - { aussage: 'Induktionsschritt: Die Formel gelte für $n$ und $n + 1$. Setze sie in die Rekursion ein.', latex: 'F_{n+2} = F_{n+1} + F_n = \frac{(\varphi^{n+1} + \varphi^n) - (\psi^{n+1} + \psi^n)}{\sqrt{5}}', grund: Rekursion und Induktionsvoraussetzung, warum: 'Beide Vorgänger sind durch die Annahme abgedeckt.' }
+      - { aussage: 'Fasse mit Schritt 2 zusammen.', latex: 'F_{n+2} = \frac{\varphi^{n+2} - \psi^{n+2}}{\sqrt{5}}', grund: Schritt 2, warum: 'Die beiden Klammern sind genau die rechten Seiten aus Schritt 2.' }
+    schluss: 'Nach dem Prinzip der vollständigen Induktion gilt die Formel für alle $n \ge 1$. Obwohl überall $\sqrt{5}$ steht, kommt immer eine natürliche Zahl heraus.'
+fehler:
+  - { falsch: 'Der Quotient zweier Fibonacci-Zahlen ist irgendwann genau $\varphi$.', richtig: 'Nie, denn er ist ein Bruch und $\varphi$ ist irrational. Er kommt $\varphi$ nur beliebig nahe.' }
+  - { falsch: 'Jede Spirale in der Natur ist eine Goldene Spirale.', richtig: 'Schneckenhäuser wachsen oft in logarithmischen Spiralen, aber meist mit einem anderen Faktor. Fibonacci-Zahlen findet man eher bei Blatt- und Kernanordnungen.' }
+  - { falsch: 'Die Viertelkreise im Quadratmuster bilden genau eine logarithmische Spirale.', richtig: 'Sie sind eine gute Näherung. An den Übergängen springt die Krümmung, bei einer logarithmischen Spirale ändert sie sich stetig.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Die Folge beginnt mit $F_1 = 1$, $F_2 = 1$. Wie groß ist $F_{12}$?', ergebnis: '89+55', hinweise: ['Schreibe die Folge auf: 1, 1, 2, 3, 5, 8, 13, …', '$F_{10} = 55$ und $F_{11} = 89$'], loesung: [{ text: 'Die beiden Vorgänger addieren.', latex: 'F_{12} = F_{11} + F_{10} = 89 + 55 = 144' }], irrtum: 'Wer bei 1, 2 beginnt, ist um eine Stelle verschoben und erhält 233.' }
+  - art: schritte
+    grad: 2
+    aufgabe: 'Du steigst eine Treppe hinauf und nimmst jedes Mal eine oder zwei Stufen. Auf wie viele Arten geht das?'
+    hinweise: ['Schreibe die Möglichkeiten für 1, 2 und 3 Stufen auf.', 'Der letzte Schritt ging über eine oder über zwei Stufen. Was war davor?', 'Die Anzahlen erfüllen dieselbe Rekursion wie die Fibonacci-Zahlen: 1, 2, 3, 5, …']
+    teile: [{ frage: 'Wie viele Arten gibt es bei 4 Stufen?', ergebnis: '3+2' }, { frage: 'Wie viele Arten gibt es bei 6 Stufen?', ergebnis: '8+5' }]
+    loesung: [{ text: 'Vor dem letzten Schritt fehlte eine Stufe oder es fehlten zwei. Also addieren sich die beiden vorigen Anzahlen.', latex: 'w_n = w_{n-1} + w_{n-2}' }, { text: 'Mit $w_1 = 1$ und $w_2 = 2$ geht es weiter.', latex: '1,\; 2,\; 3,\; 5,\; 8,\; 13' }]
+  - art: wahl
+    grad: 2
+    aufgabe: 'Wie groß ist die Summe $F_1 + F_2 + \dots + F_n$?'
+    hinweise: ['Berechne die Summe für $n = 1, 2, 3, 4, 5$.', 'Die Summen sind 1, 2, 4, 7, 12. Vergleiche mit der Folge 2, 3, 5, 8, 13.']
+    antworten: [{ t: '$F_{n+2} - 1$', richtig: true, weil: 'Es ist $F_k = F_{k+2} - F_{k+1}$. Beim Addieren hebt sich fast alles weg, übrig bleibt $F_{n+2} - F_2$.' }, { t: '$F_{n+2}$', weil: 'Für $n = 1$ wäre das 2, die Summe ist aber 1.' }, { t: '$2F_n$', weil: 'Für $n = 5$ wäre das 10, die Summe ist aber 12.' }, { t: '$F_{n+1} + 1$', weil: 'Für $n = 3$ stimmt es mit 4, für $n = 4$ aber nicht: 6 statt 7.' }]
+    loesung: [{ text: 'Als Teleskopsumme schreiben.', latex: '\sum_{k=1}^{n} F_k = \sum_{k=1}^{n} (F_{k+2} - F_{k+1}) = F_{n+2} - F_2 = F_{n+2} - 1' }]
+  - { art: formel, grad: 3, aufgabe: 'Es gilt $\varphi^2 = \varphi + 1$. Schreibe $\varphi^3$ in der Form $m\varphi + n$ mit ganzen Zahlen $m$ und $n$. Tippe $\varphi$ als phi.', ergebnis: '2phi+1', hinweise: ['$\varphi^3 = \varphi \cdot \varphi^2$', 'Setze $\varphi^2 = \varphi + 1$ ein, multipliziere aus und setze noch einmal ein.'], loesung: [{ text: 'Zweimal ersetzen.', latex: '\varphi^3 = \varphi(\varphi + 1) = \varphi^2 + \varphi = 2\varphi + 1' }, { text: 'Die Koeffizienten 2 und 1 sind wieder Fibonacci-Zahlen.' }] }
+  - { art: zahl, grad: 2, aufgabe: 'Eine 1 m lange Strecke wird im Goldenen Schnitt geteilt. Wie lang ist das größere Stück? Runde auf drei Nachkommastellen.', ergebnis: '2/(1+sqrt(5))', einheit: m, toleranz: 0.0006, hinweise: ['Das Ganze geteilt durch das größere Stück ist $\varphi$.', '$a = \frac{1}{\varphi}$'], loesung: [{ text: 'Umstellen und berechnen.', latex: 'a = \frac{1}{\varphi} = \varphi - 1 = \frac{\sqrt{5} - 1}{2} \approx 0{,}618' }], irrtum: '0,382 m ist das kleinere Stück.' }
+  - { art: ordnen, grad: 3, aufgabe: 'Ordne den Beweis der Formel von Binet.', teile: ['Zeige, dass $\varphi$ und $\psi$ die Gleichung $x^2 = x + 1$ lösen.', 'Folgere, dass $\varphi^{n+2} = \varphi^{n+1} + \varphi^n$ gilt, ebenso für $\psi$.', 'Prüfe die Formel für $n = 1$ und $n = 2$.', 'Nimm an, dass die Formel für $n$ und $n + 1$ gilt, und setze sie in $F_{n+2} = F_{n+1} + F_n$ ein.', 'Fasse die Potenzen zusammen und erhalte die Formel für $n + 2$.'], hinweise: ['Beginne mit der Eigenschaft der beiden Zahlen, dann folgt die Induktion.'], loesung: [{ text: 'Gleichung lösen, Potenzen, Induktionsanfang, Induktionsannahme einsetzen, zusammenfassen.' }] }
+verbindungen: [{ zu: quadratische-gleichungen, warum: 'Die Goldene Zahl löst $x^2 = x + 1$.' }, { zu: folgen-grenzwerte, warum: 'Die Quotienten bilden eine Folge mit dem Grenzwert $\varphi$.' }, { zu: reelle-zahlen-induktion, warum: 'Die Formel von Binet beweist man mit vollständiger Induktion.' }, { zu: eigenwerte, warum: 'Die Goldene Zahl ist Eigenwert der Fibonacci-Matrix.' }]
+quellen:
+  - { titel: 'Wikipedia: Fibonacci-Folge', url: 'https://de.wikipedia.org/wiki/Fibonacci-Folge' }
+  - { titel: 'Wikipedia: Goldener Schnitt', url: 'https://de.wikipedia.org/wiki/Goldener_Schnitt', hinweis: 'Auch zu belegten und unbelegten Vorkommen.' }

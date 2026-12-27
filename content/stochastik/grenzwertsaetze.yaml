@@ -1,0 +1,110 @@
+id: grenzwertsaetze
+titel: Gesetz der großen Zahlen und Zentraler Grenzwertsatz
+fach: stochastik
+stufe: 4
+grad: 3
+teaser: Einzelne Zufälle sind unberechenbar, ihr Mittelwert ist es nicht. Und seine Schwankung hat fast immer dieselbe Form.
+umfasst: [Gesetz der großen Zahlen, Tschebyscheff-Ungleichung, Markow-Ungleichung, stochastische Konvergenz, Zentraler Grenzwertsatz, Konvergenz in Verteilung, Standardisierung, Wurzel-n-Gesetz, charakteristische Funktion]
+fragen: ['Warum gewinnt das Casino auf lange Sicht?', 'Warum taucht die Glockenkurve überall auf?', 'Muss nach fünfmal Rot endlich Schwarz kommen?', 'Wie viele Messungen brauche ich für die doppelte Genauigkeit?']
+werkzeuge: [grenzwertsatz, zufall, galton]
+experimente:
+  - { titel: 'Aus schief wird symmetrisch', werte: { verteilung: exponential, n: 1 }, auftrag: 'Bei n = 1 siehst du die Ausgangsverteilung. Erhöhe n langsam auf 30. Was passiert mit Form und Breite?', beobachtung: 'Die schiefe Verteilung wird zur Glocke. Gleichzeitig wird sie schmaler, denn die Standardabweichung des Mittelwerts schrumpft wie 1/√n.' }
+  - { titel: 'Zwei Gipfel verschwinden', werte: { verteilung: zweigipflig, n: 2 }, auftrag: 'Die Ausgangsverteilung hat zwei Gipfel. Ab welchem n erkennst du sie nicht mehr?', beobachtung: 'Schon wenige Summanden verwischen die Gipfel. Mittlere Werte entstehen auf viele Arten, extreme nur, wenn alle Werte auf derselben Seite liegen.' }
+  - { titel: 'Häufigkeit gegen Wahrscheinlichkeit', werkzeug: zufall, werte: { experiment: muenze, tempo: 500 }, auftrag: 'Lass viele Münzen werfen. Gleicht der Zufall einen Überschuss an Kopf wieder aus?', beobachtung: 'Die relative Häufigkeit nähert sich 0,5. Ausgeglichen wird nichts: Der absolute Überschuss wächst im Mittel sogar, aber nur wie √n, und geteilt durch n wird er klein.' }
+  - { titel: 'Zehn Entscheidungen', werkzeug: galton, werte: { reihen: 10, p: 0.5 }, auftrag: 'Jede Kugel fällt zehnmal zufällig nach links oder rechts. Warum entsteht eine Glocke?', beobachtung: 'Der Platz der Kugel ist eine Summe aus zehn kleinen unabhängigen Zufällen. Genau solche Summen sind annähernd normalverteilt.' }
+ebenen:
+  einfach: |
+    Ein einzelner Münzwurf ist reiner Zufall. Bei tausend Würfen liegt der Anteil von Kopf ziemlich sicher nahe bei der Hälfte. Das ist das **Gesetz der großen Zahlen**.
+    Die Münze hat dabei kein Gedächtnis. Alte Abweichungen werden nicht ausgeglichen, sie gehen in der Menge der neuen Würfe unter.
+  schule: |
+    Der Mittelwert aus $n$ unabhängigen Versuchen mit Erwartungswert $\mu$ und Standardabweichung $\sigma$ hat wieder den Erwartungswert $\mu$, aber nur die Standardabweichung $\frac{\sigma}{\sqrt{n}}$.
+    - Doppelte Genauigkeit braucht **viermal** so viele Versuche.
+    - Für großes $n$ ist der Mittelwert ungefähr [normalverteilt](thema:normalverteilung), egal wie die einzelnen Werte verteilt sind. Etwa 95 % der Mittelwerte liegen dann höchstens $2\frac{\sigma}{\sqrt{n}}$ von $\mu$ entfernt.
+  fortgeschritten: |
+    Zwei Aussagen auf zwei Skalen:
+    - **Gesetz der großen Zahlen**: $\overline{X}_n$ nähert sich $\mu$. Die Verteilung zieht sich auf einen Punkt zusammen.
+    - **Zentraler Grenzwertsatz**: Vergrößert man die Abweichung mit dem Faktor $\frac{\sqrt{n}}{\sigma}$, bleibt eine Form übrig, und zwar immer die Standardnormalverteilung.
+    Die **Ungleichung von Tschebyscheff** gilt für jede Verteilung mit endlicher Varianz und ist deshalb grob. Außerhalb von $2\sigma$ erlaubt sie bis zu 25 % der Masse, bei der Normalverteilung sind es nur etwa 4,6 %.
+    Beide Sätze brauchen Voraussetzungen. Mittelwerte Cauchy-verteilter Zahlen sind für jedes $n$ wieder genauso Cauchy-verteilt, sie beruhigen sich nie.
+  universitaet: |
+    **Schwaches Gesetz.** Für unabhängige, identisch verteilte $X_i$ mit $E|X_1| < \infty$ gilt $\overline{X}_n \to \mu$ in Wahrscheinlichkeit: $P(|\overline{X}_n - \mu| \ge \varepsilon) \to 0$ für jedes $\varepsilon > 0$. Unter der stärkeren Voraussetzung $E[X_1^2] < \infty$ ist das unten vollständig bewiesen.
+    **Starkes Gesetz (Kolmogorow).** Unter denselben Voraussetzungen gilt sogar $P\left(\lim_{n} \overline{X}_n = \mu\right) = 1$. Fast sichere Konvergenz impliziert Konvergenz in Wahrscheinlichkeit, die Umkehrung ist falsch.
+    **Zentraler Grenzwertsatz.** Ist $0 < \sigma^2 = \operatorname{Var}(X_1) < \infty$, so gilt $\frac{\sqrt{n}(\overline{X}_n - \mu)}{\sigma} \to \mathcal{N}(0,1)$ in Verteilung, also punktweise Konvergenz der Verteilungsfunktionen gegen $\Phi$.
+    Die Geschwindigkeit liefert der Satz von **Berry und Esseen**: Bei $\rho = E|X_1 - \mu|^3 < \infty$ ist der Abstand der Verteilungsfunktionen höchstens $\frac{C\rho}{\sigma^3 \sqrt{n}}$ mit einer universellen Konstante $C$.
+formeln:
+  - { name: Ungleichung von Tschebyscheff, latex: 'P(|X - \mu| \ge \varepsilon) \le \frac{\operatorname{Var}(X)}{\varepsilon^2}', aussage: 'Große Abweichungen vom Erwartungswert sind unwahrscheinlich, wenn die Varianz klein ist.', gilt: 'Für $\varepsilon > 0$ und $E[X^2] < \infty$. Die Form der Verteilung spielt keine Rolle.' }
+  - { name: Streuung des Mittelwerts, latex: '\operatorname{Var}(\overline{X}_n) = \frac{\sigma^2}{n}', aussage: 'Die Standardabweichung des Mittelwerts sinkt mit der Wurzel aus $n$.', gilt: 'Für unabhängige (oder unkorrelierte) $X_i$ mit gleicher Varianz $\sigma^2$.' }
+  - { name: Zentraler Grenzwertsatz, latex: '\lim_{n \to \infty} P\left( \frac{X_1 + \dots + X_n - n\mu}{\sigma \sqrt{n}} \le t \right) = \Phi(t)', aussage: 'Die standardisierte Summe ist im Grenzwert standardnormalverteilt.', gilt: 'Für unabhängige, identisch verteilte $X_i$ mit $0 < \sigma^2 < \infty$ und alle $t \in \mathbb{R}$.' }
+beispiele:
+  - titel: Augensumme von 100 Würfeln
+    gegeben: 100 unabhängige Würfe eines fairen Würfels, $S$ ist die Augensumme
+    gesucht: 'Näherungswert für $P(320 \le S \le 380)$'
+    methode: Zentraler Grenzwertsatz
+    warum: 'Die exakte Verteilung von $S$ ist mühsam. Als Summe vieler unabhängiger, gleich verteilter Größen ist $S$ ungefähr normalverteilt.'
+    schritte:
+      - { text: 'Erwartungswert und Varianz eines Wurfs.', latex: '\mu = 3{,}5, \qquad \sigma^2 = \frac{91}{6} - 3{,}5^2 = \frac{35}{12}' }
+      - { text: 'Kennzahlen der Summe.', latex: 'E[S] = 350, \qquad \sigma_S = \sqrt{100 \cdot \frac{35}{12}} \approx 17{,}08' }
+      - { text: 'Grenzen standardisieren.', latex: '\frac{380 - 350}{17{,}08} \approx 1{,}757' }
+      - { text: 'Symmetrie der Normalverteilung nutzen.', latex: 'P \approx 2\Phi(1{,}757) - 1 \approx 0{,}921' }
+    ergebnis: 'Ungefähr 92 %. Plausibel, denn der Bereich umfasst etwas weniger als zwei Standardabweichungen zu jeder Seite. Mit Stetigkeitskorrektur ergibt sich etwa 92,6 %.'
+beweise:
+  - id: tschebyscheff-ungleichung
+    titel: Ungleichung von Tschebyscheff
+    satz: 'Für jede Zufallsvariable $X$ mit $E[X^2] < \infty$, $\mu = E[X]$ und jedes $\varepsilon > 0$ gilt $P(|X - \mu| \ge \varepsilon) \le \frac{\operatorname{Var}(X)}{\varepsilon^2}$.'
+    voraussetzungen: ['$X$ ist eine reelle Zufallsvariable mit $E[X^2] < \infty$. Dann existieren auch $\mu$ und die Varianz.', '$\varepsilon > 0$']
+    idee: 'Schätze die quadratische Abweichung nach unten durch eine Funktion ab, die nur zählt, ob die Abweichung groß ist.'
+    schritte:
+      - { aussage: 'Sei $A = \{|X - \mu| \ge \varepsilon\}$ und $1_A$ die Indikatorvariable, die auf $A$ den Wert 1 und sonst 0 hat. Überall gilt eine Ungleichung.', latex: '(X - \mu)^2 \ge \varepsilon^2 \cdot 1_A', grund: 'Fallunterscheidung', warum: 'Auf $A$ ist $(X-\mu)^2 \ge \varepsilon^2$, weil Quadrieren auf nichtnegativen Zahlen monoton ist. Außerhalb von $A$ steht rechts 0.' }
+      - { aussage: 'Auf beiden Seiten den Erwartungswert bilden.', latex: '\operatorname{Var}(X) = E\left[(X-\mu)^2\right] \ge \varepsilon^2\, E[1_A]', grund: 'Monotonie und Linearität des Erwartungswerts', warum: 'Beide Erwartungswerte existieren, denn $E[X^2] < \infty$ und $1_A$ ist beschränkt.' }
+      - { aussage: 'Der Erwartungswert eines Indikators ist die Wahrscheinlichkeit.', latex: 'E[1_A] = 1 \cdot P(A) + 0 \cdot (1 - P(A)) = P(A)', grund: 'Definition des Erwartungswerts', warum: '$1_A$ nimmt nur die Werte 0 und 1 an.' }
+      - { aussage: 'Durch $\varepsilon^2$ teilen.', latex: 'P(|X-\mu| \ge \varepsilon) \le \frac{\operatorname{Var}(X)}{\varepsilon^2}', grund: 'Schritt 2 und 3', warum: '$\varepsilon^2 > 0$, das Ungleichheitszeichen bleibt also erhalten.' }
+    schluss: 'Mehr als die Varianz muss man über $X$ nicht wissen. Deshalb ist die Schranke allgemein, aber oft weit vom wahren Wert entfernt.'
+  - id: schwaches-gesetz-grosser-zahlen
+    titel: Schwaches Gesetz der großen Zahlen
+    satz: 'Sind $X_1, X_2, \dots$ unabhängig und identisch verteilt mit $E[X_1] = \mu$ und $\operatorname{Var}(X_1) = \sigma^2 < \infty$, so gilt für jedes $\varepsilon > 0$: $\lim_{n\to\infty} P(|\overline{X}_n - \mu| \ge \varepsilon) = 0$.'
+    voraussetzungen: ['Die $X_i$ sind unabhängig und identisch verteilt.', 'Die Varianz $\sigma^2$ ist endlich.', '$\overline{X}_n = \frac{1}{n}(X_1 + \dots + X_n)$']
+    idee: 'Der Mittelwert hat Erwartungswert $\mu$ und Varianz $\sigma^2/n$. Tschebyscheff macht daraus eine Schranke, die gegen 0 geht.'
+    schritte:
+      - { aussage: 'Der Mittelwert hat den richtigen Erwartungswert.', latex: 'E[\overline{X}_n] = \frac{1}{n} \sum_{i=1}^{n} E[X_i] = \mu', grund: 'Linearität des Erwartungswerts', warum: 'Alle $X_i$ haben denselben Erwartungswert $\mu$.' }
+      - { aussage: 'Seine Varianz schrumpft.', latex: '\operatorname{Var}(\overline{X}_n) = \frac{1}{n^2} \sum_{i=1}^{n} \operatorname{Var}(X_i) = \frac{\sigma^2}{n}', grund: '$\operatorname{Var}(aX) = a^2 \operatorname{Var}(X)$ und Additivität der Varianz', warum: 'Additiv ist die Varianz, weil die $X_i$ unabhängig sind, siehe [Beweis](beweis:varianz-summe-unabhaengig). Dort sind die Zufallsvariablen diskret. Im allgemeinen Fall folgt $E[XY] = E[X]\,E[Y]$ aus dem Satz von Fubini, der Rest bleibt gleich.' }
+      - { aussage: 'Tschebyscheff auf $\overline{X}_n$ anwenden.', latex: '0 \le P(|\overline{X}_n - \mu| \ge \varepsilon) \le \frac{\sigma^2}{n\varepsilon^2}', grund: 'Ungleichung von Tschebyscheff', warum: '$\overline{X}_n$ hat endliche Varianz und den Erwartungswert $\mu$.' }
+      - { aussage: 'Grenzübergang $n \to \infty$.', latex: '\lim_{n\to\infty} P(|\overline{X}_n - \mu| \ge \varepsilon) = 0', grund: 'Einschließungssatz für Folgen', warum: '$\sigma^2$ und $\varepsilon$ sind fest, also geht die rechte Seite gegen 0.' }
+    schluss: 'Für jede noch so kleine Toleranz wird eine größere Abweichung beliebig unwahrscheinlich. Unmöglich wird sie für kein endliches $n$.'
+  - id: zentraler-grenzwertsatz
+    titel: Zentraler Grenzwertsatz mit charakteristischen Funktionen
+    satz: 'Sind $X_1, X_2, \dots$ unabhängig und identisch verteilt mit $E[X_1] = \mu$ und $0 < \operatorname{Var}(X_1) = \sigma^2 < \infty$, so konvergiert $Z_n = \frac{X_1 + \dots + X_n - n\mu}{\sigma\sqrt{n}}$ in Verteilung gegen die Standardnormalverteilung.'
+    voraussetzungen: ['Unabhängige, identisch verteilte $X_i$ mit $0 < \sigma^2 < \infty$', 'Zitiert, nicht bewiesen: Stetigkeitssatz von Lévy. Konvergieren die charakteristischen Funktionen punktweise gegen die charakteristische Funktion einer Verteilung, so konvergieren die Verteilungen.', 'Zitiert: $\mathcal{N}(0,1)$ hat die charakteristische Funktion $e^{-t^2/2}$. Ist $E[Y^2] < \infty$, so ist $\varphi(t) = E[e^{itY}]$ zweimal stetig differenzierbar mit $\varphi''(0) = iE[Y]$ und $\varphi''''(0) = -E[Y^2]$.']
+    idee: 'Bei Summen unabhängiger Größen multiplizieren sich charakteristische Funktionen. Von jedem Faktor bleibt im Grenzwert nur die Taylorentwicklung bis zur zweiten Ordnung.'
+    schritte:
+      - { aussage: 'Standardisieren: Setze $Y_i = \frac{X_i - \mu}{\sigma}$.', latex: 'E[Y_i] = 0, \qquad E[Y_i^2] = 1, \qquad Z_n = \frac{Y_1 + \dots + Y_n}{\sqrt{n}}', grund: 'Linearität des Erwartungswerts', warum: '$\sigma > 0$ ist vorausgesetzt, also darf man teilen.' }
+      - { aussage: 'Die charakteristische Funktion von $Z_n$ ist ein Produkt gleicher Faktoren.', latex: '\varphi_{Z_n}(t) = E\left[\prod_{k=1}^{n} e^{i t Y_k / \sqrt{n}}\right] = \varphi\left(\frac{t}{\sqrt{n}}\right)^{n}', grund: 'Multiplikativität des Erwartungswerts bei Unabhängigkeit', warum: 'Die Faktoren sind beschränkte Funktionen unabhängiger, identisch verteilter $Y_k$.' }
+      - { aussage: 'Taylorentwicklung von $\varphi$ in 0.', latex: '\varphi(s) = 1 - \frac{s^2}{2} + r(s), \qquad \frac{r(s)}{s^2} \to 0 \text{ für } s \to 0', grund: 'Satz von Taylor, angewandt auf Real- und Imaginärteil', warum: '$\varphi(0) = 1$, $\varphi''(0) = 0$ und $\varphi''''(0) = -1$ nach Schritt 1 und dem zitierten Satz.' }
+      - { aussage: 'Vergleiche das Produkt mit $w_n^n$ für $w_n = 1 - \frac{t^2}{2n}$. Für komplexe $z, w$ mit $|z|, |w| \le 1$ gilt eine einfache Schranke.', latex: '|z^n - w^n| = \left| (z - w) \sum_{k=0}^{n-1} z^{k} w^{n-1-k} \right| \le n\,|z - w|', grund: 'Teleskopsumme und Dreiecksungleichung', warum: 'Es ist $|\varphi(s)| \le E|e^{isY}| = 1$. Für $n \ge t^2/4$ liegt $w_n$ in $[-1, 1]$.' }
+      - { aussage: 'Der Unterschied verschwindet im Grenzwert.', latex: '\left| \varphi\left(\tfrac{t}{\sqrt{n}}\right)^{n} - \left(1 - \tfrac{t^2}{2n}\right)^{n} \right| \le n \left| r\left(\tfrac{t}{\sqrt{n}}\right) \right| \to 0', grund: 'Schritt 3 und 4', warum: 'Für $t \ne 0$ ist die rechte Seite $t^2 \cdot \frac{|r(s)|}{s^2}$ mit $s = \frac{t}{\sqrt{n}} \to 0$. Für $t = 0$ sind beide Seiten 0.' }
+      - { aussage: 'Damit konvergieren die charakteristischen Funktionen, also auch die Verteilungen.', latex: '\varphi_{Z_n}(t) \to e^{-t^2/2} \quad \text{für alle } t \in \mathbb{R}', grund: '$\left(1 + \frac{x}{n}\right)^n \to e^x$ und Stetigkeitssatz von Lévy', warum: 'Der Grenzwert ist die charakteristische Funktion von $\mathcal{N}(0,1)$. Damit ist der Stetigkeitssatz anwendbar.' }
+    schluss: 'Von der Ausgangsverteilung überleben nur Erwartungswert und Varianz. Das erklärt, warum die Glockenkurve so oft auftritt.'
+fehler:
+  - { falsch: 'Nach einer langen Serie Rot ist Schwarz wahrscheinlicher.', richtig: 'Die Würfe sind unabhängig. Das Gesetz der großen Zahlen macht eine Aussage über den Anteil, es korrigiert keine Vergangenheit.' }
+  - { falsch: 'Bei genügend großem n ist jede Größe normalverteilt.', richtig: 'Nur Summen oder Mittelwerte vieler unabhängiger Größen mit endlicher Varianz sind es annähernd. Die einzelnen Werte behalten ihre Verteilung.' }
+  - { falsch: 'Doppelt so viele Messungen halbieren die Streuung des Mittelwerts.', richtig: 'Sie teilen die Standardabweichung nur durch $\sqrt{2} \approx 1{,}41$. Für die Hälfte braucht es die vierfache Anzahl.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Unabhängige Messungen haben die Varianz 4. Welche obere Schranke liefert Tschebyscheff für $P(|\overline{X}_{100} - \mu| \ge 0{,}5)$?', ergebnis: '(4/100)/0,5^2', toleranz: 0.0001, hinweise: ['Wie groß ist die Varianz des Mittelwerts aus 100 Messungen?', 'Teile sie durch $\varepsilon^2 = 0{,}25$.'], loesung: [{ text: 'Varianz des Mittelwerts.', latex: '\operatorname{Var}(\overline{X}_{100}) = \frac{4}{100} = 0{,}04' }, { text: 'Tschebyscheff.', latex: '\frac{0{,}04}{0{,}25} = 0{,}16' }], irrtum: 'Wer durch $\varepsilon$ statt durch $\varepsilon^2$ teilt, erhält 0,08.' }
+  - { art: zahl, grad: 2, aufgabe: 'Wie viele Münzwürfe genügen nach Tschebyscheff, damit der Anteil von Kopf mit höchstens 5 % Wahrscheinlichkeit um 0,05 oder mehr von 0,5 abweicht? Gib das kleinste solche $n$ an, das die Ungleichung garantiert.', ergebnis: '0,25/(0,05^2*0,05)', toleranz: 0.01, hinweise: ['Ein Wurf hat die Varianz $p(1-p) = 0{,}25$.', 'Löse $\frac{0{,}25}{n \cdot 0{,}05^2} \le 0{,}05$ nach $n$ auf.'], loesung: [{ text: 'Schranke aufstellen.', latex: '\frac{0{,}25}{n \cdot 0{,}0025} = \frac{100}{n} \le 0{,}05' }, { text: 'Nach $n$ auflösen.', latex: 'n \ge \frac{100}{0{,}05} = 2000' }], irrtum: 'Mit der Normalnäherung genügen schon etwa 385 Würfe. Tschebyscheff ist nur eine sichere, aber grobe Schranke.' }
+  - art: schritte
+    grad: 2
+    aufgabe: 'Ein Aufzug trägt 36 Personen. Das Gewicht einer Person hat den Erwartungswert 75 kg und die Standardabweichung 15 kg, die Gewichte sind unabhängig.'
+    hinweise: ['Erwartungswerte und Varianzen addieren sich.', 'Die Standardabweichung der Summe ist $\sqrt{36} \cdot 15$.', 'Standardisieren heißt: Abstand zum Erwartungswert durch die Standardabweichung teilen.']
+    teile: [{ frage: 'Welches Gesamtgewicht ist zu erwarten?', ergebnis: '36*75', einheit: kg }, { frage: 'Wie groß ist die Standardabweichung des Gesamtgewichts?', ergebnis: 'sqrt(36)*15', einheit: kg }, { frage: 'Wie viele Standardabweichungen liegt die Grenze von 2880 kg über dem Erwartungswert?', ergebnis: '(2880-36*75)/(sqrt(36)*15)' }]
+    loesung: [{ text: 'Erwartungswert.', latex: '36 \cdot 75 = 2700' }, { text: 'Standardabweichung.', latex: '\sqrt{36 \cdot 15^2} = 6 \cdot 15 = 90' }, { text: 'Standardisieren. Nach dem Zentralen Grenzwertsatz wird die Grenze mit etwa 2,3 % Wahrscheinlichkeit überschritten.', latex: '\frac{2880 - 2700}{90} = 2' }]
+    irrtum: 'Wer die Standardabweichungen addiert, erhält 540 kg. Das würde nur gelten, wenn alle Personen gleich schwer wären.'
+  - art: wahl
+    grad: 2
+    aufgabe: 'Du wirfst eine faire Münze $n$-mal. Was passiert für wachsendes $n$ typischerweise mit dem Betrag der Differenz aus Anzahl Kopf und Anzahl Zahl?'
+    hinweise: ['Unterscheide zwischen Anzahl und Anteil.', 'Die Differenz ist eine Summe aus $n$ unabhängigen Werten $\pm 1$.']
+    antworten: [{ t: 'Er wächst ungefähr wie $\sqrt{n}$.', richtig: true, weil: 'Die Summe hat die Varianz $n$, also die Standardabweichung $\sqrt{n}$.' }, { t: 'Er geht gegen 0.', weil: 'Das gilt nur für die Differenz geteilt durch $n$.' }, { t: 'Er bleibt ungefähr gleich groß.', weil: 'Die Varianz der Summe wächst mit jedem Wurf um 1.' }, { t: 'Er wächst ungefähr wie $n$.', weil: 'Dann würde der Anteil nicht gegen 0,5 gehen.' }]
+    loesung: [{ text: 'Mit $Y_i = \pm 1$ gilt', latex: '\operatorname{Var}(Y_1 + \dots + Y_n) = n, \qquad \sigma = \sqrt{n}' }]
+  - { art: ordnen, grad: 2, aufgabe: 'Ordne den Beweis des schwachen Gesetzes der großen Zahlen.', teile: ['Ungleichung $(X-\mu)^2 \ge \varepsilon^2 1_A$ mit $A = \{|X-\mu| \ge \varepsilon\}$ aufstellen', 'Erwartungswert bilden, das ergibt die Ungleichung von Tschebyscheff', 'Tschebyscheff auf $\overline{X}_n$ mit Varianz $\frac{\sigma^2}{n}$ anwenden', 'Grenzübergang: $\frac{\sigma^2}{n \varepsilon^2} \to 0$'], hinweise: ['Tschebyscheff muss bewiesen sein, bevor du es anwendest.'], loesung: [{ text: 'Erst Tschebyscheff herleiten, dann auf den Mittelwert anwenden, zuletzt $n$ wachsen lassen.' }] }
+verbindungen: [{ zu: wahrscheinlichkeitsraeume, warum: 'Dort stehen Erwartungswert, Varianz und Unabhängigkeit.' }, { zu: normalverteilung, warum: 'Sie ist die Grenzverteilung im Zentralen Grenzwertsatz.' }, { zu: schaetztheorie, warum: 'Konfidenzintervalle beruhen auf der Normalnäherung des Mittelwerts.' }, { zu: stochastische-prozesse, warum: 'Die Irrfahrt ist eine Summe unabhängiger Schritte, im Grenzwert entsteht die Brownsche Bewegung.' }]
+quellen:
+  - { titel: 'OpenStax Introductory Statistics 2e', url: 'https://openstax.org/details/books/introductory-statistics-2e', hinweis: 'Englisch, frei zugänglich.' }
+  - { titel: 'Wikipedia: Zentraler Grenzwertsatz', url: 'https://de.wikipedia.org/wiki/Zentraler_Grenzwertsatz' }

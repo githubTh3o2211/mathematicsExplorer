@@ -1,0 +1,91 @@
+id: taylor
+titel: Taylorentwicklung und Potenzreihen
+fach: analysis
+stufe: 4
+grad: 3
+teaser: Dein Taschenrechner kennt keinen Sinus. Er kennt nur Plus und Mal, und das reicht.
+umfasst: [Taylorpolynom, Taylorreihe, Restglied nach Lagrange, Potenzreihe, Konvergenzradius, Entwicklungspunkt, Exponentialreihe, Sinusreihe, analytische Funktion]
+fragen: ['Wie berechnet ein Taschenrechner den Sinus?', 'Wie nähert man eine Funktion durch ein Polynom an?', 'Wie groß ist der Fehler eines Taylorpolynoms?', 'Was ist der Konvergenzradius?']
+werkzeuge: [taylor]
+experimente:
+  - { titel: 'Der Sinus aus Potenzen', werte: { f: 'sin(x)', x0: 0, n: 3 }, auftrag: 'Das Polynom $x - \frac{x^3}{6}$ folgt dem Sinus. Wie gut stimmt es bei $x = 1$? Erhöhe dann den Grad.', beobachtung: 'Bei 1 liefert es $\frac{5}{6} \approx 0{,}833$ statt $0{,}841$. Mit jedem weiteren Grad passt die Kurve auf einem größeren Bereich. Gerade Grade ändern nichts, weil der Sinus ungerade ist.' }
+  - { titel: 'Eine unsichtbare Grenze', werte: { f: '1/(1+x^2)', x0: 0, n: 12 }, auftrag: 'Die Funktion ist überall glatt. Warum hilft ein hoher Grad jenseits von 1 und −1 nicht?', beobachtung: 'Der Konvergenzradius ist 1. Außerhalb laufen die Polynome davon. Den Grund sieht man erst im Komplexen: Bei $x = \pm i$ wird der Nenner 0, und diese Punkte haben den Abstand 1 vom Entwicklungspunkt.' }
+  - { titel: 'Den Punkt verschieben', werte: { f: 'ln(x)', x0: 1, n: 4 }, auftrag: 'Wo stimmt das Polynom gut, wo schlecht? Was passiert bei $x$ größer als 2, wenn du den Grad erhöhst?', beobachtung: 'Nahe bei 1 ist es sehr genau. Der Konvergenzradius ist 1, denn bei 0 ist der Logarithmus nicht definiert. Rechts von 2 wird es mit wachsendem Grad schlechter.' }
+ebenen:
+  einfach: |
+    Eine krumme Linie sieht aus der Nähe fast gerade aus. Eine Gerade ist also eine erste, grobe Annäherung.
+    Nimmt man eine leicht gebogene Kurve dazu, passt es schon besser. Mit jeder weiteren Korrektur schmiegt sich die einfache Kurve enger an.
+    So rechnen Computer schwierige Funktionen aus. Sie benutzen dafür nur Malnehmen und Zusammenzählen.
+  schule: |
+    Das **Taylorpolynom** vom Grad 1 ist die [Tangente](thema:ableitung). Beim Grad 2 stimmt auch die Krümmung, beim Grad $n$ stimmen alle Ableitungen bis zur $n$-ten im **Entwicklungspunkt** $x_0$ überein.
+    Der Vorfaktor von $(x - x_0)^k$ ist die $k$-te Ableitung in $x_0$, geteilt durch $k!$. Das Teilen ist nötig, weil beim $k$-maligen Ableiten von $(x - x_0)^k$ der Faktor $k!$ entsteht.
+    Für kleine $x$ gelten zum Beispiel $\sin x \approx x$, $\cos x \approx 1 - \frac{x^2}{2}$ und $e^x \approx 1 + x$. Der Winkel muss dabei im Bogenmaß stehen.
+  fortgeschritten: |
+    Der Fehler heißt **Restglied**. Nach Lagrange ist er $\frac{f^{(n+1)}(\xi)}{(n+1)!}(x - x_0)^{n+1}$ mit einer Stelle $\xi$ zwischen $x_0$ und $x$. Man kennt $\xi$ nicht, kann die Ableitung aber meist abschätzen.
+    Lässt man den Grad gegen unendlich gehen, entsteht die **Taylorreihe**. Sie ist eine Potenzreihe $\sum a_k (x - x_0)^k$ und konvergiert innerhalb eines **Konvergenzradius** $R$ absolut, außerhalb divergiert sie. Am Rand muss man einzeln prüfen.
+    Innerhalb des Radius darf man gliedweise ableiten und integrieren. So erhält man aus $\frac{1}{1+x} = \sum (-1)^k x^k$ die Reihe $\ln(1+x) = x - \frac{x^2}{2} + \frac{x^3}{3} - \dots$ für $|x| < 1$.
+  universitaet: |
+    **Cauchy-Hadamard**: $\frac{1}{R} = \limsup_{k \to \infty} \sqrt[k]{|a_k|}$ mit $\frac{1}{0} := \infty$ und $\frac{1}{\infty} := 0$. Auf jeder kompakten Teilmenge des offenen Konvergenzkreises konvergiert die Potenzreihe gleichmäßig.
+    Eine $C^\infty$-Funktion muss **nicht** durch ihre Taylorreihe dargestellt werden. Für $f(x) = e^{-1/x^2}$ mit $f(0) = 0$ sind alle Ableitungen in 0 gleich 0. Die Taylorreihe ist die Nullfunktion, $f$ aber nur in 0 gleich 0.
+    Funktionen, die lokal durch ihre Taylorreihe dargestellt werden, heißen **reell-analytisch**. In der [komplexen Analysis](thema:komplexe-analysis) verschwindet dieser Unterschied: Jede auf einer offenen Menge komplex differenzierbare Funktion ist dort analytisch.
+    **Abelscher Grenzwertsatz**: Konvergiert die Potenzreihe in einem Randpunkt, ist die Summe dort radial stetig. Daraus folgt $\ln 2 = 1 - \frac{1}{2} + \frac{1}{3} - \dots$.
+formeln:
+  - { name: Taylorpolynom, latex: 'T_n(x) = \sum_{k=0}^{n} \frac{f^{(k)}(x_0)}{k!}\,(x - x_0)^k', aussage: 'Das Polynom höchstens $n$-ten Grades, dessen Ableitungen bis zur Ordnung $n$ in $x_0$ mit denen von $f$ übereinstimmen.', gilt: 'Wenn $f$ in $x_0$ mindestens $n$-mal differenzierbar ist.' }
+  - { name: Restglied nach Lagrange, latex: 'f(x) - T_n(x) = \frac{f^{(n+1)}(\xi)}{(n+1)!}\,(x - x_0)^{n+1}', aussage: 'Der Fehler sieht aus wie der nächste Summand, nur mit der Ableitung an einer Zwischenstelle.', gilt: 'Wenn $f$ auf einem Intervall, das $x_0$ und $x$ enthält, $(n+1)$-mal differenzierbar ist. $\xi$ liegt zwischen $x_0$ und $x$.' }
+  - { name: Wichtige Reihen, latex: 'e^x = \sum_{k=0}^{\infty} \frac{x^k}{k!}, \quad \sin x = \sum_{k=0}^{\infty} \frac{(-1)^k x^{2k+1}}{(2k+1)!}, \quad \cos x = \sum_{k=0}^{\infty} \frac{(-1)^k x^{2k}}{(2k)!}', aussage: 'Beim Sinus stehen nur ungerade, beim Kosinus nur gerade Potenzen.', gilt: 'Für alle reellen und komplexen $x$.' }
+beispiele:
+  - titel: Eine Wurzel ohne Taschenrechner
+    gegeben: '$\sqrt{1{,}1}$'
+    gesucht: 'ein Näherungswert mit Fehlerschranke'
+    methode: Taylorpolynom zweiten Grades von $f(x) = \sqrt{1 + x}$ um 0
+    warum: 'In 0 sind Funktionswert und Ableitungen einfach zu berechnen, und $x = 0{,}1$ liegt nahe daran.'
+    schritte:
+      - { text: 'Ableitungen in 0.', latex: 'f(0) = 1, \quad f''(0) = \tfrac{1}{2}, \quad f''''(0) = -\tfrac{1}{4}' }
+      - { text: 'Taylorpolynom aufstellen.', latex: 'T_2(x) = 1 + \frac{x}{2} - \frac{x^2}{8}' }
+      - { text: 'Einsetzen.', latex: 'T_2(0{,}1) = 1 + 0{,}05 - 0{,}00125 = 1{,}04875' }
+      - { text: 'Fehler abschätzen mit $f^{(3)}(x) = \frac{3}{8}(1+x)^{-5/2} \le \frac{3}{8}$ für $x \ge 0$.', latex: '|R| \le \frac{1}{3!} \cdot \frac{3}{8} \cdot 0{,}1^3 = 0{,}0000625' }
+    ergebnis: '$\sqrt{1{,}1} \approx 1{,}04875$ mit einem Fehler von höchstens $0{,}0000625$. Der genaue Wert ist $1{,}0488088\dots$'
+  - titel: Konvergenzradius bestimmen
+    gegeben: '$\sum_{k=1}^{\infty} \frac{x^k}{k \cdot 3^k}$'
+    gesucht: 'alle reellen $x$, für die die Reihe konvergiert'
+    methode: Quotientenkriterium, dann Rand prüfen
+    warum: 'Beim Quotienten kürzen sich die Potenzen. Am Rand liefert das Kriterium keine Aussage, deshalb muss man dort einzeln hinsehen.'
+    schritte:
+      - { text: 'Quotient der Beträge.', latex: '\left| \frac{a_{k+1}x^{k+1}}{a_k x^k} \right| = \frac{k}{k+1} \cdot \frac{|x|}{3} \to \frac{|x|}{3}' }
+      - { text: 'Konvergenz für $|x| < 3$, Divergenz für $|x| > 3$.', latex: 'R = 3' }
+      - { text: 'Rand $x = 3$: harmonische Reihe, divergent. Rand $x = -3$: alternierende harmonische Reihe, konvergent.', latex: '\sum \frac{1}{k}, \qquad \sum \frac{(-1)^k}{k}' }
+    ergebnis: 'Die Reihe konvergiert genau für $-3 \le x < 3$.'
+beweise:
+  - id: taylor-lagrange
+    titel: Satz von Taylor mit Restglied nach Lagrange
+    satz: 'Ist $f: I \to \mathbb{R}$ auf dem Intervall $I$ $(n+1)$-mal differenzierbar und sind $x_0, x \in I$ mit $x \neq x_0$, so gibt es ein $\xi$ echt zwischen $x_0$ und $x$ mit $f(x) = T_n(x) + \frac{f^{(n+1)}(\xi)}{(n+1)!}(x - x_0)^{n+1}$.'
+    voraussetzungen: ['$n \in \mathbb{N}$, und $f^{(n+1)}$ existiert auf ganz $I$. Stetig muss sie nicht sein.', '$T_n$ ist das Taylorpolynom von $f$ um $x_0$.', 'Der Satz von Rolle ist bekannt.']
+    idee: 'Eine Hilfsfunktion bauen, die in $x_0$ sehr flach und in $x$ gleich 0 ist, und darauf den Satz von Rolle $(n+1)$-mal anwenden.'
+    schritte:
+      - { aussage: 'Definiere die Zahl $M$ so, dass die Gleichung mit $M$ statt des Bruchs stimmt.', latex: 'M = \frac{f(x) - T_n(x)}{(x - x_0)^{n+1}}', grund: 'Definition', warum: 'Der Nenner ist nicht 0, weil $x \neq x_0$ ist. Zu zeigen ist, dass $M = \frac{f^{(n+1)}(\xi)}{(n+1)!}$ für ein $\xi$ gilt.' }
+      - { aussage: 'Betrachte die Hilfsfunktion $g$. Sie hat in $x$ den Wert 0.', latex: 'g(t) = f(t) - T_n(t) - M\,(t - x_0)^{n+1}, \qquad g(x) = 0', grund: 'Wahl von $M$', warum: '$g$ ist auf $I$ $(n+1)$-mal differenzierbar, weil $f$ es ist und der Rest ein Polynom ist.' }
+      - { aussage: 'In $x_0$ verschwinden $g$ und die ersten $n$ Ableitungen.', latex: 'g(x_0) = g''(x_0) = \dots = g^{(n)}(x_0) = 0', grund: 'Eigenschaft des Taylorpolynoms', warum: 'Es ist $T_n^{(k)}(x_0) = f^{(k)}(x_0)$ für $k \le n$. Die $k$-te Ableitung von $(t - x_0)^{n+1}$ enthält für $k \le n$ noch einen Faktor $t - x_0$.' }
+      - { aussage: 'Es gibt $\xi_1$ zwischen $x_0$ und $x$ mit $g''(\xi_1) = 0$.', latex: 'g(x_0) = g(x) = 0 \;\Rightarrow\; g''(\xi_1) = 0', grund: '[Satz von Rolle](beweis:rolle)', warum: '$g$ ist differenzierbar, also auch stetig, und die Randwerte sind gleich.' }
+      - { aussage: 'Wiederhole das mit $g''$ zwischen $x_0$ und $\xi_1$, dann mit $g''''$ und so weiter, insgesamt $(n+1)$-mal.', latex: 'g^{(k)}(x_0) = g^{(k)}(\xi_k) = 0 \;\Rightarrow\; g^{(k+1)}(\xi_{k+1}) = 0 \qquad (k = 1, \dots, n)', grund: 'Satz von Rolle, induktiv', warum: 'Schritt 3 liefert jedes Mal die Nullstelle in $x_0$. Jedes $\xi_{k+1}$ liegt zwischen $x_0$ und $\xi_k$, also auch zwischen $x_0$ und $x$.' }
+      - { aussage: 'Setze $\xi = \xi_{n+1}$ und leite $g$ $(n+1)$-mal ab.', latex: '0 = g^{(n+1)}(\xi) = f^{(n+1)}(\xi) - (n+1)!\,M', grund: 'Ableitungsregeln für Polynome', warum: '$T_n$ hat höchstens den Grad $n$ und fällt weg. Von $(t - x_0)^{n+1}$ bleibt $(n+1)!$.' }
+    schluss: 'Auflösen nach $M$ und Einsetzen in Schritt 1 ergibt die Behauptung. Für $n = 0$ ist das genau der [Mittelwertsatz](beweis:mittelwertsatz).'
+fehler:
+  - { falsch: 'Ein höherer Grad macht die Näherung überall besser.', richtig: 'Das gilt nur innerhalb des Konvergenzbereichs und wenn das Restglied gegen 0 geht. Außerhalb wird sie oft schlechter.' }
+  - { falsch: 'Die Stelle $\xi$ im Restglied ist für alle $x$ dieselbe.', richtig: '$\xi$ hängt von $x$ und von $n$ ab. Deshalb schätzt man die Ableitung auf dem ganzen Zwischenbereich ab.' }
+aufgaben:
+  - { art: formel, grad: 1, aufgabe: 'Bestimme das Taylorpolynom zweiten Grades von $\cos x$ um $x_0 = 0$.', ergebnis: '1-x^2/2', hinweise: ['Berechne $f(0)$, $f''(0)$ und $f''''(0)$.', 'Es sind 1, 0 und −1.', 'Teile die zweite Ableitung durch $2!$.'], loesung: [{ text: 'Ableitungen einsetzen.', latex: 'T_2(x) = 1 + 0 \cdot x + \frac{-1}{2!} x^2 = 1 - \frac{x^2}{2}' }], irrtum: '$1 - x^2$ entsteht, wenn man das Teilen durch $2!$ vergisst.' }
+  - { art: formel, grad: 2, aufgabe: 'Bestimme das Taylorpolynom zweiten Grades von $\ln x$ um $x_0 = 1$.', ergebnis: '(x-1)-(x-1)^2/2', hinweise: ['Es entstehen Potenzen von $(x - 1)$.', '$f(1) = 0$, $f''(1) = 1$, $f''''(1) = -1$'], loesung: [{ text: 'Einsetzen in die Formel.', latex: 'T_2(x) = 0 + 1 \cdot (x - 1) - \frac{1}{2}(x-1)^2' }], irrtum: 'Wer Potenzen von $x$ statt $x - 1$ schreibt, entwickelt um den falschen Punkt.' }
+  - { art: zahl, grad: 2, aufgabe: 'Welcher Vorfaktor steht in der Taylorreihe von $e^{2x}$ um 0 vor $x^3$?', ergebnis: '2^3/3!', hinweise: ['Setze $2x$ in die Exponentialreihe ein.', 'Der Summand ist $\frac{(2x)^3}{3!}$.'], loesung: [{ text: 'Exponentialreihe mit $2x$.', latex: '\frac{(2x)^3}{3!} = \frac{8}{6}x^3 = \frac{4}{3}x^3' }], irrtum: '$\frac{2}{6}$ entsteht, wenn die 2 nicht mit potenziert wird.' }
+  - { art: zahl, grad: 2, aufgabe: 'Bestimme den Konvergenzradius von $\sum_{k=1}^{\infty} \frac{k\,x^k}{2^k}$.', ergebnis: '2', hinweise: ['Bilde den Quotienten aufeinanderfolgender Summanden.', '$\frac{k+1}{k}$ geht gegen 1.'], loesung: [{ text: 'Quotient.', latex: '\left| \frac{(k+1)x^{k+1}}{2^{k+1}} \cdot \frac{2^k}{k x^k} \right| = \frac{k+1}{k} \cdot \frac{|x|}{2} \to \frac{|x|}{2}' }, { text: 'Der Grenzwert ist kleiner als 1 genau für $|x| < 2$.', latex: 'R = 2' }], irrtum: '$\frac{1}{2}$ ist der Kehrwert.' }
+  - art: schritte
+    grad: 2
+    aufgabe: 'Nähere $e$ mit dem Taylorpolynom dritten Grades von $e^x$ um 0 an und schätze den Fehler ab. Benutze $e < 3$.'
+    hinweise: ['Setze $x = 1$ in $1 + x + \frac{x^2}{2} + \frac{x^3}{6}$ ein.', 'Im Restglied steht $\frac{e^\xi}{4!}$ mit $0 < \xi < 1$.']
+    teile: [{ frage: 'Welchen Näherungswert erhältst du?', ergebnis: '1+1+1/2+1/6', toleranz: 0.001 }, { frage: 'Wie groß ist der Fehler nach dieser Abschätzung höchstens?', ergebnis: '3/4!', toleranz: 0.0005 }]
+    loesung: [{ text: 'Näherung.', latex: 'T_3(1) = 1 + 1 + \tfrac{1}{2} + \tfrac{1}{6} = \tfrac{8}{3} \approx 2{,}667' }, { text: 'Restglied.', latex: '\frac{e^\xi}{4!} \cdot 1^4 < \frac{3}{24} = \frac{1}{8}' }]
+    irrtum: 'Der wahre Fehler ist etwa 0,052. Die Schranke muss nicht genau sein, nur sicher.'
+  - { art: ordnen, grad: 3, aufgabe: 'Ordne den Beweis für das Restglied nach Lagrange.', teile: ['Wähle $M$ mit $f(x) = T_n(x) + M(x - x_0)^{n+1}$.', 'Definiere $g(t) = f(t) - T_n(t) - M(t - x_0)^{n+1}$.', 'Stelle fest: $g(x) = 0$ und $g(x_0) = g''(x_0) = \dots = g^{(n)}(x_0) = 0$.', 'Wende den Satz von Rolle nacheinander auf $g, g'', \dots, g^{(n)}$ an und erhalte $\xi$ mit $g^{(n+1)}(\xi) = 0$.', 'Leite $g$ allgemein $(n+1)$-mal ab und lies $M = \frac{f^{(n+1)}(\xi)}{(n+1)!}$ ab.'], hinweise: ['Die Hilfsfunktion enthält $M$.', 'Rolle braucht die Nullstellen.'], loesung: [{ text: 'Zahl $M$, Hilfsfunktion, Nullstellen, Rolle, Ergebnis ablesen.' }] }
+verbindungen: [{ zu: mittelwertsaetze, warum: 'Das Restglied ist ein verallgemeinerter Mittelwertsatz.' }, { zu: konvergenz, warum: 'Potenzreihen untersucht man mit Quotienten- und Wurzelkriterium.' }, { zu: komplexe-analysis, warum: 'Dort versteht man, woher der Konvergenzradius kommt.' }, { zu: interpolation, warum: 'Eine andere Art, Funktionen durch Polynome anzunähern.' }]
+quellen:
+  - { titel: 'Wikipedia: Taylor-Formel', url: 'https://de.wikipedia.org/wiki/Taylor-Formel', hinweis: 'Verschiedene Restglieder.' }
+  - { titel: 'OpenStax Calculus Volume 2', url: 'https://openstax.org/details/books/calculus-volume-2', hinweis: 'Englisch, Kapitel über Potenzreihen.' }

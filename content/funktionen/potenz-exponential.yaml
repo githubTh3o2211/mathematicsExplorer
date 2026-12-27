@@ -1,0 +1,84 @@
+id: potenz-exponential
+titel: Potenz- und Exponentialfunktionen
+fach: funktionen
+stufe: 2
+grad: 3
+teaser: $x^2$ oder $2^x$? Nur die Plätze sind vertauscht, und doch gewinnt am Ende immer dieselbe Funktion.
+umfasst: [Potenzfunktion, Exponentialfunktion, Hyperbel, Symmetrie von Graphen, exponentielles Wachstum, exponentieller Zerfall, Wachstumsfaktor, Asymptote, Graphen interpretieren]
+fragen: ['Was ist der Unterschied zwischen $x^2$ und $2^x$?', 'Was bedeutet exponentielles Wachstum?', 'Wie lese ich einen Graphen, der eine Geschichte erzählt?', 'Wie rechnet man mit einem Wachstumsfaktor?']
+werkzeuge: [funktionen]
+experimente:
+  - { titel: Gerade und ungerade Hochzahlen, werte: { f: 'x^2', g: 'x^3', h: 'x^4', punkte: false }, auftrag: 'Welche Punkte haben alle drei Graphen gemeinsam? Welche sind symmetrisch zur $y$-Achse?', beobachtung: 'Alle gehen durch $(0 \mid 0)$ und $(1 \mid 1)$. $x^2$ und $x^4$ sind symmetrisch zur $y$-Achse, $x^3$ ist punktsymmetrisch zum Ursprung.' }
+  - { titel: Das Wettrennen, werte: { f: '2^x', g: 'x^2', punkte: true }, auftrag: 'Wie oft schneiden sich $2^x$ und $x^2$? Zoome heraus und prüfe, wer am Ende vorn liegt.', beobachtung: 'Dreimal, bei $x \approx -0{,}77$, bei $x = 2$ und bei $x = 4$. Zwischen 2 und 4 liegt $x^2$ vorn, danach für immer $2^x$. Bei $x = 10$ steht es schon 1024 zu 100.' }
+  - { titel: Wachsen oder zerfallen, werte: { f: 'c*a^x', a: 0.5, c: 4, punkte: false }, auftrag: 'Lies die Werte bei $x = 0, 1, 2$ ab. Schiebe danach $a$ über die 1.', beobachtung: 'Bei $a = 0{,}5$ halbiert sich der Wert mit jedem Schritt: 4, 2, 1. Für $a > 1$ wächst die Funktion, bei $a = 1$ ist sie konstant 4. $c$ ist der Startwert bei $x = 0$.' }
+  - { titel: Eine Wanderung als Graph, werte: { f: 'max(0; min(2x; min(4; 12-2x)))', punkte: false }, auftrag: '$x$ ist die Zeit in Stunden, $y$ die Entfernung von zu Hause in Kilometern. Erzähle, was passiert.', beobachtung: 'Zwei Stunden lang geht es mit 2 km je Stunde weg von zu Hause. Dann folgen zwei Stunden Pause in 4 km Entfernung. Danach geht es mit gleicher Geschwindigkeit zurück, nach 6 Stunden ist der Ausflug vorbei.' }
+ebenen:
+  einfach: |
+    Ein Gerücht verbreitet sich: Jeder, der es kennt, erzählt es am nächsten Tag einer neuen Person. Erst wissen es 1, dann 2, 4, 8, 16. Jeden Tag **verdoppelt** sich die Zahl. Das heißt **exponentielles Wachstum**.
+    Am Anfang sieht das harmlos aus. Nach 10 Tagen wissen es 1024, nach 20 Tagen über eine Million, jedenfalls solange noch genug Ahnungslose da sind.
+  schule: |
+    - **Potenzfunktion**: $f(x) = x^n$. Die Variable steht **unten**, die Hochzahl ist fest.
+    - **Exponentialfunktion**: $f(x) = c \cdot a^x$ mit $a > 0$ und $a \ne 1$. Die Variable steht **oben**.
+    Bei der Potenzfunktion entscheidet die Hochzahl über die Form. Gerade Hochzahlen ergeben Graphen, die zur $y$-Achse symmetrisch sind, ungerade ergeben Punktsymmetrie zum Ursprung.
+    Bei der Exponentialfunktion ist $c$ der **Startwert** und $a$ der **Wachstumsfaktor**. Nimmt etwas um 5 % zu, ist $a = 1{,}05$. Nimmt es um 15 % ab, ist $a = 0{,}85$.
+    Einen Graphen **interpretierst** du über drei Fragen: Was zeigen die Achsen? Wo steigt, fällt oder ruht er? Wie steil ist er dort?
+  fortgeschritten: |
+    Lineares Wachstum addiert in gleichen Schritten immer denselben **Betrag**, exponentielles Wachstum multipliziert mit demselben **Faktor**. Daran erkennst du den Typ in einer Tabelle: gleiche Differenzen oder gleiche Quotienten.
+    Die Exponentialfunktion hat keine Nullstelle. Für $0 < a < 1$ nähert sie sich nach rechts der $x$-Achse beliebig dicht an, für $a > 1$ nach links. Die Achse ist eine **Asymptote**.
+    Potenzfunktionen mit negativer Hochzahl wie $x^{-1} = \frac{1}{x}$ sind bei 0 nicht definiert, ihr Graph ist eine Hyperbel mit zwei Ästen. Hochzahlen wie $\frac{1}{2}$ ergeben Wurzelfunktionen mit $x \ge 0$.
+    Die Verdopplungszeit eines Vorgangs berechnet man mit dem [Logarithmus](thema:exponential-logarithmus).
+  universitaet: |
+    Für $a > 0$ und $x \in \mathbb{R}$ definiert man $a^x := \exp(x \ln a)$. Für rationale $x$ stimmt das mit der Wurzeldefinition überein. $x \mapsto a^x$ ist ein stetiger Gruppenhomomorphismus $(\mathbb{R}, +) \to (\mathbb{R}_{>0}, \cdot)$, und jeder stetige Homomorphismus dieser Art hat diese Form.
+    Für $a > 1$ wächst die Exponentialfunktion schneller als jede Potenz: $\lim_{x \to \infty} \frac{x^n}{a^x} = 0$ für jedes $n \in \mathbb{N}$. Für $a = 1 + h$ mit $h > 0$ folgt das an natürlichen Stellen $k > 2n$ aus dem binomischen Lehrsatz, denn $(1+h)^k \ge \binom{k}{n+1} h^{n+1}$ ist ein Polynom vom Grad $n + 1$ in $k$.
+    In der [Komplexitätstheorie](thema:rekursion-komplexitaet) trennt dieser Unterschied Verfahren mit polynomiellem Aufwand von solchen mit exponentiellem Aufwand.
+formeln:
+  - { name: Exponentialfunktion, latex: 'f(x) = c \cdot a^x', aussage: 'Startwert $c$, mit jedem Schritt kommt der Faktor $a$ dazu.', gilt: 'Für $a > 0$, $a \ne 1$ und $c \ne 0$.' }
+  - { name: Wachstumsfaktor aus Prozent, latex: 'a = 1 + \frac{p}{100}', aussage: 'Eine Änderung um $p$ Prozent bedeutet Malnehmen mit $a$.', gilt: 'Für $p > -100$. Bei einer Abnahme ist $p$ negativ.' }
+  - { name: Symmetrie der Potenzfunktionen, latex: '(-x)^n = \begin{cases} x^n & n \text{ gerade} \\ -x^n & n \text{ ungerade} \end{cases}', aussage: 'Gerade Hochzahl: symmetrisch zur $y$-Achse. Ungerade Hochzahl: punktsymmetrisch zum Ursprung.', gilt: 'Für ganze Zahlen $n$, bei negativem $n$ nur für $x \ne 0$.' }
+beispiele:
+  - titel: Ein Auto verliert an Wert
+    gegeben: 'Neupreis 20 000 €, jedes Jahr 15 % weniger als im Vorjahr'
+    gesucht: Wert nach 4 Jahren
+    methode: Exponentialfunktion mit Abnahmefaktor
+    warum: 'Die 15 % beziehen sich jedes Jahr auf den neuen Wert. Also bleibt der Faktor gleich und nicht der Betrag.'
+    schritte:
+      - { text: 'Faktor bestimmen.', latex: 'a = 1 - 0{,}15 = 0{,}85' }
+      - { text: 'Funktion aufstellen, $x$ in Jahren.', latex: 'f(x) = 20\,000 \cdot 0{,}85^x' }
+      - { text: 'Für 4 Jahre einsetzen.', latex: 'f(4) = 20\,000 \cdot 0{,}52200625 = 10\,440{,}125' }
+    ergebnis: 'Etwa 10 440 €. Bei gleichbleibendem Verlust von 3000 € im Jahr wären es nur 8000 €. Der Verlust wird aber jedes Jahr kleiner, deshalb ist mehr übrig.'
+beweise:
+  - id: exponential-gleicher-faktor
+    titel: Gleiche Schritte, gleicher Faktor
+    satz: 'Ist $f(x) = c \cdot a^x$ mit $a > 0$ und $c \ne 0$, dann gilt für jede Schrittweite $s$ und jede Stelle $x$: $\frac{f(x+s)}{f(x)} = a^s$. Der Faktor hängt nicht von $x$ ab.'
+    voraussetzungen: ['$a > 0$ und $c \ne 0$, dazu $x$ und $s$ reelle Zahlen.']
+    idee: 'Das Potenzgesetz $a^{x+s} = a^x \cdot a^s$ macht aus dem Weitergehen ein Malnehmen.'
+    schritte:
+      - { aussage: 'Berechne den Wert nach dem Schritt.', latex: 'f(x+s) = c \cdot a^{x+s} = c \cdot a^x \cdot a^s', grund: 'Potenzgesetz $a^{x+s} = a^x a^s$', warum: 'Für $a > 0$ gilt es für alle reellen Hochzahlen.' }
+      - { aussage: 'Der Ausdruck $c \cdot a^x$ ist der alte Wert.', latex: 'f(x+s) = f(x) \cdot a^s', grund: Definition von $f$, warum: 'Es wird nur eingesetzt.' }
+      - { aussage: 'Teile durch $f(x)$.', latex: '\frac{f(x+s)}{f(x)} = a^s', grund: Division durch eine Zahl ungleich 0, warum: 'Potenzen mit positiver Basis sind positiv, und $c \ne 0$. Also ist $f(x) \ne 0$.' }
+    schluss: 'Rechts kommt $x$ nicht vor. Deshalb hat jeder exponentielle Vorgang eine feste Verdopplungs- oder Halbwertszeit, egal wann man zu messen beginnt.'
+fehler:
+  - { falsch: 'Exponentiell heißt einfach sehr schnell.', richtig: 'Es heißt gleicher Faktor in gleichen Zeiten. Ein Sparkonto mit 1 % Zinsen wächst exponentiell und trotzdem langsam.' }
+  - { falsch: '10 % mehr und danach 10 % weniger hebt sich auf.', richtig: 'Die Faktoren werden multipliziert: $1{,}1 \cdot 0{,}9 = 0{,}99$. Es fehlt am Ende 1 %.' }
+  - { falsch: 'Ein Graph aus Zeit und Entfernung zeigt den Weg auf der Landkarte.', richtig: 'Er zeigt, wie weit man wann entfernt ist. Ein waagerechtes Stück bedeutet gleichbleibende Entfernung, etwa eine Pause, und keinen ebenen Weg.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'In einer Schale sind 500 Bakterien. Ihre Zahl verdoppelt sich jede Stunde. Wie viele sind es nach 6 Stunden?', ergebnis: '500*2^6', hinweise: ['Wie oft wird verdoppelt?', 'Sechsmal verdoppeln heißt mal $2^6 = 64$.'], loesung: [{ text: 'Startwert mal Faktor hoch Anzahl der Schritte.', latex: '500 \cdot 2^6 = 500 \cdot 64 = 32\,000' }], irrtum: '6000 entsteht aus $500 \cdot 2 \cdot 6$. Verdoppeln passiert aber nacheinander, nicht einmal für alle Stunden.' }
+  - art: wahl
+    grad: 1
+    aufgabe: Welcher Graph ist punktsymmetrisch zum Ursprung?
+    hinweise: ['Vergleiche $f(-1)$ mit $f(1)$.', 'Punktsymmetrie bedeutet $f(-x) = -f(x)$.']
+    antworten: [{ t: '$x^3$', richtig: true, weil: 'Die Hochzahl ist ungerade, also gilt $(-x)^3 = -x^3$.' }, { t: '$x^4$', weil: 'Dieser Graph ist symmetrisch zur $y$-Achse, denn $(-x)^4 = x^4$.' }, { t: '$2^x$', weil: 'Diese Funktion ist überall positiv. Ein punktsymmetrischer Graph bräuchte auch negative Werte.' }, { t: '$x^3 + 1$', weil: 'Dieser Graph ist nach oben verschoben. Er ist punktsymmetrisch zu $(0 \mid 1)$ und nicht zum Ursprung.' }]
+    loesung: [{ text: 'Nur bei $x^3$ kehrt sich mit $x$ auch der Funktionswert um.', latex: '(-x)^3 = -x^3' }]
+  - { art: formel, grad: 2, aufgabe: 'Ein Wald hat heute 800 Bäume. Jedes Jahr kommen 4 % dazu. Gib den Term für die Zahl der Bäume nach $x$ Jahren an.', ergebnis: '800*1,04^x', hinweise: ['Welcher Faktor gehört zu 4 % mehr?', 'Startwert mal Faktor hoch $x$.'], loesung: [{ text: 'Faktor bestimmen.', latex: 'a = 1 + \frac{4}{100} = 1{,}04' }, { text: 'Funktion aufstellen.', latex: 'f(x) = 800 \cdot 1{,}04^x' }], irrtum: '$800 \cdot 0{,}04^x$ beschreibt keine Zunahme. Der alte Bestand gehört in den Faktor.' }
+  - { art: punkt, grad: 2, aufgabe: 'Du siehst den Graphen von $y = 2^x$. Markiere die beiden Punkte, in denen ihn die Gerade $y = x + 1$ schneidet.', x: [-4, 4], y: [-2, 6], graph: '2^x', ziele: [[0, 1], [1, 2]], hinweise: ['Probiere kleine ganze Zahlen für $x$.', 'Vergleiche $2^0$ mit $0 + 1$.'], loesung: [{ text: 'Bei $x = 0$ haben beide den Wert 1, bei $x = 1$ beide den Wert 2.', latex: '2^0 = 0 + 1, \qquad 2^1 = 1 + 1' }] }
+  - art: schritte
+    grad: 3
+    aufgabe: 'Der Graph von $f(x) = c \cdot a^x$ mit $a > 0$ geht durch $(0 \mid 3)$ und $(2 \mid 12)$.'
+    hinweise: ['Was ist $a^0$?', 'Setze den zweiten Punkt ein: $12 = 3 \cdot a^2$.', 'Von den beiden Lösungen für $a$ ist nur die positive erlaubt.']
+    teile: [{ frage: 'Wie groß ist $c$?', ergebnis: '3' }, { frage: 'Wie groß ist $a$?', ergebnis: 'sqrt(12/3)' }, { frage: 'Wie groß ist $f(5)$?', ergebnis: '3*2^5' }]
+    loesung: [{ text: 'Der Punkt auf der $y$-Achse liefert den Startwert.', latex: '3 = c \cdot a^0 = c' }, { text: 'Zweiten Punkt einsetzen.', latex: '12 = 3a^2 \;\Rightarrow\; a^2 = 4 \;\Rightarrow\; a = 2' }, { text: 'Einsetzen.', latex: 'f(5) = 3 \cdot 2^5 = 96' }]
+  - { art: text, grad: 2, aufgabe: 'Wie heißt eine Gerade, der sich ein Graph beliebig dicht annähert, etwa die $x$-Achse bei $y = 0{,}5^x$?', akzeptiert: [Asymptote, waagerechte Asymptote, waagrechte Asymptote], hinweise: ['Das Wort kommt aus dem Griechischen und heißt sinngemäß „nicht zusammenfallend“.', 'Es beginnt mit A.'], loesung: [{ text: 'Eine solche Gerade heißt Asymptote.' }] }
+verbindungen: [{ zu: potenzen-wurzeln, warum: 'Die Potenzgesetze erklären das Verhalten beider Funktionsarten.' }, { zu: prozent-zins, warum: 'Zinseszins ist exponentielles Wachstum.' }, { zu: exponential-logarithmus, warum: 'Dort kommen die Zahl $e$ und die Umkehrfunktion dazu.' }, { zu: differentialgleichungen, warum: 'Wachstum proportional zum Bestand führt auf die Exponentialfunktion.' }]
+quellen:
+  - { titel: 'Wikipedia: Exponentialfunktion', url: 'https://de.wikipedia.org/wiki/Exponentialfunktion' }
+  - { titel: 'OpenStax Algebra and Trigonometry 2e', url: 'https://openstax.org/details/books/algebra-and-trigonometry-2e', hinweis: 'Englisch, frei zugänglich.' }

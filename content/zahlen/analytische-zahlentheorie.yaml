@@ -1,0 +1,97 @@
+id: analytische-zahlentheorie
+titel: Primzahlverteilung und Zahlentheorie
+fach: zahlen
+stufe: 5
+grad: 3
+teaser: Einzeln wirken Primzahlen zufällig, zusammen folgen sie einem Gesetz. Wie genau es stimmt, ist eine der großen offenen Fragen.
+umfasst: [Primzahlzählfunktion, Primzahlsatz, Riemannsche Zetafunktion, Euler-Produkt, Riemannsche Vermutung, Satz von Dirichlet, Primzahlzwillinge, Goldbachsche Vermutung, Summe der Primkehrwerte]
+fragen: ['Wie viele Primzahlen gibt es bis zu einer Zahl?', 'Was ist die Riemannsche Vermutung?', 'Werden Primzahlen immer seltener?', 'Was hat eine unendliche Summe mit Primzahlen zu tun?']
+werkzeuge: [primzahlen, folgen]
+experimente:
+  - { titel: 'Zählen bis 1000', werte: { ansicht: anzahl, n: 1000 }, auftrag: 'Wie viele Primzahlen gibt es bis 1000? Vergleiche mit $\frac{x}{\ln x}$.', beobachtung: 'Es sind 168. Die Formel sagt etwa 145 voraus. Das Verhältnis ist rund 1,16.' }
+  - { titel: 'Zählen bis 20000', werte: { ansicht: anzahl, n: 20000 }, auftrag: 'Wird die Näherung im Verhältnis besser?', beobachtung: 'Ja, langsam. Es sind 2262 Primzahlen, die Formel liefert etwa 2019. Das Verhältnis ist rund 1,12. Der Primzahlsatz sagt, dass es gegen 1 geht.' }
+  - { titel: 'Muster in der Spirale', werte: { ansicht: spirale, n: 5000 }, auftrag: 'Die Zahlen laufen als Spirale nach außen. Siehst du Linien aus Primzahlen?', beobachtung: 'Auf manchen Diagonalen häufen sie sich. Diagonalen gehören zu quadratischen Termen, und einige davon liefern auffallend viele Primzahlen. Vollständig erklärt ist das nicht.' }
+  - { titel: 'Eine Summe mit Pi', werkzeug: folgen, werte: { a: '1/n^2', reihe: true, grenze: 'pi^2/6', eps: 0.05, n: 50 }, auftrag: 'Addiere $1 + \frac{1}{4} + \frac{1}{9} + \dots$ Wie nahe kommt die Summe von 50 Gliedern an $\frac{\pi^2}{6}$?', beobachtung: 'Sie liegt bei etwa 1,625, es fehlen noch rund 0,02. Der Grenzwert $\frac{\pi^2}{6}$ ist $\zeta(2)$, der Wert der Zetafunktion an der Stelle 2.' }
+ebenen:
+  einfach: |
+    Primzahlen lassen sich nur durch 1 und sich selbst teilen: 2, 3, 5, 7, 11 und so weiter. Aus ihnen kann man alle anderen Zahlen durch Malnehmen bauen.
+    Eine Regel, welche Zahl als Nächste kommt, ist nicht in Sicht. Mal folgen zwei fast direkt aufeinander wie 71 und 73, mal gibt es eine lange Lücke. Zählt man aber sehr viele, wird es erstaunlich regelmäßig. Bis 100 ist jede vierte Zahl prim, bis eine Million etwa jede dreizehnte. Primzahlen werden **seltener**, hören aber nie auf.
+  schule: |
+    Die Funktion $\pi(x)$ zählt die Primzahlen bis $x$. Es ist $\pi(100) = 25$ und $\pi(1\,000\,000) = 78\,498$. Mit der Zahl $\pi$ hat sie nur den Buchstaben gemeinsam.
+    Der **Primzahlsatz** sagt: $\pi(x)$ ist ungefähr $\frac{x}{\ln x}$. In der Nähe einer großen Zahl $x$ ist also ungefähr jede $\ln x$-te Zahl prim. Bei einer Million ist $\ln x \approx 13{,}8$.
+    Das ist eine Aussage über den Durchschnitt. Sie sagt nichts darüber, ob eine bestimmte Zahl prim ist.
+  fortgeschritten: |
+    Euler verband Primzahlen mit einer Reihe: $\zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^s} = \prod_p \frac{1}{1 - p^{-s}}$ für $s > 1$. Links stehen alle natürlichen Zahlen, rechts nur Primzahlen. Die Gleichheit drückt die eindeutige Primfaktorzerlegung aus.
+    Für $s \to 1$ wächst die linke Seite über alle Grenzen. Gäbe es nur endlich viele Primzahlen, bliebe die rechte Seite endlich. Man bekommt sogar mehr: Die Summe $\frac{1}{2} + \frac{1}{3} + \frac{1}{5} + \frac{1}{7} + \dots$ divergiert. Primzahlen sind also häufiger als Quadratzahlen, deren Kehrwertsumme konvergiert.
+    Riemann betrachtete $\zeta$ 1859 als [komplexe Funktion](thema:komplexe-analysis). Ihre Nullstellen steuern, wie stark $\pi(x)$ um die glatte Näherung schwankt.
+  universitaet: |
+    Für $\operatorname{Re} s > 1$ konvergiert $\zeta(s) = \sum_{n \ge 1} n^{-s}$ absolut. $\zeta$ lässt sich meromorph auf $\mathbb{C}$ fortsetzen, mit einem einzigen Pol in $s = 1$, einfach und mit Residuum 1. Sie erfüllt die Funktionalgleichung $\zeta(s) = 2^s \pi^{s-1} \sin\left(\frac{\pi s}{2}\right) \Gamma(1 - s) \, \zeta(1 - s)$. Triviale Nullstellen sind $-2, -4, -6, \dots$, alle übrigen liegen im Streifen $0 < \operatorname{Re} s < 1$.
+    **Primzahlsatz** (Hadamard und de la Vallée Poussin 1896, zitiert): $\pi(x) \sim \frac{x}{\ln x}$ für $x \to \infty$. Er ist gleichwertig dazu, dass $\zeta$ auf der Geraden $\operatorname{Re} s = 1$ keine Nullstelle hat. Genauer als $\frac{x}{\ln x}$ ist der Integrallogarithmus $\operatorname{Li}(x) = \int_2^x \frac{dt}{\ln t}$.
+    **Riemannsche Vermutung** (offen): Alle nichttrivialen Nullstellen haben den Realteil $\frac{1}{2}$. Sie ist gleichwertig zu $\pi(x) = \operatorname{Li}(x) + O(\sqrt{x} \ln x)$. Viele Billionen Nullstellen wurden geprüft und liegen auf der Geraden. Ein Beweis ist das nicht.
+    **Satz von Dirichlet** (zitiert): Für teilerfremde $a, m \ge 1$ gibt es unendlich viele Primzahlen $p \equiv a \pmod m$.
+    Offen sind auch die Goldbachsche Vermutung (jede gerade Zahl ab 4 ist Summe zweier Primzahlen) und die Frage nach unendlich vielen Primzahlzwillingen. Bewiesen ist (Zhang 2013, danach Maynard und das Polymath-Projekt), dass unendlich oft zwei Primzahlen höchstens den Abstand 246 haben.
+formeln:
+  - { name: Primzahlsatz, latex: '\lim_{x \to \infty} \frac{\pi(x)}{x / \ln x} = 1', aussage: 'Bis $x$ gibt es ungefähr $x / \ln x$ Primzahlen. Der relative Fehler geht gegen 0.', gilt: 'Als Grenzaussage für $x \to \infty$. Für festes $x$ ist es eine Näherung.' }
+  - { name: Riemannsche Zetafunktion, latex: '\zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^s}', aussage: 'Die Summe der Kehrwerte aller $s$-ten Potenzen.', gilt: 'Für $\operatorname{Re} s > 1$. Für andere $s \ne 1$ ist die analytische Fortsetzung gemeint, nicht die Reihe.' }
+  - { name: Euler-Produkt, latex: '\sum_{n=1}^{\infty} \frac{1}{n^s} = \prod_{p \text{ prim}} \frac{1}{1 - p^{-s}}', aussage: 'Eine Summe über alle Zahlen ist ein Produkt über alle Primzahlen.', gilt: 'Für $\operatorname{Re} s > 1$.' }
+  - { name: Basler Problem, latex: '\zeta(2) = \sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}', aussage: 'Die Kehrwerte der Quadratzahlen summieren sich zu $\frac{\pi^2}{6} \approx 1{,}645$.', gilt: 'Exakter Wert, zuerst von Euler gefunden.' }
+beispiele:
+  - titel: Primzahlen in einem Abschnitt schätzen
+    gegeben: 'der Bereich von 1 000 000 bis 1 001 000'
+    gesucht: 'die ungefähre Anzahl der Primzahlen darin'
+    methode: 'Dichte $\frac{1}{\ln x}$ aus dem Primzahlsatz'
+    warum: 'Einzeln prüfen wäre mühsam. Der Bereich ist im Verhältnis zu $x$ kurz, die Dichte ändert sich darin kaum.'
+    schritte:
+      - { text: 'Logarithmus berechnen.', latex: '\ln(10^6) = 6 \ln 10 \approx 13{,}8155' }
+      - { text: 'Dichte bestimmen.', latex: '\frac{1}{13{,}8155} \approx 0{,}0724' }
+      - { text: 'Mit der Länge multiplizieren.', latex: '1000 \cdot 0{,}0724 \approx 72' }
+    ergebnis: 'Etwa 72. Tatsächlich sind es 75. Der Primzahlsatz garantiert für so kurze Abschnitte keine Genauigkeit, die Schätzung passt aber gut.'
+beweise:
+  - id: euler-produkt
+    titel: Euler-Produkt der Zetafunktion
+    satz: 'Für reelles $s > 1$ gilt $\sum_{n=1}^{\infty} n^{-s} = \prod_{p} (1 - p^{-s})^{-1}$, wobei das Produkt über alle Primzahlen läuft.'
+    voraussetzungen: ['$s > 1$, dann konvergiert $\sum n^{-s}$.', 'Benutzt wird die eindeutige Primfaktorzerlegung.']
+    idee: 'Jeden Faktor als geometrische Reihe schreiben und ausmultiplizieren.'
+    schritte:
+      - { aussage: 'Jeder Faktor ist eine geometrische Reihe.', latex: '\frac{1}{1 - p^{-s}} = 1 + p^{-s} + p^{-2s} + p^{-3s} + \dots', grund: Summenformel der geometrischen Reihe, warum: 'Es ist $0 < p^{-s} < 1$.' }
+      - { aussage: 'Multipliziere die Faktoren für alle Primzahlen $p \le N$ aus.', latex: '\prod_{p \le N} \frac{1}{1 - p^{-s}} = \sum_{n \in A_N} \frac{1}{n^s}', grund: 'Eindeutige Primfaktorzerlegung und Cauchy-Produkt absolut konvergenter Reihen', warum: '$A_N$ ist die Menge aller $n \ge 1$, deren Primfaktoren alle höchstens $N$ sind. Jedes solche $n$ entsteht genau einmal als Produkt von Primzahlpotenzen.' }
+      - { aussage: 'Vergleiche mit der vollen Reihe. Alle Zahlen bis $N$ liegen in $A_N$.', latex: '0 \le \sum_{n=1}^{\infty} \frac{1}{n^s} - \sum_{n \in A_N} \frac{1}{n^s} \le \sum_{n > N} \frac{1}{n^s}', grund: 'Primfaktoren einer Zahl $n \le N$ sind höchstens $N$', warum: 'In der Differenz bleiben nur Zahlen, die nicht in $A_N$ liegen, also größer als $N$ sind.' }
+      - { aussage: 'Der Rest geht gegen 0.', latex: '\sum_{n > N} \frac{1}{n^s} \to 0 \quad (N \to \infty)', grund: Reihenreste konvergenter Reihen sind Nullfolgen, warum: 'Hier geht $s > 1$ ein. Für $s = 1$ divergiert die Reihe.' }
+    schluss: 'Für $N \to \infty$ konvergiert das Produkt gegen die Summe.'
+  - id: primkehrwerte-divergieren
+    titel: Die Summe der Primkehrwerte divergiert
+    satz: 'Es gilt $\sum_{p \le N} \frac{1}{p} \ge \ln \ln N - 1$ für $N \ge 2$. Insbesondere divergiert $\sum_p \frac{1}{p}$, und es gibt unendlich viele Primzahlen.'
+    voraussetzungen: ['$N \ge 2$ ist eine natürliche Zahl.', 'Benutzt werden die eindeutige Primfaktorzerlegung und die Potenzreihe des Logarithmus.']
+    idee: 'Das Euler-Produkt bei $s = 1$ nur bis $N$ bilden und logarithmieren.'
+    schritte:
+      - { aussage: 'Das endliche Produkt ist mindestens die harmonische Summe bis $N$.', latex: '\prod_{p \le N} \frac{1}{1 - 1/p} = \sum_{n \in A_N} \frac{1}{n} \ge \sum_{n=1}^{N} \frac{1}{n} \ge \ln N', grund: 'Wie beim Euler-Produkt, dazu Vergleich mit $\int_1^{N+1} \frac{dx}{x}$', warum: 'Es sind endlich viele absolut konvergente Reihen, deshalb darf man auch bei $s = 1$ ausmultiplizieren.' }
+      - { aussage: 'Logarithmieren.', latex: '\sum_{p \le N} -\ln\left(1 - \frac{1}{p}\right) \ge \ln \ln N', grund: Monotonie des Logarithmus, warum: 'Für $N \ge 2$ ist $\ln N > 0$.' }
+      - { aussage: 'Schätze jeden Summanden nach oben ab, für $0 < x \le \frac{1}{2}$.', latex: '-\ln(1 - x) = x + \frac{x^2}{2} + \frac{x^3}{3} + \dots \le x + \frac{x^2}{2} \cdot \frac{1}{1 - x} \le x + x^2', grund: Logarithmusreihe und geometrische Reihe, warum: 'Mit $x = \frac{1}{p} \le \frac{1}{2}$ ist $\frac{1}{1 - x} \le 2$.' }
+      - { aussage: 'Die Summe der Quadrate ist kleiner als 1.', latex: '\sum_{p} \frac{1}{p^2} \le \sum_{n=2}^{\infty} \frac{1}{n^2} < \sum_{n=2}^{\infty} \frac{1}{n(n-1)} = 1', grund: Teleskopsumme, warum: 'Es ist $\frac{1}{n(n-1)} = \frac{1}{n-1} - \frac{1}{n}$.' }
+      - { aussage: 'Zusammensetzen.', latex: '\ln \ln N \le \sum_{p \le N} \frac{1}{p} + \sum_{p \le N} \frac{1}{p^2} \le \sum_{p \le N} \frac{1}{p} + 1', grund: 'Schritte 2 bis 4', warum: 'Jeder Summand aus Schritt 2 wird durch Schritt 3 ersetzt.' }
+    schluss: 'Weil $\ln \ln N$ unbeschränkt wächst, divergiert die Summe. Sie wächst allerdings äußerst langsam.'
+fehler:
+  - { falsch: 'Der Primzahlsatz sagt genau, wie viele Primzahlen es bis $x$ gibt.', richtig: 'Er beschreibt den Grenzwert des Verhältnisses. Bei $x = 1000$ liegt $\frac{x}{\ln x}$ noch um 23 zu niedrig.' }
+  - { falsch: 'Billionen geprüfte Nullstellen beweisen die Riemannsche Vermutung.', richtig: 'Endlich viele Beispiele beweisen keine Aussage über unendlich viele. Die Vermutung ist offen.' }
+  - { falsch: '$1 + 2 + 3 + \dots = -\frac{1}{12}$, weil $\zeta(-1) = -\frac{1}{12}$ ist.', richtig: 'Die Reihe divergiert. $\zeta(-1)$ ist der Wert der analytischen Fortsetzung, dort gilt die Reihendarstellung nicht.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Welcher Anteil der Zahlen in der Nähe von $10^9$ ist nach dem Primzahlsatz ungefähr prim? Runde auf drei Nachkommastellen.', ergebnis: '1/ln(10^9)', toleranz: 0.001, hinweise: ['Die Dichte bei $x$ ist etwa $\frac{1}{\ln x}$.', '$\ln(10^9) = 9 \ln 10 \approx 20{,}72$.'], loesung: [{ text: 'Dichte berechnen.', latex: '\frac{1}{\ln(10^9)} \approx \frac{1}{20{,}72} \approx 0{,}048' }], irrtum: '0,111 entsteht mit dem Zehnerlogarithmus. Gemeint ist der natürliche.' }
+  - art: schritte
+    grad: 2
+    aufgabe: 'Berechne das Euler-Produkt für $s = 2$ nur mit den Primzahlen 2, 3 und 5.'
+    hinweise: ['Der Faktor zu $p$ ist $\frac{1}{1 - 1/p^2} = \frac{p^2}{p^2 - 1}$.']
+    teile: [{ frage: 'Wie groß ist der Faktor für $p = 2$?', ergebnis: '4/3' }, { frage: 'Wie groß ist der Faktor für $p = 3$?', ergebnis: '9/8' }, { frage: 'Wie groß ist das Produkt aller drei Faktoren?', ergebnis: '4/3*9/8*25/24' }]
+    loesung: [{ text: 'Faktoren bilden und multiplizieren.', latex: '\frac{4}{3} \cdot \frac{9}{8} \cdot \frac{25}{24} = \frac{25}{16} = 1{,}5625' }, { text: 'Zum Vergleich: Der volle Wert ist $\frac{\pi^2}{6} \approx 1{,}645$.' }]
+  - art: wahl
+    grad: 1
+    aufgabe: Was ist der heutige Stand der Riemannschen Vermutung?
+    hinweise: ['Sie gehört zu den Millennium-Problemen.', 'Computer haben sehr viele Nullstellen geprüft. Reicht das?']
+    antworten: [{ t: Sie ist weder bewiesen noch widerlegt., richtig: true, weil: 'Alle geprüften Nullstellen passen, ein allgemeiner Beweis fehlt.' }, { t: Sie wurde 1896 bewiesen., weil: 'Damals wurde der Primzahlsatz bewiesen. Dafür genügt eine schwächere Aussage über die Nullstellen.' }, { t: Sie wurde durch ein Gegenbeispiel widerlegt., weil: 'Eine Nullstelle abseits der kritischen Geraden ist nicht bekannt.' }]
+    loesung: [{ text: 'Die Vermutung von 1859 ist offen.' }]
+  - { art: zahl, grad: 3, aufgabe: 'Berechne $1 + \frac{1}{3^2} + \frac{1}{5^2} + \frac{1}{7^2} + \dots$ mit Hilfe von $\zeta(2) = \frac{\pi^2}{6}$.', ergebnis: '(1-1/4)*pi^2/6', toleranz: 0.002, hinweise: ['Ziehe von der vollen Summe die geraden Zahlen ab.', 'Die geraden ergeben $\sum \frac{1}{(2n)^2} = \frac{1}{4} \zeta(2)$.'], loesung: [{ text: 'Gerade Zahlen abziehen.', latex: '\left(1 - \frac{1}{4}\right) \cdot \frac{\pi^2}{6} = \frac{\pi^2}{8} \approx 1{,}234' }, { text: 'Das entspricht dem Weglassen des Faktors zu $p = 2$ im Euler-Produkt.' }], irrtum: 'Die Hälfte $\frac{\pi^2}{12}$ ist falsch. Die ungeraden Zahlen enthalten die großen Summanden.' }
+  - { art: ordnen, grad: 3, aufgabe: 'Ordne den Beweis des Euler-Produkts.', teile: ['Schreibe $\frac{1}{1 - p^{-s}}$ als geometrische Reihe.', 'Multipliziere die Faktoren für alle $p \le N$ aus.', 'Wegen der eindeutigen Primfaktorzerlegung kommt jedes $n$ mit Primfaktoren bis $N$ genau einmal vor.', 'Der Unterschied zur vollen Reihe ist höchstens $\sum_{n > N} n^{-s}$.', 'Dieser Rest geht für $N \to \infty$ gegen 0.'], hinweise: ['Beginne mit einem einzelnen Faktor.', 'Der Grenzübergang steht am Ende.'], loesung: [{ text: 'Geometrische Reihe, Ausmultiplizieren, Zerlegung, Abschätzung, Grenzwert.' }] }
+verbindungen: [{ zu: teilbarkeit-primzahlen, warum: 'Dort steht der einfache Beweis, dass es unendlich viele Primzahlen gibt.' }, { zu: komplexe-analysis, warum: 'Die Zetafunktion ist eine komplexe Funktion mit Fortsetzung und Pol.' }, { zu: konvergenz, warum: 'Das Euler-Produkt beruht auf absolut konvergenten Reihen.' }, { zu: zahlentheorie, warum: 'Kongruenzen und Primzahlen in Restklassen gehören zusammen.' }]
+quellen:
+  - { titel: 'Wikipedia: Primzahlsatz', url: 'https://de.wikipedia.org/wiki/Primzahlsatz' }
+  - { titel: 'Wikipedia: Riemannsche Vermutung', url: 'https://de.wikipedia.org/wiki/Riemannsche_Vermutung' }
+  - { titel: 'Clay Mathematics Institute: Millennium Problems', url: 'https://www.claymath.org/millennium-problems/', hinweis: Englisch. }

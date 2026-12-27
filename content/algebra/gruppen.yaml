@@ -1,0 +1,106 @@
+id: gruppen
+titel: Gruppen
+fach: algebra
+stufe: 4
+grad: 2
+teaser: Drehungen eines Quadrats, Stunden auf der Uhr und Zauberwürfel folgen denselben vier Regeln.
+umfasst: [Gruppenaxiome, neutrales Element, inverses Element, abelsche Gruppe, Untergruppe, Ordnung, zyklische Gruppe, Diedergruppe, symmetrische Gruppe, Nebenklasse, Index, Satz von Lagrange]
+fragen: ['Was ist eine Gruppe in der Mathematik?', 'Wie beschreibt man Symmetrie mit Rechnen?', 'Warum teilt die Größe einer Untergruppe die Größe der Gruppe?', 'Was ist die Ordnung eines Elements?']
+werkzeuge: [gruppen, modulo]
+experimente:
+  - { titel: 'Symmetrien des Quadrats', werte: { gruppe: dieder, n: 4, faerbe: elemente }, auftrag: 'Wie viele Symmetrien hat das Quadrat? Suche zwei, bei denen die Reihenfolge das Ergebnis ändert.', beobachtung: 'Es sind acht: vier Drehungen (die um 0° zählt mit) und vier Spiegelungen. Eine Spiegelung und eine Vierteldrehung liefern je nach Reihenfolge verschiedene Spiegelungen. Die Tafel ist nicht symmetrisch zur Diagonalen.' }
+  - { titel: 'Gleich große Klassen', werte: { gruppe: zyklisch, n: 6, faerbe: nebenklassen }, auftrag: 'Die Farben zeigen die Nebenklassen einer Untergruppe. Zähle, wie viele Elemente jede Farbe hat.', beobachtung: 'Jede Farbe kommt gleich oft vor, und jedes Element hat genau eine Farbe. Deshalb muss die Größe der Untergruppe 6 teilen.' }
+  - { titel: 'Gleich viele, doch verschieden', werte: { gruppe: klein, n: 4, faerbe: elemente }, auftrag: 'Die Kleinsche Vierergruppe hat vier Elemente wie die Drehungen des Quadrats. Schau auf die Diagonale der Tafel. Was ist anders?', beobachtung: 'Überall steht das neutrale Element, jedes Element ist sein eigenes Inverses. Bei den Drehungen des Quadrats gilt das nur für 0° und 180°. Gleich viele Elemente bedeuten also nicht dieselbe Gruppe.' }
+  - { titel: 'Im Kreis springen', werkzeug: modulo, werte: { m: 12, k: 5, ansicht: addition }, auftrag: 'Geh auf der Uhr immer 5 weiter. Wie viele Sprünge brauchst du, bis du wieder bei 0 bist? Und mit Sprüngen von 8?', beobachtung: 'Mit 5 sind es zwölf Sprünge, alle Stunden werden besucht. Mit 8 sind es nur drei: 8, 4, 0. Beide Zahlen teilen 12.' }
+ebenen:
+  einfach: |
+    Leg ein Quadrat aus Papier auf den Tisch und fahre seinen Rand nach. Du kannst es drehen oder umdrehen, sodass es wieder genau in den Umriss passt. Das geht auf acht Arten.
+    Machst du zwei solche Bewegungen nacheinander, ist das wieder eine der acht. Und jede kannst du rückgängig machen. So etwas nennt man eine **Gruppe**.
+  schule: |
+    Eine **Gruppe** ist eine Menge mit einer Verknüpfung, für die vier Regeln gelten:
+    - **Abgeschlossen**: Das Ergebnis liegt wieder in der Menge.
+    - **Assoziativ**: $(a \cdot b) \cdot c = a \cdot (b \cdot c)$.
+    - **Neutrales Element**: Es gibt $e$ mit $e \cdot a = a \cdot e = a$.
+    - **Inverse**: Zu jedem $a$ gibt es ein $a^{-1}$ mit $a \cdot a^{-1} = a^{-1} \cdot a = e$.
+    Beispiele: die ganzen Zahlen mit Plus, die Brüche ohne 0 mit Mal, die Stunden der Uhr mit Plus. Kein Beispiel: die natürlichen Zahlen mit Plus, dort fehlt das Inverse zu 1.
+    Gilt auch $a \cdot b = b \cdot a$, heißt die Gruppe **abelsch**.
+  fortgeschritten: |
+    Eine Teilmenge $H$ einer Gruppe $G$, die mit derselben Verknüpfung selbst eine Gruppe ist, heißt **Untergruppe**. Es genügt zu prüfen: $H \ne \emptyset$, und mit $a, b \in H$ liegt auch $ab^{-1}$ in $H$.
+    Die **Ordnung** eines Elements $a$ ist die kleinste Zahl $k \ge 1$ mit $a^k = e$. Die Potenzen von $a$ bilden dann eine Untergruppe mit $k$ Elementen, eine **zyklische** Gruppe.
+    Eine **Nebenklasse** $aH = \{ah : h \in H\}$ ist eine verschobene Kopie von $H$. Alle Nebenklassen sind gleich groß und überlappen sich nicht. Daraus folgt der **Satz von Lagrange**: $|H|$ teilt $|G|$.
+    Eine Gruppe mit 7 Elementen hat also nur die beiden trivialen Untergruppen und ist zyklisch.
+  universitaet: |
+    Ist $G$ endlich und $H \le G$, so gilt $|G| = [G:H] \cdot |H|$ mit dem **Index** $[G:H]$, der Zahl der Linksnebenklassen. Speziell ist $a^{|G|} = e$ für alle $a \in G$. Jede Gruppe von Primzahlordnung ist zyklisch.
+    Die **Umkehrung ist falsch**: Die alternierende Gruppe $A_4$ hat 12 Elemente, aber keine Untergruppe der Ordnung 6. Teilweise Umkehrungen sind der **Satz von Cauchy** (zu jedem Primteiler $p$ von $|G|$ gibt es ein Element der Ordnung $p$) und die **Sylowsätze** (zu jeder Primzahlpotenz $p^k$, die $|G|$ teilt, gibt es eine Untergruppe dieser Ordnung).
+    **Satz von Cayley**: Jede Gruppe $G$ ist isomorph zu einer Untergruppe der symmetrischen Gruppe $\operatorname{Sym}(G)$, denn $a \mapsto (x \mapsto ax)$ ist ein injektiver Homomorphismus.
+    **Hauptsatz über endliche abelsche Gruppen**: Jede ist ein direktes Produkt zyklischer Gruppen von Primzahlpotenzordnung, eindeutig bis auf die Reihenfolge. Es gibt also genau zwei abelsche Gruppen der Ordnung 4, nämlich $\mathbb{Z}/4$ und $\mathbb{Z}/2 \times \mathbb{Z}/2$.
+formeln:
+  - { name: Satz von Lagrange, latex: '|G| = [G : H] \cdot |H|', aussage: 'Die Zahl der Elemente einer Untergruppe teilt die Zahl der Elemente der Gruppe.', gilt: 'Für endliche Gruppen $G$ und Untergruppen $H$.' }
+  - { name: Untergruppenkriterium, latex: 'H \le G \;\Leftrightarrow\; H \neq \emptyset \text{ und } ab^{-1} \in H \text{ für alle } a, b \in H', aussage: 'Eine einzige Bedingung ersetzt das Prüfen aller Axiome.', gilt: 'Für Teilmengen $H$ einer Gruppe $G$.' }
+  - { name: Inverses eines Produkts, latex: '(ab)^{-1} = b^{-1} a^{-1}', aussage: 'Erst Socken, dann Schuhe. Beim Ausziehen umgekehrt.', gilt: 'In jeder Gruppe. In abelschen Gruppen ist die Reihenfolge egal.' }
+beispiele:
+  - titel: Untergruppen der Uhr
+    gegeben: '$G = \mathbb{Z}/12\mathbb{Z}$ mit Addition und die Untergruppe $H = \{0, 4, 8\}$'
+    gesucht: 'alle Nebenklassen von $H$ und der Index'
+    methode: Satz von Lagrange und Verschieben von $H$
+    warum: 'Lagrange sagt vorher, wie viele Klassen es sein müssen. So weiß man, wann man fertig ist.'
+    schritte:
+      - { text: 'Anzahl vorhersagen.', latex: '[G:H] = \frac{12}{3} = 4' }
+      - { text: '$H$ um 0, 1, 2, 3 verschieben.', latex: '\{0,4,8\}, \quad \{1,5,9\}, \quad \{2,6,10\}, \quad \{3,7,11\}' }
+      - { text: 'Prüfen, dass eine weitere Verschiebung nichts Neues bringt.', latex: '4 + H = \{4, 8, 12\} = \{4, 8, 0\} = H' }
+    ergebnis: 'Vier Klassen mit je drei Elementen. Zusammen sind es 12, jedes Element kommt genau einmal vor.'
+beweise:
+  - id: satz-von-lagrange
+    titel: Satz von Lagrange
+    satz: 'Ist $G$ eine endliche Gruppe und $H$ eine Untergruppe, so ist $|H|$ ein Teiler von $|G|$, genauer $|G| = [G:H] \cdot |H|$.'
+    voraussetzungen: ['$G$ ist eine endliche Gruppe, $H \le G$.', '$aH = \{ah : h \in H\}$, und $[G:H]$ ist die Zahl der verschiedenen Mengen $aH$.']
+    idee: 'Zerlege $G$ in Nebenklassen und zeige, dass alle so groß sind wie $H$.'
+    schritte:
+      - { aussage: 'Jedes Element liegt in einer Nebenklasse.', latex: 'a = a e \in aH', grund: 'Neutrales Element', warum: 'Eine Untergruppe enthält das neutrale Element $e$.' }
+      - { aussage: 'Haben zwei Nebenklassen ein gemeinsames Element $x$, so ist $a$ ein Element von $bH$.', latex: 'x = a h_1 = b h_2 \;\Rightarrow\; a = b\,h_2 h_1^{-1}', grund: 'Inverse in $H$', warum: '$h_2 h_1^{-1}$ liegt in $H$, weil $H$ eine Untergruppe ist.' }
+      - { aussage: 'Dann sind beide Nebenklassen gleich.', latex: 'ah = b\,(h_2 h_1^{-1} h) \in bH \;\Rightarrow\; aH \subseteq bH, \quad \text{ebenso } bH \subseteq aH', grund: 'Abgeschlossenheit von $H$', warum: 'Die Situation ist in $a$ und $b$ symmetrisch. Verschiedene Nebenklassen sind also disjunkt.' }
+      - { aussage: 'Jede Nebenklasse hat genau $|H|$ Elemente.', latex: 'H \to aH,\ h \mapsto ah \text{ ist bijektiv}', grund: 'Kürzen in Gruppen', warum: 'Surjektiv ist die Abbildung nach Definition von $aH$. Injektiv ist sie, weil aus $ah = ah''$ durch Multiplizieren mit $a^{-1}$ von links $h = h''$ folgt.' }
+      - { aussage: 'Zusammenzählen.', latex: '|G| = \sum_{\text{Klassen}} |aH| = [G:H] \cdot |H|', grund: 'Schritte 1, 3 und 4', warum: '$G$ ist disjunkte Vereinigung von $[G:H]$ endlich vielen Mengen der Größe $|H|$.' }
+    schluss: 'Eine Gruppe mit 10 Elementen kann nur Untergruppen mit 1, 2, 5 oder 10 Elementen haben.'
+  - id: ordnung-teilt-gruppenordnung
+    titel: Jedes Element hoch Gruppenordnung ist neutral
+    satz: 'Ist $G$ eine endliche Gruppe und $a \in G$, so teilt die Ordnung von $a$ die Zahl $|G|$. Insbesondere gilt $a^{|G|} = e$.'
+    voraussetzungen: ['$G$ ist eine endliche Gruppe.', 'Die Ordnung von $a$ ist die kleinste Zahl $k \ge 1$ mit $a^k = e$.']
+    idee: 'Die Potenzen von $a$ bilden eine Untergruppe mit $k$ Elementen. Wende Lagrange an.'
+    schritte:
+      - { aussage: 'Die Ordnung existiert.', latex: 'a^i = a^j,\ i < j \;\Rightarrow\; a^{j-i} = e', grund: 'Schubfachprinzip und Kürzen', warum: 'Unter den unendlich vielen Potenzen $a, a^2, \dots$ müssen zwei gleich sein, weil $G$ endlich ist.' }
+      - { aussage: 'Sei $k$ die Ordnung. Dann sind $e, a, \dots, a^{k-1}$ paarweise verschieden.', latex: 'a^i = a^j,\ 0 \le i < j < k \;\Rightarrow\; a^{j-i} = e,\ 0 < j - i < k', grund: 'Minimalität von $k$', warum: 'Das wäre ein kleinerer positiver Exponent, der $e$ liefert. Widerspruch.' }
+      - { aussage: 'Diese $k$ Elemente bilden eine Untergruppe.', latex: 'H = \{e, a, \dots, a^{k-1}\}, \qquad a^i (a^j)^{-1} = a^{i-j}', grund: 'Untergruppenkriterium', warum: 'Ist $i - j$ negativ, ersetzt man es durch $i - j + k$. Wegen $a^k = e$ ändert das nichts, und der Exponent liegt zwischen 0 und $k - 1$.' }
+      - { aussage: 'Lagrange anwenden.', latex: 'k = |H| \;\Big|\; |G| \;\Rightarrow\; a^{|G|} = (a^k)^{|G|/k} = e', grund: 'Satz von Lagrange', warum: '$\frac{|G|}{k}$ ist eine ganze Zahl.' }
+    schluss: 'Für die Restklassen ungleich 0 modulo einer Primzahl $p$ ist $|G| = p - 1$. Das ist der [kleine Satz von Fermat](beweis:kleiner-fermat).'
+fehler:
+  - { falsch: 'In jeder Gruppe gilt $ab = ba$.', richtig: 'Nur in abelschen Gruppen. Beim Quadrat ist „erst drehen, dann spiegeln“ etwas anderes als „erst spiegeln, dann drehen“.' }
+  - { falsch: 'Zu jedem Teiler von $|G|$ gibt es eine Untergruppe dieser Größe.', richtig: 'Lagrange gibt nur eine notwendige Bedingung. $A_4$ hat 12 Elemente und keine Untergruppe mit 6.' }
+  - { falsch: 'Jede Nebenklasse ist eine Untergruppe.', richtig: 'Nur $H$ selbst enthält das neutrale Element. Alle anderen Nebenklassen sind keine Untergruppen.' }
+aufgaben:
+  - art: wahl
+    grad: 1
+    aufgabe: 'Welche Menge mit Verknüpfung ist eine Gruppe?'
+    hinweise: ['Prüfe zuerst die Inversen und die Assoziativität.']
+    antworten: [{ t: 'Die positiven rationalen Zahlen mit Mal', richtig: true, weil: 'Neutral ist 1, das Inverse von $\frac{a}{b}$ ist $\frac{b}{a}$.' }, { t: 'Die ganzen Zahlen mit Mal', weil: '2 hat kein ganzzahliges Inverses.' }, { t: 'Die ganzen Zahlen mit Minus', weil: 'Minus ist nicht assoziativ: $(5 - 3) - 1 = 1$, aber $5 - (3 - 1) = 3$.' }, { t: 'Die natürlichen Zahlen mit Plus', weil: '1 hat kein Inverses, denn $-1$ ist keine natürliche Zahl.' }]
+    loesung: [{ text: 'Alle vier Axiome gelten nur im ersten Fall.' }]
+  - { art: zahl, grad: 1, aufgabe: 'Welche Ordnung hat das Element 4 in $\mathbb{Z}/10\mathbb{Z}$ mit Addition?', ergebnis: '10/2', hinweise: ['Addiere 4 immer wieder, bis 0 herauskommt.', '4, 8, 2, 6, 0'], loesung: [{ text: 'Vielfache bilden.', latex: '4,\ 8,\ 12 \equiv 2,\ 6,\ 10 \equiv 0' }, { text: 'Nach fünf Schritten ist man bei 0. Allgemein:', latex: '\frac{n}{\operatorname{ggT}(n, a)} = \frac{10}{2} = 5' }], irrtum: 'Die Ordnung zählt Schritte. Sie ist nicht das Element selbst.' }
+  - art: schritte
+    grad: 2
+    aufgabe: 'Betrachte die Symmetriegruppe eines regelmäßigen Fünfecks.'
+    hinweise: ['Es gibt gleich viele Drehungen wie Spiegelungen.', 'Eine Spiegelung zweimal ausgeführt ergibt nichts.', 'Index = Gruppenordnung geteilt durch Untergruppenordnung']
+    teile: [{ frage: 'Wie viele Elemente hat die Gruppe?', ergebnis: '2*5' }, { frage: 'Welche Ordnung hat eine Spiegelung?', ergebnis: '2' }, { frage: 'Welchen Index hat die Untergruppe der Drehungen?', ergebnis: '10/5' }]
+    loesung: [{ text: 'Fünf Drehungen und fünf Spiegelungen.', latex: '|D_5| = 10' }, { text: 'Jede Spiegelung ist zu sich selbst invers, hat also Ordnung 2. Der Index der Drehungen ist', latex: '\frac{10}{5} = 2' }]
+    irrtum: 'Die Drehung um 0° zählt mit.'
+  - art: wahl
+    grad: 2
+    aufgabe: 'Eine Gruppe hat 24 Elemente. Welche Größe kann eine Untergruppe sicher **nicht** haben?'
+    hinweise: ['Satz von Lagrange']
+    antworten: [{ t: '9', richtig: true, weil: '9 teilt 24 nicht.' }, { t: '8', weil: '8 teilt 24. Nach den Sylowsätzen gibt es eine solche Untergruppe sogar immer.' }, { t: '3', weil: '3 teilt 24. Nach dem Satz von Cauchy gibt es ein Element der Ordnung 3.' }, { t: '1', weil: 'Das neutrale Element allein ist immer eine Untergruppe.' }]
+    loesung: [{ text: 'Teiler von 24 sind 1, 2, 3, 4, 6, 8, 12 und 24.' }]
+  - { art: text, grad: 1, aufgabe: 'Wie heißt eine Gruppe, in der $ab = ba$ für alle Elemente gilt?', akzeptiert: [abelsch, 'abelsche Gruppe', kommutativ, 'kommutative Gruppe'], hinweise: ['Sie ist nach dem norwegischen Mathematiker Niels Henrik Abel benannt.'], loesung: [{ text: 'Abelsch oder kommutativ.' }] }
+  - { art: ordnen, grad: 3, aufgabe: 'Ordne den Beweis des Satzes von Lagrange.', teile: ['Jedes $a \in G$ liegt in der Nebenklasse $aH$', 'Nebenklassen mit einem gemeinsamen Element sind gleich, verschiedene also disjunkt', '$h \mapsto ah$ ist bijektiv, also hat jede Nebenklasse $|H|$ Elemente', 'Zusammenzählen: $|G| = [G:H] \cdot |H|$'], hinweise: ['Gezählt wird ganz am Ende. Vorher muss klar sein, dass nichts doppelt vorkommt und alle Teile gleich groß sind.'], loesung: [{ text: 'Überdecken, disjunkt, gleich groß, zählen.' }] }
+verbindungen: [{ zu: homomorphismen, warum: 'Dort werden Gruppen miteinander verglichen.' }, { zu: zahlentheorie, warum: 'Der kleine Fermat ist ein Spezialfall von Lagrange.' }, { zu: formen, warum: 'Symmetrien von Figuren sind die anschaulichsten Gruppen.' }, { zu: algebraische-topologie, warum: 'Die Fundamentalgruppe unterscheidet Räume durch ihre Löcher.' }]
+quellen:
+  - { titel: 'Wikipedia: Gruppentheorie', url: 'https://de.wikipedia.org/wiki/Gruppentheorie' }
+  - { titel: 'Wikipedia: Satz von Lagrange', url: 'https://de.wikipedia.org/wiki/Satz_von_Lagrange' }

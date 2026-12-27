@@ -1,0 +1,94 @@
+id: integralsaetze
+titel: Green, Gauß und Stokes
+fach: analysis
+stufe: 4
+grad: 3
+teaser: Was am Rand passiert, verrät, was im Inneren los ist. Drei Sätze, eine einzige Idee.
+umfasst: [Satz von Green, Satz von Gauß, Satz von Stokes, Divergenz, Rotation, Fluss, Zirkulation, Quellen und Senken, Wirbel, Flächenberechnung mit Randintegral, konservatives Feld]
+fragen: ['Was bedeuten Divergenz und Rotation?', 'Was sagt der Satz von Gauß?', 'Wie berechnet man eine Fläche nur aus ihrem Rand?', 'Was haben Green, Gauß und Stokes gemeinsam?']
+werkzeuge: [vektorfeld]
+experimente:
+  - { titel: 'Ein Wirbel', werte: { p: '-y', q: 'x', r: 1.5, mx: 0, my: 0, zeige: zirkulation }, auftrag: 'Vergleiche das Kurvenintegral um den Kreis mit der Rotation mal der Kreisfläche.', beobachtung: 'Die Rotation ist überall 2, die Kreisfläche $\pi \cdot 1{,}5^2 \approx 7{,}07$. Beides multipliziert ergibt 14,14, genau die Zirkulation. Das ist der Satz von Green.' }
+  - { titel: 'Eine Quelle', werte: { p: 'x', q: 'y', r: 1.5, mx: 0, my: 0, zeige: fluss }, auftrag: 'Wie viel strömt durch den Kreis nach außen? Verschiebe danach den Mittelpunkt.', beobachtung: 'Der Fluss ist wieder etwa 14,14, denn die Divergenz ist überall 2. Er bleibt gleich, egal wo der Kreis liegt.' }
+  - { titel: 'Das Loch in der Mitte', werte: { p: '-y/(x^2+y^2)', q: 'x/(x^2+y^2)', r: 1, mx: 0, my: 0, zeige: zirkulation }, auftrag: 'Die Rotation dieses Felds ist überall 0, außer im Ursprung, wo es nicht definiert ist. Ist die Zirkulation auch 0? Schiebe den Kreis dann nach $x = 2$.', beobachtung: 'Um den Ursprung ist sie $2\pi \approx 6{,}28$, bei $x = 2$ ist sie 0. Umschließt der Kreis das Loch, darf man den Satz von Green nicht anwenden.' }
+ebenen:
+  einfach: |
+    Du willst wissen, ob in einem Raum Leute dazugekommen sind. Du musst nicht hineinsehen. Es reicht, an allen Türen zu zählen, wer hinein- und wer hinausgeht.
+    Genauso ist es bei Wasser: Fließt aus einem Gebiet mehr heraus als hinein, muss innen eine **Quelle** sein.
+    Der **Rand** weiß also, was **innen** passiert.
+  schule: |
+    Ein **Vektorfeld** ordnet jedem Punkt einen Pfeil zu, etwa die Strömung des Wassers.
+    - **Divergenz**: Wie viel entsteht in einem Punkt? Positiv bei einer Quelle, negativ bei einem Abfluss.
+    - **Rotation**: Wie stark dreht sich ein kleines Schaufelrad an dieser Stelle?
+    - **Fluss**: Wie viel strömt durch eine Randlinie oder eine Fläche?
+    - **Zirkulation**: Wie stark schiebt das Feld längs eines geschlossenen Wegs?
+    Der [Hauptsatz](thema:integral) $\int_a^b f'(x)\,dx = f(b) - f(a)$ ist dieselbe Idee in einer Dimension. Der Rand eines Intervalls sind seine zwei Endpunkte.
+  fortgeschritten: |
+    - **Green** (Ebene): Zirkulation um den Rand gleich Integral der Rotation über die Fläche.
+    - **Gauß** (Raum): Fluss durch die geschlossene Oberfläche nach außen gleich Integral der Divergenz über das Volumen.
+    - **Stokes** (Fläche im Raum): Zirkulation um die Randkurve gleich Fluss der Rotation durch die Fläche.
+    Mit Green lässt sich eine **Fläche** nur aus dem Rand berechnen: $A = \frac{1}{2} \oint (x\,dy - y\,dx)$. So arbeiten Planimeter und die Flächenformel für Vielecke.
+    Ist die Rotation in einem Gebiet **ohne Löcher** überall 0, hat das Feld dort ein Potential. Mit Loch kann das falsch sein.
+  universitaet: |
+    Alle drei Sätze und der Hauptsatz sind Spezialfälle des **allgemeinen Satzes von Stokes**: Für eine kompakte orientierte $n$-dimensionale glatte Mannigfaltigkeit $M$ mit Rand und eine glatte $(n-1)$-Form $\omega$ gilt $\int_M d\omega = \int_{\partial M} \omega$, wobei $\partial M$ die induzierte Orientierung trägt.
+    Mit der äußeren Ableitung $d$ entsprechen Gradient, Rotation und Divergenz den Übergängen von 0- zu 1-, 1- zu 2- und 2- zu 3-Formen im $\mathbb{R}^3$. Aus $d \circ d = 0$ werden $\operatorname{rot} \nabla f = 0$ und $\operatorname{div} \operatorname{rot} F = 0$ für $C^2$-Funktionen und $C^2$-Felder.
+    **Lemma von Poincaré**: Auf sternförmigen offenen Mengen ist jede geschlossene Form exakt. Die Form $\frac{-y\,dx + x\,dy}{x^2+y^2}$ auf $\mathbb{R}^2 \setminus \{0\}$ ist geschlossen, aber nicht exakt. Sie erzeugt die erste De-Rham-Kohomologie dieser Menge.
+    Eine Folgerung aus Gauß ist die Greensche Formel $\int_\Omega (f \Delta g + \nabla f \cdot \nabla g)\,dV = \int_{\partial\Omega} f\,\partial_\nu g\,dS$, die Grundlage schwacher Lösungen von [partiellen Differentialgleichungen](thema:partielle-dgl).
+formeln:
+  - { name: Satz von Green, latex: '\oint_{\partial D} (P\,dx + Q\,dy) = \iint_D \left( \frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} \right) dx\,dy', aussage: 'Die Zirkulation um den Rand ist die Summe aller kleinen Wirbel im Inneren.', gilt: 'Für beschränkte Gebiete $D$ mit stückweise glattem Rand, der so durchlaufen wird, dass $D$ links liegt. $P, Q$ sind auf einer offenen Umgebung von $\overline{D}$ stetig differenzierbar.' }
+  - { name: Satz von Gauß, latex: '\iint_{\partial V} F \cdot \vec n\,dS = \iiint_V \operatorname{div} F\,dV', aussage: 'Was durch die Oberfläche hinausströmt, ist innen entstanden.', gilt: 'Für beschränkte $V \subset \mathbb{R}^3$ mit stückweise glattem Rand, äußere Normale $\vec n$ und $F$ stetig differenzierbar auf einer Umgebung von $\overline{V}$.' }
+  - { name: Satz von Stokes, latex: '\oint_{\partial S} F \cdot d\vec s = \iint_S \operatorname{rot} F \cdot \vec n\,dS', aussage: 'Die Zirkulation um die Randkurve ist der Fluss der Rotation durch die Fläche.', gilt: 'Für stückweise glatte orientierte Flächen $S$. Randkurve und Normale passen nach der Rechte-Hand-Regel zusammen.' }
+  - { name: Divergenz und Rotation, latex: '\operatorname{div} F = \frac{\partial F_1}{\partial x} + \frac{\partial F_2}{\partial y} + \frac{\partial F_3}{\partial z}, \qquad \operatorname{rot} F = \begin{pmatrix} \partial_y F_3 - \partial_z F_2 \\ \partial_z F_1 - \partial_x F_3 \\ \partial_x F_2 - \partial_y F_1 \end{pmatrix}', aussage: 'Die Divergenz ist eine Zahl je Punkt, die Rotation im Raum ein Vektor.', gilt: 'Für differenzierbare Felder in kartesischen Koordinaten.' }
+beispiele:
+  - titel: Ein Randintegral mit Green
+    gegeben: '$\oint_{\partial D} (x^2 - y)\,dx + (x + y^2)\,dy$ um den Einheitskreis, gegen den Uhrzeigersinn'
+    gesucht: der Wert des Integrals
+    methode: Satz von Green
+    warum: 'Die direkte Parametrisierung führt zu vielen Termen mit Sinus und Kosinus. Die Rotation ist dagegen eine Konstante.'
+    schritte:
+      - { text: 'Partielle Ableitungen.', latex: '\frac{\partial Q}{\partial x} = 1, \qquad \frac{\partial P}{\partial y} = -1' }
+      - { text: 'Green anwenden. Das Feld ist überall glatt.', latex: '\iint_D (1 - (-1))\,dx\,dy = 2 \cdot \text{Fläche}(D)' }
+      - { text: 'Kreisfläche einsetzen.', latex: '= 2\pi' }
+    ergebnis: '$2\pi \approx 6{,}28$. Die Anteile $x^2\,dx$ und $y^2\,dy$ tragen nichts bei, weil sie zu einem Gradientenfeld gehören.'
+  - titel: Fluss durch eine Kugel
+    gegeben: '$F(x, y, z) = (x^3, y^3, z^3)$ und die Einheitskugel $V$'
+    gesucht: der Fluss durch die Oberfläche nach außen
+    methode: Satz von Gauß und Kugelkoordinaten
+    warum: 'Die Divergenz hängt nur vom Abstand zum Ursprung ab. Das Volumenintegral ist dann viel einfacher als das Oberflächenintegral.'
+    schritte:
+      - { text: 'Divergenz berechnen.', latex: '\operatorname{div} F = 3x^2 + 3y^2 + 3z^2 = 3r^2' }
+      - { text: 'In dünne Kugelschalen mit Oberfläche $4\pi r^2$ zerlegen.', latex: '\iiint_V 3r^2\,dV = \int_0^1 3r^2 \cdot 4\pi r^2\,dr = 12\pi \int_0^1 r^4\,dr' }
+      - { text: 'Ausrechnen.', latex: '= \frac{12\pi}{5}' }
+    ergebnis: '$\frac{12\pi}{5} \approx 7{,}54$. Plausibel: Auf der Kugel ist $F \cdot \vec n = x^4 + y^4 + z^4$ zwischen $\frac{1}{3}$ und 1. Der Fluss muss also zwischen $\frac{4\pi}{3} \approx 4{,}19$ und $4\pi \approx 12{,}57$ liegen.'
+beweise:
+  - id: green-rechteck
+    titel: Satz von Green für Rechtecke
+    satz: 'Ist $D = [a, b] \times [c, d]$ und sind $P, Q$ stetig differenzierbar auf einer offenen Umgebung von $D$, so gilt $\oint_{\partial D} (P\,dx + Q\,dy) = \iint_D \left( \frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} \right) dx\,dy$, wenn der Rand gegen den Uhrzeigersinn durchlaufen wird.'
+    voraussetzungen: ['$a < b$ und $c < d$.', '$P$ und $Q$ haben stetige partielle Ableitungen.']
+    idee: 'Jede Seite einzeln ausrechnen. Der Hauptsatz verwandelt die Ableitung im Inneren in Werte an gegenüberliegenden Kanten.'
+    schritte:
+      - { aussage: 'Zuerst das Flächenintegral von $\frac{\partial Q}{\partial x}$.', latex: '\iint_D \frac{\partial Q}{\partial x}\,dx\,dy = \int_c^d \left( \int_a^b \frac{\partial Q}{\partial x}\,dx \right) dy = \int_c^d \bigl( Q(b, y) - Q(a, y) \bigr)\,dy', grund: 'Satz von Fubini und Hauptsatz der Differential- und Integralrechnung', warum: 'Der Integrand ist stetig, also darf man nacheinander integrieren. Für festes $y$ ist $Q(\cdot, y)$ eine Stammfunktion.' }
+      - { aussage: 'Das Randintegral von $Q\,dy$ hat denselben Wert.', latex: '\oint_{\partial D} Q\,dy = \int_c^d Q(b, y)\,dy - \int_c^d Q(a, y)\,dy', grund: 'Definition des Kurvenintegrals', warum: 'Auf den waagerechten Kanten ist $y$ konstant, also $dy = 0$. Die rechte Kante wird nach oben, die linke nach unten durchlaufen. Daher das Minus.' }
+      - { aussage: 'Nun das Flächenintegral von $\frac{\partial P}{\partial y}$.', latex: '\iint_D \frac{\partial P}{\partial y}\,dx\,dy = \int_a^b \bigl( P(x, d) - P(x, c) \bigr)\,dx', grund: 'Satz von Fubini und Hauptsatz', warum: 'Diesmal wird innen nach $y$ integriert. Fubini erlaubt beide Reihenfolgen.' }
+      - { aussage: 'Das Randintegral von $P\,dx$ ist das Negative davon.', latex: '\oint_{\partial D} P\,dx = \int_a^b P(x, c)\,dx - \int_a^b P(x, d)\,dx = -\iint_D \frac{\partial P}{\partial y}\,dx\,dy', grund: 'Definition des Kurvenintegrals', warum: 'Auf den senkrechten Kanten ist $dx = 0$. Die untere Kante wird nach rechts, die obere nach links durchlaufen.' }
+      - { aussage: 'Beide Teile addieren.', latex: '\oint_{\partial D} (P\,dx + Q\,dy) = \iint_D \left( \frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} \right) dx\,dy', grund: 'Linearität der Integrale', warum: 'Schritt 1 und 2 liefern den Anteil mit $Q$, Schritt 3 und 4 den mit $P$.' }
+    schluss: 'Für Rechtecke ist der Satz damit bewiesen. Setzt man Rechtecke zusammen, heben sich gemeinsame Kanten auf, weil sie zweimal in entgegengesetzter Richtung durchlaufen werden. Also gilt er auch für Bereiche aus endlich vielen Rechtecken. Für krumme Ränder braucht man zusätzlich eine Näherung, die hier nicht ausgeführt ist.'
+fehler:
+  - { falsch: 'Ist die Rotation überall 0, wo das Feld definiert ist, dann ist jedes geschlossene Kurvenintegral 0.', richtig: 'Das gilt nur auf Gebieten ohne Löcher. Das Feld $\frac{(-y, x)}{x^2+y^2}$ ist das bekannte Gegenbeispiel.' }
+  - { falsch: 'Die Durchlaufrichtung des Rands spielt keine Rolle.', richtig: 'Umgekehrte Richtung ändert das Vorzeichen des Randintegrals. Das Innere muss beim Durchlaufen links liegen.' }
+aufgaben:
+  - { art: formel, grad: 1, aufgabe: 'Berechne die Divergenz von $F(x, y) = (x^2y,\; xy^2)$.', ergebnis: '4*x*y', hinweise: ['Leite die erste Komponente nach $x$ und die zweite nach $y$ ab.', 'Addiere beides.'], loesung: [{ text: 'Partielle Ableitungen addieren.', latex: '\operatorname{div} F = 2xy + 2xy = 4xy' }], irrtum: '$y^2 - x^2$ ist die Rotation, nicht die Divergenz.' }
+  - { art: formel, grad: 1, aufgabe: 'Berechne die ebene Rotation $\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}$ für $P = -y^3$ und $Q = x^3$.', ergebnis: '3x^2+3y^2', hinweise: ['$\frac{\partial Q}{\partial x} = 3x^2$', 'Achte auf das doppelte Minus.'], loesung: [{ text: 'Einsetzen.', latex: '3x^2 - (-3y^2) = 3x^2 + 3y^2' }] }
+  - { art: zahl, grad: 2, aufgabe: 'Wie groß ist der Fluss von $F(x, y, z) = (2x,\; 3y,\; z)$ durch die Oberfläche des Würfels $[0, 1]^3$ nach außen?', ergebnis: '(2+3+1)*1', hinweise: ['Sechs Flächenintegrale sind möglich, aber mühsam.', 'Benutze den Satz von Gauß.', 'Die Divergenz ist konstant 6.'], loesung: [{ text: 'Divergenz und Gauß.', latex: '\iiint_V (2 + 3 + 1)\,dV = 6 \cdot 1 = 6' }] }
+  - { art: zahl, grad: 2, aufgabe: 'Berechne mit $A = \frac{1}{2}\oint (x\,dy - y\,dx)$ den Flächeninhalt der Ellipse $x = 3\cos t$, $y = 2\sin t$ mit $0 \le t \le 2\pi$.', ergebnis: '6*pi', toleranz: 0.02, hinweise: ['Bestimme $dx = -3\sin t\,dt$ und $dy = 2\cos t\,dt$.', 'Der Integrand vereinfacht sich mit $\sin^2 t + \cos^2 t = 1$.'], loesung: [{ text: 'Einsetzen.', latex: 'x\,dy - y\,dx = (6\cos^2 t + 6\sin^2 t)\,dt = 6\,dt' }, { text: 'Integrieren.', latex: 'A = \tfrac{1}{2} \int_0^{2\pi} 6\,dt = 6\pi \approx 18{,}85' }], irrtum: '$12\pi$ entsteht, wenn der Faktor $\frac{1}{2}$ fehlt.' }
+  - art: wahl
+    grad: 3
+    aufgabe: 'Für $F = \frac{1}{x^2+y^2}(-y, x)$ ist die Rotation außerhalb des Ursprungs 0, das Integral um den Einheitskreis aber $2\pi$. Warum widerspricht das nicht dem Satz von Green?'
+    hinweise: ['Prüfe die Voraussetzungen des Satzes.', 'Was passiert im Mittelpunkt des Kreises?']
+    antworten: [{ t: 'Das Feld ist im Ursprung nicht definiert, also nicht auf der ganzen Kreisscheibe stetig differenzierbar.', richtig: true, weil: 'Der Satz verlangt ein glattes Feld auf einer Umgebung der ganzen Scheibe. Hier fehlt ein Punkt.' }, { t: 'Der Satz von Green gilt nur für Rechtecke.', weil: 'Er gilt für alle beschränkten Gebiete mit stückweise glattem Rand.' }, { t: 'Der Kreis wurde in der falschen Richtung durchlaufen.', weil: 'Dann käme $-2\pi$ heraus, aber nicht 0.' }]
+    loesung: [{ text: 'Eine Voraussetzung ist verletzt. Auf dem Kreisring $1 \le r \le 2$ gilt der Satz wieder: Äußeres und inneres Randintegral heben sich auf.' }]
+  - { art: ordnen, grad: 2, aufgabe: 'Ordne den Beweis des Satzes von Green für ein Rechteck, soweit er $Q$ betrifft.', teile: ['Schreibe $\iint_D \frac{\partial Q}{\partial x}\,dx\,dy$ mit Fubini als inneres Integral nach $x$ und äußeres nach $y$.', 'Der Hauptsatz macht daraus $\int_c^d (Q(b, y) - Q(a, y))\,dy$.', 'Erkenne darin die Kurvenintegrale über die rechte Kante nach oben und die linke Kante nach unten.', 'Auf den waagerechten Kanten ist $dy = 0$, also ist das schon das ganze Randintegral $\oint Q\,dy$.'], hinweise: ['Beginne beim Flächenintegral.', 'Erst nach dem Hauptsatz stehen Randwerte da.'], loesung: [{ text: 'Fubini, Hauptsatz, senkrechte Kanten, waagerechte Kanten.' }] }
+verbindungen: [{ zu: mehrfachintegrale, warum: 'Dort werden Kurven- und Oberflächenintegrale eingeführt.' }, { zu: integral, warum: 'Der Hauptsatz ist der eindimensionale Fall.' }, { zu: partielle-dgl, warum: 'Wärmeleitung und Strömungen leitet man mit dem Satz von Gauß her.' }, { zu: komplexe-analysis, warum: 'Der Cauchysche Integralsatz folgt für stetig differenzierbare Funktionen aus Green.' }]
+quellen:
+  - { titel: 'OpenStax Calculus Volume 3', url: 'https://openstax.org/details/books/calculus-volume-3', hinweis: 'Englisch, Kapitel über Vektoranalysis.' }
+  - { titel: 'Wikipedia: Satz von Stokes', url: 'https://de.wikipedia.org/wiki/Satz_von_Stokes', hinweis: 'Mit den Spezialfällen Green und Gauß.' }

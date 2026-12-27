@@ -1,0 +1,92 @@
+id: hypothesentest
+titel: Hypothesentests
+fach: stochastik
+stufe: 3
+grad: 3
+teaser: Ist die Münze gezinkt oder war es nur Zufall? Ein Test entscheidet, aber er kann sich irren.
+umfasst: [Nullhypothese, Alternativhypothese, Signifikanzniveau, Ablehnungsbereich, Fehler 1. Art, Fehler 2. Art, p-Wert, einseitiger Test, zweiseitiger Test, Binomialtest, Trennschärfe]
+fragen: ['Wie prüft man, ob eine Münze gezinkt ist?', 'Was bedeutet statistisch signifikant?', 'Was ist der Fehler 1. Art, was der Fehler 2. Art?', 'Was sagt der p-Wert aus?']
+werkzeuge: [hypothesentest, binomial]
+experimente:
+  - { titel: 'Ab wann ist es verdächtig?', werte: { seite: rechts, n: 50, p0: 0.5, p1: 0.65, alpha: 0.05 }, auftrag: 'Eine Münze wird 50 mal geworfen. Ab wie vielen Treffern lehnt der Test „fair“ ab? Wie groß ist der Fehler 1. Art wirklich?', beobachtung: 'Ab 32 Treffern. Der Fehler 1. Art beträgt etwa 3,2 %. Bei 31 Treffern wären es schon etwa 5,9 %, also zu viel.' }
+  - { titel: 'Strenger heißt nicht besser', werte: { seite: rechts, n: 50, p0: 0.5, p1: 0.65, alpha: 0.01 }, auftrag: 'Senke das Niveau auf 1 %. Was passiert mit dem Fehler 2. Art, wenn die Münze in Wahrheit $p = 0{,}65$ hat?', beobachtung: 'Der Test lehnt erst ab 34 Treffern ab. Der Fehler 2. Art steigt von etwa 37,8 % auf etwa 61,1 %. Die gezinkte Münze wird öfter übersehen.' }
+  - { titel: 'Mehr Daten helfen', werte: { seite: rechts, n: 200, p0: 0.5, p1: 0.65, alpha: 0.05 }, auftrag: 'Vergrößere die Stichprobe auf 200. Wie ändern sich beide Fehler?', beobachtung: 'Abgelehnt wird ab 113 Treffern. Der Fehler 1. Art liegt bei etwa 3,8 %, der Fehler 2. Art nur noch bei etwa 0,5 %. Die Verteilungen überlappen kaum.' }
+  - { titel: 'Abweichung nach beiden Seiten', werte: { seite: zweiseitig, n: 50, p0: 0.5, p1: 0.65, alpha: 0.05 }, auftrag: 'Jetzt ist auch „zu wenige Treffer“ verdächtig. Wo beginnt der rechte Teil des Ablehnungsbereichs?', beobachtung: 'Erst bei 33 Treffern, links endet er bei 17. Auf jede Seite entfällt höchstens 2,5 %.' }
+ebenen:
+  einfach: |
+    Ein Freund behauptet, er kann hellsehen und errät Münzwürfe. Bei 10 Würfen liegt er 6 mal richtig. Beweist das etwas?
+    Nein, das passiert auch beim Raten oft. Bei 10 von 10 wäre man schon misstrauisch. Denn das gelingt durch Raten nur etwa einmal in tausend Versuchen.
+    Ein **Test** legt vorher fest, ab wann man nicht mehr an Zufall glaubt. Ganz sicher ist man nie.
+  schule: |
+    - Die **Nullhypothese** $H_0$ ist die Annahme, die man auf die Probe stellt, zum Beispiel $p = 0{,}5$. Die **Alternative** $H_1$ ist das, was man zeigen möchte.
+    - Das **Signifikanzniveau** $\alpha$ legt man vor dem Versuch fest, oft 5 %. So oft darf man $H_0$ höchstens zu Unrecht ablehnen.
+    - Der **Ablehnungsbereich** enthält die Ergebnisse, die unter $H_0$ zusammen höchstens die Wahrscheinlichkeit $\alpha$ haben.
+    - **Fehler 1. Art**: $H_0$ ist wahr und wird abgelehnt.
+    - **Fehler 2. Art**: $H_0$ ist falsch und wird nicht abgelehnt.
+    Liegt das Ergebnis nicht im Ablehnungsbereich, ist $H_0$ **nicht bewiesen**. Die Daten reichen nur nicht aus, um sie zu verwerfen.
+  fortgeschritten: |
+    Der **p-Wert** ist die Wahrscheinlichkeit, unter $H_0$ ein mindestens so extremes Ergebnis zu erhalten wie das beobachtete. Man lehnt ab, wenn er höchstens $\alpha$ ist.
+    Beide Fehler lassen sich bei fester Stichprobe nicht gleichzeitig verkleinern. Nur mehr Daten helfen. Die Wahrscheinlichkeit $1 - \beta$, eine falsche Nullhypothese zu erkennen, heißt **Trennschärfe** (Power). Sie hängt vom wahren Wert ab.
+    Testet man 20 wahre Nullhypothesen unabhängig zum Niveau 5 %, wird mit einer Wahrscheinlichkeit von bis zu $1 - 0{,}95^{20} \approx 64\,\%$ mindestens eine abgelehnt. Wer viel testet, findet immer etwas (**multiples Testen**).
+  universitaet: |
+    Ein Test ist eine messbare Funktion $\phi: \mathcal{X} \to [0,1]$, die jedem Ergebnis eine Ablehnungswahrscheinlichkeit zuordnet. Für $H_0: \theta \in \Theta_0$ heißt $\sup_{\theta \in \Theta_0} \mathbb{E}_\theta[\phi]$ der **Umfang** des Tests, $\theta \mapsto \mathbb{E}_\theta[\phi]$ die **Gütefunktion**.
+    **Lemma von Neyman und Pearson**: Für einfache Hypothesen $\theta_0$ gegen $\theta_1$ hat ein Test, der bei großem Likelihood-Quotienten $\frac{f_1(x)}{f_0(x)} > c$ ablehnt (mit Randomisierung bei Gleichheit), unter allen Tests mit höchstens demselben Umfang maximale Güte.
+    Für Familien mit monotonem Dichtequotienten, etwa $\operatorname{Bin}(n,p)$, ist der einseitige Test sogar gleichmäßig bester Test. Für zweiseitige Alternativen gibt es im Allgemeinen keinen solchen, man beschränkt sich dann auf unverfälschte Tests.
+formeln:
+  - { name: Rechtsseitiger Ablehnungsbereich, latex: 'K = \{k, k+1, \dots, n\} \text{ mit kleinstem } k, \text{ so dass } P_{p_0}(X \ge k) \le \alpha', aussage: 'Man nimmt so viele große Werte wie möglich, ohne das Niveau zu überschreiten.', gilt: 'Für $H_0\colon p \le p_0$ gegen $H_1\colon p > p_0$ mit binomialverteiltem $X$.' }
+  - { name: Fehler 1. Art, latex: 'P_{p_0}(X \in K) \le \alpha', aussage: 'Wahrscheinlichkeit, eine wahre Nullhypothese abzulehnen.', gilt: 'Berechnet mit dem Wert $p_0$ der Nullhypothese.' }
+  - { name: Fehler 2. Art, latex: '\beta = P_{p_1}(X \notin K)', aussage: 'Wahrscheinlichkeit, eine falsche Nullhypothese nicht zu erkennen.', gilt: 'Nur berechenbar, wenn man einen bestimmten wahren Wert $p_1$ annimmt.' }
+beispiele:
+  - titel: Verdächtige Münze
+    gegeben: '20 Würfe, 15 mal Kopf. Man vermutet, dass Kopf zu oft kommt. Niveau 5 %.'
+    gesucht: die Entscheidung des Tests
+    methode: Rechtsseitiger Binomialtest
+    warum: 'Es gibt nur zwei Ausgänge und unabhängige Würfe, also ist die Trefferzahl binomialverteilt. Die Vermutung geht nur in eine Richtung, deshalb einseitig.'
+    schritte:
+      - { text: 'Hypothesen aufstellen.', latex: 'H_0\colon p \le 0{,}5, \qquad H_1\colon p > 0{,}5' }
+      - { text: 'Ablehnungsbereich mit $p_0 = 0{,}5$ suchen.', latex: 'P(X \ge 14) \approx 0{,}058 > 0{,}05, \qquad P(X \ge 15) \approx 0{,}021 \le 0{,}05' }
+      - { text: 'Der Ablehnungsbereich beginnt bei 15.', latex: 'K = \{15, 16, \dots, 20\}' }
+      - { text: 'Das Ergebnis 15 liegt in $K$.', latex: '15 \in K' }
+    ergebnis: 'Man lehnt $H_0$ ab. Eine faire Münze liefert ein so extremes Ergebnis nur in etwa 2,1 % der Fälle. Ein Beweis ist das nicht, ein Irrtum bleibt möglich.'
+beweise:
+  - id: p-wert-ablehnungsbereich
+    titel: p-Wert und Ablehnungsbereich entscheiden gleich
+    satz: 'Beim rechtsseitigen Binomialtest liegt ein Ergebnis $x$ genau dann im Ablehnungsbereich $K = \{k_0, \dots, n\}$, wenn sein p-Wert $P_{p_0}(X \ge x)$ höchstens $\alpha$ ist.'
+    voraussetzungen: ['$X$ nimmt Werte in $\{0, 1, \dots, n\}$ an, $0 < \alpha < 1$.', '$k_0$ ist die kleinste ganze Zahl mit $0 \le k_0 \le n + 1$ und $P_{p_0}(X \ge k_0) \le \alpha$. Für $k_0 = n + 1$ ist $K$ leer.']
+    idee: 'Die Funktion $G(k) = P_{p_0}(X \ge k)$ fällt. Deshalb trennt ein einziger Schwellenwert die kleinen von den großen Wahrscheinlichkeiten.'
+    schritte:
+      - { aussage: 'Die Funktion $G$ ist monoton fallend.', latex: 'G(k) = P_{p_0}(X \ge k) = P_{p_0}(X = k) + G(k+1) \ge G(k+1)', grund: 'Additivität der Wahrscheinlichkeit', warum: 'Das Ereignis $X \ge k$ zerfällt in $X = k$ und $X \ge k+1$. Wahrscheinlichkeiten sind nicht negativ.' }
+      - { aussage: 'Der Schwellenwert $k_0$ existiert.', latex: 'G(n+1) = P_{p_0}(X \ge n+1) = 0 \le \alpha', grund: '$X$ ist höchstens $n$', warum: 'Es gibt also mindestens eine Zahl mit der geforderten Eigenschaft, und unter endlich vielen gibt es eine kleinste.' }
+      - { aussage: 'Ist $x \ge k_0$, so ist der p-Wert höchstens $\alpha$.', latex: 'G(x) \le G(k_0) \le \alpha', grund: 'Schritt 1 und Definition von $k_0$', warum: 'Bei einer fallenden Funktion gehört zum größeren Argument kein größerer Wert.' }
+      - { aussage: 'Ist $x < k_0$, so ist der p-Wert größer als $\alpha$.', latex: 'G(x) > \alpha', grund: 'Minimalität von $k_0$', warum: 'Wäre $G(x) \le \alpha$, so wäre $x$ eine kleinere Zahl mit der geforderten Eigenschaft. Das widerspricht der Wahl von $k_0$.' }
+    schluss: 'Beide Fälle zusammen ergeben die Äquivalenz. Man darf also wahlweise den Ablehnungsbereich bestimmen oder den p-Wert mit $\alpha$ vergleichen.'
+fehler:
+  - { falsch: 'Der p-Wert ist die Wahrscheinlichkeit, dass die Nullhypothese wahr ist.', richtig: 'Er ist die Wahrscheinlichkeit so extremer Daten, falls die Nullhypothese wahr ist. Bedingung und Ereignis sind vertauscht.' }
+  - { falsch: 'Wird $H_0$ nicht abgelehnt, ist sie bewiesen.', richtig: 'Vielleicht war die Stichprobe nur zu klein. Der Fehler 2. Art kann groß sein.' }
+aufgaben:
+  - art: wahl
+    grad: 1
+    aufgabe: 'Ein Medikament wirkt in Wahrheit nicht. Ein Test mit $H_0$ „wirkt nicht“ lehnt $H_0$ trotzdem ab. Was ist passiert?'
+    hinweise: ['Ist $H_0$ hier wahr oder falsch?', 'Wurde $H_0$ abgelehnt?']
+    antworten: [{ t: 'Ein Fehler 1. Art', richtig: true, weil: 'Eine wahre Nullhypothese wurde abgelehnt.' }, { t: 'Ein Fehler 2. Art', weil: 'Dafür müsste $H_0$ falsch sein und beibehalten werden.' }, { t: 'Kein Fehler', weil: 'Die Entscheidung passt nicht zur Wirklichkeit. Das Medikament gilt nun zu Unrecht als wirksam.' }]
+    loesung: [{ text: '$H_0$ ist wahr und wird abgelehnt. Das ist die Definition des Fehlers 1. Art.' }]
+  - { art: zahl, grad: 1, aufgabe: 'Jemand errät 10 von 10 Münzwürfen. Wie groß ist der p-Wert für $H_0\colon p = 0{,}5$ gegen $H_1\colon p > 0{,}5$?', ergebnis: '(1/2)^10', toleranz: 0.0001, hinweise: ['Extremer als 10 von 10 geht nicht.', 'Berechne $P(X = 10)$ für $p = 0{,}5$.'], loesung: [{ text: 'Nur ein Ergebnis ist mindestens so extrem.', latex: 'P(X \ge 10) = \left(\tfrac{1}{2}\right)^{10} = \frac{1}{1024} \approx 0{,}00098' }], irrtum: 'Der p-Wert ist nicht 0. Mit reinem Glück gelingt das etwa einmal in tausend Versuchen.' }
+  - art: schritte
+    grad: 2
+    aufgabe: 'Rechtsseitiger Test mit $n = 10$, $p_0 = 0{,}5$ und $\alpha = 0{,}05$. Bestimme den Ablehnungsbereich.'
+    hinweise: ['Beginne mit den größten Werten und addiere.', '$P(X = 10) = \frac{1}{1024}$, $P(X = 9) = \frac{10}{1024}$, $P(X = 8) = \frac{45}{1024}$.', 'Welche Summe ist zuletzt noch höchstens 0,05?']
+    teile: [{ frage: 'Wie groß ist $P(X \ge 9)$?', ergebnis: '(1+10)/1024', toleranz: 0.0005 }, { frage: 'Wie groß ist $P(X \ge 8)$?', ergebnis: '(1+10+45)/1024', toleranz: 0.0005 }, { frage: 'Ab welcher Trefferzahl wird abgelehnt?', ergebnis: '9' }]
+    loesung: [{ text: 'Von oben addieren.', latex: 'P(X \ge 9) = \frac{11}{1024} \approx 0{,}011, \qquad P(X \ge 8) = \frac{56}{1024} \approx 0{,}055' }, { text: '0,055 ist zu groß, also beginnt der Bereich bei 9.', latex: 'K = \{9, 10\}' }]
+    irrtum: 'Auch wenn 0,055 nur knapp über 0,05 liegt, gehört die 8 nicht dazu. Das Niveau wurde vorher festgelegt.'
+  - { art: text, grad: 1, aufgabe: 'Eine Maschine ist kaputt, aber der Test mit $H_0$ „Maschine in Ordnung“ schlägt nicht an. Wie heißt dieser Fehler?', akzeptiert: ['Fehler 2. Art', 'Fehler zweiter Art', '2. Art', 'zweiter Art', 'Beta-Fehler', 'Fehler der 2. Art', 'Fehler der zweiten Art'], hinweise: ['Die Nullhypothese ist falsch, wurde aber nicht abgelehnt.', 'Es gibt nur zwei Arten von Fehlern.'], loesung: [{ text: 'Eine falsche Nullhypothese wurde beibehalten. Das ist ein Fehler 2. Art.' }] }
+  - { art: ordnen, grad: 1, aufgabe: 'Bringe den Ablauf eines Hypothesentests in die richtige Reihenfolge.', teile: ['Hypothesen $H_0$ und $H_1$ formulieren.', 'Signifikanzniveau und Stichprobenumfang festlegen.', 'Ablehnungsbereich unter $H_0$ berechnen.', 'Stichprobe ziehen.', 'Prüfen, ob das Ergebnis im Ablehnungsbereich liegt, und entscheiden.'], hinweise: ['Die Regeln stehen fest, bevor man die Daten sieht.'], loesung: [{ text: 'Erst Hypothesen und Regeln, dann Daten, dann die Entscheidung. Wer die Regeln nach den Daten wählt, täuscht sich leicht selbst.' }] }
+  - art: wahl
+    grad: 3
+    aufgabe: 'Eine Studie meldet einen p-Wert von 0,03. Welche Aussage ist richtig?'
+    hinweise: ['Der p-Wert wird unter der Annahme berechnet, dass $H_0$ stimmt.', 'Sagt er etwas über die Größe des Effekts?']
+    antworten: [{ t: 'Wäre $H_0$ wahr, käme ein mindestens so extremes Ergebnis mit etwa 3 % Wahrscheinlichkeit vor.', richtig: true, weil: 'Genau so ist der p-Wert definiert.' }, { t: '$H_0$ ist mit 3 % Wahrscheinlichkeit wahr.', weil: 'Dafür bräuchte man eine Vorannahme über $H_0$ und den Satz von Bayes.' }, { t: 'Der Effekt ist groß.', weil: 'Bei sehr großen Stichproben werden auch winzige Effekte signifikant.' }]
+    loesung: [{ text: 'Der p-Wert beschreibt die Daten unter $H_0$, nicht die Hypothese selbst.' }]
+verbindungen: [{ zu: binomialverteilung, warum: 'Sie liefert die Wahrscheinlichkeiten für den Binomialtest.' }, { zu: normalverteilung, warum: 'Für große Stichproben ersetzt sie die Binomialverteilung.' }, { zu: schaetztheorie, warum: 'Konfidenzintervalle und Tests sind zwei Seiten derselben Idee.' }, { zu: bayes-statistik, warum: 'Dort bekommen Hypothesen selbst Wahrscheinlichkeiten.' }]
+quellen:
+  - { titel: 'Wikipedia: Statistischer Test', url: 'https://de.wikipedia.org/wiki/Statistischer_Test', hinweis: 'Überblick mit Beispielen.' }
+  - { titel: 'OpenStax Introductory Statistics 2e', url: 'https://openstax.org/details/books/introductory-statistics-2e', hinweis: 'Englisch, frei zugänglich.' }

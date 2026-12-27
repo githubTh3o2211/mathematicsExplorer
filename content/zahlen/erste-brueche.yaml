@@ -1,0 +1,72 @@
+id: erste-brueche
+titel: Halbe, Viertel, Drittel
+fach: zahlen
+stufe: 1
+grad: 3
+teaser: Ein Drittel Pizza ist mehr als ein Viertel. Warum, siehst du beim Schneiden.
+umfasst: [Hälfte, Viertel, Drittel, Achtel, Teile eines Ganzen, gerecht teilen, Zähler, Nenner, Bruchteile von Mengen]
+fragen: ['Was ist ein Viertel?', 'Warum ist ein Drittel größer als ein Viertel?', 'Was bedeuten die Zahlen oben und unten im Bruch?', 'Wie berechnet man die Hälfte von etwas?']
+werkzeuge: [brueche]
+experimente:
+  - { titel: 'Ein Viertel Pizza', werte: { op: zeigen, z1: 1, n1: 4, bild: kreis }, auftrag: 'In wie viele Stücke ist die Pizza geschnitten? Wie viele sind gefärbt?', beobachtung: 'Es sind 4 gleich große Stücke, eins ist gefärbt. Das ist ein Viertel.' }
+  - { titel: 'Drittel gegen Viertel', werte: { op: vergleichen, z1: 1, n1: 3, z2: 1, n2: 4, bild: kreis }, auftrag: 'Welches Stück ist größer, das Drittel oder das Viertel?', beobachtung: 'Das Drittel. Teilst du mit weniger Kindern, bekommt jedes ein größeres Stück.' }
+  - { titel: 'Ein halb und zwei Viertel', werte: { op: vergleichen, z1: 1, n1: 2, z2: 2, n2: 4, bild: rechteck }, auftrag: 'Vergleiche die gefärbten Teile. Welcher ist größer?', beobachtung: 'Beide sind gleich groß. Zwei Viertel sind genauso viel wie ein Halbes.' }
+ebenen:
+  einfach: |
+    Schneide einen Apfel in 2 gleich große Teile. Jeder Teil ist die **Hälfte**.
+    Schneide eine Pizza in 4 gleich große Teile. Jeder Teil ist ein **Viertel**.
+    Bei 3 gleich großen Teilen ist jeder ein **Drittel**.
+    Wichtig ist: Alle Teile müssen **gleich groß** sein.
+  schule: |
+    So schreibst du ein Viertel: $\frac{1}{4}$.
+    - Unten steht der **Nenner**: In wie viele gleiche Teile ist das Ganze geteilt?
+    - Oben steht der **Zähler**: Wie viele Teile davon nimmst du?
+    $\frac{3}{4}$ heißt also: Teile in 4 gleiche Stücke und nimm 3 davon.
+    Je **größer** der Nenner, desto **kleiner** ist ein einzelnes Stück.
+    Von einer Menge geht es genauso. Ein Viertel von 12 Murmeln: Teile 12 in 4 gleiche Haufen, das sind $12 : 4 = 3$ Murmeln.
+  fortgeschritten: |
+    Ein Bruch hat nur dann eine feste Größe, wenn klar ist, was das **Ganze** ist. Die Hälfte einer kleinen Pizza kann weniger sein als ein Viertel einer riesigen.
+    Verschiedene Brüche können gleich viel sein: $\frac{1}{2} = \frac{2}{4} = \frac{4}{8}$. Man schneidet jedes Stück noch einmal durch, dadurch entstehen doppelt so viele halb so große Stücke.
+    Brüche sind auch Zahlen zwischen den ganzen Zahlen. $\frac{1}{2}$ liegt auf dem Zahlenstrahl genau zwischen 0 und 1. Fünf Viertel, $\frac{5}{4}$, sind mehr als ein Ganzes.
+    Wie man damit rechnet, zeigt die [Bruchrechnung](thema:bruchrechnung).
+  universitaet: |
+    Im Grundschulunterricht treten Brüche in mehreren Bedeutungen auf: als Teil eines Ganzen, als Ergebnis einer Division, als Operator („drei Viertel **von**“) und als Zahl auf dem Zahlenstrahl. Mathematisch sind das verschiedene Blicke auf dasselbe Objekt.
+    Der Stammbruch $\frac{1}{n}$ ist die eindeutige Lösung von $n \cdot x = 1$. In $\mathbb{Z}$ gibt es sie nur für $n = \pm 1$. Der Bruch $\frac{m}{n}$ ist dann $m \cdot \frac{1}{n}$.
+    Die Gleichheit $\frac{1}{2} = \frac{2}{4}$ führt auf eine **Äquivalenzrelation**: Die Paare $(a, b)$ und $(c, d)$ mit $b, d \neq 0$ beschreiben denselben Bruch genau dann, wenn $ad = bc$ gilt. Eine rationale Zahl ist also eine ganze Klasse von Paaren, nicht ein einzelnes Paar.
+    Aus $0 < m < n$ folgt $\frac{1}{n} < \frac{1}{m}$. Der Kehrwert dreht auf den positiven Zahlen die Ordnung um. Genau das ist die Regel „größerer Nenner, kleineres Stück“.
+formeln:
+  - { name: Bruchteil vom Ganzen, latex: '4 \cdot \frac{1}{4} = 1', aussage: 'Vier Viertel sind zusammen wieder das Ganze.', gilt: 'Genauso für 2 Halbe, 3 Drittel und 8 Achtel.' }
+  - { name: Bruchteil einer Menge, latex: '\frac{1}{4} \text{ von } 12 = 12 : 4 = 3', aussage: 'Für ein Viertel teilst du durch 4, für ein Drittel durch 3.', gilt: 'Die Menge muss sich in so viele gleiche Teile zerlegen lassen.' }
+beispiele:
+  - titel: Drei Viertel von 20 Kindern
+    gegeben: 'In einer Klasse sind 20 Kinder. Drei Viertel kommen mit dem Bus.'
+    gesucht: 'Wie viele Kinder kommen mit dem Bus?'
+    methode: Erst ein Viertel bestimmen, dann dreimal nehmen
+    warum: Der Nenner 4 sagt, in wie viele gleiche Gruppen du teilst. Der Zähler 3 sagt, wie viele Gruppen du zählst.
+    schritte:
+      - { text: 'Ein Viertel von 20.', latex: '20 : 4 = 5' }
+      - { text: 'Drei Viertel sind dreimal so viel.', latex: '3 \cdot 5 = 15' }
+    ergebnis: '15 Kinder. Probe: Ein Viertel, also 5 Kinder, kommt nicht mit dem Bus. $15 + 5 = 20$.'
+fehler:
+  - { falsch: 'Ein Viertel ist mehr als ein Drittel, weil 4 größer als 3 ist.', richtig: 'Die untere Zahl sagt, in wie viele Teile geschnitten wird. Bei mehr Teilen ist jedes Stück kleiner.' }
+  - { falsch: 'Wenn ein Kuchen in 2 Teile geschnitten ist, ist jeder Teil eine Hälfte.', richtig: 'Nur wenn beide Teile gleich groß sind. Sonst ist ein Stück größer als die Hälfte und eins kleiner.' }
+aufgaben:
+  - art: wahl
+    grad: 1
+    aufgabe: 'Du teilst eine Tafel Schokolade gerecht. Wann bekommst du das größte Stück?'
+    hinweise: ['Stell dir die Stücke vor.', 'Je mehr Kinder teilen, desto kleiner wird das Stück.']
+    antworten: [{ t: 'Du teilst mit einem Kind und bekommst $\frac{1}{2}$.', richtig: true, weil: 'Bei nur 2 Teilen ist jedes Stück am größten.' }, { t: 'Du teilst mit 2 Kindern und bekommst $\frac{1}{3}$.', weil: 'Ein Drittel ist kleiner als eine Hälfte.' }, { t: 'Du teilst mit 3 Kindern und bekommst $\frac{1}{4}$.', weil: 'Bei 4 Teilen ist jedes Stück hier am kleinsten.' }]
+    loesung: [{ text: 'Weniger Teile bedeuten größere Stücke.', latex: '\frac{1}{2} > \frac{1}{3} > \frac{1}{4}' }]
+  - { art: zahl, grad: 1, aufgabe: 'Wie viele Murmeln sind die Hälfte von 18 Murmeln?', ergebnis: '18/2', hinweise: ['Verteile die Murmeln gerecht auf 2 Kinder.', 'Welche Zahl musst du verdoppeln, um 18 zu bekommen?'], loesung: [{ text: 'Durch 2 teilen.', latex: '18 : 2 = 9' }] }
+  - { art: zahl, grad: 2, aufgabe: 'Eine Pizza hat 8 gleiche Stücke. Ihr esst 3 davon. Welcher Bruch der Pizza bleibt übrig?', ergebnis: '5/8', hinweise: ['Wie viele Stücke liegen noch da?', 'Unten steht, wie viele Stücke es am Anfang waren.'], loesung: [{ text: '8 − 3 = 5 Stücke bleiben. Jedes ist ein Achtel.', latex: '\frac{5}{8}' }], irrtum: '$\frac{3}{8}$ ist der Teil, den ihr gegessen habt.' }
+  - art: schritte
+    grad: 2
+    aufgabe: 'Eine Flasche hat 24 kleine Schlucke. Mara trinkt zwei Drittel.'
+    hinweise: ['Teile zuerst in 3 gleiche Teile.', 'Nimm dann 2 dieser Teile.']
+    teile: [{ frage: 'Wie viele Schlucke sind ein Drittel?', ergebnis: '24/3' }, { frage: 'Wie viele Schlucke sind zwei Drittel?', ergebnis: '24*2/3' }]
+    loesung: [{ text: 'Ein Drittel.', latex: '24 : 3 = 8' }, { text: 'Zwei Drittel.', latex: '2 \cdot 8 = 16' }]
+  - { art: ordnen, grad: 3, aufgabe: 'Ordne von klein nach groß.', teile: ['$\frac{1}{8}$', '$\frac{1}{4}$', '$\frac{1}{2}$', '$\frac{3}{4}$'], hinweise: ['Denke an eine Pizza mit 8 Stücken.', 'Ein Viertel sind 2 Achtel. Wie viele Achtel sind drei Viertel?'], loesung: [{ text: 'In Achteln sind es 1, 2, 4 und 6 Stücke.', latex: '\frac{1}{8} < \frac{1}{4} < \frac{1}{2} < \frac{3}{4}' }], irrtum: 'Die größte Zahl unten bedeutet nicht den größten Bruch.' }
+verbindungen: [{ zu: einmaleins, warum: 'Für einen Bruchteil einer Menge musst du teilen können.' }, { zu: uhr-und-geld, warum: 'Viertelstunden kennst du schon von der Uhr.' }, { zu: bruchrechnung, warum: 'Dort lernst du, mit Brüchen zu rechnen.' }]
+quellen:
+  - { titel: 'Serlo: Mathematik', url: 'https://de.serlo.org/mathe', hinweis: 'Freie Lernplattform auf Deutsch.' }
+  - { titel: 'Wikipedia: Bruchrechnung', url: 'https://de.wikipedia.org/wiki/Bruchrechnung', hinweis: 'Für Lehrkräfte und Neugierige.' }

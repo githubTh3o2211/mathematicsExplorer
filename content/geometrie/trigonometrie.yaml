@@ -1,0 +1,108 @@
+id: trigonometrie
+titel: Sinus, Kosinus, Tangens
+fach: geometrie
+stufe: 2
+grad: 3
+teaser: Ein Winkel und eine Seite reichen, und du kennst das ganze rechtwinklige Dreieck.
+umfasst: [Sinus, Kosinus, Tangens, Gegenkathete, Ankathete, Hypotenuse, Winkelberechnung, Steigungswinkel, trigonometrischer Pythagoras, Sinussatz, Kosinussatz]
+fragen: ['Wann nehme ich Sinus, wann Kosinus, wann Tangens?', 'Wie berechne ich einen Winkel aus zwei Seiten?', 'Was bedeutet die Taste sin⁻¹?', 'Wie misst man die Höhe eines Turms vom Boden aus?']
+werkzeuge: [einheitskreis, dreieck]
+experimente:
+  - { titel: Die schräge Seite ist 1, werte: { winkel: 30, zeige: alle }, auftrag: 'Im Einheitskreis ist die Hypotenuse 1 lang. Lies bei 30° die Gegenkathete ab. Stelle danach 60° ein.', beobachtung: 'Bei 30° ist die Gegenkathete genau halb so lang wie die Hypotenuse, also $\sin 30^\circ = 0{,}5$. Bei 60° tauschen Gegenkathete und Ankathete ihre Längen.' }
+  - { titel: Tangens als Steigung, werte: { winkel: 45, zeige: tan }, auftrag: 'Wie groß ist der Tangens bei 45°? Erhöhe den Winkel langsam bis 80°.', beobachtung: 'Bei 45° sind beide Katheten gleich lang, der Tangens ist 1. Bei 80° ist er schon etwa 5,67. Bei 90° ist er nicht definiert, denn die Ankathete wäre 0.' }
+  - { titel: Nur die Form zählt, werkzeug: dreieck, werte: { linien: hoehen }, auftrag: 'Eine Höhe teilt das Dreieck in zwei rechtwinklige Dreiecke. Zieh an einer Ecke und finde die Höhe als Gegenkathete eines Winkels.', beobachtung: 'Die Höhe auf $c$ ist $b \cdot \sin \alpha$ und zugleich $a \cdot \sin \beta$. So kommt man in jedem Dreieck mit dem Sinus weiter.' }
+ebenen:
+  einfach: |
+    Stell dir eine Rampe vor. Der Winkel am Boden bestimmt, wie steil sie ist. Ist die Rampe doppelt so lang, kommt sie auch doppelt so hoch.
+    Das Verhältnis aus Höhe und Rampenlänge hängt also nur vom Winkel ab. Dieses Verhältnis heißt **Sinus**. Bei 30 Grad ist es ein Halb: Eine 4 Meter lange Rampe kommt 2 Meter hoch.
+  schule: |
+    Im rechtwinkligen Dreieck heißt die Seite gegenüber vom Winkel $\alpha$ **Gegenkathete**, die Kathete am Winkel **Ankathete**. Die **Hypotenuse** liegt gegenüber vom rechten Winkel.
+    - $\sin \alpha = \frac{\text{Gegenkathete}}{\text{Hypotenuse}}$
+    - $\cos \alpha = \frac{\text{Ankathete}}{\text{Hypotenuse}}$
+    - $\tan \alpha = \frac{\text{Gegenkathete}}{\text{Ankathete}}$
+    So gehst du vor: Winkel markieren, Seiten benennen, die Formel mit der bekannten und der gesuchten Größe wählen, umstellen.
+    Suchst du den Winkel, brauchst du die Umkehrung: Aus $\tan \alpha = 0{,}75$ wird $\alpha = \tan^{-1}(0{,}75) \approx 36{,}9^\circ$. Der Taschenrechner muss auf **Grad** stehen (DEG).
+  fortgeschritten: |
+    Die Verhältnisse hängen nur vom Winkel ab, weil alle rechtwinkligen Dreiecke mit demselben spitzen Winkel [ähnlich](thema:aehnlichkeit) sind.
+    Exakte Werte liest man an besonderen Dreiecken ab: $\sin 30^\circ = \frac{1}{2}$, $\sin 45^\circ = \frac{\sqrt{2}}{2}$, $\sin 60^\circ = \frac{\sqrt{3}}{2}$.
+    Für beliebige Dreiecke gelten zwei Sätze.
+    - **Sinussatz**: $\frac{a}{\sin \alpha} = \frac{b}{\sin \beta} = \frac{c}{\sin \gamma}$. Alle drei Quotienten sind gleich dem Durchmesser des Umkreises.
+    - **Kosinussatz**: $c^2 = a^2 + b^2 - 2ab \cos \gamma$. Für $\gamma = 90^\circ$ ist das der Satz des Pythagoras.
+    Vorsicht beim Sinussatz: Zu einem Sinuswert unter 1 gehören zwei Winkel im Dreieck, einer spitz und einer stumpf. Man muss prüfen, welcher passt.
+  universitaet: |
+    Die geometrische Definition gilt nur für $0^\circ < \alpha < 90^\circ$ und setzt ein Winkelmaß voraus. In der Analysis definiert man $\cos$ und $\sin$ deshalb durch Potenzreihen oder als Real- und Imaginärteil von $e^{ix}$ und erhält Funktionen auf ganz $\mathbb{R}$, siehe [Winkelfunktionen](thema:winkelfunktionen).
+    Umgekehrt wird der Winkel zwischen zwei Vektoren $x, y \ne 0$ eines reellen Skalarproduktraums durch $\cos \varphi = \frac{\langle x, y \rangle}{\|x\| \|y\|}$ mit $\varphi \in [0, \pi]$ **definiert**. Das ist sinnvoll, weil die Cauchy-Schwarz-Ungleichung den Bruch auf $[-1, 1]$ beschränkt und der Kosinus $[0, \pi]$ bijektiv auf $[-1, 1]$ abbildet. Der Kosinussatz ist dann die Rechenregel $\|x - y\|^2 = \|x\|^2 + \|y\|^2 - 2 \langle x, y \rangle$.
+    Nach dem **Satz von Niven** sind $0$, $\frac{1}{2}$ und $1$ die einzigen rationalen Sinuswerte zu Winkeln zwischen $0^\circ$ und $90^\circ$ mit rationaler Gradzahl. Fast alle Werte des Taschenrechners sind also gerundet.
+formeln:
+  - { name: Sinus und Kosinus im Dreieck, latex: '\sin \alpha = \frac{\text{Gegenkathete}}{\text{Hypotenuse}}, \qquad \cos \alpha = \frac{\text{Ankathete}}{\text{Hypotenuse}}', aussage: 'Anteil der Hypotenuse, der gegenüber vom Winkel oder an ihm liegt.', gilt: 'Im rechtwinkligen Dreieck für einen spitzen Winkel $\alpha$.' }
+  - { name: Tangens, latex: '\tan \alpha = \frac{\text{Gegenkathete}}{\text{Ankathete}} = \frac{\sin \alpha}{\cos \alpha}', aussage: 'Höhe durch Breite, also die Steigung.', gilt: 'Im rechtwinkligen Dreieck für einen spitzen Winkel $\alpha$.' }
+  - { name: Trigonometrischer Pythagoras, latex: '\sin^2 \alpha + \cos^2 \alpha = 1', aussage: 'Aus dem Sinus folgt der Kosinus und umgekehrt.', gilt: 'Für jeden Winkel. $\sin^2 \alpha$ bedeutet $(\sin \alpha)^2$.' }
+  - { name: Sinussatz, latex: '\frac{a}{\sin \alpha} = \frac{b}{\sin \beta} = \frac{c}{\sin \gamma}', aussage: 'Der längeren Seite liegt der größere Winkel gegenüber, und zwar im Verhältnis der Sinuswerte.', gilt: 'In jedem Dreieck der Ebene.' }
+beispiele:
+  - titel: Die Höhe eines Turms
+    gegeben: '40 m Abstand zum Turm, die Spitze erscheint unter 32° über der Waagerechten, Augenhöhe 1,6 m'
+    gesucht: die Höhe des Turms
+    methode: Tangens im rechtwinkligen Dreieck
+    warum: 'Bekannt ist die Ankathete, gesucht die Gegenkathete. Der Tangens verbindet genau diese beiden.'
+    schritte:
+      - { text: 'Formel aufstellen, $x$ ist die Höhe über dem Auge.', latex: '\tan 32^\circ = \frac{x}{40}' }
+      - { text: 'Nach $x$ auflösen.', latex: 'x = 40 \cdot \tan 32^\circ \approx 24{,}99' }
+      - { text: 'Augenhöhe addieren.', latex: 'h \approx 24{,}99 + 1{,}6 = 26{,}59' }
+    ergebnis: 'Etwa 26,6 m. Bei 45° wäre die Höhe über dem Auge gleich dem Abstand von 40 m. Bei 32° muss es weniger sein, das passt.'
+beweise:
+  - id: trigonometrischer-pythagoras
+    titel: Trigonometrischer Pythagoras
+    satz: 'Für jeden spitzen Winkel $\alpha$ gilt $\sin^2 \alpha + \cos^2 \alpha = 1$.'
+    voraussetzungen: ['$0^\circ < \alpha < 90^\circ$', '$\alpha$ ist ein Winkel in einem rechtwinkligen Dreieck mit Gegenkathete $a$, Ankathete $b$ und Hypotenuse $c$.']
+    idee: 'Die Definitionen einsetzen und den Satz des Pythagoras benutzen.'
+    schritte:
+      - { aussage: 'Zu jedem spitzen Winkel gibt es ein solches Dreieck. Setze die Definitionen ein.', latex: '\sin^2 \alpha + \cos^2 \alpha = \left(\frac{a}{c}\right)^2 + \left(\frac{b}{c}\right)^2', grund: Definition von Sinus und Kosinus, warum: 'Die Werte hängen nicht vom gewählten Dreieck ab, weil alle diese Dreiecke ähnlich sind.' }
+      - { aussage: 'Auf einen Bruch bringen.', latex: '= \frac{a^2 + b^2}{c^2}', grund: Potenz eines Bruchs und gemeinsamer Nenner, warum: 'Beide Brüche haben schon den Nenner $c^2$, und $c$ ist als Länge nicht 0.' }
+      - { aussage: 'Den Zähler ersetzen und kürzen.', latex: '= \frac{c^2}{c^2} = 1', grund: '[Satz des Pythagoras](beweis:pythagoras)', warum: 'Das Dreieck ist rechtwinklig mit der Hypotenuse $c$.' }
+    schluss: 'Am Einheitskreis gilt die Gleichung sogar für alle Winkel, denn dort sind $\cos \alpha$ und $\sin \alpha$ die Koordinaten eines Punktes mit Abstand 1 vom Ursprung.'
+  - id: sinussatz
+    titel: Sinussatz
+    satz: 'In jedem Dreieck mit den Seiten $a$, $b$ und den gegenüberliegenden Winkeln $\alpha$, $\beta$ gilt $\frac{a}{\sin \alpha} = \frac{b}{\sin \beta}$.'
+    voraussetzungen: ['$ABC$ ist ein Dreieck der Ebene.', 'Für stumpfe Winkel ist $\sin \alpha = \sin(180^\circ - \alpha)$ und $\sin 90^\circ = 1$.']
+    idee: 'Die Höhe auf $c$ auf zwei Arten berechnen, einmal vom Winkel $\alpha$ aus und einmal von $\beta$ aus.'
+    schritte:
+      - { aussage: 'Sei $h$ die Höhe von $C$ auf die Gerade $AB$ und zunächst $\alpha$ spitz.', latex: '\sin \alpha = \frac{h}{b} \;\Rightarrow\; h = b \sin \alpha', grund: Definition des Sinus, warum: 'Die Höhe erzeugt ein rechtwinkliges Dreieck mit der Hypotenuse $b$ und der Gegenkathete $h$.' }
+      - { aussage: 'Dieselbe Formel gilt, wenn $\alpha$ stumpf oder ein rechter Winkel ist.', latex: 'h = b \sin(180^\circ - \alpha) = b \sin \alpha', grund: Sinus stumpfer Winkel, warum: 'Bei stumpfem $\alpha$ liegt der Fußpunkt außerhalb, und im rechtwinkligen Dreieck liegt der Nebenwinkel $180^\circ - \alpha$. Bei $\alpha = 90^\circ$ ist $h = b$ und $\sin \alpha = 1$.' }
+      - { aussage: 'Von der anderen Seite betrachtet gilt entsprechend eine zweite Gleichung.', latex: 'h = a \sin \beta', grund: Dasselbe Argument bei $B$, warum: 'Es wird dieselbe Höhe berechnet, diesmal mit der Hypotenuse $a$.' }
+      - { aussage: 'Gleichsetzen und umstellen.', latex: 'b \sin \alpha = a \sin \beta \;\Rightarrow\; \frac{a}{\sin \alpha} = \frac{b}{\sin \beta}', grund: Division durch $\sin \alpha \cdot \sin \beta$, warum: 'Für Winkel zwischen 0° und 180° ist der Sinus positiv, also nicht 0.' }
+    schluss: 'Mit einer anderen Höhe folgt genauso die Gleichheit mit $\frac{c}{\sin \gamma}$.'
+fehler:
+  - { falsch: 'Die Gegenkathete ist immer die Seite $a$.', richtig: 'Sie hängt vom betrachteten Winkel ab. Was für $\alpha$ Gegenkathete ist, ist für $\beta$ Ankathete.' }
+  - { falsch: 'Doppelter Winkel, doppelter Sinus.', richtig: '$\sin 30^\circ = 0{,}5$, aber $\sin 60^\circ \approx 0{,}866$. Der Sinus wächst nicht proportional zum Winkel.' }
+  - { falsch: '$\sin^{-1}(x)$ bedeutet $\frac{1}{\sin x}$.', richtig: 'Auf dem Taschenrechner ist es die Umkehrfunktion Arkussinus. Sie macht aus dem Verhältnis wieder den Winkel.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Eine Rampe ist 10 m lang und um 30° geneigt. Wie viele Meter Höhe überwindet sie?', ergebnis: '10*1/2', einheit: m, hinweise: ['Gesucht ist die Gegenkathete, bekannt die Hypotenuse.', '$\sin 30^\circ = 0{,}5$'], loesung: [{ text: 'Sinus aufstellen und umstellen.', latex: 'h = 10 \cdot \sin 30^\circ = 10 \cdot 0{,}5 = 5' }], irrtum: 'Kommt $-9{,}88$ heraus, steht dein Taschenrechner auf Bogenmaß.' }
+  - { art: zahl, grad: 2, aufgabe: 'In einem rechtwinkligen Dreieck ist die Gegenkathete von $\alpha$ 3 cm und die Ankathete 4 cm lang. Berechne $\alpha$, gerundet auf eine Nachkommastelle.', ergebnis: 'atan(3/4)*180/pi', einheit: °, toleranz: 0.06, hinweise: ['Welche Funktion verbindet die beiden Katheten?', '$\tan \alpha = \frac{3}{4}$, jetzt die Umkehrfunktion anwenden.'], loesung: [{ text: 'Tangens aufstellen.', latex: '\tan \alpha = \frac{3}{4} = 0{,}75' }, { text: 'Umkehrfunktion anwenden.', latex: '\alpha = \tan^{-1}(0{,}75) \approx 36{,}9^\circ' }], irrtum: '53,1° ist der andere spitze Winkel. Er entsteht, wenn man die Katheten vertauscht.' }
+  - art: schritte
+    grad: 2
+    aufgabe: 'Eine 6 m lange Leiter lehnt an einer senkrechten Wand. Der Winkel zum Boden ist 70°. Runde auf zwei Nachkommastellen.'
+    hinweise: ['Die Leiter ist die Hypotenuse.', 'Die Höhe liegt dem Winkel gegenüber, der Abstand zur Wand liegt an ihm.']
+    teile: [{ frage: 'Wie hoch reicht die Leiter?', ergebnis: '6*sin(70*pi/180)', einheit: m, toleranz: 0.006 }, { frage: 'Wie weit steht sie unten von der Wand weg?', ergebnis: '6*cos(70*pi/180)', einheit: m, toleranz: 0.006 }]
+    loesung: [{ text: 'Gegenkathete mit dem Sinus.', latex: 'h = 6 \cdot \sin 70^\circ \approx 5{,}64' }, { text: 'Ankathete mit dem Kosinus.', latex: 'd = 6 \cdot \cos 70^\circ \approx 2{,}05' }, { text: 'Probe mit Pythagoras.', latex: '5{,}64^2 + 2{,}05^2 \approx 36' }]
+  - art: konstruktion
+    grad: 2
+    aufgabe: 'Ziehe $C$ so, dass das Dreieck bei $B$ einen rechten Winkel hat und $\tan \alpha = \frac{1}{2}$ ist. $\alpha$ ist der Winkel bei $A$.'
+    x: [-1, 8]
+    y: [-1, 6]
+    punkte: { A: [0, 0], B: [6, 0], C: [4, 5] }
+    beweglich: [C]
+    strecken: [AB, BC, AC]
+    bedingungen: [{ text: 'Der Winkel bei B ist 90° groß', 'null': '(x_A-x_B)*(x_C-x_B)+(y_A-y_B)*(y_C-y_B)' }, { text: 'Der Tangens von α ist 1/2', 'null': '2*(y_C-y_A)-(x_C-x_A)' }]
+    hinweise: ['Für den rechten Winkel bei $B$ muss $C$ genau über $B$ liegen.', 'Tangens ist Gegenkathete durch Ankathete. Die Ankathete $AB$ ist 6 lang.']
+    loesung: [{ text: 'Gegenkathete berechnen.', latex: '|BC| = 6 \cdot \frac{1}{2} = 3' }, { text: 'Der Punkt ist $C(6 \mid 3)$. Der Winkel $\alpha$ ist etwa 26,6° groß.' }]
+  - { art: formel, grad: 2, aufgabe: 'Ein rechtwinkliges Dreieck hat die Hypotenuse $c$ und den spitzen Winkel $\alpha$. Gib die Ankathete von $\alpha$ an. Schreibe $\alpha$ als alpha.', ergebnis: 'c*cos(alpha)', hinweise: ['Welche Funktion verbindet Ankathete und Hypotenuse?', '$\cos \alpha = \frac{b}{c}$ nach $b$ umstellen.'], loesung: [{ text: 'Kosinus umstellen.', latex: 'b = c \cdot \cos \alpha' }], irrtum: '$\frac{c}{\cos \alpha}$ wäre länger als die Hypotenuse. Das kann keine Kathete sein.' }
+  - art: wahl
+    grad: 2
+    aufgabe: 'Welcher Wert ist genauso groß wie $\sin 25^\circ$?'
+    hinweise: ['Wie groß ist der andere spitze Winkel im Dreieck?', 'Die Gegenkathete des einen Winkels ist die Ankathete des anderen.']
+    antworten: [{ t: '$\cos 65^\circ$', richtig: true, weil: '25° und 65° ergänzen sich zu 90°. Dieselbe Kathete ist einmal Gegenkathete, einmal Ankathete.' }, { t: '$\cos 25^\circ$', weil: 'Sinus und Kosinus sind nur bei 45° gleich.' }, { t: '$\sin 65^\circ$', weil: 'Zum größeren Winkel gehört die längere Gegenkathete.' }, { t: '$\frac{1}{2} \sin 50^\circ$', weil: 'Der Sinus ist nicht proportional zum Winkel.' }]
+    loesung: [{ text: 'Im rechtwinkligen Dreieck ist $\beta = 90^\circ - \alpha$.', latex: '\sin \alpha = \cos(90^\circ - \alpha)' }]
+verbindungen: [{ zu: pythagoras, warum: 'Beide Sätze gehören zum rechtwinkligen Dreieck und ergänzen sich.' }, { zu: aehnlichkeit, warum: 'Weil ähnliche Dreiecke gleiche Verhältnisse haben, hängt der Sinus nur vom Winkel ab.' }, { zu: winkelfunktionen, warum: 'Aus den Verhältnissen werden Funktionen für beliebige Winkel.' }, { zu: skalar-kreuzprodukt, warum: 'Der Kosinus misst Winkel zwischen Vektoren.' }]
+quellen:
+  - { titel: 'Wikipedia: Sinussatz', url: 'https://de.wikipedia.org/wiki/Sinussatz' }
+  - { titel: 'OpenStax Algebra and Trigonometry 2e', url: 'https://openstax.org/details/books/algebra-and-trigonometry-2e', hinweis: 'Englisch, frei zugänglich.' }

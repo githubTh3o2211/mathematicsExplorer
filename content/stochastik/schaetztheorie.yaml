@@ -1,0 +1,100 @@
+id: schaetztheorie
+titel: Schätzen und Konfidenzintervalle
+fach: stochastik
+stufe: 4
+grad: 2
+teaser: Aus einer Handvoll Daten auf das Ganze schließen und dabei sagen können, wie sicher man ist.
+umfasst: [deskriptive Statistik, Stichprobe, Schätzer, Erwartungstreue, Konsistenz, Stichprobenvarianz, Maximum-Likelihood, Likelihood, Konfidenzintervall, Standardfehler, Stichprobenumfang]
+fragen: ['Warum teilt man bei der Varianz durch n − 1?', 'Was bedeutet 95 % Konfidenz genau?', 'Wie viele Leute muss man befragen?', 'Was ist Maximum-Likelihood?']
+werkzeuge: [konfidenz, kennwerte]
+experimente:
+  - { titel: 'Hundert Studien, fünf Irrtümer', werte: { niveau: '95', n: 25 }, auftrag: 'Jede Linie ist das Intervall aus einer eigenen Stichprobe. Wie viele verfehlen den wahren Wert?', beobachtung: 'Auf lange Sicht etwa 5 %. Der wahre Wert steht fest, zufällig ist die Lage der Intervalle. Welches Intervall danebenliegt, weiß man in der Praxis nicht.' }
+  - { titel: 'Sicherheit kostet Breite', werte: { niveau: '80', n: 25 }, auftrag: 'Wechsle von 80 auf 99. Was gewinnst du, was verlierst du?', beobachtung: 'Es verfehlen weniger Intervalle den wahren Wert, dafür sind alle breiter. Bei n = 25 wächst die Breite im Mittel etwa auf das 2,1-Fache.' }
+  - { titel: 'Viermal so viele Daten', werte: { niveau: '95', n: 100 }, auftrag: 'Vergleiche n = 25 mit n = 100. Ändert sich die Trefferquote?', beobachtung: 'Die Trefferquote bleibt bei etwa 95 %. Die Intervalle sind aber nur noch ungefähr halb so breit.' }
+  - { titel: 'Ein Ausreißer', werkzeug: kennwerte, werte: { datensatz: ausreisser, zeige: lage }, auftrag: 'Zieh den Ausreißer nach innen und wieder zurück. Welches Lagemaß folgt ihm?', beobachtung: 'Der Mittelwert wandert mit. Der Median bleibt stehen, solange der Punkt auf derselben Seite von ihm bleibt. Der Median ist robust gegen einzelne extreme Werte.' }
+ebenen:
+  einfach: |
+    Niemand kann alle Menschen befragen. Man fragt einige und schätzt daraus. Eine andere Auswahl hätte ein etwas anderes Ergebnis geliefert.
+    Darum gehört zu jeder guten Schätzung ein **Spielraum**: nicht nur „42 von 100“, sondern „zwischen 32 und 52“. Mehr Befragte machen den Spielraum kleiner.
+  schule: |
+    - **Beschreiben**: Mittelwert $\overline{x}$, Median, Quartile und die Streuung $s$ fassen die Stichprobe zusammen.
+    - **Schätzen**: $\overline{x}$ schätzt den unbekannten Erwartungswert $\mu$, die relative Häufigkeit schätzt eine Wahrscheinlichkeit.
+    - **Unsicherheit angeben**: Bei bekannter Standardabweichung $\sigma$ und normalverteilten Daten überdeckt $\overline{x} \pm 1{,}96\frac{\sigma}{\sqrt{n}}$ den wahren Wert in 95 % aller Stichproben.
+    Ein Konfidenzintervall ist nur so gut wie die Stichprobe. Wurde nicht zufällig ausgewählt, hilft auch ein großes $n$ nicht.
+  fortgeschritten: |
+    Ein **Schätzer** ist eine Funktion der Daten und damit selbst eine Zufallsvariable. Er heißt **erwartungstreu**, wenn er im Mittel den richtigen Wert liefert. Der mittlere quadratische Fehler zerfällt in zwei Teile: $E[(T - \theta)^2] = \operatorname{Var}(T) + (E[T] - \theta)^2$. Ein leicht verzerrter Schätzer mit kleiner Varianz kann also besser sein.
+    Die Abweichungen vom Stichprobenmittel sind kleiner als die vom wahren Erwartungswert, weil $\overline{x}$ gerade die Summe der Abweichungsquadrate minimiert. Der Nenner $n - 1$ gleicht das aus.
+    **Maximum-Likelihood** wählt den Parameter, unter dem die beobachteten Daten am wahrscheinlichsten sind. Meist maximiert man den Logarithmus, denn er macht aus Produkten Summen und ist streng monoton.
+    Ist $\sigma$ unbekannt, ersetzt man es durch $s$ und das Normalquantil durch das der **t-Verteilung** mit $n - 1$ Freiheitsgraden.
+  universitaet: |
+    Ein **statistisches Modell** ist eine Familie $(P_\theta)_{\theta \in \Theta}$ von Verteilungen auf dem Stichprobenraum. Ein Schätzer $T$ für $g(\theta)$ heißt **erwartungstreu**, wenn $E_\theta[T] = g(\theta)$ für alle $\theta \in \Theta$ gilt. Eine Folge $T_n$ heißt **konsistent**, wenn $T_n \to g(\theta)$ in $P_\theta$-Wahrscheinlichkeit für alle $\theta$.
+    Ein **Konfidenzbereich** zum Niveau $1 - \alpha$ ist eine zufällige Menge $C(X)$ mit $P_\theta(g(\theta) \in C(X)) \ge 1 - \alpha$ für alle $\theta$. Zufällig ist $C(X)$, nicht $\theta$.
+    Unter Regularitätsbedingungen gilt die **Cramér-Rao-Schranke**: $\operatorname{Var}_\theta(T) \ge \frac{1}{n I(\theta)}$ für jeden erwartungstreuen Schätzer von $\theta$ aus $n$ unabhängigen Beobachtungen mit Fisher-Information $I(\theta)$. Maximum-Likelihood-Schätzer sind unter solchen Bedingungen konsistent und asymptotisch normal mit genau dieser Varianz.
+    Die Bedingungen sind nötig. Für die Gleichverteilung auf $[0, \theta]$ ist der ML-Schätzer das Maximum der Daten. Er ist verzerrt, $E_\theta[\max_i X_i] = \frac{n}{n+1}\theta$, und nicht asymptotisch normal.
+formeln:
+  - { name: Stichprobenvarianz, latex: 's^2 = \frac{1}{n-1} \sum_{i=1}^{n} (x_i - \overline{x})^2', aussage: 'Erwartungstreue Schätzung der Varianz aus einer Stichprobe.', gilt: 'Für $n \ge 2$ unabhängige, identisch verteilte Beobachtungen mit endlicher Varianz.' }
+  - { name: Konfidenzintervall für den Erwartungswert, latex: '\overline{x} \pm z_{1-\alpha/2} \frac{\sigma}{\sqrt{n}}', aussage: 'Schätzwert plus minus Quantil mal Standardfehler.', gilt: 'Exakt für normalverteilte Daten mit bekanntem $\sigma$, sonst näherungsweise für großes $n$. Für 95 % ist $z_{0{,}975} \approx 1{,}96$.' }
+  - { name: Log-Likelihood, latex: '\ell(\theta) = \sum_{i=1}^{n} \ln f_\theta(x_i)', aussage: 'Der ML-Schätzer ist eine Maximalstelle dieser Funktion.', gilt: 'Für unabhängige Beobachtungen mit Dichte oder Zähldichte $f_\theta$, solange $f_\theta(x_i) > 0$.' }
+beispiele:
+  - titel: Füllt die Maschine richtig ab?
+    gegeben: '25 Packungen wiegen im Mittel 498,6 g. Die Füllmenge ist normalverteilt mit bekannter Standardabweichung 2 g. Der Sollwert ist 500 g.'
+    gesucht: 95-%-Konfidenzintervall für die mittlere Füllmenge
+    methode: Konfidenzintervall mit bekanntem $\sigma$
+    warum: 'Die Daten sind normalverteilt und $\sigma$ ist bekannt. Deshalb ist das Mittel exakt normalverteilt mit Standardabweichung $\frac{\sigma}{\sqrt{n}}$.'
+    schritte:
+      - { text: 'Standardfehler berechnen.', latex: '\frac{\sigma}{\sqrt{n}} = \frac{2}{\sqrt{25}} = 0{,}4' }
+      - { text: 'Halbe Breite des Intervalls.', latex: '1{,}96 \cdot 0{,}4 = 0{,}784' }
+      - { text: 'Grenzen angeben.', latex: '[498{,}6 - 0{,}784;\ 498{,}6 + 0{,}784] = [497{,}816;\ 499{,}384]' }
+    ergebnis: 'Etwa 497,8 g bis 499,4 g. Der Sollwert 500 g liegt außerhalb. Die Daten sprechen also dafür, dass die Maschine zu wenig abfüllt.'
+beweise:
+  - id: stichprobenvarianz-erwartungstreu
+    titel: Warum durch n − 1 geteilt wird
+    satz: 'Für unabhängige, identisch verteilte $X_1, \dots, X_n$ mit $n \ge 2$, Erwartungswert $\mu$ und Varianz $\sigma^2 < \infty$ gilt $E\left[\frac{1}{n-1} \sum_{i=1}^n (X_i - \overline{X})^2\right] = \sigma^2$.'
+    voraussetzungen: ['Die $X_i$ sind unabhängig mit gleichem Erwartungswert $\mu$ und gleicher Varianz $\sigma^2 < \infty$.', '$n \ge 2$ und $\overline{X} = \frac1n \sum_{i=1}^n X_i$']
+    idee: 'Schreibe die Abweichungen vom Stichprobenmittel als Abweichungen vom wahren Erwartungswert minus einen Korrekturterm.'
+    schritte:
+      - { aussage: 'Den Erwartungswert $\mu$ einschieben und ausmultiplizieren.', latex: '\sum_{i=1}^{n} (X_i - \overline{X})^2 = \sum_{i=1}^{n} (X_i - \mu)^2 - 2(\overline{X} - \mu) \sum_{i=1}^{n} (X_i - \mu) + n(\overline{X} - \mu)^2', grund: 'Zweite binomische Formel mit $X_i - \overline{X} = (X_i - \mu) - (\overline{X} - \mu)$', warum: '$\overline{X} - \mu$ hängt nicht von $i$ ab und darf vor die Summe.' }
+      - { aussage: 'Die mittlere Summe ist ein Vielfaches von $\overline{X} - \mu$.', latex: '\sum_{i=1}^{n} (X_i - \mu) = n(\overline{X} - \mu) \;\Rightarrow\; \sum_{i=1}^{n} (X_i - \overline{X})^2 = \sum_{i=1}^{n} (X_i - \mu)^2 - n(\overline{X} - \mu)^2', grund: 'Definition von $\overline{X}$', warum: 'Zusammen ergeben die letzten beiden Terme $-2n + n = -n$ mal $(\overline{X}-\mu)^2$.' }
+      - { aussage: 'Erwartungswert bilden.', latex: 'E\left[\sum_{i=1}^{n} (X_i - \overline{X})^2\right] = n\sigma^2 - n \operatorname{Var}(\overline{X})', grund: 'Linearität des Erwartungswerts und Definition der Varianz', warum: 'Es ist $E[\overline{X}] = \mu$, also $E[(\overline{X} - \mu)^2] = \operatorname{Var}(\overline{X})$.' }
+      - { aussage: 'Die Varianz des Mittels einsetzen.', latex: 'n\sigma^2 - n \cdot \frac{\sigma^2}{n} = (n-1)\,\sigma^2', grund: '$\operatorname{Var}(\overline{X}) = \frac{\sigma^2}{n}$', warum: 'Hier geht die Unabhängigkeit ein, denn nur dann addieren sich die Varianzen sicher.' }
+      - { aussage: 'Durch $n - 1$ teilen.', latex: 'E\left[\frac{1}{n-1}\sum_{i=1}^{n} (X_i - \overline{X})^2\right] = \sigma^2', grund: 'Linearität des Erwartungswerts', warum: '$n - 1 \ne 0$ wegen $n \ge 2$.' }
+    schluss: 'Teilt man durch $n$, unterschätzt man die Varianz im Mittel um den Faktor $\frac{n-1}{n}$. Für die Standardabweichung $s$ gilt die Erwartungstreue übrigens nicht.'
+  - id: ml-schaetzer-bernoulli
+    titel: Die relative Häufigkeit ist der ML-Schätzer
+    satz: 'Bei $n$ unabhängigen Versuchen mit unbekannter Trefferwahrscheinlichkeit $p \in [0,1]$ und $k$ beobachteten Treffern ist $\hat p = \frac{k}{n}$ die eindeutige Maximalstelle der Likelihood.'
+    voraussetzungen: ['$n \ge 1$ unabhängige Bernoulli-Versuche mit demselben $p$', '$k \in \{0, \dots, n\}$ Treffer in einer beobachteten Reihenfolge']
+    idee: 'Bestimme das Monotonieverhalten der Log-Likelihood. Ihre Ableitung wechselt genau bei $\frac{k}{n}$ das Vorzeichen.'
+    schritte:
+      - { aussage: 'Likelihood aufstellen.', latex: 'L(p) = p^{k} (1-p)^{n-k}', grund: 'Produktregel für unabhängige Ereignisse', warum: 'Jeder Treffer trägt den Faktor $p$ bei, jede Niete den Faktor $1-p$.' }
+      - { aussage: 'Randfälle zuerst.', latex: 'k = 0:\ L(p) = (1-p)^n, \qquad k = n:\ L(p) = p^n', grund: 'Strenge Monotonie der Potenzfunktionen auf $[0,1]$', warum: 'Im ersten Fall ist das Maximum genau bei $p = 0$, im zweiten genau bei $p = 1$. Beides ist $\frac{k}{n}$.' }
+      - { aussage: 'Sei nun $0 < k < n$. Dann genügt es, $\ln L$ auf $(0,1)$ zu betrachten.', latex: '\ell(p) = k \ln p + (n-k) \ln(1-p)', grund: 'Der Logarithmus ist streng monoton wachsend', warum: 'Wegen $L(0) = L(1) = 0$ und $L > 0$ dazwischen liegt kein Maximum am Rand.' }
+      - { aussage: 'Ableiten und zusammenfassen.', latex: '\ell''(p) = \frac{k}{p} - \frac{n-k}{1-p} = \frac{k - np}{p(1-p)}', grund: 'Ableitung des Logarithmus und Kettenregel', warum: '$\ell$ ist auf $(0,1)$ differenzierbar.' }
+      - { aussage: 'Das Vorzeichen ablesen.', latex: '\ell''(p) > 0 \text{ für } p < \tfrac{k}{n}, \qquad \ell''(p) < 0 \text{ für } p > \tfrac{k}{n}', grund: 'Monotoniekriterium', warum: 'Der Nenner $p(1-p)$ ist positiv, also entscheidet der Zähler $k - np$.' }
+    schluss: '$\ell$ wächst bis $\frac{k}{n}$ und fällt danach. Also ist $\hat p = \frac{k}{n}$ die einzige Maximalstelle. Der Schätzer ist auch erwartungstreu, denn der Erwartungswert der Trefferzahl ist $np$.'
+fehler:
+  - { falsch: 'Der wahre Wert liegt mit 95 % Wahrscheinlichkeit in diesem berechneten Intervall.', richtig: 'Nach der Rechnung ist nichts mehr zufällig: Der feste Wert liegt darin oder nicht. Die 95 % beschreiben das Verfahren, also den Anteil der Treffer bei vielen Stichproben.' }
+  - { falsch: 'In einem 95-%-Konfidenzintervall liegen 95 % der Daten.', richtig: 'Das Intervall gehört zum Mittelwert, nicht zu Einzelwerten. Mit wachsendem $n$ wird es beliebig schmal, die Daten streuen aber weiter wie zuvor.' }
+  - { falsch: 'Die Likelihood ist die Wahrscheinlichkeit, dass der Parameter stimmt.', richtig: 'Sie ist die Wahrscheinlichkeit (oder Dichte) der Daten bei festem Parameter. Als Funktion des Parameters ergibt sie zusammen nicht 1.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Berechne die Stichprobenvarianz $s^2$ der Werte 3, 5 und 10.', ergebnis: '((3-6)^2+(5-6)^2+(10-6)^2)/2', hinweise: ['Wie groß ist der Mittelwert?', 'Der Mittelwert ist 6. Addiere die Quadrate der Abweichungen.', 'Teile durch $n - 1 = 2$.'], loesung: [{ text: 'Mittelwert.', latex: '\overline{x} = \frac{18}{3} = 6' }, { text: 'Quadratsumme durch $n - 1$.', latex: 's^2 = \frac{9 + 1 + 16}{2} = 13' }], irrtum: 'Wer durch 3 teilt, erhält etwa 8,67. Das ist die Varianz der drei Zahlen selbst, nicht die Schätzung für die Grundgesamtheit.' }
+  - { art: zahl, grad: 2, aufgabe: 'Die Standardabweichung einer normalverteilten Größe ist 10. Wie viele Messungen braucht man mindestens, damit das 95-%-Konfidenzintervall höchstens 1 nach jeder Seite reicht? Rechne mit 1,96.', ergebnis: 'ceil((1,96*10/1)^2)', hinweise: ['Die halbe Breite ist $1{,}96 \cdot \frac{10}{\sqrt{n}}$.', 'Löse $\frac{19{,}6}{\sqrt n} \le 1$ nach $n$ auf und runde auf.'], loesung: [{ text: 'Bedingung aufstellen.', latex: '1{,}96 \cdot \frac{10}{\sqrt{n}} \le 1 \;\Leftrightarrow\; \sqrt{n} \ge 19{,}6' }, { text: 'Quadrieren und aufrunden.', latex: 'n \ge 384{,}16 \;\Rightarrow\; n = 385' }], irrtum: 'Mit 384 ist die Bedingung knapp verletzt. Hier wird immer aufgerundet.' }
+  - art: wahl
+    grad: 2
+    aufgabe: 'Eine Studie nennt das 95-%-Konfidenzintervall $[2{,}1;\ 3{,}4]$ für $\mu$. Welche Aussage ist richtig?'
+    hinweise: ['Was ist hier zufällig, der Parameter oder das Intervall?']
+    antworten: [{ t: 'Das Verfahren liefert in etwa 95 % aller Stichproben ein Intervall, das $\mu$ enthält.', richtig: true, weil: 'Genau das ist die Definition des Konfidenzniveaus.' }, { t: '$\mu$ liegt mit Wahrscheinlichkeit 0,95 zwischen 2,1 und 3,4.', weil: '$\mu$ ist eine feste Zahl. Eine solche Aussage braucht eine Vorverteilung wie in der Bayes-Statistik.' }, { t: '95 % aller Messwerte liegen zwischen 2,1 und 3,4.', weil: 'Das Intervall beschreibt die Unsicherheit über den Mittelwert, nicht die Streuung der Werte.' }, { t: 'Eine Wiederholung liefert mit 95 % dasselbe Intervall.', weil: 'Jede Stichprobe liefert ein anderes Intervall.' }]
+    loesung: [{ text: 'Die Wahrscheinlichkeit gehört zum Verfahren.', latex: 'P_\mu\left(\mu \in C(X)\right) \ge 0{,}95 \text{ für jedes } \mu' }]
+  - { art: formel, grad: 3, aufgabe: 'Wartezeiten sind exponentialverteilt mit Dichte $\lambda e^{-\lambda x}$ für $x \ge 0$. Beobachtet wurden $n$ unabhängige Zeiten mit der Summe $s > 0$. Gib den ML-Schätzer für $\lambda$ als Ausdruck in $n$ und $s$ an.', ergebnis: 'n/s', hinweise: ['Die Likelihood ist $\lambda^n e^{-\lambda s}$.', 'Logarithmieren: $\ell(\lambda) = n \ln \lambda - \lambda s$.', 'Setze die Ableitung $\frac{n}{\lambda} - s$ gleich 0.'], loesung: [{ text: 'Log-Likelihood.', latex: '\ell(\lambda) = n \ln \lambda - \lambda s' }, { text: 'Die Ableitung ist erst positiv, dann negativ, mit Nullstelle', latex: '\ell''(\lambda) = \frac{n}{\lambda} - s = 0 \;\Leftrightarrow\; \lambda = \frac{n}{s}' }], irrtum: '$\frac{s}{n}$ ist die mittlere Wartezeit. Die Rate ist ihr Kehrwert.' }
+  - art: schritte
+    grad: 2
+    aufgabe: 'Von 400 zufällig Befragten stimmen 120 zu. Bestimme ein genähertes 95-%-Konfidenzintervall für den Anteil $p$. Rechne mit 1,96.'
+    hinweise: ['Schätze $p$ durch die relative Häufigkeit.', 'Der geschätzte Standardfehler ist $\sqrt{\frac{\hat p (1-\hat p)}{n}}$.']
+    teile: [{ frage: 'Wie groß ist $\hat p$?', ergebnis: '120/400' }, { frage: 'Wie groß ist der Standardfehler (auf vier Nachkommastellen)?', ergebnis: 'sqrt(0,3*0,7/400)', toleranz: 0.0002 }, { frage: 'Wie groß ist die untere Grenze (auf drei Nachkommastellen)?', ergebnis: '0,3-1,96*sqrt(0,3*0,7/400)', toleranz: 0.002 }]
+    loesung: [{ text: 'Schätzwert.', latex: '\hat p = \frac{120}{400} = 0{,}3' }, { text: 'Standardfehler.', latex: '\sqrt{\frac{0{,}3 \cdot 0{,}7}{400}} \approx 0{,}0229' }, { text: 'Intervall.', latex: '0{,}3 \pm 1{,}96 \cdot 0{,}0229 \approx [0{,}255;\ 0{,}345]' }]
+    irrtum: 'Wer den Faktor $\frac{1}{\sqrt{n}}$ vergisst, erhält ein Intervall, das über 1 hinausreicht.'
+  - { art: ordnen, grad: 2, aufgabe: 'Ordne den Beweis, dass $\frac{1}{n-1}\sum (X_i - \overline{X})^2$ erwartungstreu für $\sigma^2$ ist.', teile: ['$X_i - \overline{X} = (X_i - \mu) - (\overline{X} - \mu)$ schreiben und quadrieren', 'Summieren: $\sum (X_i - \overline{X})^2 = \sum (X_i - \mu)^2 - n(\overline{X} - \mu)^2$', 'Erwartungswert bilden: $n \sigma^2 - n \operatorname{Var}(\overline{X})$', '$\operatorname{Var}(\overline{X}) = \frac{\sigma^2}{n}$ einsetzen: $(n-1)\sigma^2$', 'Durch $n - 1$ teilen'], hinweise: ['Erst reine Algebra, dann Erwartungswerte.'], loesung: [{ text: 'Umformen, summieren, Erwartungswert bilden, Varianz des Mittels einsetzen, teilen.' }] }
+verbindungen: [{ zu: kennwerte, warum: 'Mittelwert, Median und Streuung beschreiben die Stichprobe.' }, { zu: grenzwertsaetze, warum: 'Der Zentrale Grenzwertsatz rechtfertigt die Intervalle für großes n.' }, { zu: hypothesentest, warum: 'Ein Wert wird genau dann verworfen, wenn er außerhalb des passenden Konfidenzintervalls liegt.' }, { zu: bayes-statistik, warum: 'Dort ist der Parameter selbst zufällig, und Intervalle bekommen eine andere Bedeutung.' }]
+quellen:
+  - { titel: 'OpenStax Introductory Statistics 2e', url: 'https://openstax.org/details/books/introductory-statistics-2e', hinweis: 'Englisch, frei zugänglich.' }
+  - { titel: 'Wikipedia: Konfidenzintervall', url: 'https://de.wikipedia.org/wiki/Konfidenzintervall' }
+  - { titel: 'Wikipedia: Maximum-Likelihood-Methode', url: 'https://de.wikipedia.org/wiki/Maximum-Likelihood-Methode' }

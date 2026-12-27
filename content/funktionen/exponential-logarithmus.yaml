@@ -1,0 +1,88 @@
+id: exponential-logarithmus
+titel: Exponentialfunktion und Logarithmus
+fach: funktionen
+stufe: 3
+grad: 2
+teaser: Es gibt genau eine Zahl, bei der Wachstum und Bestand zusammenfallen. Sie heißt e.
+umfasst: [natürliche Exponentialfunktion, eulersche Zahl, Logarithmus, natürlicher Logarithmus, Logarithmengesetze, Basiswechsel, Exponentialgleichung, Halbwertszeit, Verdopplungszeit, radioaktiver Zerfall]
+fragen: ['Was ist ein Logarithmus?', 'Warum ist die Zahl e so besonders?', 'Wie löst man eine Gleichung, bei der das x oben steht?', 'Wie berechnet man eine Halbwertszeit?']
+werkzeuge: [funktionen, gleichung]
+experimente:
+  - { titel: Umkehren heißt spiegeln, werte: { f: 'e^x', g: 'ln(x)', h: 'x', punkte: false }, auftrag: 'Vergleiche den Punkt $(0 \mid 1)$ auf der gelben Kurve mit dem Punkt $(1 \mid 0)$ auf der blauen. Was macht die Gerade?', beobachtung: 'Die Kurven sind Spiegelbilder an der Geraden $y = x$. Der Logarithmus vertauscht Eingabe und Ausgabe der Exponentialfunktion.' }
+  - { titel: Auf der Suche nach e, werte: { f: 'a^x', a: 2, ableitung: true, punkte: false }, auftrag: 'Die gestrichelte Kurve ist die Ableitung. Für welches $a$ liegt sie auf der Funktion?', beobachtung: 'Bei $a = 2$ liegt sie darunter, bei $a = 3$ knapp darüber. Dazwischen, bei $a \approx 2{,}7$, fallen beide fast zusammen. Exakt passiert das nur für $e = 2{,}71828\ldots$' }
+  - { titel: Halbwertszeit ablesen, werte: { f: '4*0,5^(x/2)', g: '2', punkte: true }, auftrag: 'Vom Stoff sind anfangs 4 g da, $x$ zählt Tage. Wann ist nur noch die Hälfte übrig? Und wann ein Viertel?', beobachtung: 'Nach 2 Tagen sind es 2 g, nach weiteren 2 Tagen 1 g. Jede Halbierung dauert gleich lang, egal wie viel noch da ist.' }
+  - { titel: Das x steht oben, werkzeug: gleichung, werte: { gleichung: '3*2^x = 48' }, auftrag: 'Welche Schritte holen das $x$ aus der Hochzahl herunter?', beobachtung: 'Erst durch 3 teilen, dann logarithmieren. Aus $2^x = 16$ folgt $x = \log_2 16 = 4$.' }
+ebenen:
+  einfach: |
+    Du faltest ein Blatt Papier. Nach einmal Falten sind es 2 Lagen, dann 4, 8, 16. Die Frage „Wie viele Lagen sind es nach 5-mal Falten?“ beantwortet die **Potenz**: 32.
+    Die umgekehrte Frage lautet: „Wie oft muss ich falten, bis es 32 Lagen sind?“ Diese Frage beantwortet der **Logarithmus**. Er sucht die Hochzahl.
+  schule: |
+    Der **Logarithmus** $\log_a(b)$ ist die Zahl, mit der man $a$ potenzieren muss, um $b$ zu erhalten. Beispiel: $\log_2(8) = 3$, denn $2^3 = 8$.
+    Die Basis $e \approx 2{,}718$ gehört zum **natürlichen Logarithmus** $\ln$. Es gilt $\ln(e^x) = x$ und $e^{\ln x} = x$ für $x > 0$.
+    Aus den Potenzgesetzen werden die **Logarithmengesetze**: Aus Mal wird Plus, aus Geteilt wird Minus, aus Hoch wird Mal. Hier steht der [Beweis](beweis:logarithmengesetze).
+    Steht die Unbekannte in der Hochzahl, isolierst du die Potenz und logarithmierst beide Seiten: $a^x = b$ ergibt $x = \frac{\ln b}{\ln a}$.
+    Wachstum und Zerfall schreibt man als $f(t) = f(0) \cdot e^{kt}$. Für $k > 0$ ist die **Verdopplungszeit** $\frac{\ln 2}{k}$, für $k < 0$ die **Halbwertszeit** $\frac{\ln 2}{|k|}$.
+  fortgeschritten: |
+    Die Besonderheit von $e$: Die Funktion $e^x$ ist ihre eigene [Ableitung](thema:ableitung). Für jede andere Basis kommt ein Faktor dazu, $(a^x)' = \ln(a) \cdot a^x$. Deshalb beschreibt man Vorgänge, deren Änderung proportional zum Bestand ist, mit $e^{kt}$.
+    Die Zahl $e$ ist der Grenzwert von $\left(1 + \frac{1}{n}\right)^n$. So viel wird aus einem Euro bei 100 % Jahreszins, wenn man die Zinsen immer öfter gutschreibt.
+    Es ist $(\ln x)' = \frac{1}{x}$ für $x > 0$. Der Logarithmus wächst also immer langsamer, aber über jede Grenze. Er wächst langsamer als jede Potenz $x^r$ mit $r > 0$.
+    **Logarithmische Skalen** machen aus Faktoren gleiche Abstände. pH-Wert, Dezibel und Erdbebenmagnituden arbeiten so: Eine Einheit mehr beim pH-Wert bedeutet ein Zehntel der Konzentration.
+  universitaet: |
+    Man definiert $\exp(x) := \sum_{k=0}^{\infty} \frac{x^k}{k!}$. Die Reihe konvergiert für alle $x \in \mathbb{R}$, sogar für $x \in \mathbb{C}$, absolut. Aus dem Cauchy-Produkt folgt $\exp(x + y) = \exp(x) \exp(y)$. Auf $\mathbb{R}$ ist $\exp$ streng monoton wachsend mit Bild $(0, \infty)$, die Umkehrfunktion ist $\ln \colon (0, \infty) \to \mathbb{R}$.
+    $\exp$ ist die einzige differenzierbare Funktion mit $f' = f$ und $f(0) = 1$: Für eine weitere Lösung $g$ hat $g(x)\exp(-x)$ die Ableitung 0 und ist damit konstant 1.
+    Im Komplexen ist $\exp$ periodisch mit der Periode $2\pi i$ und daher nicht injektiv. Einen stetigen Logarithmus auf ganz $\mathbb{C} \setminus \{0\}$ gibt es nicht. Man wählt einen Zweig, etwa auf der längs der negativen reellen Achse geschlitzten Ebene. Die Regel $\ln(zw) = \ln z + \ln w$ gilt dann nur bis auf Vielfache von $2\pi i$. Mehr dazu in der [komplexen Analysis](thema:komplexe-analysis).
+formeln:
+  - { name: Definition des Logarithmus, latex: '\log_a(b) = x \;\Leftrightarrow\; a^x = b', aussage: 'Der Logarithmus ist die gesuchte Hochzahl.', gilt: 'Für $a > 0$, $a \ne 1$ und $b > 0$.' }
+  - { name: Logarithmengesetze, latex: '\log_a(uv) = \log_a u + \log_a v, \qquad \log_a(u^r) = r \log_a u', aussage: 'Aus einem Produkt wird eine Summe, aus einer Hochzahl ein Faktor.', gilt: 'Für $u, v > 0$, $r \in \mathbb{R}$, $a > 0$ und $a \ne 1$.' }
+  - { name: Basiswechsel, latex: '\log_a(b) = \frac{\ln b}{\ln a}', aussage: 'Mit $\ln$ lässt sich jeder Logarithmus berechnen.', gilt: 'Für $a > 0$, $a \ne 1$ und $b > 0$.' }
+  - { name: Halbwertszeit und Verdopplungszeit, latex: 'T = \frac{\ln 2}{|k|}', aussage: 'So lange dauert jede Halbierung oder Verdopplung.', gilt: 'Für $f(t) = f(0)\,e^{kt}$ mit $k \ne 0$. Halbierung bei $k < 0$, Verdopplung bei $k > 0$.' }
+beispiele:
+  - titel: Wie alt ist das Holz?
+    gegeben: 'Kohlenstoff-14 hat eine Halbwertszeit von etwa 5730 Jahren. In einem Holzstück sind noch 30 % der ursprünglichen Menge.'
+    gesucht: das ungefähre Alter
+    methode: Zerfallsgleichung aufstellen und logarithmieren
+    warum: 'Die gesuchte Zeit steht in der Hochzahl. Nur der Logarithmus holt sie herunter.'
+    schritte:
+      - { text: 'Zerfall mit der Halbwertszeit schreiben.', latex: '0{,}5^{t/5730} = 0{,}3' }
+      - { text: 'Beide Seiten logarithmieren.', latex: '\frac{t}{5730} \cdot \ln 0{,}5 = \ln 0{,}3' }
+      - { text: 'Nach $t$ auflösen.', latex: 't = 5730 \cdot \frac{\ln 0{,}3}{\ln 0{,}5} \approx 5730 \cdot 1{,}737 \approx 9953' }
+    ergebnis: 'Rund 10 000 Jahre. Das liegt zwischen einer Halbwertszeit (50 % übrig) und zwei Halbwertszeiten (25 % übrig), näher an der zweiten.'
+beweise:
+  - id: logarithmengesetze
+    titel: Logarithmengesetze
+    satz: 'Für $a > 0$ mit $a \ne 1$, $u, v > 0$ und $r \in \mathbb{R}$ gilt $\log_a(uv) = \log_a u + \log_a v$ und $\log_a(u^r) = r \log_a u$.'
+    voraussetzungen: ['$a > 0$, $a \ne 1$ und $u, v > 0$, damit alle Logarithmen definiert sind.', 'Die Potenzgesetze für reelle Hochzahlen gelten.', 'Zu jedem $b > 0$ gibt es genau eine Zahl $x$ mit $a^x = b$.']
+    idee: 'Die Zahlen $u$ und $v$ als Potenzen von $a$ schreiben und die Potenzgesetze anwenden.'
+    schritte:
+      - { aussage: 'Setze $x := \log_a u$ und $y := \log_a v$.', latex: 'u = a^x, \qquad v = a^y', grund: Definition des Logarithmus, warum: '$u$ und $v$ sind positiv, also existieren beide Logarithmen.' }
+      - { aussage: 'Multipliziere die beiden Gleichungen.', latex: 'uv = a^x \cdot a^y = a^{x+y}', grund: 'Potenzgesetz $a^x a^y = a^{x+y}$', warum: 'Gleiche Basis $a > 0$, daher gilt das Gesetz für alle reellen Hochzahlen.' }
+      - { aussage: 'Lies die Hochzahl ab.', latex: '\log_a(uv) = x + y = \log_a u + \log_a v', grund: Definition des Logarithmus, warum: 'Die Hochzahl zu $uv$ ist eindeutig bestimmt, also muss sie $x + y$ sein.' }
+      - { aussage: 'Potenziere die erste Gleichung mit $r$.', latex: 'u^r = (a^x)^r = a^{rx}', grund: 'Potenzgesetz $(a^x)^r = a^{rx}$', warum: 'Die Basis ist positiv, $r$ darf jede reelle Zahl sein.' }
+      - { aussage: 'Lies wieder die Hochzahl ab.', latex: '\log_a(u^r) = rx = r \log_a u', grund: Definition des Logarithmus, warum: 'Auch hier ist die Hochzahl eindeutig.' }
+    schluss: 'Mit $r = -1$ folgt auch die Regel für Quotienten: $\log_a \frac{u}{v} = \log_a u - \log_a v$.'
+fehler:
+  - { falsch: '$\ln(a + b) = \ln a + \ln b$', richtig: 'Das Gesetz gilt für Produkte. Schon $\ln(1 + 1) = \ln 2 \approx 0{,}69$, aber $\ln 1 + \ln 1 = 0$.' }
+  - { falsch: 'Nach zwei Halbwertszeiten ist alles weg.', richtig: 'Jedes Mal halbiert sich der Rest. Nach zwei Halbwertszeiten ist noch ein Viertel da.' }
+  - { falsch: 'Der Logarithmus einer Zahl zwischen 0 und 1 ist nicht definiert.', richtig: 'Er ist für eine Basis größer als 1 negativ: $\log_{10}(0{,}01) = -2$. Nicht definiert ist er für 0 und negative Zahlen.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Berechne $\log_2(32)$ ohne Taschenrechner.', ergebnis: 'log(2; 32)', hinweise: ['2 hoch wie viel ergibt 32?', '2, 4, 8, 16, 32. Zähle die Verdopplungen.'], loesung: [{ text: 'Als Potenz schreiben.', latex: '2^5 = 32 \;\Rightarrow\; \log_2(32) = 5' }], irrtum: '16 entsteht beim Teilen durch 2. Gesucht ist aber die Hochzahl.' }
+  - art: wahl
+    grad: 1
+    aufgabe: 'Welche Umformung ist für $a, b > 0$ immer richtig?'
+    hinweise: ['Aus welcher Rechenart wird beim Logarithmieren Plus?', 'Teste die Antworten mit $a = b = 1$ oder $a = b = e$.']
+    antworten: [{ t: '$\ln(ab) = \ln a + \ln b$', richtig: true, weil: 'Das ist das Logarithmengesetz für Produkte.' }, { t: '$\ln(a + b) = \ln a \cdot \ln b$', weil: 'Für $a = b = 1$ steht links $\ln 2$ und rechts 0.' }, { t: '$\ln(ab) = \ln a \cdot \ln b$', weil: 'Für $a = b = e$ steht links 2 und rechts 1.' }, { t: '$\frac{\ln a}{\ln b} = \ln a - \ln b$', weil: 'Die Differenz gehört zu $\ln \frac{a}{b}$, nicht zum Quotienten der Logarithmen.' }]
+    loesung: [{ text: 'Mal wird beim Logarithmieren zu Plus.', latex: '\ln(ab) = \ln a + \ln b' }]
+  - { art: zahl, grad: 2, aufgabe: 'Löse $e^{2x} = 9$. Runde auf zwei Nachkommastellen.', ergebnis: 'ln(9)/2', toleranz: 0.006, hinweise: ['Wende auf beiden Seiten $\ln$ an.', '$2x = \ln 9$'], loesung: [{ text: 'Logarithmieren und durch 2 teilen.', latex: 'x = \frac{\ln 9}{2} = \ln 3 \approx 1{,}10' }], irrtum: '$\ln 4{,}5 \approx 1{,}50$ entsteht, wenn man 9 schon vor dem Logarithmieren halbiert.' }
+  - art: schritte
+    grad: 2
+    aufgabe: 'Ein Kapital wird mit 5 % im Jahr verzinst, die Zinsen bleiben auf dem Konto. Wann hat es sich verdoppelt?'
+    hinweise: ['5 % mehr bedeutet mal 1,05.', 'Löse $1{,}05^t = 2$.', '$t = \frac{\ln 2}{\ln 1{,}05}$']
+    teile: [{ frage: 'Mit welchem Faktor wächst das Kapital jedes Jahr?', ergebnis: '1,05' }, { frage: 'Welche Lösung hat $1{,}05^t = 2$? Runde auf eine Nachkommastelle.', ergebnis: 'ln(2)/ln(1,05)', toleranz: 0.06 }, { frage: 'Nach wie vielen vollen Jahren ist es zum ersten Mal mindestens doppelt so groß?', ergebnis: '15', einheit: Jahre }]
+    loesung: [{ text: 'Gleichung aufstellen und logarithmieren.', latex: '1{,}05^t = 2 \;\Rightarrow\; t = \frac{\ln 2}{\ln 1{,}05} \approx 14{,}2' }, { text: 'Zinsen gibt es einmal im Jahr, also aufrunden auf 15.', latex: '1{,}05^{14} \approx 1{,}98, \qquad 1{,}05^{15} \approx 2{,}08' }]
+    irrtum: '20 Jahre wären es ohne Zinseszins.'
+  - { art: formel, grad: 2, aufgabe: 'Fasse für $x > 0$ zu einem möglichst einfachen Term zusammen: $\ln(x^3) - \ln(x) + \ln(1)$.', ergebnis: '2ln(x)', hinweise: ['Hol die Hochzahl nach vorn.', 'Wie groß ist $\ln 1$?'], loesung: [{ text: 'Gesetz für Potenzen und $\ln 1 = 0$.', latex: '3 \ln x - \ln x + 0 = 2 \ln x' }] }
+  - { art: ordnen, grad: 2, aufgabe: 'Ordne den Beweis von $\log_a(uv) = \log_a u + \log_a v$.', teile: ['Setze $x = \log_a u$ und $y = \log_a v$.', 'Nach Definition ist $u = a^x$ und $v = a^y$.', 'Also ist $uv = a^x \cdot a^y = a^{x+y}$.', 'Nach Definition ist $\log_a(uv) = x + y$.', 'Einsetzen ergibt $\log_a(uv) = \log_a u + \log_a v$.'], hinweise: ['Zuerst bekommen die beiden Logarithmen kurze Namen.'], loesung: [{ text: 'Namen vergeben, als Potenzen schreiben, multiplizieren, Hochzahl ablesen, Namen wieder ersetzen.' }] }
+verbindungen: [{ zu: potenz-exponential, warum: 'Dort beginnt das exponentielle Wachstum mit einfachen Basen.' }, { zu: ableitung, warum: '$e^x$ ist die Funktion, die beim Ableiten gleich bleibt.' }, { zu: folgen-grenzwerte, warum: 'Die Zahl $e$ ist ein Grenzwert.' }, { zu: differentialgleichungen, warum: 'Wachstum proportional zum Bestand hat $e^{kt}$ als Lösung.' }]
+quellen:
+  - { titel: 'Wikipedia: Logarithmus', url: 'https://de.wikipedia.org/wiki/Logarithmus' }
+  - { titel: 'OpenStax Precalculus 2e', url: 'https://openstax.org/details/books/precalculus-2e', hinweis: 'Englisch, frei zugänglich.' }

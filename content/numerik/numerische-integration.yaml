@@ -1,0 +1,104 @@
+id: numerische-integration
+titel: Numerische Integration und Differentiation
+fach: numerik
+stufe: 4
+grad: 1
+teaser: Die Glockenkurve hat keine elementare Stammfunktion. Ihre Fläche kennt man trotzdem auf zehn Stellen genau.
+umfasst: [Quadratur, Trapezregel, Simpsonregel, Mittelpunktsregel, summierte Regeln, Fehlerordnung, Differenzenquotient, zentrale Differenz, Newton-Cotes-Formeln, Gauß-Quadratur, Monte-Carlo-Integration]
+fragen: ['Wie berechnet ein Computer ein Integral?', 'Warum ist die Simpsonregel so genau?', 'Wie leitet man eine Messreihe ab?', 'Wie viele Streifen brauche ich für vier Nachkommastellen?']
+werkzeuge: [integral, ableitung]
+experimente:
+  - { titel: 'Trapeze statt Rechtecke', werte: { f: 'x^2/4+1', von: 0, bis: 3, n: 6, regel: trapez }, auftrag: 'Der exakte Wert ist 5,25. Verdopple n von 6 auf 12. Um welchen Faktor sinkt der Fehler?', beobachtung: 'Um den Faktor 4: von 0,03125 auf 0,0078125. Die Summe ist jeweils etwas zu groß, weil die Trapeze über der nach links gekrümmten Kurve liegen.' }
+  - { titel: 'Simpson trifft genau', werte: { f: 'x^3/8-x+2', von: 0, bis: 3, n: 1, regel: simpson }, auftrag: 'Eine Funktion dritten Grades und nur ein Streifen. Wie groß ist der Fehler?', beobachtung: 'Null, bis auf Rundung. Die Simpsonregel benutzt Parabeln und ist trotzdem sogar für Polynome dritten Grades exakt.' }
+  - { titel: 'Mitte oder Trapez?', werte: { f: 'e^x', von: 0, bis: 1, n: 4, regel: mitte }, auftrag: 'Vergleiche die Mittelpunktsregel mit der Trapezregel. Der exakte Wert ist e − 1 ≈ 1,71828.', beobachtung: 'Die Mittelpunktsregel liegt etwas zu tief, die Trapezregel etwas zu hoch, und deren Fehler ist etwa doppelt so groß: ungefähr 0,0045 gegen 0,0089.' }
+  - { titel: 'Ableiten mit der Sekante', werkzeug: ableitung, werte: { f: 'e^x', x0: 0, h: 1, strich: false }, auftrag: 'Die wahre Steigung bei 0 ist 1. Verkleinere h von 1 auf 0,1 und 0,01. Wie schnell nähert sich die Sekantensteigung?', beobachtung: 'Die Werte sind etwa 1,718, dann 1,052, dann 1,005. Der Fehler ist ungefähr h/2, er sinkt also nur im selben Maß wie h.' }
+ebenen:
+  einfach: |
+    Eine krumme Fläche kann man in schmale Streifen schneiden. Jeder Streifen sieht fast wie ein Trapez aus, und Trapeze kann man ausrechnen. Alle zusammen ergeben fast genau die ganze Fläche.
+    Je schmaler die Streifen, desto kleiner der Fehler.
+  schule: |
+    Teile $[a, b]$ in $n$ Streifen der Breite $h = \frac{b-a}{n}$.
+    - **Trapezregel**: Verbinde die Kurvenpunkte gerade. Die Randwerte zählen halb, die inneren ganz.
+    - **Mittelpunktsregel**: Nimm in jedem Streifen den Funktionswert in der Mitte.
+    - **Simpsonregel**: Lege durch Anfang, Mitte und Ende jedes Streifens eine Parabel.
+    Halbe Streifenbreite bedeutet bei der Trapezregel ein Viertel des Fehlers, bei der Simpsonregel ein Sechzehntel, wenn die Funktion glatt genug ist.
+    Zum Ableiten nimmt man besser die **zentrale Differenz** $\frac{f(x+h) - f(x-h)}{2h}$ als die einseitige.
+  fortgeschritten: |
+    Alle diese Regeln integrieren ein [Interpolationspolynom](thema:interpolation) statt der Funktion. Die Fehler der summierten Regeln sind
+    - Trapez: $\frac{b-a}{12}h^2 f''(\xi)$ zu viel,
+    - Mittelpunkt: $\frac{b-a}{24}h^2 f''(\xi)$ zu wenig,
+    - Simpson: $\frac{b-a}{2880}h^4 f^{(4)}(\xi)$ zu viel, wenn $h$ die ganze Streifenbreite ist.
+    Trapez- und Mittelpunktsfehler haben verschiedene Vorzeichen. Das gewichtete Mittel $\frac{T + 2M}{3}$ ist genau die Simpsonregel, der $h^2$-Anteil hebt sich auf.
+    Beim **Differenzieren** ist es umgekehrt schwer: Man teilt eine kleine Differenz durch ein kleines $h$, Rundungsfehler werden verstärkt. Mehr dazu in der [Fehleranalyse](thema:fehleranalyse).
+  universitaet: |
+    Eine **Quadraturformel** $Q(f) = \sum_{i} w_i f(x_i)$ hat den Exaktheitsgrad $m$, wenn sie alle Polynome bis zum Grad $m$ exakt integriert, aber nicht alle vom Grad $m + 1$. Mit $s$ Stützstellen ist höchstens $m = 2s - 1$ möglich, erreicht wird das genau von der **Gauß-Quadratur**. Die Schranke ist leicht einzusehen: $\prod_i (x - x_i)^2$ hat den Grad $2s$, ein positives Integral und die Quadratursumme 0.
+    Newton-Cotes-Formeln (gleiche Abstände) haben für größere $s$ negative Gewichte. Nach dem **Satz von Pólya** konvergiert $Q_n(f)$ genau dann für alle stetigen $f$, wenn die Formeln für alle Polynome konvergieren und $\sum_i |w_i^{(n)}|$ beschränkt bleibt. Newton-Cotes erfüllt das nicht.
+    In Dimension $d$ kostet eine Produktregel mit $n$ Stellen je Richtung $n^d$ Auswertungen. **Monte-Carlo-Integration** hat dagegen für quadratintegrierbare $f$ den mittleren Fehler $\frac{\sigma(f)}{\sqrt{N}}$, unabhängig von $d$.
+    Für glatte periodische Funktionen konvergiert die Trapezregel über eine volle Periode schneller als jede Potenz von $h$. Das folgt aus der Euler-Maclaurin-Formel.
+formeln:
+  - { name: Summierte Trapezregel, latex: 'T_h = h\left( \frac{f(a)}{2} + \sum_{i=1}^{n-1} f(a + ih) + \frac{f(b)}{2} \right), \qquad T_h - \int_a^b f(x)\,dx = \frac{b-a}{12}\, h^2 f''''(\xi)', aussage: 'Randwerte halb, innere Werte ganz. Der Fehler sinkt quadratisch mit $h$.', gilt: 'Mit $h = \frac{b-a}{n}$, die Fehlerformel für $f \in C^2[a,b]$ und ein $\xi \in [a,b]$.' }
+  - { name: Simpsonregel, latex: 'S = \frac{b-a}{6}\left( f(a) + 4 f\left(\tfrac{a+b}{2}\right) + f(b) \right)', aussage: 'Die Mitte zählt viermal so viel wie jeder Rand.', gilt: 'Näherung für ein Intervall, exakt für Polynome bis zum Grad 3.' }
+  - { name: Zentrale Differenz, latex: '\frac{f(x+h) - f(x-h)}{2h} = f''(x) + \frac{h^2}{6} f''''''(\xi)', aussage: 'Symmetrische Sekante mit quadratisch kleinem Fehler.', gilt: 'Für $f \in C^3$ auf $[x-h, x+h]$ und ein $\xi$ in diesem Intervall.' }
+beispiele:
+  - titel: ln 3 ohne Taschenrechnertaste
+    gegeben: '$\int_1^3 \frac{1}{x}\,dx = \ln 3$'
+    gesucht: 'Näherungen mit Trapez- und Simpsonregel für einen Streifen'
+    methode: Trapez- und Simpsonregel
+    warum: 'Beide brauchen nur Funktionswerte von $\frac1x$, und die sind einfache Brüche.'
+    schritte:
+      - { text: 'Trapezregel mit einem Streifen der Breite 2.', latex: 'T = \frac{2}{2}\left(1 + \frac13\right) = \frac43 \approx 1{,}333' }
+      - { text: 'Funktionswert in der Mitte.', latex: 'f(2) = \frac12' }
+      - { text: 'Simpsonregel.', latex: 'S = \frac{2}{6}\left(1 + 4 \cdot \frac12 + \frac13\right) = \frac13 \cdot \frac{10}{3} = \frac{10}{9} \approx 1{,}111' }
+      - { text: 'Mit dem wahren Wert vergleichen.', latex: '\ln 3 \approx 1{,}0986' }
+    ergebnis: '$\ln 3 \approx \frac{10}{9}$. Der Simpson-Fehler beträgt nur etwa 0,0125, der Trapezfehler etwa 0,235. Beide Werte sind zu groß, das passt zu den positiven Ableitungen $f''''$ und $f^{(4)}$.'
+beweise:
+  - id: trapezregel-fehler
+    titel: Der Fehler der Trapezregel
+    satz: 'Für $f \in C^2[a,b]$ und $h = \frac{b-a}{n}$ gibt es ein $\xi \in [a,b]$ mit $T_h - \int_a^b f(x)\,dx = \frac{b-a}{12} h^2 f''''(\xi)$.'
+    voraussetzungen: ['$f$ ist auf $[a,b]$ zweimal stetig differenzierbar.', '$x_i = a + ih$ für $i = 0, \dots, n$, und $T_h$ ist die summierte Trapezregel.']
+    idee: 'Zweimal partiell integrieren macht aus dem Fehler ein Integral über $f''''$ mit einem Gewicht, das nie negativ ist. Dann hilft der Mittelwertsatz der Integralrechnung.'
+    schritte:
+      - { aussage: 'Betrachte einen Streifen $[c, d]$ mit $d = c + h$ und das Gewicht $w$.', latex: 'w(x) = (x-c)(d-x) \ge 0, \quad w(c) = w(d) = 0, \quad w''(x) = c + d - 2x, \quad w''''(x) = -2', grund: 'Nachrechnen', warum: 'Auf $[c,d]$ sind beide Faktoren nichtnegativ.' }
+      - { aussage: 'Zweimal partiell integrieren.', latex: '\int_c^d w f''''\,dx = \underbrace{[w f'']_c^d}_{=0} - \int_c^d w'' f''\,dx = -[w'' f]_c^d + \int_c^d w'''' f\,dx', grund: 'Partielle Integration', warum: '$f \in C^2$ und $w$ ist ein Polynom.' }
+      - { aussage: 'Randwerte einsetzen: $w''(c) = h$ und $w''(d) = -h$.', latex: '\int_c^d w f''''\,dx = h\,(f(c) + f(d)) - 2 \int_c^d f\,dx', grund: 'Schritt 1', warum: '$-[w'' f]_c^d = -(-h f(d) - h f(c)) = h(f(c) + f(d))$.' }
+      - { aussage: 'Durch 2 teilen: Links steht der Fehler auf dem Streifen.', latex: '\frac{h}{2}(f(c) + f(d)) - \int_c^d f\,dx = \frac12 \int_c^d w(x) f''''(x)\,dx = \frac12 f''''(\eta) \int_c^d w(x)\,dx = \frac{h^3}{12} f''''(\eta)', grund: 'Erweiterter Mittelwertsatz der Integralrechnung', warum: '$f''''$ ist stetig und $w \ge 0$. Mit $t = x - c$ ist $\int_0^h t(h-t)\,dt = \frac{h^3}{2} - \frac{h^3}{3} = \frac{h^3}{6}$.' }
+      - { aussage: 'Über alle $n$ Streifen summieren.', latex: 'T_h - \int_a^b f\,dx = \frac{h^3}{12} \sum_{i=1}^{n} f''''(\eta_i) = \frac{n h^3}{12} \cdot \frac1n \sum_{i=1}^{n} f''''(\eta_i)', grund: 'Additivität des Integrals', warum: 'Jeder innere Wert kommt in zwei Streifen je halb vor. Das ergibt genau $T_h$.' }
+      - { aussage: 'Der Mittelwert der $f''''(\eta_i)$ ist selbst ein Wert von $f''''$.', latex: '\frac1n \sum_{i=1}^{n} f''''(\eta_i) = f''''(\xi), \qquad n h^3 = (b-a) h^2', grund: 'Zwischenwertsatz', warum: 'Der Mittelwert liegt zwischen Minimum und Maximum der stetigen Funktion $f''''$ auf $[a,b]$.' }
+    schluss: 'Halbiert man $h$, sinkt der Fehler etwa auf ein Viertel. Ist $f'''' > 0$, liefert die Trapezregel immer zu viel.'
+  - id: simpson-exakt-grad-drei
+    titel: Die Simpsonregel ist bis Grad 3 exakt
+    satz: 'Für jedes Polynom $f$ vom Grad höchstens 3 gilt $\int_a^b f(x)\,dx = \frac{b-a}{6}\left(f(a) + 4f(\frac{a+b}{2}) + f(b)\right)$.'
+    voraussetzungen: ['$f$ ist ein reelles Polynom vom Grad höchstens 3 und $a < b$.']
+    idee: 'Verschiebe die Mitte des Intervalls in den Nullpunkt und prüfe die Formel für $1, t, t^2, t^3$.'
+    schritte:
+      - { aussage: 'Mit $x = \frac{a+b}{2} + t$ und $k = \frac{b-a}{2}$ genügt das Intervall $[-k, k]$.', latex: '\int_{-k}^{k} g(t)\,dt = \frac{k}{3}\,(g(-k) + 4g(0) + g(k)), \qquad g(t) = f\left(\tfrac{a+b}{2} + t\right)', grund: 'Substitution', warum: '$g$ ist wieder ein Polynom vom Grad höchstens 3, und $\frac{b-a}{6} = \frac{k}{3}$.' }
+      - { aussage: 'Beide Seiten sind linear in $g$. Also reicht es, $g = 1, t, t^2, t^3$ zu prüfen.', latex: 'g(t) = c_0 + c_1 t + c_2 t^2 + c_3 t^3', grund: 'Linearität von Integral und Auswertung', warum: 'Jedes Polynom vom Grad höchstens 3 ist eine Linearkombination dieser vier.' }
+      - { aussage: 'Ungerade Potenzen $t$ und $t^3$: Beide Seiten sind 0.', latex: '\int_{-k}^{k} t^{j}\,dt = 0 = \frac{k}{3}\left((-k)^j + 0 + k^j\right) \quad (j = 1, 3)', grund: 'Punktsymmetrie', warum: 'Für ungerades $j$ ist $(-k)^j = -k^j$. Hier liegt der Grund, warum Grad 3 geschenkt wird.' }
+      - { aussage: 'Gerade Potenzen 1 und $t^2$ nachrechnen.', latex: '\int_{-k}^{k} 1\,dt = 2k = \frac{k}{3}(1+4+1), \qquad \int_{-k}^{k} t^2\,dt = \frac{2k^3}{3} = \frac{k}{3}(k^2 + 0 + k^2)', grund: 'Hauptsatz der Differential- und Integralrechnung', warum: 'Damit stimmt die Formel für alle vier Bausteine.' }
+    schluss: 'Für $t^4$ versagt die Regel: Links steht $\frac{2k^5}{5}$, rechts $\frac{2k^5}{3}$. Der Exaktheitsgrad ist also genau 3.'
+fehler:
+  - { falsch: 'Bei der summierten Trapezregel zählen alle Funktionswerte gleich.', richtig: 'Die beiden Randwerte zählen nur halb, weil sie nur zu einem Streifen gehören.' }
+  - { falsch: 'Die Simpsonregel ist immer genauer als die Trapezregel.', richtig: 'Ihr Vorteil setzt eine glatte Funktion voraus. Bei Knicken oder Sprüngen im Streifen verliert sie ihn.' }
+  - { falsch: 'Numerisches Ableiten wird mit kleinerem $h$ immer besser.', richtig: 'Unterhalb einer besten Schrittweite überwiegen die Rundungsfehler, und das Ergebnis wird wieder schlechter.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Nähere $\int_0^2 x^2\,dx$ mit der Trapezregel und zwei Streifen an.', ergebnis: '1*(0/2+1+4/2)', hinweise: ['Die Streifenbreite ist 1.', 'Die Funktionswerte sind 0, 1 und 4. Welche zählen halb?'], loesung: [{ text: 'Trapezregel mit $h = 1$.', latex: 'T = 1 \cdot \left(\frac02 + 1 + \frac42\right) = 3' }, { text: 'Zum Vergleich der exakte Wert.', latex: '\int_0^2 x^2\,dx = \frac83 \approx 2{,}667' }], irrtum: 'Ohne die halben Randwerte ergäbe sich 5.' }
+  - art: schritte
+    grad: 2
+    aufgabe: 'Nähere $\int_0^1 \frac{4}{1+x^2}\,dx = \pi$ mit einem Streifen an.'
+    hinweise: ['Funktionswerte: $f(0) = 4$, $f(1) = 2$.', '$f\left(\frac12\right) = \frac{4}{1{,}25}$', 'Simpson: $\frac16\left(f(0) + 4f(\frac12) + f(1)\right)$']
+    teile: [{ frage: 'Was liefert die Trapezregel?', ergebnis: '(4+2)/2' }, { frage: 'Wie groß ist $f(0{,}5)$?', ergebnis: '4/1,25' }, { frage: 'Was liefert die Simpsonregel? (Bruch oder drei Nachkommastellen)', ergebnis: '(4+4*3,2+2)/6', toleranz: 0.001 }]
+    loesung: [{ text: 'Trapezregel.', latex: 'T = \frac{4+2}{2} = 3' }, { text: 'Mitte.', latex: 'f(0{,}5) = \frac{4}{1{,}25} = 3{,}2' }, { text: 'Simpsonregel. Der Fehler ist nur etwa 0,008.', latex: 'S = \frac{4 + 12{,}8 + 2}{6} = \frac{47}{15} \approx 3{,}133' }]
+    irrtum: 'Die Mitte wird mit 4 gewichtet, nicht mit 2.'
+  - { art: zahl, grad: 3, aufgabe: '$\int_0^1 e^x\,dx$ soll mit der Trapezregel auf $10^{-4}$ genau berechnet werden. Schätze $|f''''| \le 3$ ab. Welche Streifenzahl garantiert das?', ergebnis: 'sqrt(3/(12*0,0001))', toleranz: 0.01, hinweise: ['Fehlerschranke: $\frac{1}{12} \cdot \frac{1}{n^2} \cdot 3$', 'Löse $\frac{1}{4n^2} \le 10^{-4}$ nach $n$ auf.'], loesung: [{ text: 'Schranke aufstellen.', latex: '\frac{3}{12 n^2} = \frac{1}{4n^2} \le 10^{-4}' }, { text: 'Auflösen.', latex: 'n^2 \ge 2500 \;\Rightarrow\; n \ge 50' }], irrtum: 'Die Schranke ist hinreichend. Tatsächlich genügen hier schon 38 Streifen, denn $f''''$ ist im Mittel kleiner als 3.' }
+  - art: wahl
+    grad: 1
+    aufgabe: 'Du halbierst die Streifenbreite der Trapezregel für eine glatte Funktion. Was passiert typischerweise mit dem Fehler?'
+    hinweise: ['Wie hängt der Fehler von $h$ ab?']
+    antworten: [{ t: 'Er sinkt etwa auf ein Viertel.', richtig: true, weil: 'Der Fehler ist proportional zu $h^2$.' }, { t: 'Er sinkt etwa auf die Hälfte.', weil: 'Das gilt für Rechtecksummen mit linkem oder rechtem Rand.' }, { t: 'Er sinkt etwa auf ein Sechzehntel.', weil: 'Das gilt für die Simpsonregel mit Fehler proportional zu $h^4$.' }]
+    loesung: [{ text: 'Fehlerformel ansehen.', latex: '\left(\tfrac{h}{2}\right)^2 = \tfrac14 h^2' }]
+  - { art: formel, grad: 2, aufgabe: 'Berechne die zentrale Differenz $\frac{f(x+h) - f(x-h)}{2h}$ für $f(x) = x^3$ und vereinfache.', ergebnis: '3x^2+h^2', hinweise: ['Multipliziere beide Kuben aus.', 'Die Terme mit geraden Potenzen von $h$ heben sich auf.'], loesung: [{ text: 'Zähler ausrechnen.', latex: '(x+h)^3 - (x-h)^3 = 6x^2 h + 2h^3' }, { text: 'Durch $2h$ teilen.', latex: '3x^2 + h^2' }], irrtum: 'Der Rest $h^2$ passt zur Fehlerformel: $\frac{h^2}{6} f''''''(\xi) = \frac{h^2}{6} \cdot 6$.' }
+  - { art: ordnen, grad: 3, aufgabe: 'Ordne den Beweis für den Fehler der Trapezregel.', teile: ['Auf einem Streifen das Gewicht $w(x) = (x-c)(d-x)$ einführen', '$\int_c^d w f''''\,dx$ zweimal partiell integrieren', 'Daraus den Streifenfehler $\frac12 \int_c^d w f''''\,dx$ ablesen', 'Erweiterten Mittelwertsatz anwenden: Streifenfehler $\frac{h^3}{12} f''''(\eta)$', 'Über alle Streifen summieren und den Zwischenwertsatz benutzen'], hinweise: ['Erst ein Streifen, dann alle.'], loesung: [{ text: 'Gewicht, partielle Integration, Streifenfehler, Mittelwertsatz, Summe.' }] }
+verbindungen: [{ zu: integral, warum: 'Dort entsteht das Integral als Grenzwert von Streifensummen.' }, { zu: interpolation, warum: 'Jede dieser Regeln integriert ein Interpolationspolynom.' }, { zu: fehleranalyse, warum: 'Verfahrensfehler und Rundungsfehler arbeiten gegeneinander.' }, { zu: normalverteilung, warum: 'Ihre Flächen lassen sich nur numerisch berechnen.' }]
+quellen:
+  - { titel: 'Wikipedia: Numerische Integration', url: 'https://de.wikipedia.org/wiki/Numerische_Integration' }
+  - { titel: 'OpenStax Calculus Volume 2', url: 'https://openstax.org/details/books/calculus-volume-2', hinweis: 'Englisch, Kapitel 3 behandelt numerische Integration.' }

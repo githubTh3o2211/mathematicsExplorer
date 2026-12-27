@@ -1,0 +1,99 @@
+id: mehrdimensionale-ableitung
+titel: Ableitung in mehreren Dimensionen
+fach: analysis
+stufe: 4
+grad: 3
+teaser: Am Berghang gibt es nicht eine Steigung, sondern in jede Richtung eine andere. Der Gradient kennt sie alle.
+umfasst: [partielle Ableitung, totales Differential, totale Differenzierbarkeit, Gradient, Richtungsableitung, Jacobi-Matrix, Hesse-Matrix, Kettenregel, Satz von Schwarz, Extremstellen, Sattelpunkt, implizite Funktionen]
+fragen: ['Was ist eine partielle Ableitung?', 'Wohin zeigt der Gradient?', 'Wie findet man Hochpunkte, Tiefpunkte und Sattelpunkte einer Fläche?', 'Was ist die Jacobi-Matrix?']
+werkzeuge: [flaeche3d, optimierung]
+experimente:
+  - { titel: 'Zwei Steigungen in einem Punkt', werte: { f: 'sin(x)*cos(y)', x0: 0.6, y0: 0.4, tangential: true, hoehenlinien: true }, auftrag: 'Lies die partiellen Ableitungen ab. In welche Achsenrichtung geht es bergauf, in welche bergab?', beobachtung: 'In x-Richtung steigt die Fläche mit etwa 0,76, in y-Richtung fällt sie mit etwa −0,22. Beide Steigungen zusammen legen die Tangentialebene fest.' }
+  - { titel: 'Senkrecht zur Höhenlinie', werte: { f: 'x^2+y^2', x0: 1, y0: 0.5, tangential: false, hoehenlinien: true }, auftrag: 'Wie liegt der Gradient zu den Höhenlinien, und wie lang ist er?', beobachtung: 'Er ist (2|1), steht senkrecht auf der Höhenlinie und zeigt nach außen, also steil bergauf. Seine Länge $\sqrt{5} \approx 2{,}24$ ist die größte Steigung in diesem Punkt.' }
+  - { titel: 'Waagerecht, aber kein Gipfel', werte: { f: 'x^2-y^2', x0: 0, y0: 0, tangential: true, hoehenlinien: true }, auftrag: 'Die Tangentialebene ist waagerecht. Ist hier ein Tiefpunkt?', beobachtung: 'Nein. In x-Richtung geht es bergauf, in y-Richtung bergab. Das ist ein Sattelpunkt.' }
+  - { titel: 'Bergab mit dem Gradienten', werkzeug: optimierung, werte: { f: 'x^2+4y^2', x0: 3, y0: 2, rate: 0.1, traegheit: 0 }, auftrag: 'Der Punkt geht immer gegen den Gradienten. Wo landet er nach dem ersten Schritt?', beobachtung: 'Der Gradient in (3|2) ist (6|16). Ein Zehntel davon abgezogen ergibt (2,4|0,4). Danach geht es weiter zum Tiefpunkt (0|0).' }
+ebenen:
+  einfach: |
+    Du stehst an einem Berghang. Gehst du geradeaus, geht es vielleicht steil bergauf. Gehst du nach rechts, bleibt es flach. Die Steigung hängt von der **Richtung** ab.
+    Eine Richtung ist die steilste. Dorthin zeigt der **Gradient**. Wasser läuft genau entgegengesetzt, auf dem steilsten Weg nach unten.
+    Auf einem Gipfel, in einer Mulde und auf einem Bergsattel ist der Boden waagerecht. Dort zeigt der Gradient nirgendwohin.
+  schule: |
+    Eine Funktion $f(x, y)$ ordnet jedem Punkt der Ebene eine Höhe zu.
+    - **Partielle Ableitung** $\frac{\partial f}{\partial x}$: Nach $x$ ableiten und $y$ wie eine feste Zahl behandeln.
+    - **Gradient** $\nabla f$: der Vektor aus allen partiellen Ableitungen.
+    - An einer Extremstelle im Inneren des Definitionsbereichs ist der Gradient $\vec 0$. Umgekehrt gilt das nicht, es könnte ein **Sattelpunkt** sein.
+    Beispiel: Für $f(x, y) = x^2y + 3y$ ist $\frac{\partial f}{\partial x} = 2xy$ und $\frac{\partial f}{\partial y} = x^2 + 3$.
+  fortgeschritten: |
+    Das **totale Differential** $df = \frac{\partial f}{\partial x}dx + \frac{\partial f}{\partial y}dy$ beschreibt die Änderung in linearer Näherung. Damit schätzt man zum Beispiel, wie sich Messfehler fortpflanzen.
+    Die Art eines Punkts mit $\nabla f = 0$ entscheidet die **Hesse-Matrix** $H$ der zweiten Ableitungen. Bei zwei Variablen: $\det H > 0$ und $f_{xx} > 0$ ergibt ein Minimum, $\det H > 0$ und $f_{xx} < 0$ ein Maximum, $\det H < 0$ einen Sattelpunkt. Bei $\det H = 0$ ist keine Aussage möglich.
+    **Implizites Ableiten**: Ist $F(x, y) = 0$ und $F_y \neq 0$, so ist nahe dem Punkt $y$ eine Funktion von $x$ mit $y' = -\frac{F_x}{F_y}$.
+  universitaet: |
+    $f: U \to \mathbb{R}^m$ mit offenem $U \subseteq \mathbb{R}^n$ heißt in $a$ **total differenzierbar**, wenn es eine lineare Abbildung $L$ gibt mit $f(a+h) = f(a) + Lh + r(h)$ und $\lim_{h \to 0} \frac{\|r(h)\|}{\|h\|} = 0$. Die Matrix von $L$ ist die **Jacobi-Matrix** $J_f(a) = \left(\frac{\partial f_i}{\partial x_j}(a)\right)$. Kettenregel: $J_{g \circ f}(a) = J_g(f(a)) \cdot J_f(a)$.
+    Stetige partielle Ableitungen $\Rightarrow$ total differenzierbar $\Rightarrow$ stetig und partiell differenzierbar. Keine Umkehrung gilt. $f(x,y) = \frac{xy}{x^2+y^2}$ mit $f(0,0) = 0$ ist überall partiell differenzierbar, aber in $(0,0)$ unstetig.
+    **Satz von Schwarz**: Für $f \in C^2$ ist $\partial_i \partial_j f = \partial_j \partial_i f$, die Hesse-Matrix also symmetrisch. Ist sie in einem kritischen Punkt positiv definit, liegt ein striktes lokales Minimum vor.
+    **Satz über implizite Funktionen**: Sei $F: U \times V \to \mathbb{R}^m$ mit $U \subseteq \mathbb{R}^n$, $V \subseteq \mathbb{R}^m$ offen stetig differenzierbar, $F(a, b) = 0$ und $\frac{\partial F}{\partial y}(a, b)$ invertierbar. Dann lässt sich $F(x, y) = 0$ nahe $(a, b)$ eindeutig nach $y = g(x)$ auflösen, $g$ ist stetig differenzierbar und $J_g = -\left(\frac{\partial F}{\partial y}\right)^{-1} \frac{\partial F}{\partial x}$.
+formeln:
+  - { name: Gradient, latex: '\nabla f(a) = \left( \frac{\partial f}{\partial x_1}(a), \dots, \frac{\partial f}{\partial x_n}(a) \right)^{\!T}', aussage: 'Alle partiellen Ableitungen in einem Vektor. Er zeigt in Richtung des steilsten Anstiegs.', gilt: 'Definiert für partiell differenzierbares $f$. Die Deutung als steilster Anstieg braucht totale Differenzierbarkeit und $\nabla f(a) \neq 0$.' }
+  - { name: Richtungsableitung, latex: 'D_v f(a) = \lim_{t \to 0} \frac{f(a + tv) - f(a)}{t} = \langle \nabla f(a), v \rangle', aussage: 'Die Steigung in Richtung $v$ ist das Skalarprodukt mit dem Gradienten.', gilt: 'Wenn $f$ in $a$ total differenzierbar ist und $\|v\| = 1$.' }
+  - { name: Tangentialebene, latex: 'z = f(a, b) + \frac{\partial f}{\partial x}(a, b)\,(x - a) + \frac{\partial f}{\partial y}(a, b)\,(y - b)', aussage: 'Die beste lineare Näherung der Fläche in einem Punkt.', gilt: 'Für in $(a, b)$ total differenzierbares $f$.' }
+  - { name: Implizites Ableiten, latex: 'y''(x) = -\frac{F_x(x, y)}{F_y(x, y)}', aussage: 'Steigung einer Kurve $F(x, y) = 0$, ohne nach $y$ aufzulösen.', gilt: 'Für stetig differenzierbares $F$ in Punkten mit $F(x, y) = 0$ und $F_y(x, y) \neq 0$.' }
+beispiele:
+  - titel: Extremstellen einer Fläche
+    gegeben: '$f(x, y) = x^3 - 3x + y^2$'
+    gesucht: alle lokalen Extremstellen und Sattelpunkte
+    methode: Gradient null setzen, dann Hesse-Matrix prüfen
+    warum: '$f$ ist überall glatt und der Definitionsbereich hat keinen Rand. Extremstellen können also nur dort liegen, wo der Gradient 0 ist.'
+    schritte:
+      - { text: 'Gradient null setzen.', latex: '\nabla f = \begin{pmatrix} 3x^2 - 3 \\ 2y \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} \;\Rightarrow\; (1, 0),\; (-1, 0)' }
+      - { text: 'Hesse-Matrix.', latex: 'H(x, y) = \begin{pmatrix} 6x & 0 \\ 0 & 2 \end{pmatrix}' }
+      - { text: 'Bei $(1, 0)$: Determinante 12 und $f_{xx} = 6$, beide positiv.', latex: '\text{lokales Minimum mit } f(1, 0) = -2' }
+      - { text: 'Bei $(-1, 0)$: Determinante $-12$, also negativ.', latex: '\text{Sattelpunkt mit } f(-1, 0) = 2' }
+    ergebnis: 'Ein lokales Minimum in $(1, 0)$ und ein Sattelpunkt in $(-1, 0)$. Ein globales Minimum gibt es nicht, denn $f(x, 0) \to -\infty$ für $x \to -\infty$.'
+  - titel: Steigung einer Ellipse
+    gegeben: 'die Kurve $x^2 + xy + y^2 = 7$ und der Punkt $(1, 2)$'
+    gesucht: die Steigung der Tangente
+    methode: Implizites Ableiten
+    warum: 'Auflösen nach $y$ ergäbe unhandliche Wurzeln. Die Formel braucht nur die partiellen Ableitungen.'
+    schritte:
+      - { text: 'Punkt prüfen und $F$ definieren.', latex: 'F(x, y) = x^2 + xy + y^2 - 7, \quad F(1, 2) = 1 + 2 + 4 - 7 = 0' }
+      - { text: 'Partielle Ableitungen in $(1, 2)$.', latex: 'F_x = 2x + y = 4, \qquad F_y = x + 2y = 5' }
+      - { text: 'Einsetzen, erlaubt wegen $F_y \neq 0$.', latex: 'y'' = -\frac{4}{5}' }
+    ergebnis: 'Die Steigung ist $-\frac{4}{5}$. Probe: Der Tangentenvektor $(5, -4)$ steht senkrecht auf dem Gradienten $(4, 5)$.'
+beweise:
+  - id: gradient-steilster-anstieg
+    titel: Der Gradient zeigt in Richtung des steilsten Anstiegs
+    satz: 'Ist $f: U \to \mathbb{R}$ in $a$ total differenzierbar, so gilt $D_v f(a) = \langle \nabla f(a), v \rangle$ für jeden Vektor $v$ mit $\|v\| = 1$. Ist $\nabla f(a) \neq 0$, so ist $D_v f(a)$ genau für $v = \frac{\nabla f(a)}{\|\nabla f(a)\|}$ am größten, und der größte Wert ist $\|\nabla f(a)\|$.'
+    voraussetzungen: ['$U \subseteq \mathbb{R}^n$ ist offen und $a \in U$.', '$f(a + h) = f(a) + Lh + r(h)$ mit einer linearen Abbildung $L: \mathbb{R}^n \to \mathbb{R}$ und $\frac{r(h)}{\|h\|} \to 0$ für $h \to 0$.']
+    idee: 'Die lineare Näherung in Richtung $v$ einsetzen. Danach ist es nur noch eine Frage über Skalarprodukte, die Cauchy-Schwarz beantwortet.'
+    schritte:
+      - { aussage: 'Die Richtungsableitung ist $L$ angewandt auf $v$.', latex: '\frac{f(a + tv) - f(a)}{t} = \frac{L(tv) + r(tv)}{t} = Lv + \frac{r(tv)}{t} \to Lv', grund: 'Totale Differenzierbarkeit und Linearität von $L$', warum: 'Wegen $\|tv\| = |t|$ ist $\left|\frac{r(tv)}{t}\right| = \frac{|r(tv)|}{\|tv\|}$, und das geht gegen 0. Da $U$ offen ist, liegt $a + tv$ für kleine $t$ in $U$.' }
+      - { aussage: 'Für Einheitsvektoren $e_i$ erhält man die partiellen Ableitungen.', latex: 'L e_i = D_{e_i} f(a) = \frac{\partial f}{\partial x_i}(a)', grund: 'Definition der partiellen Ableitung und Schritt 1', warum: 'Die partielle Ableitung ist die Richtungsableitung längs der Koordinatenachse.' }
+      - { aussage: 'Also ist $Lv$ das Skalarprodukt mit dem Gradienten.', latex: 'D_v f(a) = Lv = \sum_{i=1}^n v_i\, L e_i = \sum_{i=1}^n \frac{\partial f}{\partial x_i}(a)\, v_i = \langle \nabla f(a), v \rangle', grund: 'Linearität von $L$', warum: '$v = \sum v_i e_i$ ist die Darstellung in der Standardbasis.' }
+      - { aussage: 'Die Steigung ist höchstens die Länge des Gradienten.', latex: '\langle \nabla f(a), v \rangle \le \|\nabla f(a)\| \cdot \|v\| = \|\nabla f(a)\|', grund: '[Ungleichung von Cauchy und Schwarz](beweis:cauchy-schwarz)', warum: '$v$ hat nach Voraussetzung die Länge 1.' }
+      - { aussage: 'Gleichheit gilt genau in Richtung des Gradienten.', latex: 'v = \frac{\nabla f(a)}{\|\nabla f(a)\|} \;\Rightarrow\; D_v f(a) = \frac{\|\nabla f(a)\|^2}{\|\nabla f(a)\|} = \|\nabla f(a)\|', grund: 'Gleichheitsfall bei Cauchy-Schwarz', warum: 'Gleichheit ohne Betrag verlangt $v = \lambda \nabla f(a)$ mit $\lambda > 0$. Die Länge 1 legt $\lambda$ fest. Teilen ist erlaubt, weil der Gradient nicht 0 ist.' }
+    schluss: 'In Richtung $-\nabla f(a)$ geht es am steilsten bergab. Darauf beruht der [Gradientenabstieg](thema:optimierung). Ist $v$ senkrecht zum Gradienten, ist die Steigung 0. Das ist die Richtung der Höhenlinie.'
+fehler:
+  - { falsch: 'Existieren alle partiellen Ableitungen, ist die Funktion stetig.', richtig: 'Partielle Ableitungen sehen nur die Achsenrichtungen. $\frac{xy}{x^2+y^2}$ hat auf der Geraden $y = x$ den Wert $\frac{1}{2}$, auf den Achsen den Wert 0 und ist im Ursprung unstetig.' }
+  - { falsch: 'Ist der Gradient null, liegt ein Maximum oder Minimum vor.', richtig: 'Es kann auch ein Sattelpunkt sein, wie bei $x^2 - y^2$ im Ursprung.' }
+aufgaben:
+  - { art: formel, grad: 1, aufgabe: 'Bestimme $\frac{\partial f}{\partial x}$ für $f(x, y) = x^2y + \sin(y)$.', ergebnis: '2*x*y', hinweise: ['Behandle $y$ wie eine feste Zahl.', '$\sin(y)$ enthält kein $x$.'], loesung: [{ text: 'Nur nach $x$ ableiten.', latex: '\frac{\partial f}{\partial x} = 2xy + 0' }], irrtum: 'Der Summand $\cos(y)$ gehört zur Ableitung nach $y$.' }
+  - { art: formel, grad: 2, aufgabe: 'Bestimme $\frac{\partial f}{\partial y}$ für $f(x, y) = e^{xy}$.', ergebnis: 'x*e^(x*y)', hinweise: ['Kettenregel: Die innere Funktion ist $xy$.', 'Die Ableitung von $xy$ nach $y$ ist $x$.'], loesung: [{ text: 'Äußere mal innere Ableitung.', latex: '\frac{\partial f}{\partial y} = e^{xy} \cdot x' }] }
+  - art: schritte
+    grad: 2
+    aufgabe: 'Es ist $f(x, y) = x^2y + y^3$ und $a = (1, 2)$. Berechne die Steigung in Richtung $v = \left(\frac{3}{5}, \frac{4}{5}\right)$.'
+    hinweise: ['Berechne zuerst beide partiellen Ableitungen in $a$.', '$f_x = 2xy$ und $f_y = x^2 + 3y^2$.', 'Bilde das Skalarprodukt mit $v$.']
+    teile: [{ frage: 'Wie groß ist $f_x(1, 2)$?', ergebnis: '2*1*2' }, { frage: 'Wie groß ist $f_y(1, 2)$?', ergebnis: '1^2+3*2^2' }, { frage: 'Wie groß ist $D_v f(1, 2)$?', ergebnis: '4*3/5+13*4/5' }]
+    loesung: [{ text: 'Gradient.', latex: '\nabla f(1, 2) = \begin{pmatrix} 4 \\ 13 \end{pmatrix}' }, { text: 'Skalarprodukt.', latex: 'D_v f = 4 \cdot \tfrac{3}{5} + 13 \cdot \tfrac{4}{5} = \tfrac{64}{5} = 12{,}8' }, { text: 'Kontrolle: Der größte mögliche Wert ist $\sqrt{16 + 169} \approx 13{,}6$.' }]
+    irrtum: 'Der Richtungsvektor muss die Länge 1 haben. Hier ist $\frac{9}{25} + \frac{16}{25} = 1$.'
+  - { art: zahl, grad: 2, aufgabe: 'Berechne die Determinante der Hesse-Matrix von $f(x, y) = x^2 + 3xy + y^2$.', ergebnis: '2*2-3*3', hinweise: ['Bestimme $f_{xx}$, $f_{xy}$ und $f_{yy}$.', 'Die Matrix ist $\begin{pmatrix} 2 & 3 \\ 3 & 2 \end{pmatrix}$.'], loesung: [{ text: 'Zweite Ableitungen und Determinante.', latex: '\det \begin{pmatrix} 2 & 3 \\ 3 & 2 \end{pmatrix} = 4 - 9 = -5' }, { text: 'Sie ist negativ. Der Ursprung ist ein Sattelpunkt, obwohl alle zweiten Ableitungen positiv sind.' }] }
+  - art: wahl
+    grad: 2
+    aufgabe: 'In einem Punkt ist $\nabla f = 0$ und $H = \begin{pmatrix} -3 & 1 \\ 1 & -2 \end{pmatrix}$. Was liegt vor?'
+    hinweise: ['Berechne $\det H$.', 'Welches Vorzeichen hat $f_{xx}$?']
+    antworten: [{ t: 'ein lokales Maximum', richtig: true, weil: '$\det H = 6 - 1 = 5 > 0$ und $f_{xx} = -3 < 0$. Die Matrix ist negativ definit.' }, { t: 'ein lokales Minimum', weil: 'Dafür müsste $f_{xx}$ positiv sein.' }, { t: 'ein Sattelpunkt', weil: 'Dafür müsste die Determinante negativ sein.' }, { t: 'keine Aussage möglich', weil: 'Das gilt nur, wenn die Determinante 0 ist.' }]
+    loesung: [{ text: 'Determinante positiv und linker oberer Eintrag negativ, also ein lokales Maximum.', latex: '\det H = (-3)(-2) - 1 \cdot 1 = 5' }]
+  - { art: ordnen, grad: 3, aufgabe: 'Ordne den Beweis, dass der Gradient in Richtung des steilsten Anstiegs zeigt.', teile: ['Setze $h = tv$ in die Definition der totalen Differenzierbarkeit ein.', 'Der Grenzübergang $t \to 0$ liefert $D_v f(a) = Lv$.', 'Für $v = e_i$ sind das die partiellen Ableitungen, also ist $Lv = \langle \nabla f(a), v \rangle$.', 'Cauchy-Schwarz ergibt $D_v f(a) \le \|\nabla f(a)\|$.', 'Gleichheit gilt nur, wenn $v$ in Richtung des Gradienten zeigt.'], hinweise: ['Am Anfang steht die lineare Näherung.', 'Cauchy-Schwarz braucht das Skalarprodukt.'], loesung: [{ text: 'Einsetzen, Grenzwert, Gradient erkennen, abschätzen, Gleichheitsfall.' }] }
+verbindungen: [{ zu: ableitung, warum: 'Partielle Ableitungen sind gewöhnliche Ableitungen in einer Variablen.' }, { zu: lineare-abbildungen, warum: 'Die totale Ableitung ist eine lineare Abbildung.' }, { zu: spektralsatz, warum: 'Ob die Hesse-Matrix definit ist, sieht man an ihren Eigenwerten.' }, { zu: optimierung, warum: 'Dort wird der Gradient zum Suchen von Minima benutzt.' }]
+quellen:
+  - { titel: 'OpenStax Calculus Volume 3', url: 'https://openstax.org/details/books/calculus-volume-3', hinweis: 'Englisch, Kapitel über mehrere Variablen.' }
+  - { titel: 'Wikipedia: Gradient (Mathematik)', url: 'https://de.wikipedia.org/wiki/Gradient_(Mathematik)', hinweis: 'Definition und Anschauung.' }

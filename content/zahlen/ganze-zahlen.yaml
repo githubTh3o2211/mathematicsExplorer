@@ -1,0 +1,87 @@
+id: ganze-zahlen
+titel: Negative Zahlen
+fach: zahlen
+stufe: 2
+grad: 1
+teaser: Minus mal Minus ergibt Plus. Das ist keine Willkür, es geht gar nicht anders.
+umfasst: [natürliche Zahlen, ganze Zahlen, Vorzeichen, Rechenzeichen, Betrag, Gegenzahl, Zahlengerade, Minus mal Minus, Klammern auflösen]
+fragen: ['Warum ergibt minus mal minus plus?', 'Wie rechnet man mit negativen Zahlen?', 'Was ist der Betrag einer Zahl?', 'Ist −7 größer oder kleiner als −3?']
+werkzeuge: [zahlenstrahl]
+experimente:
+  - { titel: 'Über die Null', werte: { bereich: negativ, zahl: -7, sprung: 12 }, auftrag: 'Es sind −7 °C und es wird 12 Grad wärmer. Wo landest du?', beobachtung: 'Bei 5. Die ersten 7 Schritte führen bis zur Null, danach bleiben noch 5.' }
+  - { titel: 'Noch tiefer', werte: { bereich: negativ, zahl: -3, sprung: -5 }, auftrag: 'Du hast 3 € Schulden und gibst weitere 5 € aus. Wie steht es jetzt?', beobachtung: 'Du landest bei −8. Beim Abziehen gehst du immer nach links, auch links von der Null.' }
+  - { titel: 'Schulden erlassen', werte: { bereich: negativ, zahl: 4, sprung: 6 }, auftrag: 'Berechne 4 − (−6). Warum geht der Sprung nach rechts?', beobachtung: 'Man landet bei 10. Wer Schulden wegnimmt, steht besser da. Eine negative Zahl abziehen heißt, ihre Gegenzahl zu addieren.' }
+ebenen:
+  einfach: |
+    Negative Zahlen stehen **links von der Null**. Du kennst sie vom Thermometer: $-5$ °C ist kälter als $0$ °C.
+    Je weiter links eine Zahl steht, desto kleiner ist sie. Darum ist $-7$ kleiner als $-3$.
+    Plus geht nach rechts, Minus geht nach links. Das gilt überall auf der Zahlengeraden.
+  schule: |
+    Die ganzen Zahlen sind $\mathbb{Z} = \{\dots, -2, -1, 0, 1, 2, \dots\}$. Der **Betrag** $|a|$ ist der Abstand zur Null, zum Beispiel $|-7| = 7$. Die **Gegenzahl** von $a$ ist $-a$.
+    - **Addieren**: Bei gleichen Vorzeichen addierst du die Beträge und behältst das Vorzeichen. Bei verschiedenen ziehst du den kleineren Betrag vom größeren ab und nimmst das Vorzeichen des größeren.
+    - **Subtrahieren**: die Gegenzahl addieren, also $a - b = a + (-b)$.
+    - **Multiplizieren und Dividieren**: Gleiche Vorzeichen ergeben Plus, verschiedene ergeben Minus.
+    Unterscheide **Vorzeichen** (Teil der Zahl) und **Rechenzeichen** (was zu tun ist): In $4 - (-6)$ ist das erste Minus ein Rechenzeichen, das zweite ein Vorzeichen.
+  fortgeschritten: |
+    Warum ist $(-3) \cdot (-2) = 6$? Verfolge das Muster: $(-3) \cdot 2 = -6$, $(-3) \cdot 1 = -3$, $(-3) \cdot 0 = 0$. Mit jedem Schritt kommt 3 dazu. Soll das so weitergehen, muss $(-3) \cdot (-1) = 3$ und $(-3) \cdot (-2) = 6$ sein.
+    Hinter dem Muster steckt das **Distributivgesetz**. Wer es behalten will, hat keine Wahl. Der [Beweis](beweis:minus-mal-minus) zeigt das.
+    Bei Ungleichungen ist Vorsicht nötig: Multipliziert man mit einer negativen Zahl, dreht sich das Zeichen um. Aus $2 < 5$ wird $-2 > -5$.
+    Für den Betrag gilt $|a \cdot b| = |a| \cdot |b|$, aber nur $|a + b| \le |a| + |b|$.
+  universitaet: |
+    Man konstruiert $\mathbb{Z}$ aus $\mathbb{N}$, indem man Differenzen zu Objekten macht. Auf $\mathbb{N} \times \mathbb{N}$ ist $(a, b) \sim (c, d) :\Leftrightarrow a + d = b + c$ eine Äquivalenzrelation. Die Klasse $[(a, b)]$ steht für $a - b$.
+    Mit $[(a,b)] + [(c,d)] := [(a+c, b+d)]$ und $[(a,b)] \cdot [(c,d)] := [(ac+bd, ad+bc)]$ entsteht ein **kommutativer Ring** mit Eins ohne Nullteiler, also ein Integritätsring. Die Verknüpfungen sind wohldefiniert. Die Abbildung $n \mapsto [(n, 0)]$ bettet $\mathbb{N}$ ein.
+    $(\mathbb{Z}, +)$ ist eine unendliche zyklische [Gruppe](thema:gruppen), erzeugt von 1. Multiplikativ sind nur $1$ und $-1$ umkehrbar, $\mathbb{Z}$ ist also kein Körper.
+    Die Vorzeichenregel gilt in **jedem** Ring, auch bei Matrizen. Sie braucht nur Distributivgesetz und additive Inverse, keine Anordnung.
+formeln:
+  - { name: Subtraktion als Addition, latex: 'a - b = a + (-b), \qquad a - (-b) = a + b', aussage: 'Eine Zahl abziehen heißt, ihre Gegenzahl zu addieren.', gilt: 'Für alle ganzen Zahlen, auch für alle reellen.' }
+  - { name: Vorzeichenregeln, latex: '(-a) \cdot b = -(ab), \qquad (-a) \cdot (-b) = ab', aussage: 'Verschiedene Vorzeichen ergeben Minus, gleiche ergeben Plus.', gilt: 'Für alle ganzen Zahlen. Beim Dividieren gilt dasselbe, wenn der Divisor nicht 0 ist.' }
+  - { name: Betrag, latex: '|a| = \begin{cases} a & \text{für } a \ge 0 \\ -a & \text{für } a < 0 \end{cases}', aussage: 'Der Betrag ist der Abstand zur Null und nie negativ.', gilt: 'Für alle reellen Zahlen.' }
+beispiele:
+  - titel: Ein Term mit vielen Vorzeichen
+    gegeben: '$-12 - (-5) \cdot 4 + (-18) : 3$'
+    gesucht: der Wert des Terms
+    methode: Punkt vor Strich, dabei erst das Vorzeichen, dann den Betrag bestimmen
+    warum: So trennst du zwei Fehlerquellen. Das Vorzeichen folgt aus der Regel, der Betrag aus dem Einmaleins.
+    schritte:
+      - { text: 'Produkt: verschiedene Vorzeichen, also Minus.', latex: '(-5) \cdot 4 = -20' }
+      - { text: 'Quotient: verschiedene Vorzeichen, also Minus.', latex: '(-18) : 3 = -6' }
+      - { text: 'Einsetzen und Klammern auflösen.', latex: '-12 - (-20) + (-6) = -12 + 20 - 6' }
+      - { text: 'Von links nach rechts rechnen.', latex: '-12 + 20 - 6 = 8 - 6 = 2' }
+    ergebnis: '2. Plausibel: Die Gutschrift von 20 ist etwas größer als die Abzüge 12 und 6 zusammen.'
+beweise:
+  - id: minus-mal-minus
+    titel: Minus mal Minus ergibt Plus
+    satz: 'Für alle ganzen Zahlen $a$ und $b$ gilt $(-a) \cdot (-b) = a \cdot b$.'
+    voraussetzungen: ['In $\mathbb{Z}$ gelten Assoziativ-, Kommutativ- und Distributivgesetz.', 'Zu jeder Zahl $x$ gibt es genau eine Gegenzahl $-x$ mit $x + (-x) = 0$.']
+    idee: Erst zeigen, dass mal 0 immer 0 ergibt. Dann das Distributivgesetz zweimal auf eine Summe anwenden, die 0 ist.
+    schritte:
+      - { aussage: 'Für jede Zahl $x$ ist $x \cdot 0 = 0$.', latex: 'x \cdot 0 = x \cdot (0 + 0) = x \cdot 0 + x \cdot 0 \;\Rightarrow\; 0 = x \cdot 0', grund: 'Distributivgesetz und $0 + 0 = 0$', warum: 'Auf beiden Seiten darf man die Gegenzahl von $x \cdot 0$ addieren, denn sie existiert.' }
+      - { aussage: 'Das Produkt $(-a) \cdot b$ ist die Gegenzahl von $a \cdot b$.', latex: 'ab + (-a)b = \bigl(a + (-a)\bigr) b = 0 \cdot b = 0', grund: 'Distributivgesetz und Schritt 1', warum: 'Die Gegenzahl ist eindeutig. Was zu $ab$ addiert 0 ergibt, muss $-(ab)$ sein.' }
+      - { aussage: 'Das Produkt $(-a)(-b)$ ist die Gegenzahl von $(-a)b$.', latex: '(-a)b + (-a)(-b) = (-a)\bigl(b + (-b)\bigr) = (-a) \cdot 0 = 0', grund: 'Distributivgesetz und Schritt 1', warum: 'Es ist dieselbe Überlegung wie in Schritt 2, diesmal wird $-a$ ausgeklammert.' }
+      - { aussage: 'Also ist $(-a)(-b)$ die Gegenzahl der Gegenzahl von $ab$.', latex: '(-a)(-b) = -\bigl((-a)b\bigr) = -\bigl(-(ab)\bigr) = ab', grund: 'Schritte 2 und 3, dazu $-(-x) = x$', warum: 'Aus $x + (-x) = 0$ liest man ab, dass $x$ die Gegenzahl von $-x$ ist.' }
+    schluss: Die Regel ist keine Vereinbarung nach Geschmack. Wer das Distributivgesetz behalten will, muss sie akzeptieren.
+fehler:
+  - { falsch: '$-3 - 5 = 8$, weil minus und minus plus ergibt.', richtig: 'Die Regel gilt fürs Malnehmen und für zwei Minuszeichen direkt hintereinander wie in $-(-5)$. Hier geht man von $-3$ noch 5 nach links: $-3 - 5 = -8$.' }
+  - { falsch: '$-7$ ist größer als $-3$, weil 7 größer als 3 ist.', richtig: 'Weiter links heißt kleiner. Nur der Betrag von $-7$ ist größer.' }
+  - { falsch: '$-4^2 = 16$', richtig: 'Ohne Klammer wird nur die 4 quadriert: $-4^2 = -16$. Dagegen ist $(-4)^2 = 16$.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Berechne $-8 + 13$.', ergebnis: '-8+13', hinweise: ['Gehe auf der Zahlengeraden von $-8$ nach rechts.', 'Nach 8 Schritten bist du bei 0. Wie viele fehlen noch?'], loesung: [{ text: 'Verschiedene Vorzeichen: Beträge subtrahieren, das Vorzeichen von 13 bleibt.', latex: '-8 + 13 = 13 - 8 = 5' }], irrtum: '$-21$ entsteht, wenn man die Beträge addiert.' }
+  - art: wahl
+    grad: 1
+    aufgabe: 'Welche Reihenfolge ist richtig geordnet?'
+    hinweise: ['Je weiter links auf der Zahlengeraden, desto kleiner.', 'Welche der Temperaturen $-9$ °C und $-4$ °C ist kälter?']
+    antworten: [{ t: '$-9 < -4 < 0 < 2$', richtig: true, weil: 'So stehen die Zahlen von links nach rechts.' }, { t: '$-4 < -9 < 0 < 2$', weil: '$-9$ liegt weiter links als $-4$ und ist kleiner.' }, { t: '$0 < 2 < -4 < -9$', weil: 'Negative Zahlen sind immer kleiner als 0.' }]
+    loesung: [{ text: 'Auf der Zahlengeraden von links nach rechts ablesen.', latex: '-9 < -4 < 0 < 2' }]
+  - art: schritte
+    grad: 2
+    aufgabe: 'Auf einem Konto stehen $-35$ €. Es werden 80 € eingezahlt und danach dreimal je 25 € abgebucht.'
+    hinweise: ['Rechne der Reihe nach.', 'Dreimal 25 € abbuchen heißt 75 € abziehen.']
+    teile: [{ frage: 'Wie ist der Stand nach der Einzahlung?', ergebnis: '-35+80', einheit: '€' }, { frage: 'Wie ist der Stand am Ende?', ergebnis: '-35+80-3*25', einheit: '€' }]
+    loesung: [{ text: 'Einzahlung.', latex: '-35 + 80 = 45' }, { text: 'Drei Abbuchungen.', latex: '45 + 3 \cdot (-25) = 45 - 75 = -30' }]
+  - { art: zahl, grad: 2, aufgabe: 'Berechne $(-6) \cdot (-4) : (-3)$.', ergebnis: '(-6)*(-4)/(-3)', hinweise: ['Bestimme zuerst das Vorzeichen.', 'Drei negative Zahlen: Zwei ergeben Plus, mit der dritten wird es wieder Minus.'], loesung: [{ text: 'Erst multiplizieren.', latex: '(-6) \cdot (-4) = 24' }, { text: 'Dann dividieren.', latex: '24 : (-3) = -8' }], irrtum: 'Bei einer ungeraden Zahl negativer Faktoren ist das Ergebnis negativ.' }
+  - { art: formel, grad: 2, aufgabe: 'Löse die Klammer auf: $a - (b - c)$.', ergebnis: 'a-b+c', hinweise: ['Das Minus vor der Klammer wirkt auf jeden Summanden.', 'Schreibe $a + (-1) \cdot (b - c)$.'], loesung: [{ text: 'Jedes Vorzeichen in der Klammer kehrt sich um.', latex: 'a - (b - c) = a - b + c' }], irrtum: 'Bei $a - b - c$ wurde nur das erste Vorzeichen umgedreht. Test: $10 - (5 - 3) = 8$, aber $10 - 5 - 3 = 2$.' }
+  - { art: ordnen, grad: 3, aufgabe: 'Warum ist $(-1) \cdot (-1) = 1$? Bringe den Beweis in die richtige Reihenfolge.', teile: ['Es ist $1 + (-1) = 0$, also auch $(-1) \cdot \bigl(1 + (-1)\bigr) = 0$.', 'Mit dem Distributivgesetz folgt $(-1) \cdot 1 + (-1) \cdot (-1) = 0$.', 'Wegen $(-1) \cdot 1 = -1$ steht da $-1 + (-1) \cdot (-1) = 0$.', 'Auf beiden Seiten 1 addieren: $(-1) \cdot (-1) = 1$.'], hinweise: ['Am Anfang steht eine Summe, die 0 ergibt.', 'Ausmultiplizieren kann man erst, wenn eine Klammer da ist.'], loesung: [{ text: 'Eine Null geschickt schreiben, ausmultiplizieren, vereinfachen, auflösen.' }] }
+verbindungen: [{ zu: plus-und-minus, warum: 'Mit negativen Zahlen kann man endlich immer subtrahieren.' }, { zu: terme, warum: 'Beim Auflösen von Klammern brauchst du die Vorzeichenregeln ständig.' }, { zu: gruppen, warum: 'Die ganzen Zahlen mit Plus sind das einfachste Beispiel einer unendlichen Gruppe.' }]
+quellen:
+  - { titel: 'OpenStax: Prealgebra 2e', url: 'https://openstax.org/details/books/prealgebra-2e', hinweis: 'Englisch, frei zugänglich, mit einem Kapitel zu ganzen Zahlen.' }
+  - { titel: 'Wikipedia: Ganze Zahl', url: 'https://de.wikipedia.org/wiki/Ganze_Zahl' }

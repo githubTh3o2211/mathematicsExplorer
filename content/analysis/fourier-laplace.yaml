@@ -1,0 +1,94 @@
+id: fourier-laplace
+titel: Fourier- und Laplace-Transformation
+fach: analysis
+stufe: 5
+grad: 2
+teaser: Jeder Klang lässt sich in reine Töne zerlegen. Dieselbe Idee macht aus Differentialgleichungen einfache Algebra.
+umfasst: [Fourier-Reihe, Fourier-Koeffizienten, Fourier-Transformation, Spektrum, Gibbssches Phänomen, Faltung, Satz von Plancherel, Laplace-Transformation, Differentialgleichungen lösen]
+fragen: ['Wie zerlegt man einen Ton in seine Bestandteile?', 'Wozu braucht man die Fourier-Transformation?', 'Wie löst man Differentialgleichungen mit Laplace?', 'Was ist eine Faltung?']
+werkzeuge: [fourier, funktionen]
+experimente:
+  - { titel: 'Ecken aus runden Wellen', werte: { signal: rechteck, n: 5, ansicht: summe }, auftrag: 'Erhöhe $n$ langsam. Kann eine Summe glatter Sinuswellen eckig werden?', beobachtung: 'Sie kommt der Rechteckform immer näher. Neben dem Sprung bleibt ein Überschwingen von etwa 9 Prozent der Sprunghöhe, egal wie groß $n$ wird. Es rückt nur näher an den Sprung. Das ist das Gibbssche Phänomen.' }
+  - { titel: 'Kreise auf Kreisen', werte: { signal: saegezahn, n: 5, ansicht: zeiger }, auftrag: 'Jeder Zeiger dreht sich gleichmäßig. Was zeichnet die Spitze des letzten?', beobachtung: 'Ihre Höhe zeichnet das Signal nach. Jeder Zeiger ist eine reine Schwingung, seine Länge ist die Stärke dieses Anteils.' }
+  - { titel: 'Das Spektrum', werte: { signal: dreieck, n: 20, ansicht: spektrum }, auftrag: 'Vergleiche das Spektrum von Dreieck und Rechteck. Bei welchem Signal werden die hohen Anteile schneller klein?', beobachtung: 'Beim Dreieck. Dort fallen die Stärken wie $\frac{1}{k^2}$, beim Rechteck nur wie $\frac{1}{k}$. Glattere Signale brauchen weniger hohe Frequenzen.' }
+  - { titel: 'Schmal wird breit', werkzeug: funktionen, werte: { modus: funktion, f: 'e^(-2x^2)', g: 'e^(-x^2/8)' }, auftrag: 'Die zweite Kurve ist bis auf einen Faktor die Fourier-Transformierte der ersten. Welche ist breiter?', beobachtung: 'Die Transformierte. Je schmaler ein Signal in der Zeit ist, desto breiter ist sein Spektrum. Ein kurzer Knall enthält viele Frequenzen.' }
+ebenen:
+  einfach: |
+    Schlägst du auf dem Klavier drei Tasten gleichzeitig an, hörst du einen Klang. Ein geübtes Ohr erkennt darin die einzelnen Töne. Die **Fourier-Zerlegung** macht genau das mit einer Rechnung: Sie sagt, welche Töne in einem Klang stecken und wie laut jeder ist.
+    Das klappt nicht nur mit Musik. Auch Bilder, Erdbebenwellen und Funksignale lassen sich in einfache Wellen zerlegen. Deshalb kann dein Handy Musik klein speichern: Es lässt die Anteile weg, die du kaum hörst.
+  schule: |
+    Eine Schwingung mit der Periode $2\pi$ kann man aus $\sin(kx)$ und $\cos(kx)$ mit $k = 1, 2, 3, \dots$ und einer Konstanten zusammensetzen. Das Rechtecksignal mit den Werten 1 und $-1$ ist zum Beispiel $\frac{4}{\pi} \left(\sin x + \frac{\sin 3x}{3} + \frac{\sin 5x}{5} + \dots\right)$.
+    Wie laut der Anteil $\sin(kx)$ ist, misst man mit einem Integral: $b_k = \frac{1}{\pi} \int_{-\pi}^{\pi} f(x) \sin(kx) \, dx$. Das funktioniert, weil das Integral über das Produkt zweier verschiedener dieser Wellen 0 ist. Die Wellen stehen aufeinander senkrecht wie Koordinatenachsen.
+  fortgeschritten: |
+    Für Signale ohne Periode wird aus der Summe ein Integral, die **Fourier-Transformation** $\hat{f}(\omega) = \int_{-\infty}^{\infty} f(t) e^{-i\omega t} \, dt$. Sie übersetzt Ableiten in Multiplizieren: Aus $f'$ wird $i\omega \hat{f}$.
+    Die **Laplace-Transformation** $F(s) = \int_0^\infty f(t) e^{-st} \, dt$ ist für Vorgänge gedacht, die bei $t = 0$ beginnen. Sie nimmt den Anfangswert gleich mit: Aus $f'$ wird $s F(s) - f(0)$. Eine lineare Differentialgleichung wird so zu einer algebraischen Gleichung. Man löst sie und übersetzt zurück.
+    Die **Faltung** $(f * g)(t) = \int f(t - s) g(s) \, ds$ beschreibt gleitendes Mitteln, etwa Weichzeichnen oder Hall. Im Frequenzbereich ist sie ein gewöhnliches Produkt.
+  universitaet: |
+    Für $f \in L^1(\mathbb{R})$ ist $\hat{f}(\omega) = \int f(t) e^{-i\omega t} \, dt$ wohldefiniert, stetig und geht für $|\omega| \to \infty$ gegen 0 (Riemann-Lebesgue). Ist auch $\hat{f} \in L^1$, so gilt fast überall die Umkehrformel $f(t) = \frac{1}{2\pi} \int \hat{f}(\omega) e^{i\omega t} \, d\omega$.
+    **Satz von Plancherel** (zitiert): Auf $L^1 \cap L^2$ gilt $\|\hat{f}\|_2^2 = 2\pi \|f\|_2^2$. Die Transformation setzt sich eindeutig zu einem Isomorphismus von $L^2(\mathbb{R})$ fort, der bis auf den Faktor $\sqrt{2\pi}$ isometrisch ist.
+    Für Fourier-Reihen gilt: Zu $f \in L^2([-\pi, \pi])$ konvergieren die Partialsummen in der $L^2$-Norm gegen $f$. Nach Carleson konvergieren sie sogar fast überall. Punktweise Konvergenz überall gilt nicht einmal für stetige Funktionen (Gegenbeispiel von du Bois-Reymond). Für stückweise stetig differenzierbares $f$ konvergiert die Reihe in jedem Punkt gegen den Mittelwert der einseitigen Grenzwerte (Dirichlet).
+    Die Laplace-Transformierte einer Funktion mit $|f(t)| \le C e^{\sigma t}$ ist auf der Halbebene $\operatorname{Re} s > \sigma$ [holomorph](thema:komplexe-analysis). Stetige Funktionen mit gleicher Transformierter sind gleich (Satz von Lerch).
+formeln:
+  - { name: Fourier-Transformation, latex: '\hat{f}(\omega) = \int_{-\infty}^{\infty} f(t) \, e^{-i\omega t} \, dt', aussage: 'Misst, wie stark die Frequenz $\omega$ im Signal enthalten ist.', gilt: 'Für $f \in L^1(\mathbb{R})$. Andere Bücher verteilen den Faktor $2\pi$ anders.' }
+  - { name: Faltungssatz, latex: '\widehat{f * g} = \hat{f} \cdot \hat{g}', aussage: 'Faltung in der Zeit ist Multiplikation im Frequenzbereich.', gilt: 'Für $f, g \in L^1(\mathbb{R})$ mit $(f * g)(t) = \int f(t - s) g(s) \, ds$.' }
+  - { name: Laplace-Transformation, latex: 'F(s) = \int_0^{\infty} f(t) \, e^{-st} \, dt', aussage: 'Überträgt eine Funktion der Zeit in eine Funktion von $s$.', gilt: 'Für stückweise stetiges $f$ mit $|f(t)| \le C e^{\sigma t}$ und $\operatorname{Re} s > \sigma$.' }
+  - { name: Ableitungsregel der Laplace-Transformation, latex: '\mathcal{L}\{f''\}(s) = s \, F(s) - f(0)', aussage: 'Aus Ableiten wird Multiplizieren mit $s$, der Anfangswert wird abgezogen.', gilt: 'Für stetig differenzierbares $f$ auf $[0, \infty)$ mit $|f(t)| \le C e^{\sigma t}$ und $\operatorname{Re} s > \sigma$.' }
+beispiele:
+  - titel: Eine Differentialgleichung mit Laplace lösen
+    gegeben: '$y'' + 2y = 4$, $\; y(0) = 1$'
+    gesucht: '$y(t)$ für $t \ge 0$'
+    methode: Laplace-Transformation
+    warum: 'Die Gleichung ist linear mit konstanten Koeffizienten, und der Anfangswert bei $t = 0$ ist bekannt. Nach der Transformation bleibt eine lineare Gleichung für $Y(s)$.'
+    schritte:
+      - { text: 'Beide Seiten transformieren. Die Transformierte von 4 ist $\frac{4}{s}$.', latex: 's Y - 1 + 2Y = \frac{4}{s}' }
+      - { text: 'Nach $Y$ auflösen.', latex: 'Y = \frac{1 + 4/s}{s + 2} = \frac{s + 4}{s(s + 2)}' }
+      - { text: 'Partialbruchzerlegung.', latex: '\frac{s + 4}{s(s + 2)} = \frac{2}{s} - \frac{1}{s + 2}' }
+      - { text: 'Zurückübersetzen mit $\mathcal{L}\{e^{-at}\} = \frac{1}{s + a}$.', latex: 'y(t) = 2 - e^{-2t}' }
+    ergebnis: '$y(t) = 2 - e^{-2t}$. Probe: $y(0) = 1$ und $y'' + 2y = 2e^{-2t} + 4 - 2e^{-2t} = 4$. Für große $t$ nähert sich $y$ dem Wert 2.'
+beweise:
+  - id: faltungssatz
+    titel: Faltungssatz
+    satz: 'Für $f, g \in L^1(\mathbb{R})$ ist $f * g$ fast überall definiert und integrierbar, und es gilt $\widehat{f * g}(\omega) = \hat{f}(\omega) \, \hat{g}(\omega)$.'
+    voraussetzungen: ['$f$ und $g$ sind Lebesgue-integrierbar.', '$(f * g)(t) = \int f(t - s) \, g(s) \, ds$.', 'Benutzt wird der Satz von Fubini-Tonelli.']
+    idee: 'Die Reihenfolge der beiden Integrationen vertauschen.'
+    schritte:
+      - { aussage: 'Prüfe zuerst die absolute Integrierbarkeit.', latex: '\int \int |f(t - s)| \, |g(s)| \, dt \, ds = \|f\|_1 \int |g(s)| \, ds = \|f\|_1 \, \|g\|_1 < \infty', grund: Satz von Tonelli und Verschiebungsinvarianz des Lebesgue-Maßes, warum: 'Bei nichtnegativen messbaren Funktionen ist die Reihenfolge immer egal.' }
+      - { aussage: 'Also ist $f * g$ fast überall definiert und integrierbar. Setze in die Definition ein.', latex: '\widehat{f * g}(\omega) = \int \left(\int f(t - s) \, g(s) \, ds\right) e^{-i\omega t} \, dt', grund: Satz von Fubini, warum: 'Der Faktor $e^{-i\omega t}$ hat den Betrag 1 und ändert die Integrierbarkeit nicht.' }
+      - { aussage: 'Vertausche die Integrale und zerlege die Exponentialfunktion.', latex: '= \int g(s) \, e^{-i\omega s} \left(\int f(t - s) \, e^{-i\omega (t - s)} \, dt\right) ds', grund: 'Satz von Fubini und $e^{-i\omega t} = e^{-i\omega s} e^{-i\omega(t - s)}$', warum: 'Das ist nach Schritt 1 erlaubt.' }
+      - { aussage: 'Substituiere im inneren Integral $r = t - s$.', latex: '= \int g(s) \, e^{-i\omega s} \, ds \cdot \int f(r) \, e^{-i\omega r} \, dr = \hat{g}(\omega) \, \hat{f}(\omega)', grund: Verschiebungsinvarianz, warum: 'Das innere Integral hängt danach nicht mehr von $s$ ab und darf herausgezogen werden.' }
+    schluss: 'Eine aufwendige Faltung wird zu einem Produkt. Darauf beruhen schnelle Filter in der Signalverarbeitung.'
+  - id: laplace-ableitungsregel
+    titel: Ableitungsregel der Laplace-Transformation
+    satz: 'Sei $f$ auf $[0, \infty)$ stetig differenzierbar mit $|f(t)| \le C e^{\sigma t}$. Dann existiert für $s > \sigma$ das Integral $\int_0^\infty f''(t) e^{-st} \, dt$ und hat den Wert $s F(s) - f(0)$.'
+    voraussetzungen: ['$f$ ist stetig differenzierbar.', '$f$ wächst höchstens exponentiell, und es ist $s > \sigma$ reell.']
+    idee: Partielle Integration auf einem endlichen Intervall, danach der Grenzübergang.
+    schritte:
+      - { aussage: 'Integriere bis zu einer Grenze $T$.', latex: '\int_0^T f''(t) e^{-st} \, dt = f(T) e^{-sT} - f(0) + s \int_0^T f(t) e^{-st} \, dt', grund: Partielle Integration, warum: '$f$ und $e^{-st}$ sind stetig differenzierbar. Die Ableitung von $e^{-st}$ ist $-s e^{-st}$, daher das Pluszeichen.' }
+      - { aussage: 'Der Randterm bei $T$ verschwindet im Grenzwert.', latex: '|f(T) e^{-sT}| \le C e^{(\sigma - s) T} \to 0', grund: Wachstumsschranke, warum: 'Es ist $\sigma - s < 0$.' }
+      - { aussage: 'Das Integral rechts konvergiert gegen $F(s)$.', latex: '\int_0^\infty |f(t)| e^{-st} \, dt \le \int_0^\infty C e^{(\sigma - s) t} \, dt = \frac{C}{s - \sigma} < \infty', grund: Majorantenkriterium, warum: 'Absolute Konvergenz des uneigentlichen Integrals sichert die Existenz des Grenzwerts.' }
+    schluss: 'Für $T \to \infty$ folgt $\int_0^\infty f''(t) e^{-st} \, dt = s F(s) - f(0)$.'
+fehler:
+  - { falsch: 'Mit genug Summanden verschwindet das Überschwingen an Sprüngen.', richtig: 'Die Höhe bleibt bei etwa 9 Prozent der Sprunghöhe. Nur die Breite schrumpft.' }
+  - { falsch: 'Die Transformierte eines Produkts ist das Produkt der Transformierten.', richtig: 'Produkte im Frequenzbereich gehören zu Faltungen in der Zeit. Das gewöhnliche Produkt $f \cdot g$ wird zu einer Faltung der Transformierten mit dem Faktor $\frac{1}{2\pi}$.' }
+  - { falsch: 'Bei der Laplace-Transformation von $f''$ genügt der Faktor $s$.', richtig: 'Der Anfangswert muss abgezogen werden: $sF(s) - f(0)$.' }
+aufgaben:
+  - { art: formel, grad: 1, aufgabe: 'Bestimme die Laplace-Transformierte $F(s)$ von $f(t) = e^{3t}$ für $s > 3$.', ergebnis: '1/(s-3)', hinweise: ['Fasse die Exponenten zusammen: $e^{3t} e^{-st} = e^{-(s-3)t}$.', 'Integriere von 0 bis unendlich.'], loesung: [{ text: 'Integral berechnen.', latex: 'F(s) = \int_0^\infty e^{-(s - 3)t} \, dt = \frac{1}{s - 3}' }], irrtum: '$\frac{1}{s+3}$ gehört zu $e^{-3t}$.' }
+  - { art: zahl, grad: 1, aufgabe: 'Sei $f(t) = 1$ für $|t| \le 2$ und sonst 0. Berechne $\hat{f}(0) = \int f(t) \, dt$.', ergebnis: '2-(-2)', hinweise: ['Bei $\omega = 0$ ist $e^{-i\omega t} = 1$.', 'Es bleibt die Fläche unter dem Graphen.'], loesung: [{ text: 'Rechteck der Breite 4 und Höhe 1.', latex: '\hat{f}(0) = \int_{-2}^{2} 1 \, dt = 4' }] }
+  - art: wahl
+    grad: 2
+    aufgabe: 'Sei $f$ stetig differenzierbar mit $f, f'' \in L^1(\mathbb{R})$. Was ist die Fourier-Transformierte von $f''$?'
+    hinweise: ['Partielle Integration überträgt die Ableitung auf $e^{-i\omega t}$.', 'Die Ableitung von $e^{-i\omega t}$ nach $t$ ist $-i\omega e^{-i\omega t}$, und partielle Integration bringt ein Minuszeichen.']
+    antworten: [{ t: '$i\omega \, \hat{f}(\omega)$', richtig: true, weil: 'Der Randterm verschwindet, die beiden Minuszeichen heben sich auf.' }, { t: '$-i\omega \, \hat{f}(\omega)$', weil: 'Hier fehlt das Minuszeichen aus der partiellen Integration.' }, { t: '$\frac{1}{i\omega} \hat{f}(\omega)$', weil: 'Teilen durch $i\omega$ gehört zum Integrieren.' }]
+    loesung: [{ text: 'Partielle Integration.', latex: '\int f''(t) e^{-i\omega t} \, dt = -\int f(t) \, (-i\omega) e^{-i\omega t} \, dt = i\omega \, \hat{f}(\omega)' }]
+  - art: schritte
+    grad: 3
+    aufgabe: 'Löse $y'''' + 9y = 0$ mit $y(0) = 0$ und $y''(0) = 6$. Die Lösung hat die Form $y(t) = A \sin(\omega t)$.'
+    hinweise: ['Es ist $\mathcal{L}\{y''''\} = s^2 Y - s \, y(0) - y''(0)$.', 'Es folgt $Y = \frac{6}{s^2 + 9}$. Vergleiche mit $\mathcal{L}\{\sin(\omega t)\} = \frac{\omega}{s^2 + \omega^2}$.']
+    teile: [{ frage: 'Wie groß ist $\omega$?', ergebnis: 'sqrt(9)' }, { frage: 'Wie groß ist $A$?', ergebnis: '6/3' }]
+    loesung: [{ text: 'Transformieren und auflösen.', latex: 's^2 Y - 6 + 9Y = 0 \;\Rightarrow\; Y = \frac{6}{s^2 + 9} = 2 \cdot \frac{3}{s^2 + 3^2}' }, { text: 'Zurückübersetzen.', latex: 'y(t) = 2 \sin(3t)' }, { text: 'Probe: $y''(0) = 2 \cdot 3 = 6$.' }]
+    irrtum: '$A = 6$ entsteht, wenn man den Faktor $\omega$ im Zähler der Sinustransformierten vergisst.'
+  - { art: ordnen, grad: 3, aufgabe: 'Ordne den Beweis des Faltungssatzes.', teile: ['Mit Tonelli zeigen, dass $|f(t-s) g(s)|$ über beide Variablen integrierbar ist.', '$\widehat{f * g}(\omega)$ als Doppelintegral schreiben.', 'Mit Fubini die Reihenfolge vertauschen.', '$e^{-i\omega t}$ in $e^{-i\omega s} \, e^{-i\omega (t-s)}$ zerlegen.', 'Im inneren Integral $r = t - s$ substituieren.', 'Das Produkt $\hat{f}(\omega) \, \hat{g}(\omega)$ ablesen.'], hinweise: ['Vor dem Vertauschen muss man wissen, dass man es darf.', 'Die Zerlegung bereitet die Substitution vor.'], loesung: [{ text: 'Integrierbarkeit, Einsetzen, Vertauschen, Zerlegen, Substituieren, Ablesen.' }] }
+verbindungen: [{ zu: winkelfunktionen, warum: 'Sinus und Kosinus sind die Bausteine.' }, { zu: differentialgleichungen, warum: 'Lineare Gleichungen mit konstanten Koeffizienten werden zu Algebra.' }, { zu: partielle-dgl, warum: 'Wärmeleitung löst man mit Fourier-Reihen, dafür wurden sie erfunden.' }, { zu: funktionalanalysis, warum: 'Fourier-Reihen sind Entwicklungen nach einer Orthonormalbasis.' }]
+quellen:
+  - { titel: 'Wikipedia: Fourier-Transformation', url: 'https://de.wikipedia.org/wiki/Fourier-Transformation' }
+  - { titel: 'Wikipedia: Laplace-Transformation', url: 'https://de.wikipedia.org/wiki/Laplace-Transformation' }

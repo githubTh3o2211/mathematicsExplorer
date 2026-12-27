@@ -1,0 +1,71 @@
+id: daten-diagramme
+titel: Daten und Diagramme
+fach: stochastik
+stufe: 1
+grad: 1
+teaser: Welches Haustier ist in deiner Klasse am beliebtesten? Frag nach und zeichne es.
+umfasst: [Tabelle, Strichliste, Balkendiagramm, Säulendiagramm, Kreisdiagramm, Umfrage, Daten sammeln, Häufigkeit, Diagramme lesen]
+fragen: ['Wie macht man eine Strichliste?', 'Wie liest man ein Balkendiagramm?', 'Welches Diagramm passt wann?', 'Wie kann ein Diagramm täuschen?']
+werkzeuge: [diagramm]
+experimente:
+  - { titel: 'Striche bündeln', werte: { art: strichliste, a: 6, b: 9, c: 4, d: 3 }, auftrag: 'Wie viele Striche hat B? Musst du jeden einzeln zählen?', beobachtung: 'Nein. Immer 5 Striche sind ein Bündel. Bei B siehst du ein Bündel und 4 Striche, also 9.' }
+  - { titel: 'Balken vergleichen', werte: { art: balken, a: 6, b: 9, c: 4, d: 3 }, auftrag: 'Welcher Balken ist am längsten? Um wie viel ist er länger als der kürzeste?', beobachtung: 'B ist am längsten mit 9, D am kürzesten mit 3. Der Unterschied ist 6. B ist sogar dreimal so lang wie D.' }
+  - { titel: 'Teile vom Ganzen', werte: { art: kreis, a: 10, b: 5, c: 3, d: 2 }, auftrag: 'Insgesamt sind es 20. Welcher Teil des Kreises gehört zu A und welcher zu B?', beobachtung: 'A ist die Hälfte, denn 10 ist die Hälfte von 20. B ist ein Viertel. C und D füllen zusammen das letzte Viertel.' }
+ebenen:
+  einfach: |
+    Du willst wissen, welches Obst die Kinder mögen. Frage jedes Kind und mache einen Strich.
+    Der fünfte Strich geht quer durch. So siehst du schnell, wie viele es sind.
+    Dann zeichnest du für jedes Obst einen **Balken**. Der längste Balken gewinnt.
+  schule: |
+    - **Strichliste**: gut beim Sammeln. Immer 5 Striche bilden ein Bündel.
+    - **Tabelle**: zeigt die genauen Zahlen.
+    - **Balkendiagramm** und Säulendiagramm: gut zum Vergleichen. Balken liegen, Säulen stehen.
+    - **Kreisdiagramm**: zeigt, welchen Teil vom Ganzen etwas ausmacht.
+    Beim Lesen schaust du zuerst auf die Überschrift, dann auf die Beschriftung und dann auf die **Skala**: Wie viel ist ein Kästchen wert?
+    Zählst du alle Balken zusammen, bekommst du die Zahl aller Befragten. Das gilt, wenn jedes Kind genau eine Stimme hatte.
+  fortgeschritten: |
+    Die Zahl der Stimmen heißt **absolute Häufigkeit**. Der Anteil an allen Stimmen heißt **relative Häufigkeit**. 6 von 24 Kindern sind $\frac{6}{24} = \frac{1}{4} = 25\,\%$.
+    Relative Häufigkeiten braucht man, um verschieden große Gruppen zu vergleichen. 10 von 20 ist ein größerer Anteil als 12 von 30.
+    Diagramme können täuschen. Beginnt die Achse nicht bei 0, sehen kleine Unterschiede riesig aus: Bei 98 und 100 Stimmen und einer Achse ab 96 ist der zweite Balken doppelt so lang.
+    Ein Kreisdiagramm passt nur, wenn alle Teile zusammen ein Ganzes ergeben. Dürfen Kinder mehrere Hobbys nennen, passt es nicht.
+  universitaet: |
+    Daten zu einem Merkmal mit den Ausprägungen $x_1, \dots, x_k$ beschreibt man durch die **absoluten Häufigkeiten** $n_1, \dots, n_k$ mit $\sum n_i = n$ und die **relativen Häufigkeiten** $h_i = \frac{n_i}{n}$. Sie erfüllen $h_i \ge 0$ und $\sum h_i = 1$, bilden also selbst eine Wahrscheinlichkeitsverteilung, die **empirische Verteilung**.
+    Welche Auswertung sinnvoll ist, hängt vom **Skalenniveau** ab. Lieblingsfarben sind nominal, da gibt es nur Häufigkeiten und den Modalwert. Schulnoten sind ordinal, hier ist auch der Median sinnvoll. Für Mittelwerte braucht man strenggenommen gleichmäßige Abstände wie bei Längen.
+    Im Kreisdiagramm ist der Winkel $\alpha_i = 360^\circ \cdot h_i$. Menschen vergleichen Längen genauer als Winkel und Flächen, deshalb sind Balken zum Vergleichen meist besser.
+    Ob man von einer Klasse auf alle Kinder schließen darf, klärt kein Diagramm. Dafür braucht man eine geeignete Stichprobe und die [schließende Statistik](thema:schaetztheorie).
+formeln:
+  - { name: Alle zusammen, latex: '6 + 9 + 4 + 3 = 22', aussage: 'Alle Balken zusammen ergeben die Zahl aller Stimmen.', gilt: 'Wenn jeder genau eine Stimme abgibt.' }
+  - { name: Relative Häufigkeit, latex: 'h = \frac{\text{Anzahl der Treffer}}{\text{Anzahl aller}}', aussage: 'Der Anteil sagt, welcher Teil vom Ganzen es ist.', gilt: 'Wenn mindestens eine Antwort da ist.' }
+beispiele:
+  - titel: Lieblingsobst in der Klasse
+    gegeben: 'Apfel 8 Stimmen, Banane 5, Erdbeere 11. Jedes Kind hat eine Stimme.'
+    gesucht: 'Wie viele Kinder haben abgestimmt, und wie viel Vorsprung hat das Lieblingsobst?'
+    methode: Stimmen zusammenzählen und die größten Werte vergleichen
+    warum: Jedes Kind steckt in genau einer Zahl. Deshalb ist die Summe die Zahl der Kinder.
+    schritte:
+      - { text: 'Alle Stimmen zusammenzählen.', latex: '8 + 5 + 11 = 24' }
+      - { text: 'Der höchste Wert ist 11 (Erdbeere), der zweithöchste 8 (Apfel).', latex: '11 - 8 = 3' }
+    ergebnis: '24 Kinder haben abgestimmt. Die Erdbeere liegt mit 3 Stimmen vorn. Das passt zu einer Klasse mit 24 Kindern.'
+fehler:
+  - { falsch: 'Der Balken reicht 4 Kästchen weit, also sind es 4 Kinder.', richtig: 'Lies zuerst die Skala. Steht ein Kästchen für 2 Kinder, sind es 8.' }
+  - { falsch: 'Der fünfte Strich quer zählt nicht mit.', richtig: 'Doch, er ist der fünfte Strich. Ein Bündel ist immer 5 wert.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'In einer Strichliste stehen bei „Hund“ 2 volle Bündel und 3 einzelne Striche. Wie viele Stimmen sind das?', ergebnis: '2*5+3', hinweise: ['Ein volles Bündel hat 5 Striche.', '5 + 5 + 3.'], loesung: [{ text: 'Bündel und einzelne Striche.', latex: '2 \cdot 5 + 3 = 13' }] }
+  - art: schritte
+    grad: 1
+    aufgabe: 'So kommen die Kinder zur Schule: zu Fuß 9, mit dem Rad 6, mit dem Bus 7, mit dem Auto 3.'
+    hinweise: ['Alle zusammen heißt plus.', 'Suche den größten und den kleinsten Wert.']
+    teile: [{ frage: 'Wie viele Kinder sind es zusammen?', ergebnis: '9+6+7+3' }, { frage: 'Wie viele Kinder mehr gehen zu Fuß, als mit dem Auto kommen?', ergebnis: '9-3' }]
+    loesung: [{ text: 'Alle Zahlen zusammenzählen.', latex: '9 + 6 + 7 + 3 = 25' }, { text: 'Den Unterschied berechnen.', latex: '9 - 3 = 6' }]
+  - art: wahl
+    grad: 2
+    aufgabe: 'Du willst zeigen, dass die Hälfte der Klasse ein Haustier hat. Welches Diagramm zeigt das auf einen Blick?'
+    hinweise: ['Es geht um einen Teil vom Ganzen.', 'Bei welchem Diagramm siehst du das Ganze?']
+    antworten: [{ t: 'Kreisdiagramm', richtig: true, weil: 'Der halbe Kreis ist gefärbt. Das Ganze ist immer zu sehen.' }, { t: 'Strichliste', weil: 'Dort muss man erst zählen und vergleichen.' }, { t: 'Balkendiagramm mit nur einem Balken', weil: 'Ein Balken allein zeigt nicht, wie viele Kinder es insgesamt sind.' }]
+    loesung: [{ text: 'Für Anteile an einem Ganzen passt das Kreisdiagramm.' }]
+  - { art: ordnen, grad: 2, aufgabe: 'Du machst eine Umfrage. Bringe die Schritte in die richtige Reihenfolge.', teile: ['Eine Frage überlegen', 'Alle Kinder fragen und Striche machen', 'Die Striche zählen und in eine Tabelle schreiben', 'Aus der Tabelle ein Balkendiagramm zeichnen', 'Das Diagramm erklären'], hinweise: ['Ohne Frage gibt es keine Antworten.', 'Für die Balken brauchst du fertige Zahlen.'], loesung: [{ text: 'Fragen, sammeln, zählen, zeichnen, erklären.' }] }
+  - { art: zahl, grad: 3, aufgabe: 'In einem Diagramm steht ein Kästchen für 4 Bücher. Der Balken für März ist 6 Kästchen lang, der für April 9 Kästchen. Wie viele Bücher wurden im April mehr ausgeliehen?', ergebnis: '(9-6)*4', hinweise: ['Wie viele Kästchen ist der April-Balken länger?', 'Jedes dieser Kästchen steht für 4 Bücher.'], loesung: [{ text: 'Unterschied in Kästchen.', latex: '9 - 6 = 3' }, { text: 'In Bücher umrechnen.', latex: '3 \cdot 4 = 12' }], irrtum: 'Bei 3 wurde die Skala vergessen.' }
+verbindungen: [{ zu: kennwerte, warum: 'Dort fasst du viele Daten in einer einzigen Zahl zusammen.' }, { zu: prozent-zins, warum: 'Anteile schreibt man oft in Prozent.' }, { zu: wahrscheinlichkeit, warum: 'Bei vielen Versuchen nähert sich die relative Häufigkeit der Wahrscheinlichkeit.' }, { zu: erste-brueche, warum: 'Im Kreisdiagramm erkennst du Hälften und Viertel wieder.' }]
+quellen:
+  - { titel: 'Serlo: Mathematik', url: 'https://de.serlo.org/mathe', hinweis: 'Freie Lernplattform auf Deutsch.' }
+  - { titel: 'Wikipedia: Diagramm', url: 'https://de.wikipedia.org/wiki/Diagramm', hinweis: 'Für Lehrkräfte und Neugierige.' }

@@ -1,0 +1,118 @@
+id: kompaktheit-zusammenhang
+titel: Kompaktheit, Zusammenhang und Homöomorphismen
+fach: vertiefung
+stufe: 4
+grad: 3
+teaser: Für die Topologie ist eine Tasse dasselbe wie ein Donut, eine Kugel aber nicht. Hier steht, warum.
+umfasst: [topologischer Raum, offene Überdeckung, Kompaktheit, Satz von Heine-Borel, Satz vom Maximum, gleichmäßige Stetigkeit, Zusammenhang, Wegzusammenhang, Homöomorphismus, topologische Invariante]
+fragen: ['Warum ist eine Tasse für Topologen ein Donut?', 'Was bedeutet kompakt?', 'Wann nimmt eine stetige Funktion sicher ein Maximum an?', 'Wie beweist man, dass zwei Räume verschieden sind?']
+werkzeuge: [topologie, epsilon-delta]
+experimente:
+  - { titel: 'Vom Rechteck zum Torus', werte: { flaeche: torus, netz: true, t: 0 }, auftrag: 'Schiebe t langsam auf 1. Welche Ränder werden verklebt?', beobachtung: 'Je zwei gegenüberliegende Ränder: Zuerst entsteht eine Röhre, dann ein geschlossener Ring. Der Torus ist kompakt und zusammenhängend und hat keinen Rand mehr.' }
+  - { titel: 'Kugel gegen Torus', werte: { flaeche: kugel, netz: true }, auftrag: 'Lies die Euler-Charakteristik ab und wechsle dann zum Torus und zum Doppeltorus.', beobachtung: 'Sie ist 2, 0 und −2. Die Zahl hängt nicht davon ab, wie fein das Netz ist. Weil Homöomorphismen sie nicht ändern, sind die drei Flächen wirklich verschieden.' }
+  - { titel: 'Einmal verdrehen', werte: { flaeche: moebius, netz: true, t: 1 }, auftrag: 'Fahre mit dem Finger am Rand entlang. Wie viele Ränder hat das Band?', beobachtung: 'Nur einen. Ein unverdrehtes Band hat zwei Randkurven. Schon deshalb kann es keinen Homöomorphismus zwischen beiden geben, denn Rand wird auf Rand abgebildet.' }
+  - { titel: 'Ein δ für alle?', werkzeug: epsilon-delta, werte: { f: '1/x', x0: 1, eps: 0.5, delta: 0.3 }, auftrag: 'Bei x₀ = 1 passt δ = 0,3. Verschiebe x₀ auf 0,2. Wie klein muss δ jetzt sein?', beobachtung: 'Höchstens etwa 0,018 statt 0,333. Je näher x₀ an 0 rückt, desto kleiner wird δ, auf (0, 1] gibt es also kein gemeinsames. Auf einem kompakten Intervall wie [0,2; 1] gibt es immer eines.' }
+ebenen:
+  einfach: |
+    Stell dir vor, alles wäre aus Knete. Du darfst drücken, ziehen und biegen, aber nicht reißen und nichts zusammenkleben. Aus einer Kugel wird leicht ein Würfel. Aus einem Ring wird eine Tasse, denn das Loch wird zum Henkel.
+    Aus einer Kugel wird aber nie ein Ring. Dafür müsste man ein Loch hineinreißen.
+  schule: |
+    Drei Begriffe, die beim Verformen erhalten bleiben:
+    - **Zusammenhängend**: aus einem Stück. Eine Gerade ohne einen Punkt zerfällt in zwei Teile, eine Ebene ohne einen Punkt nicht.
+    - **Kompakt**: Im Raum und in der Ebene heißt das „beschränkt und mit Rand“. $[0, 1]$ ist kompakt, $(0, 1)$ und $[0, \infty)$ sind es nicht.
+    - **Homöomorph**: Es gibt eine umkehrbare Abbildung, die in beide Richtungen stetig ist.
+    Eine stetige Funktion auf $[a, b]$ hat immer einen größten und einen kleinsten Wert. Auf $(0, 1)$ stimmt das nicht: $\frac1x$ wird dort beliebig groß.
+  fortgeschritten: |
+    Die allgemeine Definition benutzt **Überdeckungen**: $K$ ist kompakt, wenn man aus jeder Überdeckung durch offene Mengen schon endlich viele auswählen kann, die genügen. Damit wird aus „für jeden Punkt irgendein $\delta$“ ein „ein $\delta$ für alle“, denn unter endlich vielen positiven Zahlen gibt es eine kleinste.
+    $(0, 1)$ ist nicht kompakt: Die Mengen $\left(\frac1n, 1\right)$ mit $n \ge 2$ überdecken es, aber endlich viele davon lassen immer einen Streifen bei 0 frei.
+    Um zu zeigen, dass zwei Räume **homöomorph** sind, gibt man eine Abbildung an. Um zu zeigen, dass sie es **nicht** sind, sucht man eine Eigenschaft, die jeder Homöomorphismus erhält und die nur einer hat. Solche Eigenschaften heißen **topologische Invarianten**.
+  universitaet: |
+    Ein **topologischer Raum** ist eine Menge $X$ mit einem System offener Mengen, das $\emptyset$ und $X$ enthält und unter beliebigen Vereinigungen und endlichen Durchschnitten abgeschlossen ist. $X$ heißt **kompakt**, wenn jede offene Überdeckung eine endliche Teilüberdeckung hat, und **zusammenhängend**, wenn $X$ nicht disjunkte Vereinigung zweier nichtleerer offener Mengen ist.
+    **Heine-Borel**: Eine Teilmenge des $\mathbb{R}^n$ ist genau dann kompakt, wenn sie abgeschlossen und beschränkt ist. In unendlicher Dimension ist das falsch: Die abgeschlossene Einheitskugel in $\ell^2$ enthält die Folge der Einheitsvektoren mit paarweisem Abstand $\sqrt2$, also ohne konvergente Teilfolge. In metrischen Räumen sind Kompaktheit und Folgenkompaktheit gleichwertig, in allgemeinen topologischen Räumen nicht.
+    **Wegzusammenhang** impliziert Zusammenhang. Die Umkehrung ist falsch: Der Abschluss von $\{(x, \sin\frac1x) : x > 0\}$ ist zusammenhängend, aber nicht wegzusammenhängend.
+    Eine stetige Bijektion muss kein Homöomorphismus sein: $[0, 2\pi) \to S^1$, $t \mapsto e^{it}$ hat keine stetige Umkehrung. Ist der Definitionsbereich **kompakt** und der Zielraum **Hausdorffsch**, ist die Umkehrung dagegen automatisch stetig.
+    $\mathbb{R}^m$ und $\mathbb{R}^n$ sind für $m \ne n$ nie homöomorph (**Invarianz der Dimension**, Brouwer). Für $m = 1$ genügt der einfache Beweis unten, allgemein braucht man [Algebraische Topologie](thema:algebraische-topologie). Nach dem **Satz von Tychonoff** ist jedes Produkt kompakter Räume kompakt.
+formeln:
+  - { name: Kompaktheit, latex: 'K \subseteq \bigcup_{i \in I} U_i \;\Rightarrow\; \exists\, i_1, \dots, i_n \in I:\ K \subseteq U_{i_1} \cup \dots \cup U_{i_n}', aussage: 'Endlich viele der offenen Mengen genügen schon.', gilt: '$K$ ist kompakt, wenn das für jede Überdeckung durch offene Mengen $U_i$ gilt.' }
+  - { name: Satz von Heine-Borel, latex: 'K \subseteq \mathbb{R}^n \text{ kompakt} \;\Leftrightarrow\; K \text{ abgeschlossen und beschränkt}', aussage: 'Im $\mathbb{R}^n$ lässt sich Kompaktheit an zwei einfachen Eigenschaften prüfen.', gilt: 'Nur im $\mathbb{R}^n$, nicht in beliebigen metrischen Räumen.' }
+  - { name: Homöomorphismus, latex: 'f: X \to Y \text{ bijektiv}, \quad f \text{ stetig}, \quad f^{-1} \text{ stetig}', aussage: 'Verformen ohne Reißen und ohne Kleben.', gilt: 'Alle drei Bedingungen sind nötig.' }
+beispiele:
+  - titel: Das offene Intervall ist so gut wie die ganze Gerade
+    gegeben: '$X = \left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$ und $Y = \mathbb{R}$'
+    gesucht: 'Sind beide homöomorph? Ist auch $[0, 1]$ homöomorph zu $\mathbb{R}$?'
+    methode: Homöomorphismus angeben oder Invariante finden
+    warum: 'Für Gleichheit genügt eine passende Abbildung. Für Verschiedenheit muss man alle Abbildungen zugleich ausschließen, das leistet nur eine Invariante.'
+    schritte:
+      - { text: 'Der Tangens ist auf $X$ stetig und streng monoton wachsend, seine Werte durchlaufen ganz $\mathbb{R}$.', latex: '\tan: \left(-\tfrac{\pi}{2}, \tfrac{\pi}{2}\right) \to \mathbb{R}' }
+      - { text: 'Die Umkehrfunktion ist ebenfalls stetig.', latex: '\arctan: \mathbb{R} \to \left(-\tfrac{\pi}{2}, \tfrac{\pi}{2}\right)' }
+      - { text: 'Kompaktheit bleibt unter stetigen Abbildungen erhalten. $[0, 1]$ ist kompakt, $\mathbb{R}$ ist unbeschränkt, also nicht kompakt.', latex: '[0, 1] \not\cong \mathbb{R}' }
+    ergebnis: 'Ja für das offene Intervall, nein für das abgeschlossene. Beschränkt zu sein ist also keine topologische Eigenschaft, kompakt zu sein schon.'
+beweise:
+  - id: heine-borel-intervall
+    titel: Abgeschlossene Intervalle sind kompakt
+    satz: 'Für $a \le b$ ist das Intervall $[a, b] \subset \mathbb{R}$ kompakt.'
+    voraussetzungen: ['$(U_i)_{i \in I}$ ist eine beliebige Familie offener Teilmengen von $\mathbb{R}$, die $[a, b]$ überdeckt.', 'Benutzt wird die Vollständigkeit von $\mathbb{R}$: Jede nichtleere, nach oben beschränkte Menge hat ein Supremum.']
+    idee: 'Schau, wie weit man von $a$ aus mit endlich vielen der offenen Mengen kommt. Ein Halt vor $b$ ist unmöglich.'
+    schritte:
+      - { aussage: 'Betrachte alle Stellen, bis zu denen endlich viele Mengen reichen.', latex: 'S = \{x \in [a,b] : [a, x] \text{ wird von endlich vielen } U_i \text{ überdeckt}\}', grund: 'Definition', warum: '$a \in S$, denn $[a, a] = \{a\}$ liegt in einer einzigen Menge $U_i$.' }
+      - { aussage: 'Die Menge hat ein Supremum in $[a, b]$.', latex: 's = \sup S, \qquad a \le s \le b', grund: 'Supremumseigenschaft von $\mathbb{R}$', warum: '$S$ ist nicht leer und durch $b$ beschränkt.' }
+      - { aussage: 'Um $s$ passt ein kleines Intervall in eine der offenen Mengen.', latex: 's \in U_j, \qquad (s - \varepsilon, s + \varepsilon) \subseteq U_j', grund: 'Offenheit von $U_j$', warum: 'Die $U_i$ überdecken $[a,b]$, also liegt $s$ in mindestens einer von ihnen.' }
+      - { aussage: 'Ein Element von $S$ liegt knapp unter oder bei $s$.', latex: '\exists\, x \in S:\ s - \varepsilon < x \le s', grund: 'Definition des Supremums', warum: 'Sonst wäre $s - \varepsilon$ eine kleinere obere Schranke von $S$.' }
+      - { aussage: 'Damit reichen endlich viele Mengen über $s$ hinaus.', latex: '[a, y] \subseteq [a, x] \cup (s - \varepsilon, s + \varepsilon) \quad \text{für } y = \min\left(s + \tfrac{\varepsilon}{2},\ b\right)', grund: '$x \in S$ und Schritt 3', warum: 'Zu den endlich vielen Mengen für $[a, x]$ kommt nur $U_j$ hinzu. Also ist $y \in S$.' }
+      - { aussage: 'Folglich ist $s = b$ und $b \in S$.', latex: 'y \le s \;\Rightarrow\; y = b \;\Rightarrow\; b \in S', grund: '$s$ ist eine obere Schranke von $S$', warum: 'Wäre $y = s + \frac{\varepsilon}{2}$, so wäre $y > s$ ein Element von $S$, ein Widerspruch. Also ist $y = b$.' }
+    schluss: '$b \in S$ bedeutet: Endlich viele $U_i$ überdecken $[a, b]$. In $\mathbb{Q}$ scheitert der Beweis am Supremum, und dort ist die Aussage auch falsch.'
+  - id: stetiges-bild-kompakt
+    titel: Stetige Bilder kompakter Mengen sind kompakt
+    satz: 'Ist $K$ kompakt und $f: K \to Y$ stetig, so ist $f(K)$ kompakt. Ist $Y = \mathbb{R}$ und $K \ne \emptyset$, so nimmt $f$ auf $K$ ein Maximum und ein Minimum an.'
+    voraussetzungen: ['$K$ ist ein kompakter topologischer Raum, zum Beispiel $[a, b]$.', '$f$ ist stetig: Urbilder offener Mengen sind offen.']
+    idee: 'Ziehe eine Überdeckung des Bilds nach $K$ zurück, wähle dort endlich viele Mengen aus und schiebe sie wieder nach vorn.'
+    schritte:
+      - { aussage: 'Sei $(V_i)$ eine offene Überdeckung von $f(K)$. Die Urbilder überdecken $K$.', latex: 'K = \bigcup_{i} f^{-1}(V_i)', grund: 'Stetigkeit von $f$', warum: 'Jedes $f^{-1}(V_i)$ ist offen, und jedes $x \in K$ hat sein Bild in einem $V_i$.' }
+      - { aussage: 'Endlich viele Urbilder genügen.', latex: 'K = f^{-1}(V_{i_1}) \cup \dots \cup f^{-1}(V_{i_n}) \;\Rightarrow\; f(K) \subseteq V_{i_1} \cup \dots \cup V_{i_n}', grund: 'Kompaktheit von $K$', warum: 'Es ist $f(f^{-1}(V)) \subseteq V$. Damit ist $f(K)$ kompakt.' }
+      - { aussage: 'Sei nun $Y = \mathbb{R}$. Dann ist $f(K)$ beschränkt.', latex: 'f(K) \subseteq \bigcup_{n \ge 1} (-n, n) \;\Rightarrow\; f(K) \subseteq (-N, N)', grund: 'Kompaktheit von $f(K)$', warum: 'Von endlich vielen dieser ineinander liegenden Intervalle ist eines das größte.' }
+      - { aussage: 'Das Supremum $M$ von $f(K)$ wird angenommen. Angenommen, nicht.', latex: 'f(K) \subseteq \bigcup_{n \ge 1} \left(-\infty,\ M - \tfrac1n\right)', grund: 'Annahme: $f(x) < M$ für alle $x \in K$', warum: '$M$ existiert, weil $f(K)$ nichtleer und beschränkt ist. Zu jedem Wert $y < M$ gibt es ein $n$ mit $y < M - \frac1n$.' }
+      - { aussage: 'Endlich viele genügen, das ergibt einen Widerspruch.', latex: 'f(K) \subseteq \left(-\infty,\ M - \tfrac1N\right)', grund: 'Kompaktheit von $f(K)$', warum: 'Dann wäre $M - \frac1N$ eine kleinere obere Schranke als das Supremum $M$. Für das Minimum wendet man das Ergebnis auf $-f$ an.' }
+    schluss: 'Mit dem vorigen Beweis folgt der Satz vom Maximum für stetige Funktionen auf $[a, b]$, der Ausgangspunkt für die [Mittelwertsätze](thema:mittelwertsaetze).'
+  - id: gerade-ebene-nicht-homoeomorph
+    titel: Die Gerade und die Ebene sind nicht homöomorph
+    satz: 'Es gibt keinen Homöomorphismus $h: \mathbb{R}^2 \to \mathbb{R}$.'
+    voraussetzungen: ['Ein Homöomorphismus ist bijektiv und in beide Richtungen stetig.', 'Ein Raum heißt wegzusammenhängend, wenn je zwei Punkte durch eine stetige Kurve $[0,1] \to X$ verbunden sind.']
+    idee: 'Nimm auf beiden Seiten einen Punkt weg. Die Ebene bleibt zusammen, die Gerade zerfällt.'
+    schritte:
+      - { aussage: 'Angenommen, $h$ ist ein Homöomorphismus. Entferne den Nullpunkt und sein Bild $c = h(0)$.', latex: 'h|: \mathbb{R}^2 \setminus \{0\} \to \mathbb{R} \setminus \{c\}', grund: 'Einschränken einer Bijektion', warum: 'Die Einschränkung ist weiterhin stetig und surjektiv auf $\mathbb{R} \setminus \{c\}$.' }
+      - { aussage: 'Die Ebene ohne Nullpunkt ist wegzusammenhängend.', latex: 'p, q \in \mathbb{R}^2 \setminus \{0\}', grund: 'Angabe eines Wegs', warum: 'Läuft die Strecke von $p$ nach $q$ nicht durch 0, nimmt man sie. Sonst geht man über einen Punkt $r$, der nicht auf der Geraden durch $p$ und $q$ liegt. Die Strecken $pr$ und $rq$ treffen diese Gerade nur in $p$ und $q$, also nicht in 0.' }
+      - { aussage: 'Wähle Punkte, die auf verschiedene Seiten von $c$ abgebildet werden, und verbinde sie.', latex: 'h(p) = c - 1,\ h(q) = c + 1, \qquad \gamma: [0,1] \to \mathbb{R}^2 \setminus \{0\},\ \gamma(0) = p,\ \gamma(1) = q', grund: 'Surjektivität und Schritt 2', warum: 'Beide Werte liegen in $\mathbb{R} \setminus \{c\}$.' }
+      - { aussage: 'Die Bildkurve muss $c$ treffen.', latex: 'h \circ \gamma: [0,1] \to \mathbb{R}, \qquad \exists\, t:\ h(\gamma(t)) = c', grund: 'Zwischenwertsatz', warum: '$h \circ \gamma$ ist stetig mit den Randwerten $c - 1$ und $c + 1$.' }
+      - { aussage: 'Das ist ein Widerspruch.', latex: 'h(\gamma(t)) = c = h(0) \;\Rightarrow\; \gamma(t) = 0', grund: 'Injektivität von $h$', warum: '$\gamma$ verläuft in $\mathbb{R}^2 \setminus \{0\}$, trifft den Nullpunkt also nie.' }
+    schluss: 'Derselbe Beweis zeigt, dass $\mathbb{R}$ zu keinem $\mathbb{R}^n$ mit $n \ge 2$ homöomorph ist. Er benutzt nicht einmal die Stetigkeit der Umkehrabbildung.'
+fehler:
+  - { falsch: 'Abgeschlossen und beschränkt bedeutet immer kompakt.', richtig: 'Das gilt im $\mathbb{R}^n$. In $\mathbb{Q}$ mit dem üblichen Abstand ist $\{x \in \mathbb{Q} : 0 \le x \le 2\}$ abgeschlossen und beschränkt, aber nicht kompakt.' }
+  - { falsch: 'Eine stetige bijektive Abbildung ist ein Homöomorphismus.', richtig: 'Auch die Umkehrabbildung muss stetig sein. Das halboffene Intervall $[0, 2\pi)$ lässt sich stetig und bijektiv auf den Kreis wickeln, zurück geht es aber nur mit einem Riss.' }
+  - { falsch: 'Man kann $\mathbb{R}$ und $\mathbb{R}^2$ schon durch die Zahl der Punkte unterscheiden.', richtig: 'Beide sind gleichmächtig, es gibt Bijektionen zwischen ihnen. Nur stetig in beide Richtungen kann keine davon sein.' }
+aufgaben:
+  - art: wahl
+    grad: 1
+    aufgabe: 'Welche Teilmenge von $\mathbb{R}$ ist kompakt?'
+    hinweise: ['Im $\mathbb{R}^n$ genügt es, abgeschlossen und beschränkt zu prüfen.']
+    antworten: [{ t: '$[0, 1] \cup \{2\}$', richtig: true, weil: 'Die Menge ist abgeschlossen und beschränkt. Zusammenhängend muss sie nicht sein.' }, { t: '$[0, \infty)$', weil: 'Abgeschlossen, aber nicht beschränkt.' }, { t: '$(0, 1]$', weil: 'Beschränkt, aber 0 fehlt. Die Menge ist nicht abgeschlossen.' }, { t: '$\left\{\frac1n : n \ge 1\right\}$', weil: 'Der Grenzwert 0 fehlt. Mit der 0 wäre die Menge kompakt.' }]
+    loesung: [{ text: 'Satz von Heine-Borel anwenden.', latex: '[0,1] \cup \{2\} \subset [0, 2] \text{ und abgeschlossen}' }]
+  - { art: zahl, grad: 1, aufgabe: 'Aus $\mathbb{R}$ werden die Punkte 1, 2 und 5 entfernt. In wie viele zusammenhängende Stücke zerfällt der Rest?', ergebnis: '3+1', hinweise: ['Zeichne die Zahlengerade mit drei Lücken.'], loesung: [{ text: 'Die Stücke sind', latex: '(-\infty, 1),\ (1, 2),\ (2, 5),\ (5, \infty)' }], irrtum: 'Drei Schnitte ergeben vier Teile, nicht drei.' }
+  - art: schritte
+    grad: 2
+    aufgabe: 'Betrachte die Buchstaben T, X und O als Figuren aus dünnen Linien. Entferne je einen Punkt.'
+    hinweise: ['Beim T und beim X ist der Punkt wichtig, an dem sich die Linien treffen.', 'Das O ist ein Kreis. Was bleibt übrig, wenn man ihn an einer Stelle aufschneidet?']
+    teile: [{ frage: 'In wie viele Stücke kann T höchstens zerfallen?', ergebnis: '3' }, { frage: 'In wie viele Stücke kann X höchstens zerfallen?', ergebnis: '4' }, { frage: 'In wie viele Stücke zerfällt O?', ergebnis: '1' }]
+    loesung: [{ text: 'Entfernt man den Verzweigungspunkt, bleiben beim T drei und beim X vier Äste. Der Kreis ohne einen Punkt ist ein offener Bogen, also ein Stück.' }, { text: 'Die größtmögliche Zahl der Stücke ist eine topologische Invariante. Daher sind die drei Figuren paarweise nicht homöomorph.' }]
+    irrtum: 'Entfernt man beim T einen anderen Punkt als die Kreuzung, entstehen höchstens zwei Stücke.'
+  - art: wahl
+    grad: 2
+    aufgabe: 'Warum gibt es keine stetige, surjektive Abbildung $f: [0, 1] \to \mathbb{R}$?'
+    hinweise: ['Welche Eigenschaft überträgt sich von $[0, 1]$ auf das Bild?']
+    antworten: [{ t: 'Das Bild von $[0, 1]$ ist kompakt, $\mathbb{R}$ ist es nicht.', richtig: true, weil: 'Stetige Bilder kompakter Mengen sind kompakt und damit beschränkt.' }, { t: '$\mathbb{R}$ hat mehr Punkte als $[0, 1]$.', weil: 'Beide Mengen sind gleichmächtig.' }, { t: '$[0, 1]$ ist zusammenhängend, $\mathbb{R}$ nicht.', weil: 'Beide sind zusammenhängend.' }, { t: 'Eine solche Abbildung gibt es doch, zum Beispiel $\tan$.', weil: 'Der Tangens braucht ein offenes Intervall. An den Rändern ist er nicht definiert.' }]
+    loesung: [{ text: 'Jede stetige Funktion auf $[0, 1]$ hat ein Maximum, nimmt also nicht alle reellen Werte an.' }]
+  - { art: zahl, grad: 1, aufgabe: 'Ein Netz auf einem Torus hat 9 Ecken und 27 Kanten. Wie viele Flächen hat es? (Euler-Charakteristik des Torus: 0)', ergebnis: '0-9+27', hinweise: ['$E - K + F = 0$'], loesung: [{ text: 'Nach $F$ auflösen.', latex: 'F = 0 - 9 + 27 = 18' }], irrtum: 'Mit der Formel für die Kugel, $E - K + F = 2$, erhielte man 20.' }
+  - { art: ordnen, grad: 3, aufgabe: 'Ordne den Beweis, dass $\mathbb{R}^2$ und $\mathbb{R}$ nicht homöomorph sind.', teile: ['Annehmen, $h: \mathbb{R}^2 \to \mathbb{R}$ sei ein Homöomorphismus, und $c = h(0)$ setzen', 'Zwei Punkte $p, q$ mit $h(p) = c - 1$ und $h(q) = c + 1$ wählen', '$p$ und $q$ durch eine Kurve $\gamma$ verbinden, die den Nullpunkt meidet', 'Mit dem Zwischenwertsatz ein $t$ mit $h(\gamma(t)) = c$ finden', 'Widerspruch: Dann wäre $\gamma(t) = 0$'], hinweise: ['Die Kurve verbindet Punkte, die man vorher gewählt hat.', 'Der Zwischenwertsatz braucht eine stetige Funktion auf einem Intervall.'], loesung: [{ text: 'Annahme, Punkte, Kurve, Zwischenwertsatz, Widerspruch.' }] }
+verbindungen: [{ zu: metrische-raeume, warum: 'Offene Mengen und Stetigkeit werden dort eingeführt.' }, { zu: konvergenz, warum: 'Der Satz von Bolzano und Weierstraß ist die Folgenfassung der Kompaktheit.' }, { zu: algebraische-topologie, warum: 'Dort findet man stärkere Invarianten wie die Fundamentalgruppe.' }, { zu: stetigkeit, warum: 'Der Zwischenwertsatz ist eine Aussage über Zusammenhang.' }]
+quellen:
+  - { titel: 'Wikipedia: Kompakter Raum', url: 'https://de.wikipedia.org/wiki/Kompakter_Raum' }
+  - { titel: 'Wikipedia: Homöomorphismus', url: 'https://de.wikipedia.org/wiki/Hom%C3%B6omorphismus' }

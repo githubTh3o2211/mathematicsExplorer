@@ -1,0 +1,74 @@
+id: plus-und-minus
+titel: Plus und Minus
+fach: zahlen
+stufe: 1
+grad: 1
+teaser: Mit einem kleinen Umweg über die Zehn wird Kopfrechnen leicht.
+umfasst: [Addition, Subtraktion, zusammenzählen, abziehen, Kopfrechnen, Zehnerübergang, Tauschaufgabe, Umkehraufgabe, Rechengesetze, Summe, Differenz]
+fragen: ['Wie rechnet man über den Zehner?', 'Was ist eine Tauschaufgabe?', 'Was ist eine Umkehraufgabe?', 'Wie rechnet man geschickt im Kopf?']
+werkzeuge: [mengen, zahlenstrahl]
+experimente:
+  - { titel: 'Erst die Zehn voll', werte: { modus: plus, a: 8, b: 5, anordnung: zehnerfeld }, auftrag: 'Lege 8 und 5 zusammen. Wie viele Plättchen füllen das erste Zehnerfeld auf?', beobachtung: 'Zwei Plättchen machen die 10 voll. Drei bleiben übrig. 10 und 3 sind 13.' }
+  - { titel: 'Wegnehmen', werte: { modus: minus, a: 13, b: 5, anordnung: zehnerfeld }, auftrag: 'Nimm von 13 Plättchen 5 weg. Nimm zuerst die, die über der 10 liegen.', beobachtung: 'Erst 3 weg, dann sind es 10. Dann noch 2 weg, dann sind es 8. Das ist die Umkehrung von 8 + 5 = 13.' }
+  - { titel: 'Der große Sprung', werkzeug: zahlenstrahl, werte: { bereich: '100', zahl: 47, sprung: 30 }, auftrag: 'Springe von 47 um 30 nach rechts. Welche Ziffer ändert sich?', beobachtung: 'Du landest bei 77. Nur die Zehner ändern sich, aus 4 Zehnern werden 7. Die Einer bleiben gleich.' }
+ebenen:
+  einfach: |
+    **Plus** heißt: Es kommt etwas dazu. Du hast 3 Äpfel und bekommst 2. Dann hast du 5.
+    **Minus** heißt: Es kommt etwas weg. Du hast 5 Äpfel und isst 2. Dann hast du 3.
+    Plus und Minus sind Gegenspieler. Das eine macht das andere wieder rückgängig.
+  schule: |
+    - **Tauschaufgabe**: $3 + 9 = 9 + 3$. Beginne mit der größeren Zahl, das geht schneller.
+    - **Umkehraufgabe**: Aus $8 + 5 = 13$ folgt $13 - 5 = 8$. Damit prüfst du dein Ergebnis.
+    - **Zehnerübergang**: $8 + 5 = 8 + 2 + 3 = 10 + 3 = 13$.
+    - **Stellenweise**: $46 + 23 = 60 + 9 = 69$.
+    - **Hilfsaufgabe**: $57 + 29$ ist fast $57 + 30 = 87$. Das ist 1 zu viel, also 86.
+    Das Ergebnis von Plus heißt **Summe**, das Ergebnis von Minus heißt **Differenz**.
+  fortgeschritten: |
+    Zwei Gesetze stecken hinter allen Rechentricks. Das **Kommutativgesetz** $a + b = b + a$ erlaubt das Tauschen. Das **Assoziativgesetz** $(a + b) + c = a + (b + c)$ erlaubt, beliebig zusammenzufassen.
+    Damit wird aus $17 + 38 + 3$ schnell $17 + 3 + 38 = 20 + 38 = 58$.
+    Für Minus gelten beide Gesetze nicht: $5 - 3 \neq 3 - 5$ und $(10 - 4) - 3 = 3$, aber $10 - (4 - 3) = 9$.
+    Minus hat zwei Bilder: **wegnehmen** und **Unterschied bestimmen**. Bei $62 - 58$ ist der Unterschied schneller: Von 58 bis 62 sind es 4.
+  universitaet: |
+    In der Peano-Arithmetik wird die Addition **rekursiv** definiert, mit $S(b)$ als Nachfolger von $b$:
+    - $a + 0 := a$
+    - $a + S(b) := S(a + b)$
+    Addieren ist also wiederholtes Weiterzählen. Assoziativ- und Kommutativgesetz sind dann keine Annahmen mehr, sondern Sätze, die man mit Induktion beweist. Für das Kommutativgesetz zeigt man zuerst $0 + a = a$ und $S(a) + b = S(a + b)$.
+    Damit ist $(\mathbb{N}, +)$ ein kommutatives **Monoid** mit neutralem Element 0. Es ist keine Gruppe, denn zu $3$ gibt es kein $x \in \mathbb{N}$ mit $3 + x = 0$. Die Differenz $a - b$ ist in $\mathbb{N}$ nur für $a \geq b$ erklärt. Sie ist dann die eindeutige Lösung von $b + x = a$. Will man immer subtrahieren können, braucht man die [ganzen Zahlen](thema:ganze-zahlen).
+formeln:
+  - { name: Tauschaufgabe, latex: 'a + b = b + a', aussage: 'Beim Plusrechnen darfst du die Zahlen vertauschen.', gilt: 'Für alle Zahlen. Bei Minus gilt es nicht.' }
+  - { name: Geschickt zusammenfassen, latex: '(a + b) + c = a + (b + c)', aussage: 'Beim Plusrechnen ist es egal, was du zuerst zusammenzählst.', gilt: 'Für alle Zahlen. Bei Minus gilt es nicht.' }
+  - { name: Umkehraufgabe, latex: 'a + b = c \quad \Leftrightarrow \quad c - b = a', aussage: 'Minus macht Plus wieder rückgängig.', gilt: 'Für alle Zahlen.' }
+beispiele:
+  - titel: Im Bus
+    gegeben: 'In einem Bus sitzen 34 Kinder. 18 Kinder steigen dazu.'
+    gesucht: 'Wie viele Kinder sind jetzt im Bus?'
+    methode: Mit einer Hilfsaufgabe rechnen
+    warum: 18 liegt nah an 20. Plus 20 geht leicht im Kopf, danach nimmst du das Zuviel wieder weg.
+    schritte:
+      - { text: 'Rechne zuerst mit 20 statt 18.', latex: '34 + 20 = 54' }
+      - { text: 'Das waren 2 zu viel. Nimm sie weg.', latex: '54 - 2 = 52' }
+    ergebnis: 'Es sind 52 Kinder. Probe mit der Umkehraufgabe: $52 - 18 = 34$.'
+fehler:
+  - { falsch: 'Bei 13 − 5 rechne ich 5 − 3 = 2 und bekomme 12.', richtig: 'Von 3 Einern kannst du nicht 5 wegnehmen, und die Einer darfst du nicht umdrehen. Gehe über die 10: 13 − 3 = 10, dann 10 − 2 = 8.' }
+  - { falsch: 'Bei Minus darf man auch tauschen.', richtig: 'Wer 8 Murmeln hat und 3 verschenkt, behält 5. Wer nur 3 hat, kann keine 8 verschenken.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Auf einem Baum sitzen 9 Vögel. 6 Vögel kommen dazu. Wie viele sind es jetzt?', ergebnis: '9+6', hinweise: ['Mache zuerst die 10 voll.', '9 + 1 = 10. Wie viele von den 6 sind noch übrig?'], loesung: [{ text: 'Zerlege die 6 in 1 und 5.', latex: '9 + 6 = 9 + 1 + 5 = 15' }] }
+  - art: wahl
+    grad: 1
+    aufgabe: 'Mit welcher Aufgabe prüfst du, ob $42 - 17 = 25$ stimmt?'
+    hinweise: ['Suche die Umkehraufgabe.', 'Was du weggenommen hast, legst du wieder dazu.']
+    antworten: [{ t: '$25 + 17$', richtig: true, weil: 'Kommt wieder 42 heraus, hast du richtig gerechnet.' }, { t: '$42 + 17$', weil: 'Das legt etwas dazu, macht aber den ersten Schritt nicht rückgängig.' }, { t: '$42 + 25$', weil: 'Damit bekommst du 67. Das sagt nichts über die Aufgabe.' }]
+    loesung: [{ text: 'Lege die 17 zum Ergebnis dazu.', latex: '25 + 17 = 42' }]
+  - art: schritte
+    grad: 2
+    aufgabe: 'Rechne $63 - 28$ in zwei Schritten.'
+    hinweise: ['Nimm zuerst die Zehner weg, dann die Einer.', 'Bei 43 − 8 gehst du über die 40.']
+    teile: [{ frage: 'Wie viel ist $63 - 20$?', ergebnis: '63-20' }, { frage: 'Und davon noch 8 weg?', ergebnis: '63-28' }]
+    loesung: [{ text: 'Erst 20 wegnehmen.', latex: '63 - 20 = 43' }, { text: 'Dann 8 wegnehmen, zuerst 3 und dann 5.', latex: '43 - 3 - 5 = 35' }]
+    irrtum: 'Wer 45 bekommt, hat bei den Einern 8 − 3 gerechnet.'
+  - { art: zahl, grad: 2, aufgabe: 'Rechne geschickt: $26 + 47 + 4 + 13$.', ergebnis: '26+47+4+13', hinweise: ['Welche Zahlen passen zu einem vollen Zehner zusammen?', '26 passt zu 4, und 47 passt zu 13.'], loesung: [{ text: 'Umstellen und Partner zusammenfassen.', latex: '(26 + 4) + (47 + 13) = 30 + 60 = 90' }] }
+  - { art: zahl, grad: 3, aufgabe: 'Ali denkt sich eine Zahl. Er zählt 15 dazu und nimmt dann 8 weg. Jetzt hat er 40. Welche Zahl hat er sich gedacht?', ergebnis: '40+8-15', hinweise: ['Gehe den Weg rückwärts.', 'Aus „8 weg“ wird „8 dazu“.', 'Danach machst du „15 dazu“ rückgängig.'], loesung: [{ text: 'Vom Ende aus rückwärts rechnen.', latex: '40 + 8 = 48' }, { text: 'Den ersten Schritt umkehren.', latex: '48 - 15 = 33' }, { text: 'Probe.', latex: '33 + 15 - 8 = 40' }], irrtum: 'Wer vorwärts rechnet, bekommt 47.' }
+verbindungen: [{ zu: zahlen-bis-20, warum: 'Plusrechnen ist geschicktes Weiterzählen.' }, { zu: einmaleins, warum: 'Malnehmen ist wiederholtes Plusrechnen.' }, { zu: schriftlich-rechnen, warum: 'Für große Zahlen gibt es ein sicheres Verfahren.' }, { zu: ganze-zahlen, warum: 'Dort kann man auch 3 − 5 rechnen.' }]
+quellen:
+  - { titel: 'Serlo: Mathematik', url: 'https://de.serlo.org/mathe', hinweis: 'Freie Lernplattform auf Deutsch.' }
+  - { titel: 'Wikipedia: Addition', url: 'https://de.wikipedia.org/wiki/Addition', hinweis: 'Für Lehrkräfte und Neugierige.' }

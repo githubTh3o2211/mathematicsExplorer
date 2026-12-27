@@ -1,0 +1,103 @@
+id: rekursion-komplexitaet
+titel: Rekursion und Komplexität
+fach: diskret
+stufe: 4
+grad: 2
+teaser: Ein schneller Computer mit einem schlechten Algorithmus verliert gegen einen langsamen mit einem guten.
+umfasst: [Algorithmus, Rekursion, Laufzeit, O-Notation, Theta-Notation, Rekursionsgleichung, Teile und herrsche, Master-Theorem, binäre Suche, Mergesort, Quicksort, untere Schranke, P und NP]
+fragen: ['Warum ist manches Programm bei großen Daten so langsam?', 'Was bedeutet O(n log n)?', 'Wie berechnet man die Laufzeit einer Rekursion?', 'Kann man beliebig schnell sortieren?']
+werkzeuge: [sortieren, fibonacci]
+experimente:
+  - { titel: 'Der schlimmste Fall', werte: { verfahren: einfuegen, n: 100, anfang: umgekehrt }, auftrag: 'Sortiere 100 rückwärts geordnete Zahlen durch Einfügen. Wie viele Vergleiche sind nötig? Halbiere dann n.', beobachtung: 'Jede Zahl muss an allen vorigen vorbei, das sind 1 + 2 + … + 99 = 4950 Vergleiche. Bei 50 Zahlen sind es nur 1225, also etwa ein Viertel.' }
+  - { titel: 'Der beste Fall', werte: { verfahren: einfuegen, n: 100, anfang: sortiert }, auftrag: 'Dasselbe Verfahren, aber die Zahlen sind schon sortiert. Was ändert sich?', beobachtung: 'Es genügt ein Vergleich je neuer Zahl, zusammen 99. Die Laufzeit hängt also nicht nur von n ab, sondern auch von der Eingabe.' }
+  - { titel: 'Teile und herrsche', werte: { verfahren: verschmelzen, n: 100, anfang: zufall }, auftrag: 'Vergleiche mit dem Einfügen bei zufälligen Zahlen. Welches Verfahren gewinnt, und wie ändert sich der Abstand mit n?', beobachtung: 'Das Verschmelzen braucht nie mehr als 573 Vergleiche für 100 Zahlen, das Einfügen bei zufälliger Reihenfolge im Mittel rund 2500. Der Vorsprung wächst mit n.' }
+  - { titel: 'Eine Rekursion, die explodiert', werkzeug: fibonacci, werte: { n: 12, ansicht: quotienten }, auftrag: 'Berechnet man Fibonacci-Zahlen direkt nach der Definition, ruft sich das Programm etwa so oft auf, wie die Zahl groß ist. Wie schnell wächst das?', beobachtung: 'Der Quotient nähert sich 1,618. Jeder Schritt in n kostet also rund 62 % mehr Zeit: exponentielles Wachstum. Merkt man sich Zwischenergebnisse, genügen etwa n Additionen.' }
+ebenen:
+  einfach: |
+    Du suchst einen Namen in einem dicken Telefonbuch. Blätterst du Seite für Seite, dauert es ewig. Schlägst du immer in der Mitte auf und behältst die richtige Hälfte, bist du nach wenigen Schritten fertig.
+    Beide Wege führen zum Ziel. Aber nur einer bleibt schnell, wenn das Buch zehnmal so dick wird.
+  schule: |
+    Ein **Algorithmus** ist eine eindeutige Schrittfolge. **Rekursiv** heißt er, wenn er sich selbst mit kleineren Aufgaben aufruft. Damit er endet, braucht er einen **Basisfall**.
+    Wie wächst die Zahl der Schritte, wenn die Eingabe doppelt so groß wird?
+    - **Konstant**: bleibt gleich
+    - **Logarithmisch**: ein Schritt mehr, etwa bei der binären Suche
+    - **Linear**: doppelt so viele
+    - **Quadratisch**: viermal so viele
+    - **Exponentiell**: die Zahl der Schritte wird quadriert
+    Bei großen Eingaben entscheidet diese Klasse, nicht die Geschwindigkeit des Rechners.
+  fortgeschritten: |
+    Die **O-Notation** ignoriert konstante Faktoren und kleine Eingaben: $f(n) = O(g(n))$ heißt, dass $f$ ab einer Stelle höchstens ein festes Vielfaches von $g$ ist. $\Theta(g(n))$ bedeutet: nach oben und nach unten.
+    **Teile und herrsche** führt auf Gleichungen der Form $T(n) = a\,T(n/b) + c\,n^s$: $a$ Teilaufgaben der Größe $n/b$, dazu der Aufwand fürs Zerlegen und Zusammensetzen. Das **Master-Theorem** vergleicht $a$ mit $b^s$. Es entscheidet, ob die Arbeit oben, gleichmäßig oder unten im Rekursionsbaum anfällt.
+    - Mergesort: $a = 2, b = 2, s = 1$, also $\Theta(n \log n)$
+    - Binäre Suche: $a = 1, b = 2, s = 0$, also $\Theta(\log n)$
+    - Karatsuba-Multiplikation: $a = 3, b = 2, s = 1$, also $\Theta(n^{\log_2 3}) \approx n^{1{,}585}$
+  universitaet: |
+    Für $f, g: \mathbb{N} \to \mathbb{R}_{\ge 0}$ gilt $f \in O(g)$ genau dann, wenn $\exists C > 0\ \exists n_0\ \forall n \ge n_0: f(n) \le C g(n)$. Weiter ist $f \in \Omega(g) \Leftrightarrow g \in O(f)$ und $\Theta(g) = O(g) \cap \Omega(g)$. Nicht je zwei Funktionen sind vergleichbar: Für $f(n) = n$ und $g(n) = n^{1 + \sin(\pi n/2)}$ gilt weder $f \in O(g)$ noch $g \in O(f)$.
+    **P** ist die Klasse der Entscheidungsprobleme, die eine deterministische Turingmaschine in polynomieller Zeit löst. **NP** enthält die Probleme, deren Ja-Antworten sich mit einem polynomiell langen Zertifikat in polynomieller Zeit prüfen lassen. Es gilt $P \subseteq NP$. Ob Gleichheit besteht, ist offen.
+    Ein Problem in NP heißt **NP-vollständig**, wenn sich jedes Problem aus NP in polynomieller Zeit darauf reduzieren lässt. Nach dem **Satz von Cook und Levin** ist das Erfüllbarkeitsproblem der Aussagenlogik eines.
+    Manche Probleme löst gar kein Algorithmus. Das bekannteste ist das **Halteproblem**: Angenommen, $H(p, x)$ entscheidet immer richtig, ob Programm $p$ auf $x$ hält. Dann konstruiere $D(p)$, das genau dann hält, wenn $H(p, p)$ „hält nicht“ antwortet. $D(D)$ hält dann genau dann, wenn es nicht hält.
+formeln:
+  - { name: O-Notation, latex: 'f \in O(g) \;\Leftrightarrow\; \exists\, C > 0\ \exists\, n_0\ \forall\, n \ge n_0:\ f(n) \le C\, g(n)', aussage: '$f$ wächst höchstens so schnell wie $g$, bis auf einen konstanten Faktor.', gilt: 'Für nichtnegative Funktionen auf $\mathbb{N}$.' }
+  - { name: Master-Theorem, latex: 'T(n) = a\,T\left(\tfrac{n}{b}\right) + c\,n^s \;\Rightarrow\; T(n) \in \begin{cases} \Theta(n^s) & a < b^s \\ \Theta(n^s \log n) & a = b^s \\ \Theta(n^{\log_b a}) & a > b^s \end{cases}', aussage: 'Es entscheidet, ob mehr Teilaufgaben entstehen, als durch ihre Verkleinerung eingespart wird.', gilt: 'Für $a \ge 1$, $b \ge 2$ ganzzahlig, $c > 0$, $s \ge 0$, $T(1) > 0$ und Potenzen $n = b^k$. Für andere $n$ gilt es auch, wenn $T$ monoton ist.' }
+  - { name: Untere Schranke beim Sortieren, latex: '\text{Vergleiche} \ge \log_2(n!) \ge \frac{n}{2} \log_2 \frac{n}{2}', aussage: 'Kein Verfahren, das nur vergleicht, sortiert im schlimmsten Fall schneller als $n \log n$.', gilt: 'Für deterministische Sortierverfahren, die Elemente nur durch Vergleiche untersuchen, und $n \ge 2$.' }
+beispiele:
+  - titel: Die Laufzeit von Mergesort
+    gegeben: '$T(1) = 0$ und $T(n) = 2\,T\left(\frac{n}{2}\right) + n$ für $n = 2^k$'
+    gesucht: 'eine Formel für $T(n)$'
+    methode: Rekursion entfalten
+    warum: 'Setzt man die Gleichung in sich selbst ein, erscheint in jeder Ebene derselbe Beitrag $n$.'
+    schritte:
+      - { text: 'Einmal einsetzen.', latex: 'T(n) = 2\left(2\,T\left(\tfrac{n}{4}\right) + \tfrac{n}{2}\right) + n = 4\,T\left(\tfrac{n}{4}\right) + 2n' }
+      - { text: 'Nach $j$ Schritten.', latex: 'T(n) = 2^j\,T\left(\tfrac{n}{2^j}\right) + j\,n' }
+      - { text: 'Bei $j = k = \log_2 n$ ist der Basisfall erreicht.', latex: 'T(n) = n \cdot T(1) + n \log_2 n = n \log_2 n' }
+    ergebnis: '$T(n) = n \log_2 n$. Probe durch Einsetzen: $2 \cdot \frac{n}{2} \log_2 \frac{n}{2} + n = n(\log_2 n - 1) + n = n \log_2 n$.'
+beweise:
+  - id: master-theorem
+    titel: Master-Theorem für Potenzen von b
+    satz: 'Sei $T(1) = c$ und $T(n) = a\,T(n/b) + c\,n^s$ für $n = b^k$, $k \ge 1$. Dann ist $T(n) \in \Theta(n^s)$ für $a < b^s$, $T(n) \in \Theta(n^s \log n)$ für $a = b^s$ und $T(n) \in \Theta(n^{\log_b a})$ für $a > b^s$.'
+    voraussetzungen: ['$a \ge 1$, $b \ge 2$ ganzzahlig, $c > 0$ und $s \ge 0$ sind fest.', '$n = b^k$ mit $k \in \mathbb{N}$. (Ein anderer positiver Startwert $T(1)$ ändert $T$ nur um höchstens konstante Faktoren.)']
+    idee: 'Entfalte die Rekursion zu einer geometrischen Summe mit dem Quotienten $q = \frac{a}{b^s}$. Ob $q$ kleiner, gleich oder größer 1 ist, entscheidet.'
+    schritte:
+      - { aussage: 'Auf Ebene $j$ gibt es $a^j$ Teilaufgaben der Größe $n/b^j$. Alle Beiträge addieren.', latex: 'T(n) = c \sum_{j=0}^{k} a^j \left( \frac{n}{b^j} \right)^{s} = c\,n^s \sum_{j=0}^{k} q^j, \qquad q = \frac{a}{b^s}', grund: 'Vollständige Induktion über $k$', warum: 'Für $k = 0$ steht rechts $c = T(1)$. Im Schritt: $a \cdot c\left(\frac{n}{b}\right)^s \sum_{j=0}^{k-1} q^j + cn^s = cn^s\left(\sum_{j=1}^{k} q^{j} + 1\right)$, weil $a\,b^{-s} = q$ ist.' }
+      - { aussage: 'Fall $q < 1$: Die Summe bleibt beschränkt.', latex: '1 \le \sum_{j=0}^{k} q^j \le \frac{1}{1-q} \;\Rightarrow\; T(n) \in \Theta(n^s)', grund: 'Geometrische Reihe', warum: '$q$ hängt nicht von $n$ ab, die Schranken sind also Konstanten.' }
+      - { aussage: 'Fall $q = 1$: Alle Ebenen kosten gleich viel.', latex: '\sum_{j=0}^{k} 1 = k + 1 = \log_b n + 1 \;\Rightarrow\; T(n) \in \Theta(n^s \log n)', grund: '$n = b^k$', warum: 'Die Basis des Logarithmus ändert nur einen konstanten Faktor.' }
+      - { aussage: 'Fall $q > 1$: Der letzte Summand bestimmt die Größenordnung.', latex: 'q^k \le \sum_{j=0}^{k} q^j = \frac{q^{k+1} - 1}{q - 1} \le \frac{q}{q-1}\, q^k', grund: 'Geometrische Summenformel', warum: 'Also ist die Summe in $\Theta(q^k)$.' }
+      - { aussage: 'Das Produkt $n^s q^k$ vereinfachen.', latex: 'n^s q^k = b^{ks} \cdot \frac{a^k}{b^{sk}} = a^k = a^{\log_b n} = n^{\log_b a}', grund: 'Potenz- und Logarithmengesetze', warum: 'Beide Seiten der letzten Gleichung haben den Logarithmus $\log_b n \cdot \log_b a$. Damit ist $T(n) \in \Theta(n^{\log_b a})$.' }
+    schluss: 'Bei $q < 1$ dominiert die Wurzel des Rekursionsbaums, bei $q > 1$ dominieren die $a^k$ Blätter, bei $q = 1$ sind alle Ebenen gleich teuer.'
+  - id: sortieren-untere-schranke
+    titel: Vergleichendes Sortieren braucht n log n Schritte
+    satz: 'Jedes Verfahren, das $n \geq 2$ verschiedene Elemente nur durch paarweise Vergleiche sortiert, braucht im schlimmsten Fall mindestens $\log_2(n!) \ge \frac n2 \log_2 \frac n2$ Vergleiche.'
+    voraussetzungen: ['Das Verfahren ist deterministisch und erfährt über die Elemente nur Ergebnisse von Vergleichen „$x < y$?“.', 'Es sortiert jede Eingabereihenfolge richtig.']
+    idee: 'Zähle, wie viele verschiedene Abläufe es bei höchstens $h$ Vergleichen geben kann. Es müssen mindestens so viele sein wie Reihenfolgen.'
+    schritte:
+      - { aussage: 'Bei höchstens $h$ Vergleichen gibt es höchstens $2^h$ verschiedene Abläufe.', latex: '\#\text{Abläufe} \le 2^h', grund: 'Jeder Vergleich hat zwei Ausgänge', warum: 'Ein Ablauf ist durch die Folge der Antworten festgelegt, weil das Verfahren deterministisch ist. Kürzere Abläufe füllst du mit überflüssigen Vergleichen auf genau $h$ auf. Folgen aus $h$ Antworten gibt es $2^h$.' }
+      - { aussage: 'Verschiedene Eingabereihenfolgen brauchen verschiedene Abläufe.', latex: 'n! \le \#\text{Abläufe}', grund: 'Korrektheit des Verfahrens', warum: 'Bei gleichem Ablauf würden die Elemente gleich umgeordnet. Zwei verschiedene Reihenfolgen können dadurch nicht beide sortiert werden.' }
+      - { aussage: 'Zusammen folgt die erste Schranke.', latex: '2^h \ge n! \;\Rightarrow\; h \ge \log_2(n!)', grund: 'Monotonie des Logarithmus', warum: 'Schritt 1 und 2 verketten.' }
+      - { aussage: 'Die Fakultät abschätzen: Mindestens $\frac n2$ der Faktoren sind mindestens $\frac n2$.', latex: 'n! \ge \left(\frac{n}{2}\right)^{n/2} \;\Rightarrow\; \log_2(n!) \ge \frac{n}{2} \log_2 \frac{n}{2}', grund: 'Abschätzen der Faktoren', warum: 'Die übrigen Faktoren sind mindestens 1. Wegen $n \ge 2$ ist $\frac n2 \ge 1$, zusätzliche große Faktoren machen das Produkt also nicht kleiner.' }
+    schluss: 'Mergesort erreicht diese Größenordnung und ist daher bis auf einen konstanten Faktor optimal. Verfahren wie Radixsort umgehen die Schranke, weil sie mehr als Vergleiche benutzen.'
+fehler:
+  - { falsch: 'Ein $O(n^2)$-Verfahren ist immer langsamer als ein $O(n \log n)$-Verfahren.', richtig: 'Die Aussage gilt nur für große $n$. Für kleine Eingaben ist Einfügesortieren oft schneller, weil die Konstanten kleiner sind.' }
+  - { falsch: '$O(2n)$ ist langsamer als $O(n)$.', richtig: 'Beide Klassen sind gleich. Konstante Faktoren zählen in der O-Notation nicht.' }
+  - { falsch: 'NP bedeutet „nicht polynomiell“.', richtig: 'Es steht für „nichtdeterministisch polynomiell“: Eine Lösung lässt sich schnell prüfen. Alle Probleme in P gehören auch zu NP.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Du suchst mit binärer Suche in einer sortierten Liste mit 1 000 000 Einträgen. Wie viele Einträge musst du höchstens ansehen?', ergebnis: 'ceil(log(2; 1000000))', hinweise: ['Nach jedem Vergleich bleibt höchstens die Hälfte übrig.', '$2^{19} = 524288$ und $2^{20} = 1048576$'], loesung: [{ text: 'Wie oft kann man halbieren, bis nichts mehr übrig ist?', latex: '2^{19} < 1\,000\,000 < 2^{20} \;\Rightarrow\; 20 \text{ Vergleiche}' }], irrtum: 'Eine lineare Suche bräuchte im schlimmsten Fall eine Million Vergleiche.' }
+  - art: wahl
+    grad: 1
+    aufgabe: 'Welche Funktion wächst für große $n$ am schnellsten?'
+    hinweise: ['Ordne: logarithmisch, polynomiell, exponentiell.']
+    antworten: [{ t: '$1{,}01^n$', richtig: true, weil: 'Jede Exponentialfunktion mit Basis über 1 überholt irgendwann jedes Polynom.' }, { t: '$n^{100}$', weil: 'Das ist nur polynomiell, auch wenn es lange größer bleibt.' }, { t: '$1000\, n \log n$', weil: 'Der große Faktor ändert die Wachstumsklasse nicht.' }]
+    loesung: [{ text: 'Der Quotient geht gegen 0.', latex: '\lim_{n \to \infty} \frac{n^{100}}{1{,}01^n} = 0' }]
+  - art: schritte
+    grad: 2
+    aufgabe: 'Es sei $T(1) = 1$ und $T(n) = 2\,T\left(\frac{n}{2}\right) + n$.'
+    hinweise: ['Rechne von unten nach oben: $T(2) = 2 \cdot 1 + 2$.']
+    teile: [{ frage: 'Wie groß ist $T(2)$?', ergebnis: '2*1+2' }, { frage: 'Wie groß ist $T(4)$?', ergebnis: '2*4+4' }, { frage: 'Wie groß ist $T(8)$?', ergebnis: '2*12+8' }]
+    loesung: [{ text: 'Einsetzen.', latex: 'T(2) = 4, \quad T(4) = 12, \quad T(8) = 32' }, { text: 'Das passt zur Formel.', latex: 'T(n) = n(\log_2 n + 1), \qquad T(8) = 8 \cdot 4 = 32' }]
+    irrtum: 'Der Summand $n$ ändert sich mit: Bei $T(4)$ kommt 4 dazu, nicht 2.'
+  - { art: formel, grad: 2, aufgabe: 'Die Türme von Hanoi mit $n$ Scheiben brauchen $T(n) = 2\,T(n-1) + 1$ Züge mit $T(0) = 0$. Gib $T(n)$ als Ausdruck in $n$ an.', ergebnis: '2^n-1', hinweise: ['Berechne die ersten Werte: 0, 1, 3, 7, …', 'Was fehlt jeweils bis zur nächsten Zweierpotenz?'], loesung: [{ text: 'Vermutung mit vollständiger Induktion bestätigen.', latex: '2\,(2^{n-1} - 1) + 1 = 2^n - 1' }], irrtum: 'Die Zahl wächst exponentiell, nicht linear. Bei 64 Scheiben sind es etwa $1{,}8 \cdot 10^{19}$ Züge.' }
+  - { art: zahl, grad: 3, aufgabe: 'Ein Verfahren löst eine Aufgabe der Größe $n$ mit 8 Teilaufgaben der Größe $\frac{n}{2}$ und zusätzlichem Aufwand $n^2$. Die Laufzeit ist $\Theta(n^p)$. Wie groß ist $p$?', ergebnis: 'log(2; 8)', hinweise: ['Vergleiche $a = 8$ mit $b^s = 2^2$.', 'Weil $8 > 4$ ist, gilt der dritte Fall.'], loesung: [{ text: 'Master-Theorem, Fall $a > b^s$.', latex: 'p = \log_2 8 = 3' }], irrtum: 'So viel kostet die gewöhnliche Matrizenmultiplikation. Mit 7 statt 8 Teilaufgaben (Strassen) sinkt der Exponent auf etwa 2,81.' }
+  - { art: ordnen, grad: 3, aufgabe: 'Ordne den Beweis der unteren Schranke für das Sortieren durch Vergleiche.', teile: ['$h$ sei die größte Zahl von Vergleichen, dann gibt es höchstens $2^h$ Abläufe', 'Jede der $n!$ Reihenfolgen braucht einen eigenen Ablauf', 'Also $2^h \ge n!$ und damit $h \ge \log_2(n!)$', '$n! \ge \left(\frac n2\right)^{n/2}$ einsetzen'], hinweise: ['Erst zählen, dann vergleichen, zuletzt abschätzen.'], loesung: [{ text: 'Abläufe zählen, Reihenfolgen zählen, logarithmieren, Fakultät abschätzen.' }] }
+verbindungen: [{ zu: exponential-logarithmus, warum: 'Logarithmen messen, wie oft man halbieren kann.' }, { zu: reelle-zahlen-induktion, warum: 'Rekursionen löst und prüft man mit vollständiger Induktion.' }, { zu: graphentheorie, warum: 'Breitensuche und Dijkstra sind Musterbeispiele guter Algorithmen.' }, { zu: fibonacci-goldener-schnitt, warum: 'Die bekannteste Rekursion der Mathematik.' }]
+quellen:
+  - { titel: 'Wikipedia: Master-Theorem', url: 'https://de.wikipedia.org/wiki/Master-Theorem' }
+  - { titel: 'Wikipedia: Landau-Symbole', url: 'https://de.wikipedia.org/wiki/Landau-Symbole' }

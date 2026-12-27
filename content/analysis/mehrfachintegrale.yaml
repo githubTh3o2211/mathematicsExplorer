@@ -1,0 +1,94 @@
+id: mehrfachintegrale
+titel: Integrale in mehreren Dimensionen
+fach: analysis
+stufe: 4
+grad: 3
+teaser: Wie viel Wasser passt unter eine gekrümmte Fläche? Man schneidet sie in Scheiben und integriert zweimal.
+umfasst: [Doppelintegral, Satz von Fubini, Normalbereich, Transformationssatz, Funktionaldeterminante, Polarkoordinaten, Kugelkoordinaten, Kurvenintegral, Oberflächenintegral, Potential, Gaußsches Integral]
+fragen: ['Wie berechnet man das Volumen unter einer Fläche?', 'Darf man die Reihenfolge der Integration vertauschen?', 'Warum steht bei Polarkoordinaten ein zusätzliches r?', 'Was ist ein Kurvenintegral?']
+werkzeuge: [flaeche3d, integral, vektorfeld]
+experimente:
+  - { titel: 'Eine Kuppel', werte: { f: '4-x^2-y^2', x0: 0, y0: 0, tangential: false, hoehenlinien: true }, auftrag: 'Die Fläche liegt über dem Kreis mit Radius 2 oberhalb der Ebene $z = 0$. Schätze: Ist das Volumen darunter mehr oder weniger als die Hälfte des Zylinders mit Höhe 4?', beobachtung: 'Es ist genau die Hälfte. Der Zylinder hat das Volumen $\pi \cdot 2^2 \cdot 4 = 16\pi$, unter der Kuppel sind es $8\pi \approx 25{,}1$.' }
+  - { titel: 'Eine Scheibe davon', werkzeug: integral, werte: { f: '4-x^2', von: -2, bis: 2, n: 20, regel: mitte }, auftrag: 'Das ist der Schnitt durch die Kuppel bei $y = 0$. Wie groß ist diese Schnittfläche?', beobachtung: 'Genau $\frac{32}{3} \approx 10{,}67$. Berechnet man für jedes $y$ eine solche Schnittfläche und integriert über $y$, erhält man das Volumen. Das ist der Satz von Fubini.' }
+  - { titel: 'Arbeit im Kreis', werkzeug: vektorfeld, werte: { p: 'y', q: 'x', r: 1.5, mx: 0, my: 0, zeige: zirkulation }, auftrag: 'Das Feld ist (y|x). Wie groß ist das Kurvenintegral einmal um den Kreis?', beobachtung: 'Null. Das Feld ist der Gradient von $xy$. Auf jedem geschlossenen Weg heben sich Gewinn und Verlust auf.' }
+ebenen:
+  einfach: |
+    Wie viel Sand liegt auf einem Haufen? Du teilst den Boden in kleine Quadrate. Über jedem Quadrat steht eine dünne Säule aus Sand. Ihre Höhe kannst du messen.
+    Zählst du alle Säulen zusammen, kennst du ungefähr die Menge. Je kleiner die Quadrate, desto genauer das Ergebnis.
+    Genauso geht es mit Scheiben: Schneide den Haufen wie ein Brot, bestimme die Fläche jeder Scheibe und zähle zusammen.
+  schule: |
+    Das **Doppelintegral** $\iint_D f(x, y)\,dx\,dy$ ist für $f \ge 0$ das Volumen zwischen dem Bereich $D$ und der Fläche $z = f(x, y)$.
+    Man rechnet von innen nach außen: Zuerst nach der inneren Variablen [integrieren](thema:integral) und die andere wie eine Zahl behandeln. Dann das Ergebnis nach der äußeren integrieren.
+    Bei einem Rechteck ist die Reihenfolge egal, solange $f$ stetig ist. Bei anderen Bereichen hängen die inneren Grenzen von der äußeren Variablen ab. Eine Skizze hilft immer.
+  fortgeschritten: |
+    In **Polarkoordinaten** ist $x = r\cos\varphi$, $y = r\sin\varphi$. Ein kleines Feld ist dann $dr$ breit und $r\,d\varphi$ lang. Deshalb gilt $dx\,dy = r\,dr\,d\varphi$.
+    Ein **Kurvenintegral** $\int_\gamma F \cdot d\vec s$ summiert den Anteil eines Vektorfelds längs einer Kurve auf. In der Physik ist das die Arbeit. Ist $F = \nabla \Phi$ ein Gradientenfeld, zählt nur das Ziel minus dem Start: $\Phi(\text{Ende}) - \Phi(\text{Anfang})$.
+    Ein **Oberflächenintegral** misst Flächeninhalte gekrümmter Flächen oder den Fluss eines Felds durch sie. Das Flächenelement ist die Länge des Kreuzprodukts der beiden Tangentenvektoren.
+  universitaet: |
+    **Satz von Fubini**: Ist $f$ auf $X \times Y$ integrierbar (im Sinn von Lebesgue, mit $\sigma$-endlichen Maßen), existieren die iterierten Integrale fast überall und sind gleich dem Integral über das Produktmaß. Für messbares $f \ge 0$ gilt das ohne Integrierbarkeit (**Tonelli**).
+    Ohne diese Voraussetzung ist die Aussage falsch: Für $f(x, y) = \frac{x^2 - y^2}{(x^2 + y^2)^2}$ auf $(0,1)^2$ ergibt $\int_0^1\!\int_0^1 f\,dy\,dx = \frac{\pi}{4}$, die andere Reihenfolge $-\frac{\pi}{4}$.
+    **Transformationssatz**: Ist $\Phi: U \to V$ ein $C^1$-Diffeomorphismus offener Mengen des $\mathbb{R}^n$, so ist $f$ genau dann über $V$ integrierbar, wenn $(f \circ \Phi)\,|\det J_\Phi|$ es über $U$ ist. Dann gilt $\int_V f = \int_U (f \circ \Phi)\,|\det J_\Phi|$.
+    Für eine Fläche mit regulärer Parametrisierung $\psi: U \to \mathbb{R}^3$ ist $\int_S f\,dS = \int_U f(\psi)\,\|\partial_u \psi \times \partial_v \psi\|\,du\,dv$, unabhängig von der gewählten Parametrisierung.
+formeln:
+  - { name: Satz von Fubini, latex: '\iint_{[a,b] \times [c,d]} f\,dA = \int_a^b \left( \int_c^d f(x, y)\,dy \right) dx = \int_c^d \left( \int_a^b f(x, y)\,dx \right) dy', aussage: 'Ein Doppelintegral lässt sich nacheinander berechnen, in beiden Reihenfolgen.', gilt: 'Zum Beispiel für stetiges $f$ auf dem Rechteck. Allgemein für integrierbares $f$.' }
+  - { name: Polarkoordinaten, latex: '\iint_D f(x, y)\,dx\,dy = \int\!\!\int f(r\cos\varphi, r\sin\varphi)\; r\,dr\,d\varphi', aussage: 'Der Faktor $r$ berücksichtigt, dass Felder weiter außen größer sind.', gilt: 'Für integrierbares $f$. $(r, \varphi)$ durchläuft den Bereich, der $D$ beschreibt, mit $r \ge 0$ und einem Winkelbereich der Länge höchstens $2\pi$.' }
+  - { name: Kurvenintegral, latex: '\int_\gamma F \cdot d\vec s = \int_a^b \langle F(\gamma(t)), \gamma''(t) \rangle\,dt', aussage: 'Das Feld wird in jedem Punkt mit der Laufrichtung skalar multipliziert und aufsummiert.', gilt: 'Für ein stetiges Feld $F$ und eine stückweise stetig differenzierbare Kurve $\gamma: [a, b] \to \mathbb{R}^n$.' }
+beispiele:
+  - titel: Integral über ein Dreieck
+    gegeben: '$f(x, y) = xy$ auf dem Dreieck $0 \le y \le x \le 1$'
+    gesucht: 'der Wert des Doppelintegrals'
+    methode: Fubini mit variabler innerer Grenze
+    warum: 'Für festes $x$ läuft $y$ von 0 bis zur Geraden $y = x$. Die innere Grenze hängt also von $x$ ab.'
+    schritte:
+      - { text: 'Integral aufstellen.', latex: '\int_0^1 \int_0^x xy\,dy\,dx' }
+      - { text: 'Inneres Integral, $x$ ist dabei fest.', latex: '\int_0^x xy\,dy = x \cdot \left[ \tfrac{y^2}{2} \right]_0^x = \tfrac{x^3}{2}' }
+      - { text: 'Äußeres Integral.', latex: '\int_0^1 \tfrac{x^3}{2}\,dx = \left[ \tfrac{x^4}{8} \right]_0^1 = \tfrac{1}{8}' }
+    ergebnis: '$\frac{1}{8}$. Plausibel: Über dem ganzen Quadrat ist das Integral $\frac{1}{2} \cdot \frac{1}{2} = \frac{1}{4}$, und $xy$ ist symmetrisch zur Diagonalen.'
+  - titel: Volumen unter einer Kuppel
+    gegeben: '$f(x, y) = 4 - x^2 - y^2$ über der Kreisscheibe $x^2 + y^2 \le 4$'
+    gesucht: das Volumen
+    methode: Polarkoordinaten
+    warum: 'Bereich und Funktion hängen nur vom Abstand zum Ursprung ab. In $x$ und $y$ entstünden Wurzeln in den Grenzen.'
+    schritte:
+      - { text: 'Umrechnen. Der Faktor $r$ kommt dazu.', latex: '\int_0^{2\pi} \int_0^2 (4 - r^2)\, r\,dr\,d\varphi' }
+      - { text: 'Inneres Integral.', latex: '\int_0^2 (4r - r^3)\,dr = \left[ 2r^2 - \tfrac{r^4}{4} \right]_0^2 = 8 - 4 = 4' }
+      - { text: 'Der Winkel liefert den Faktor $2\pi$.', latex: 'V = 2\pi \cdot 4 = 8\pi' }
+    ergebnis: '$V = 8\pi \approx 25{,}1$. Das ist genau die Hälfte des umschließenden Zylinders.'
+beweise:
+  - id: gauss-integral
+    titel: Das Gaußsche Integral
+    satz: 'Es gilt $\int_{-\infty}^{\infty} e^{-x^2}\,dx = \sqrt{\pi}$.'
+    voraussetzungen: ['Der Satz von Fubini für stetige Funktionen auf Rechtecken.', 'Die Umrechnung in Polarkoordinaten auf Kreisscheiben.', 'Das uneigentliche Integral ist der Grenzwert von $I_R = \int_{-R}^{R} e^{-x^2}\,dx$ für $R \to \infty$, weil der Integrand positiv ist.']
+    idee: 'Das Quadrat des Integrals ist ein Doppelintegral. In Polarkoordinaten taucht der fehlende Faktor $r$ auf, und plötzlich gibt es eine Stammfunktion.'
+    schritte:
+      - { aussage: 'Der Grenzwert $I = \lim_{R \to \infty} I_R$ existiert und ist nicht negativ.', latex: 'I_R \le \int_{-1}^{1} 1\,dx + 2\int_1^{\infty} e^{-x}\,dx = 2 + \tfrac{2}{e}', grund: 'Monotonie und Beschränktheit', warum: '$I_R$ wächst mit $R$, weil $e^{-x^2} > 0$ ist. Für $x \ge 1$ ist $x^2 \ge x$, also $e^{-x^2} \le e^{-x}$.' }
+      - { aussage: 'Das Quadrat von $I_R$ ist ein Doppelintegral über das Quadrat $Q_R = [-R, R]^2$.', latex: 'I_R^2 = \int_{-R}^R e^{-x^2}dx \int_{-R}^R e^{-y^2}dy = \iint_{Q_R} e^{-(x^2 + y^2)}\,dx\,dy', grund: 'Satz von Fubini', warum: 'Der Integrand ist ein Produkt aus einer Funktion von $x$ und einer von $y$ und auf $Q_R$ stetig.' }
+      - { aussage: 'Über eine Kreisscheibe $D_\varrho$ mit Radius $\varrho$ lässt sich das Integral berechnen.', latex: '\iint_{D_\varrho} e^{-(x^2+y^2)}\,dx\,dy = \int_0^{2\pi}\!\int_0^\varrho e^{-r^2} r\,dr\,d\varphi = 2\pi \left[ -\tfrac{1}{2}e^{-r^2} \right]_0^\varrho = \pi\,(1 - e^{-\varrho^2})', grund: 'Transformationssatz für Polarkoordinaten', warum: 'Der Faktor $r$ ist bis auf $-2$ die innere Ableitung von $-r^2$. Deshalb gibt es hier eine Stammfunktion.' }
+      - { aussage: 'Das Quadrat $Q_R$ liegt zwischen zwei Kreisscheiben.', latex: 'D_R \subseteq Q_R \subseteq D_{\sqrt{2}R} \;\Rightarrow\; \pi\,(1 - e^{-R^2}) \le I_R^2 \le \pi\,(1 - e^{-2R^2})', grund: 'Monotonie des Integrals', warum: 'Der Integrand ist positiv, also vergrößert ein größerer Bereich das Integral. Die Ecken von $Q_R$ haben den Abstand $\sqrt{2}R$ vom Ursprung.' }
+      - { aussage: 'Der Grenzübergang $R \to \infty$ liefert $I^2 = \pi$.', latex: 'I^2 = \lim_{R \to \infty} I_R^2 = \pi', grund: 'Einschließungssatz', warum: 'Beide Schranken gehen gegen $\pi$.' }
+    schluss: 'Weil $I \ge 0$ ist, folgt $I = \sqrt{\pi}$. Mit der Substitution $x = \frac{t}{\sqrt{2}}$ ergibt sich $\int_{-\infty}^{\infty} e^{-t^2/2}\,dt = \sqrt{2\pi}$. Deshalb steht vor der Dichte der Standard-[Normalverteilung](thema:normalverteilung) der Kehrwert $\frac{1}{\sqrt{2\pi}}$.'
+fehler:
+  - { falsch: 'In Polarkoordinaten ersetzt man $dx\,dy$ durch $dr\,d\varphi$.', richtig: 'Es fehlt der Faktor $r$. Ohne ihn wäre der Flächeninhalt des Einheitskreises $2\pi$ statt $\pi$.' }
+  - { falsch: 'Beim Vertauschen der Reihenfolge bleiben die Grenzen einfach stehen.', richtig: 'Das geht nur bei Rechtecken. Beim Dreieck $0 \le y \le x \le 1$ wird aus $\int_0^1\!\int_0^x dy\,dx$ das Integral $\int_0^1\!\int_y^1 dx\,dy$.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Berechne $\int_0^2 \int_0^3 (x + 2y)\,dy\,dx$.', ergebnis: '3*2^2/2+9*2', hinweise: ['Integriere zuerst nach $y$ und behandle $x$ als feste Zahl.', 'Das innere Integral ist $3x + 9$.'], loesung: [{ text: 'Inneres Integral.', latex: '\int_0^3 (x + 2y)\,dy = \left[ xy + y^2 \right]_0^3 = 3x + 9' }, { text: 'Äußeres Integral.', latex: '\int_0^2 (3x + 9)\,dx = \left[ \tfrac{3x^2}{2} + 9x \right]_0^2 = 6 + 18 = 24' }] }
+  - { art: formel, grad: 1, aufgabe: 'Berechne das innere Integral $\int_0^x (x + y)\,dy$.', ergebnis: '3x^2/2', hinweise: ['$x$ ist hier eine feste Zahl.', 'Die Stammfunktion ist $xy + \frac{y^2}{2}$. Setze $y = x$ ein.'], loesung: [{ text: 'Integrieren und Grenzen einsetzen.', latex: '\left[ xy + \tfrac{y^2}{2} \right]_0^x = x^2 + \tfrac{x^2}{2} = \tfrac{3x^2}{2}' }], irrtum: 'Wer nach $x$ statt nach $y$ integriert, verwechselt innere und äußere Variable. Das $dy$ gibt an, was zu tun ist.' }
+  - art: schritte
+    grad: 2
+    aufgabe: 'Berechne $\iint_D (x^2 + y^2)\,dx\,dy$ über dem Einheitskreis $D$ mit Polarkoordinaten.'
+    hinweise: ['$x^2 + y^2 = r^2$, und der Faktor $r$ kommt dazu.', 'Das innere Integral ist $\int_0^1 r^3\,dr$.']
+    teile: [{ frage: 'Welchen Wert hat das Integral über $r$ von 0 bis 1?', ergebnis: '1/4' }, { frage: 'Welchen Wert hat das ganze Integral?', ergebnis: '2*pi/4', toleranz: 0.005 }]
+    loesung: [{ text: 'Umrechnen.', latex: '\int_0^{2\pi} \int_0^1 r^2 \cdot r\,dr\,d\varphi' }, { text: 'Ausrechnen.', latex: '2\pi \cdot \tfrac{1}{4} = \tfrac{\pi}{2} \approx 1{,}57' }]
+    irrtum: '$\frac{2\pi}{3}$ entsteht, wenn der Faktor $r$ fehlt.'
+  - { art: zahl, grad: 2, aufgabe: 'Berechne $\int_\gamma F \cdot d\vec s$ für $F(x, y) = (y, x)$ längs einer beliebigen glatten Kurve von $(0, 0)$ nach $(2, 3)$.', ergebnis: '2*3', hinweise: ['Gibt es eine Funktion $\Phi$ mit $\nabla \Phi = F$?', 'Versuche $\Phi(x, y) = xy$.'], loesung: [{ text: 'Potential finden.', latex: '\nabla(xy) = (y, x) = F' }, { text: 'Ende minus Anfang.', latex: '\Phi(2, 3) - \Phi(0, 0) = 6 - 0 = 6' }], irrtum: 'Der Weg ist hier egal, weil es ein Potential gibt. Für $F = (-y, x)$ wäre das falsch.' }
+  - art: wahl
+    grad: 2
+    aufgabe: 'Welches Integral hat denselben Wert wie $\int_0^1 \int_0^x f(x, y)\,dy\,dx$ für stetiges $f$?'
+    hinweise: ['Zeichne den Bereich. Welche Ungleichungen beschreiben ihn?', 'Halte jetzt $y$ fest. Von wo bis wo läuft $x$?']
+    antworten: [{ t: '$\int_0^1 \int_y^1 f(x, y)\,dx\,dy$', richtig: true, weil: 'Der Bereich ist $0 \le y \le x \le 1$. Für festes $y$ läuft $x$ von $y$ bis 1.' }, { t: '$\int_0^x \int_0^1 f(x, y)\,dx\,dy$', weil: 'Die äußere Grenze darf nicht von einer inneren Variablen abhängen.' }, { t: '$\int_0^1 \int_0^y f(x, y)\,dx\,dy$', weil: 'Das ist das andere Dreieck mit $x \le y$.' }]
+    loesung: [{ text: 'Bereich beschreiben und in der anderen Reihenfolge lesen.', latex: '0 \le y \le 1, \quad y \le x \le 1' }]
+  - { art: ordnen, grad: 3, aufgabe: 'Ordne den Beweis von $\int_{-\infty}^{\infty} e^{-x^2}dx = \sqrt{\pi}$.', teile: ['Betrachte $I_R = \int_{-R}^R e^{-x^2}dx$ und schreibe $I_R^2$ als Doppelintegral über ein Quadrat.', 'Schließe das Quadrat zwischen zwei Kreisscheiben mit Radien $R$ und $\sqrt{2}R$ ein.', 'Berechne die Integrale über die Kreisscheiben mit Polarkoordinaten.', 'Für $R \to \infty$ gehen beide Schranken gegen $\pi$, also ist $I^2 = \pi$.', 'Weil das Integral positiv ist, folgt $I = \sqrt{\pi}$.'], hinweise: ['Zuerst wird aus einem Integral ein Doppelintegral.', 'Die Kreisscheiben braucht man, bevor man über sie integrieren kann.'], loesung: [{ text: 'Quadrieren, einschließen, Polarkoordinaten, Grenzwert, Wurzel ziehen.' }] }
+verbindungen: [{ zu: integral, warum: 'Jedes Mehrfachintegral wird auf einfache Integrale zurückgeführt.' }, { zu: integralsaetze, warum: 'Dort werden Kurven-, Flächen- und Volumenintegrale verbunden.' }, { zu: determinanten, warum: 'Die Funktionaldeterminante misst die Verzerrung der Fläche.' }, { zu: masstheorie, warum: 'Fubini in voller Allgemeinheit braucht das Lebesgue-Integral.' }]
+quellen:
+  - { titel: 'OpenStax Calculus Volume 3', url: 'https://openstax.org/details/books/calculus-volume-3', hinweis: 'Englisch, Kapitel über Mehrfachintegration.' }
+  - { titel: 'Wikipedia: Fehlerintegral', url: 'https://de.wikipedia.org/wiki/Fehlerintegral', hinweis: 'Das Gaußsche Integral und seine Geschichte.' }

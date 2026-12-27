@@ -1,0 +1,101 @@
+id: algebraische-geometrie
+titel: Algebraische Geometrie
+fach: algebra
+stufe: 5
+grad: 3
+teaser: Kreise, Parabeln und die Kurven moderner Verschlüsselung sind alle dasselbe, nämlich Lösungsmengen von Polynomgleichungen.
+umfasst: [affine Varietäten, Polynomideale, Zariski-Topologie, Hilbertscher Nullstellensatz, projektive Ebene, Satz von Bézout, singuläre Punkte, rationale Parametrisierung, elliptische Kurven]
+fragen: ['Was hat eine Kurve mit einer Gleichung zu tun?', 'Wie oft schneiden sich zwei Kurven?', 'Was ist eine elliptische Kurve?', 'Wie findet man alle pythagoreischen Tripel?']
+werkzeuge: [elliptische-kurve, funktionen]
+experimente:
+  - { titel: 'Punkte addieren', werte: { a: -2, b: 2, x1: -1, x2: 0 }, auftrag: 'Die Gerade durch zwei Kurvenpunkte trifft die Kurve noch einmal. Was macht man mit diesem dritten Punkt?', beobachtung: 'Man spiegelt ihn an der x-Achse. Das Ergebnis heißt Summe der beiden Punkte. Diese Addition ist kommutativ und assoziativ, die Kurvenpunkte bilden mit einem Punkt im Unendlichen eine Gruppe.' }
+  - { titel: 'Ein Knoten', werte: { a: -3, b: 2, x1: -1, x2: 0 }, auftrag: 'Sieh dir die Kurve bei $x = 1$ an. Was ist dort besonders?', beobachtung: 'Sie kreuzt sich selbst. Es ist $x^3 - 3x + 2 = (x - 1)^2 (x + 2)$, die doppelte Nullstelle erzeugt den Knoten. Dort gibt es zwei Tangenten, der Punkt ist singulär. Eine elliptische Kurve ist das nicht.' }
+  - { titel: 'Den Kreis mit Brüchen durchlaufen', werkzeug: funktionen, werte: { modus: parameter, kurve: '(1-t^2)/(1+t^2); 2t/(1+t^2)', tmax: 20 }, auftrag: 'Hier kommen nur Brüche aus Polynomen vor, kein Sinus. Welche Figur entsteht für $t \ge 0$?', beobachtung: 'Der obere Halbkreis. Er beginnt bei $(1, 0)$ und nähert sich $(-1, 0)$, ohne ihn zu erreichen. Für rationales $t$ sind beide Koordinaten rational.' }
+ebenen:
+  einfach: |
+    Eine Gleichung kann man **zeichnen**. Markiere alle Punkte, für die $x \cdot x + y \cdot y = 1$ stimmt, und es entsteht ein Kreis. Andere Gleichungen ergeben Schleifen, Eier oder Herzen.
+    Die algebraische Geometrie übersetzt in beide Richtungen: Fragen über Formen werden zu Rechnungen, und Rechnungen bekommen ein Bild. Das ist auch praktisch. Wenn dein Browser eine sichere Verbindung aufbaut, rechnet er oft mit Punkten auf einer solchen Kurve.
+  schule: |
+    Geraden, Parabeln und Kreise sind Lösungsmengen von Gleichungen in $x$ und $y$. Schnittpunkte zweier Kurven sind gemeinsame Lösungen beider Gleichungen.
+    Wie viele kann es geben? Eine Gerade und eine Parabel schneiden sich höchstens zweimal. Zwei verschiedene Ellipsen schneiden sich höchstens viermal. Allgemein gilt: Haben die Gleichungen die Grade $m$ und $n$ und keinen gemeinsamen Faktor, gibt es höchstens $m \cdot n$ Schnittpunkte.
+    Zieht man durch den Kreispunkt $(-1, 0)$ alle Geraden mit rationaler Steigung, treffen sie den Kreis in allen übrigen Punkten mit rationalen Koordinaten. So findet man $\left(\frac{3}{5}, \frac{4}{5}\right)$ und damit $3^2 + 4^2 = 5^2$.
+  fortgeschritten: |
+    Einer Menge $S$ von Polynomen ordnet man ihre gemeinsame Nullstellenmenge $V(S)$ zu, eine **Varietät**. Umgekehrt gehört zu einer Punktmenge das Ideal aller Polynome, die auf ihr verschwinden.
+    Damit das Zählen von Schnittpunkten exakt aufgeht, braucht man drei Dinge: komplexe Koordinaten, Punkte im Unendlichen und Vielfachheiten. Eine Tangente zählt doppelt. Parallele Geraden treffen sich im Unendlichen. Dann gibt es genau $m \cdot n$ Schnittpunkte (Satz von Bézout).
+    Eine Kurve $f(x, y) = 0$ ist in einem Punkt **singulär**, wenn dort beide partiellen Ableitungen 0 sind. Bei $y^2 = x^3 + ax + b$ passiert das genau dann, wenn $4a^3 + 27b^2 = 0$ ist. Ist die Zahl ungleich 0, heißt die Kurve **elliptisch**.
+  universitaet: |
+    Sei $K$ ein Körper. Für $S \subset K[x_1, \dots, x_n]$ sei $V(S) = \{a \in K^n : f(a) = 0 \; \forall f \in S\}$. Diese Mengen sind die abgeschlossenen Mengen der **Zariski-Topologie**. Sie ist für unendliches $K$ und $n \ge 1$ nicht hausdorffsch: In $K^1$ sind genau die endlichen Mengen und $K$ selbst abgeschlossen.
+    **Hilbertscher Basissatz**: Jedes Ideal in $K[x_1, \dots, x_n]$ ist endlich erzeugt. Endlich viele Gleichungen genügen also immer.
+    **Hilbertscher Nullstellensatz** (zitiert): Ist $K$ algebraisch abgeschlossen, so gilt $I(V(J)) = \sqrt{J}$ für jedes Ideal $J$. Varietäten entsprechen damit umkehrbar eindeutig den Radikalidealen, irreduzible Varietäten den Primidealen, Punkte den maximalen Idealen. Über $\mathbb{R}$ ist das falsch: $J = (x^2 + 1)$ ist ein echtes Ideal mit $V(J) = \emptyset$.
+    **Satz von Bézout** (zitiert): Zwei projektive ebene Kurven ohne gemeinsame Komponente über einem algebraisch abgeschlossenen Körper haben, mit Vielfachheit gezählt, genau $m \cdot n$ Schnittpunkte.
+    Die moderne Sprache von Grothendieck ersetzt Varietäten durch **Schemata**. Ein affines Schema ist das Spektrum eines kommutativen Rings. So werden auch zahlentheoretische Ringe wie $\mathbb{Z}$ zu geometrischen Objekten. Der **Satz von Mordell** (zitiert) sagt, dass die rationalen Punkte einer über $\mathbb{Q}$ definierten elliptischen Kurve eine endlich erzeugte abelsche Gruppe bilden.
+formeln:
+  - { name: Verschwindungsmenge, latex: 'V(S) = \{a \in K^n : f(a) = 0 \text{ für alle } f \in S\}', aussage: 'Alle Punkte, die sämtliche Gleichungen zugleich erfüllen.', gilt: 'Für eine Menge $S$ von Polynomen über einem Körper $K$.' }
+  - { name: Hilbertscher Nullstellensatz, latex: 'I(V(J)) = \sqrt{J}', aussage: 'Verschwindet ein Polynom auf $V(J)$, liegt eine seiner Potenzen in $J$.', gilt: 'Für Ideale $J$ in $K[x_1, \dots, x_n]$, $K$ algebraisch abgeschlossen.' }
+  - { name: Satz von Bézout, latex: '\sum_{P \in C \cap D} I(P; C, D) = m \cdot n', aussage: 'Kurven der Grade $m$ und $n$ schneiden sich in $m \cdot n$ Punkten, mit Vielfachheit gezählt.', gilt: 'In der projektiven Ebene über einem algebraisch abgeschlossenen Körper, ohne gemeinsame Komponente.' }
+  - { name: Addition auf elliptischen Kurven, latex: 'x_3 = \lambda^2 - x_1 - x_2, \quad y_3 = \lambda (x_1 - x_3) - y_1, \quad \lambda = \frac{y_2 - y_1}{x_2 - x_1}', aussage: 'Gerade durch zwei Punkte legen, dritten Schnittpunkt spiegeln.', gilt: 'Auf $y^2 = x^3 + ax + b$ mit $4a^3 + 27b^2 \ne 0$ für $x_1 \ne x_2$.' }
+beispiele:
+  - titel: Schnittpunkte zählen
+    gegeben: 'der Kreis $x^2 + y^2 = 1$ und die Parabel $y = x^2 - 1$'
+    gesucht: 'alle Schnittpunkte mit Vielfachheit'
+    methode: 'Eine Variable eliminieren, Nullstellen mit Vielfachheit zählen'
+    warum: 'Die Parabelgleichung liefert $x^2$ direkt. Bézout sagt $2 \cdot 2 = 4$ voraus, damit lässt sich das Ergebnis prüfen.'
+    schritte:
+      - { text: 'Aus der Parabel $x^2 = y + 1$ einsetzen.', latex: 'y + 1 + y^2 = 1 \;\Rightarrow\; y(y + 1) = 0' }
+      - { text: 'Fall $y = 0$: zwei einfache Schnittpunkte.', latex: 'x^2 = 1 \;\Rightarrow\; (1, 0), \; (-1, 0)' }
+      - { text: 'Fall $y = -1$: $x^2 = 0$ ist eine doppelte Lösung.', latex: '(0, -1) \text{ mit Vielfachheit } 2' }
+    ergebnis: 'Drei verschiedene Punkte, mit Vielfachheit $1 + 1 + 2 = 4 = 2 \cdot 2$. In $(0, -1)$ berühren sich die Kurven, sie haben dort dieselbe Tangente $y = -1$.'
+beweise:
+  - id: rationale-punkte-kreis
+    titel: Alle rationalen Punkte des Kreises
+    satz: 'Durch $t \mapsto \left(\frac{1 - t^2}{1 + t^2}, \frac{2t}{1 + t^2}\right)$ wird $\mathbb{Q}$ bijektiv auf die rationalen Punkte des Kreises $x^2 + y^2 = 1$ ohne $(-1, 0)$ abgebildet.'
+    voraussetzungen: ['Rationaler Punkt bedeutet: Beide Koordinaten liegen in $\mathbb{Q}$.', '$t$ ist rational, also ist $1 + t^2 \ne 0$.']
+    idee: 'Geraden durch $(-1, 0)$ mit Steigung $t$ treffen den Kreis in genau einem weiteren Punkt.'
+    schritte:
+      - { aussage: 'Setze die Gerade $y = t(x + 1)$ in die Kreisgleichung ein und klammere aus.', latex: 'x^2 - 1 + t^2 (x + 1)^2 = (x + 1) \left[(x - 1) + t^2 (x + 1)\right] = 0', grund: Dritte binomische Formel, warum: 'Der Punkt $(-1, 0)$ liegt auf Gerade und Kreis, daher lässt sich $x + 1$ ausklammern.' }
+      - { aussage: 'Der zweite Schnittpunkt hat rationale Koordinaten.', latex: 'x = \frac{1 - t^2}{1 + t^2}, \qquad y = t(x + 1) = \frac{2t}{1 + t^2}', grund: 'Lineare Gleichung $(1 + t^2) x = 1 - t^2$', warum: 'Es ist $1 + t^2 > 0$. $\mathbb{Q}$ ist unter den Grundrechenarten abgeschlossen.' }
+      - { aussage: 'Der Punkt ist nie $(-1, 0)$.', latex: 'x + 1 = \frac{2}{1 + t^2} \ne 0', grund: Einsetzen, warum: 'Der Zähler ist 2, also nicht 0.' }
+      - { aussage: 'Umgekehrt sei $(x, y)$ ein rationaler Kreispunkt mit $x \ne -1$. Seine Steigung zu $(-1, 0)$ ist rational.', latex: 't = \frac{y}{x + 1} \in \mathbb{Q}', grund: Steigung einer Geraden durch zwei Punkte, warum: 'Man darf teilen, weil $x \ne -1$ ist. Dieser Punkt ist nach Schritt 2 das Bild von $t$.' }
+      - { aussage: 'Verschiedene $t$ liefern verschiedene Punkte.', latex: 't = \frac{y}{x + 1}', grund: 'Rückrechnung aus Schritt 4', warum: 'Aus dem Punkt lässt sich $t$ eindeutig zurückgewinnen.' }
+    schluss: 'Mit $t = \frac{q}{p}$ und ganzen Zahlen $p > q > 0$ erhält man die pythagoreischen Tripel $(p^2 - q^2, \; 2pq, \; p^2 + q^2)$. Jedes andere pythagoreische Tripel ist zu einem von ihnen proportional.'
+  - id: zariski-abgeschlossen
+    titel: Verschwindungsmengen bilden eine Topologie
+    satz: 'Die Mengen $V(S) \subset K^n$ erfüllen die Regeln für abgeschlossene Mengen: $\emptyset$ und $K^n$ gehören dazu, ebenso beliebige Durchschnitte und endliche Vereinigungen.'
+    voraussetzungen: ['$K$ ist ein Körper.', '$S$ ist eine beliebige Menge von Polynomen in $K[x_1, \dots, x_n]$.']
+    idee: 'Durchschnitt heißt mehr Gleichungen, Vereinigung heißt Produkte bilden.'
+    schritte:
+      - { aussage: 'Leere Menge und ganzer Raum sind dabei.', latex: 'V(\{1\}) = \emptyset, \qquad V(\{0\}) = K^n', grund: Definition, warum: 'Das konstante Polynom 1 hat keine Nullstelle, das Nullpolynom verschwindet überall.' }
+      - { aussage: 'Durchschnitte entstehen durch Zusammenlegen der Gleichungen.', latex: '\bigcap_j V(S_j) = V\left(\bigcup_j S_j\right)', grund: Definition, warum: 'Ein Punkt liegt genau dann links, wenn er alle Gleichungen aus allen $S_j$ erfüllt.' }
+      - { aussage: 'Für zwei Mengen $S, T$ sei $P = \{f \cdot g : f \in S, \, g \in T\}$. Dann gilt $V(S) \cup V(T) \subset V(P)$.', grund: 'Ein Produkt mit einem Faktor 0 ist 0', warum: 'Liegt $a$ in $V(S)$, ist $f(a) = 0$ für jedes $f \in S$. Für $V(T)$ geht es genauso.' }
+      - { aussage: 'Umgekehrt: Liegt $a$ weder in $V(S)$ noch in $V(T)$, so liegt $a$ nicht in $V(P)$.', latex: 'f(a) \ne 0, \; g(a) \ne 0 \;\Rightarrow\; (f \cdot g)(a) = f(a) \, g(a) \ne 0', grund: Nullteilerfreiheit eines Körpers, warum: 'Es gibt dann $f \in S$ und $g \in T$, die in $a$ nicht verschwinden.' }
+    schluss: 'Also ist $V(S) \cup V(T) = V(P)$. Für endlich viele Mengen folgt die Aussage durch Induktion.'
+fehler:
+  - { falsch: 'Eine elliptische Kurve ist eine Ellipse.', richtig: 'Ellipsen haben Gleichungen vom Grad 2, elliptische Kurven vom Grad 3. Der Name kommt von Integralen, mit denen man die Bogenlänge von Ellipsen berechnet.' }
+  - { falsch: 'Zwei Kurven vom Grad 2 haben immer vier sichtbare Schnittpunkte.', richtig: 'Einige können komplex sein, im Unendlichen liegen oder zusammenfallen. Im Reellen sind es höchstens vier, wenn es keine gemeinsame Komponente gibt.' }
+  - { falsch: 'Jede Kurve lässt sich mit Brüchen aus Polynomen parametrisieren.', richtig: 'Beim Kreis geht es, bei elliptischen Kurven nicht.' }
+aufgaben:
+  - { art: zahl, grad: 1, aufgabe: 'Eine Kurve vom Grad 3 und eine vom Grad 4 haben keine gemeinsame Komponente. Wie viele Schnittpunkte haben sie in der komplexen projektiven Ebene, mit Vielfachheit gezählt?', ergebnis: '3*4', hinweise: ['Benutze den Satz von Bézout.', 'Die Grade werden multipliziert.'], loesung: [{ text: 'Satz von Bézout.', latex: '3 \cdot 4 = 12' }], irrtum: '7 ist die Summe der Grade. Sie ist der Grad der vereinigten Kurve.' }
+  - art: wahl
+    grad: 1
+    aufgabe: 'Welche Menge ist $V(xy) \subset \mathbb{R}^2$?'
+    hinweise: ['Wann ist ein Produkt gleich 0?', 'Mindestens ein Faktor muss 0 sein.']
+    antworten: [{ t: 'die Vereinigung beider Koordinatenachsen', richtig: true, weil: '$xy = 0$ gilt genau dann, wenn $x = 0$ oder $y = 0$ ist.' }, { t: 'nur der Nullpunkt', weil: 'Das wäre $V(x, y)$, dort müssen beide Koordinaten 0 sein.' }, { t: 'eine Hyperbel', weil: 'Das wäre zum Beispiel $V(xy - 1)$.' }]
+    loesung: [{ text: 'Produkte gehören zu Vereinigungen.', latex: 'V(xy) = V(x) \cup V(y)' }]
+  - art: schritte
+    grad: 2
+    aufgabe: 'Setze $t = \frac{1}{2}$ in die Parametrisierung des Kreises ein.'
+    hinweise: ['Es ist $1 + t^2 = \frac{5}{4}$.', 'Benutze $x = \frac{1 - t^2}{1 + t^2}$ und $y = \frac{2t}{1 + t^2}$.']
+    teile: [{ frage: 'Wie groß ist $x$?', ergebnis: '(1-(1/2)^2)/(1+(1/2)^2)' }, { frage: 'Wie groß ist $y$?', ergebnis: '(2*1/2)/(1+(1/2)^2)' }]
+    loesung: [{ text: 'Einsetzen.', latex: 'x = \frac{3/4}{5/4} = \frac{3}{5}, \qquad y = \frac{1}{5/4} = \frac{4}{5}' }, { text: 'Das ist das Tripel 3, 4, 5.', latex: '3^2 + 4^2 = 5^2' }]
+  - art: schritte
+    grad: 3
+    aufgabe: 'Auf der Kurve $y^2 = x^3 + 1$ liegen $P = (0, 1)$ und $Q = (2, 3)$. Berechne $P + Q$.'
+    hinweise: ['Bestimme zuerst die Steigung der Geraden durch $P$ und $Q$.', 'Es ist $x_3 = \lambda^2 - x_1 - x_2$ und $y_3 = \lambda(x_1 - x_3) - y_1$.']
+    teile: [{ frage: 'Wie groß ist die Steigung $\lambda$?', ergebnis: '(3-1)/(2-0)' }, { frage: 'Wie groß ist $x_3$?', ergebnis: '1^2-0-2' }, { frage: 'Wie groß ist $y_3$?', ergebnis: '1*(0-(-1))-1' }]
+    loesung: [{ text: 'Steigung.', latex: '\lambda = \frac{3 - 1}{2 - 0} = 1' }, { text: 'Koordinaten der Summe.', latex: 'x_3 = 1 - 0 - 2 = -1, \qquad y_3 = 1 \cdot (0 + 1) - 1 = 0' }, { text: 'Probe: $(-1)^3 + 1 = 0 = 0^2$. Der Punkt liegt auf der Kurve.' }]
+  - { art: zahl, grad: 2, aufgabe: 'Berechne $4a^3 + 27b^2$ für die Kurve $y^2 = x^3 - x + 1$ und prüfe damit, ob sie glatt ist.', ergebnis: '4*(-1)^3+27*1^2', hinweise: ['Lies $a = -1$ und $b = 1$ ab.', 'Achte auf das Vorzeichen von $a^3$.'], loesung: [{ text: 'Einsetzen.', latex: '4 \cdot (-1) + 27 \cdot 1 = 23 \ne 0' }, { text: 'Die Kurve hat keinen singulären Punkt, sie ist elliptisch.' }], irrtum: '31 entsteht, wenn man $(-1)^3 = 1$ rechnet.' }
+  - { art: ordnen, grad: 2, aufgabe: 'Ordne die Bestimmung aller rationalen Punkte des Einheitskreises.', teile: ['Lege durch $(-1, 0)$ die Gerade mit Steigung $t$.', 'Setze sie in die Kreisgleichung ein.', 'Klammere den Faktor $x + 1$ aus.', 'Löse die verbleibende lineare Gleichung nach $x$.', 'Gewinne umgekehrt $t = \frac{y}{x+1}$ aus jedem rationalen Punkt.'], hinweise: ['Am Anfang steht die Gerade.', 'Die Umkehrung kommt zuletzt.'], loesung: [{ text: 'Gerade, Einsetzen, Ausklammern, Lösen, Umkehrung.' }] }
+verbindungen: [{ zu: ringe-koerper, warum: 'Ideale in Polynomringen sind die algebraische Seite der Varietäten.' }, { zu: pythagoras, warum: 'Rationale Kreispunkte liefern alle pythagoreischen Tripel.' }, { zu: zahlentheorie, warum: 'Elliptische Kurven über endlichen Körpern dienen der Verschlüsselung.' }, { zu: gruppen, warum: 'Die Punkte einer elliptischen Kurve bilden eine abelsche Gruppe.' }]
+quellen:
+  - { titel: 'Wikipedia: Algebraische Geometrie', url: 'https://de.wikipedia.org/wiki/Algebraische_Geometrie' }
+  - { titel: 'Wikipedia: Elliptische Kurve', url: 'https://de.wikipedia.org/wiki/Elliptische_Kurve' }

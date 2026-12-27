@@ -1,0 +1,90 @@
+- id: stufe-1
+  titel: Grundschule
+  stufe: 1
+  art: stufe
+  ziel: 'Du rechnest sicher mit allen vier Grundrechenarten und erkennst Formen, Größen und einfache Diagramme.'
+  themen: [zahlen-bis-20, formen, plus-und-minus, stellenwerte, einmaleins, uhr-und-geld, groessen, koerper, daten-diagramme, schriftlich-rechnen, erste-brueche]
+- id: stufe-2
+  titel: Sekundarstufe I
+  stufe: 2
+  art: stufe
+  ziel: 'Du rechnest mit Brüchen, Prozenten und Variablen, löst Gleichungen, liest Graphen und begründest Sätze der Geometrie.'
+  themen: [ganze-zahlen, teilbarkeit-primzahlen, bruchrechnung, dezimalzahlen, winkel-dreiecke, vierecke-flaechen, proportionalitaet, prozent-zins, kennwerte, terme, lineare-gleichungen, lineare-funktionen, gleichungssysteme, wahrscheinlichkeit, binomische-formeln, potenzen-wurzeln, kreis, aehnlichkeit, pythagoras, quadratische-gleichungen, quadratische-funktionen, koerperberechnung, trigonometrie, potenz-exponential]
+- id: stufe-3
+  titel: Oberstufe
+  stufe: 3
+  art: stufe
+  ziel: 'Du leitest ab, integrierst, rechnest mit Vektoren und beurteilst Zufallsergebnisse mit einem Test.'
+  themen: [folgen-grenzwerte, fibonacci-goldener-schnitt, ableitung, kurvendiskussion, exponential-logarithmus, winkelfunktionen, integral, rotationsvolumen, vektoren, skalar-kreuzprodukt, geraden-ebenen, matrizen, kombinatorik, binomialverteilung, normalverteilung, hypothesentest]
+- id: stufe-4
+  titel: Universität
+  stufe: 4
+  art: stufe
+  ziel: 'Du arbeitest mit Definition, Satz und Beweis und kennst die Grundlagen von Analysis, linearer Algebra, Algebra, Stochastik, Numerik und diskreter Mathematik.'
+  themen: [logik, mengen-relationen, reelle-zahlen-induktion, komplexe-zahlen, konvergenz, stetigkeit, mittelwertsaetze, taylor, vektorraeume, lineare-abbildungen, determinanten, eigenwerte, spektralsatz, jordan-normalform, dualraum-tensoren, mehrdimensionale-ableitung, mehrfachintegrale, integralsaetze, metrische-raeume, kompaktheit-zusammenhang, differentialgleichungen, dgl-systeme, zahlentheorie, gruppen, homomorphismen, ringe-koerper, graphentheorie, rekursion-komplexitaet, wahrscheinlichkeitsraeume, grenzwertsaetze, schaetztheorie, regression-korrelation, bayes-statistik, fehleranalyse, nullstellenverfahren, interpolation, numerische-integration, numerische-lineare-algebra]
+- id: stufe-5
+  titel: Fortgeschrittene Universität
+  stufe: 5
+  art: stufe
+  ziel: 'Du kennst die Kernideen und zentralen Sätze wichtiger Master-Gebiete und weißt, welche Fragen dort noch offen sind.'
+  themen: [masstheorie, komplexe-analysis, fourier-laplace, funktionalanalysis, partielle-dgl, variationsrechnung, optimierung, spieltheorie, informationstheorie, masstheoretische-stochastik, stochastische-prozesse, fraktale, differentialgeometrie, riemannsche-geometrie, algebraische-topologie, algebraische-geometrie, analytische-zahlentheorie, mathematische-physik]
+- id: vom-bruch-zum-koerper
+  titel: Vom Bruch zum Körper
+  stufe: 1
+  art: thema
+  ziel: 'Du kannst erklären, warum Brüche, reelle und komplexe Zahlen denselben Rechenregeln folgen und was ein Körper in der Algebra ist.'
+  themen: [erste-brueche, bruchrechnung, dezimalzahlen, potenzen-wurzeln, reelle-zahlen-induktion, komplexe-zahlen, gruppen, homomorphismen, ringe-koerper, algebraische-geometrie]
+- id: von-der-steigung-zur-differentialgeometrie
+  titel: Von der Steigung zur Differentialgeometrie
+  stufe: 2
+  art: thema
+  ziel: 'Du kannst Steigung und Krümmung bei Geraden, Kurven und Flächen berechnen und deuten.'
+  themen: [lineare-funktionen, quadratische-funktionen, ableitung, kurvendiskussion, mittelwertsaetze, mehrdimensionale-ableitung, differentialgeometrie, riemannsche-geometrie]
+- id: vom-wuerfel-zum-grenzwertsatz
+  titel: Vom Würfel zum Grenzwertsatz
+  stufe: 2
+  art: thema
+  ziel: 'Du kannst begründen, warum Mittelwerte vieler unabhängiger Versuche sich stabilisieren und warum so oft eine Glockenkurve entsteht.'
+  themen: [wahrscheinlichkeit, kennwerte, kombinatorik, binomialverteilung, normalverteilung, wahrscheinlichkeitsraeume, grenzwertsaetze, masstheoretische-stochastik, stochastische-prozesse]
+- id: vom-dreieck-zur-riemannschen-geometrie
+  titel: Vom Dreieck zur Riemannschen Geometrie
+  stufe: 1
+  art: thema
+  ziel: 'Du kannst erklären, wann die Winkelsumme im Dreieck 180° beträgt und wie sie auf gekrümmten Flächen abweicht.'
+  themen: [formen, winkel-dreiecke, kreis, aehnlichkeit, pythagoras, trigonometrie, vektoren, skalar-kreuzprodukt, differentialgeometrie, riemannsche-geometrie]
+- id: vom-zaehlen-zu-den-primzahlen
+  titel: Vom Zählen zu den Primzahlen
+  stufe: 1
+  art: thema
+  ziel: 'Du kannst Zahlen in Primfaktoren zerlegen, mit Resten rechnen und sagen, was über die Verteilung der Primzahlen bewiesen und was offen ist.'
+  themen: [zahlen-bis-20, stellenwerte, einmaleins, teilbarkeit-primzahlen, zahlentheorie, konvergenz, komplexe-analysis, analytische-zahlentheorie]
+- id: vom-gleichungssystem-zum-eigenwert
+  titel: Vom Gleichungssystem zum Eigenwert
+  stufe: 2
+  art: thema
+  ziel: 'Du kannst lineare Gleichungssysteme lösen, Matrizen als Abbildungen lesen und ihre Eigenwerte bestimmen.'
+  themen: [lineare-gleichungen, gleichungssysteme, vektoren, matrizen, vektorraeume, lineare-abbildungen, determinanten, eigenwerte, spektralsatz, numerische-lineare-algebra]
+- id: von-der-schwingung-zu-fourier
+  titel: Von der Schwingung zu Fourier
+  stufe: 2
+  art: thema
+  ziel: 'Du kannst Schwingungen mit Sinus und Kosinus beschreiben, Signale in Frequenzen zerlegen und damit Wärme- und Wellengleichung lösen.'
+  themen: [trigonometrie, winkelfunktionen, integral, komplexe-zahlen, differentialgleichungen, fourier-laplace, partielle-dgl, mathematische-physik]
+- id: von-der-logik-zu-algorithmen
+  titel: Von der Logik zu Algorithmen
+  stufe: 4
+  art: thema
+  ziel: 'Du kannst Aussagen formal prüfen, Algorithmen auf Graphen ausführen und ihren Aufwand abschätzen.'
+  themen: [logik, mengen-relationen, reelle-zahlen-induktion, rekursion-komplexitaet, graphentheorie, zahlentheorie, informationstheorie, spieltheorie]
+- id: vom-rechteck-zum-lebesgue-integral
+  titel: Vom Rechteck zum Lebesgue-Integral
+  stufe: 2
+  art: thema
+  ziel: 'Du kannst Flächen und Volumen berechnen und erklären, warum es neben dem Integral der Schule ein allgemeineres gibt.'
+  themen: [vierecke-flaechen, koerperberechnung, folgen-grenzwerte, integral, rotationsvolumen, numerische-integration, mehrfachintegrale, integralsaetze, masstheorie, funktionalanalysis]
+- id: von-der-parabel-zur-optimierung
+  titel: Von der Parabel zur Optimierung
+  stufe: 2
+  art: thema
+  ziel: 'Du kannst beste Werte finden: am Scheitel einer Parabel, mit Ableitungen, schrittweise am Computer und sogar unter Kurven.'
+  themen: [quadratische-funktionen, ableitung, kurvendiskussion, mehrdimensionale-ableitung, nullstellenverfahren, regression-korrelation, optimierung, variationsrechnung]

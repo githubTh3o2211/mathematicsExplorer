@@ -1,0 +1,100 @@
+id: partielle-dgl
+titel: Partielle Differentialgleichungen
+fach: vertiefung
+stufe: 5
+grad: 2
+teaser: Drei Gleichungen beschreiben, wie Wärme zerfließt, wie eine Saite schwingt und welche Form eine Seifenhaut fast annimmt.
+umfasst: [Wärmeleitungsgleichung, Wellengleichung, Laplace-Gleichung, harmonische Funktionen, Randbedingungen, Trennung der Variablen, Formel von d'Alembert, Maximumprinzip, elliptisch parabolisch hyperbolisch]
+fragen: ['Was ist eine partielle Differentialgleichung?', 'Wie breitet sich Wärme aus?', 'Warum behält eine Welle ihre Form und Wärme nicht?', 'Was sind Randbedingungen?']
+werkzeuge: [waerme, flaeche3d]
+experimente:
+  - { titel: 'Eine heiße Stelle', werte: { gleichung: waerme, anfang: spitze, k: 1 }, auftrag: 'Lass die Zeit laufen. Was passiert mit der Spitze, und wo ändert sich am meisten?', beobachtung: 'Die Spitze wird sofort rund, niedriger und breiter. Am schnellsten ändert sich die Temperatur dort, wo die Kurve am stärksten gekrümmt ist. Genau das sagt $u_t = k \, u_{xx}$.' }
+  - { titel: 'Dieselbe Form als Welle', werte: { gleichung: welle, anfang: spitze, k: 1 }, auftrag: 'Gleicher Anfang, andere Gleichung. Verschwindet die Spitze?', beobachtung: 'Nein. Sie teilt sich in zwei halb so hohe Anteile, die nach links und rechts laufen. Der Knick bleibt erhalten, nichts wird geglättet.' }
+  - { titel: 'Gleichgewicht ohne Gipfel', werkzeug: flaeche3d, werte: { f: 'x^2-y^2', x0: 0, y0: 0, tangential: true, hoehenlinien: true }, auftrag: 'Diese Fläche löst die Laplace-Gleichung. Hat sie irgendwo einen Gipfel oder eine Mulde?', beobachtung: 'Nein. Die Krümmung nach oben in x-Richtung und nach unten in y-Richtung heben sich auf. Im Nullpunkt liegt ein Sattel. Größte und kleinste Werte gibt es nur am Rand.' }
+ebenen:
+  einfach: |
+    Du stellst einen Löffel in heißen Tee. Der Griff wird langsam warm. Die Temperatur hängt von **zwei** Dingen ab: von der Stelle am Löffel und von der Zeit.
+    Die Regel dahinter ist einfach: Jede Stelle gleicht sich ihren Nachbarn an. Ist sie kälter als der Durchschnitt der Nachbarn, wird sie wärmer. Ist sie wärmer, kühlt sie ab. Eine **partielle Differentialgleichung** schreibt eine solche Nachbarschaftsregel als Formel auf. Aus ihr folgt der ganze Verlauf.
+  schule: |
+    Bei Funktionen mit mehreren Variablen, etwa $u(x, t)$, kann man nach jeder Variablen einzeln ableiten und die anderen festhalten. $u_t$ ist die Änderung mit der Zeit an einer festen Stelle, $u_{xx}$ die Krümmung in x-Richtung zu einer festen Zeit.
+    - **Wärme**: $u_t = k \, u_{xx}$. Wo die Temperaturkurve nach oben gekrümmt ist, steigt die Temperatur.
+    - **Welle**: $u_{tt} = c^2 \, u_{xx}$. Die Krümmung bestimmt die Beschleunigung.
+    - **Gleichgewicht**: $u_{xx} + u_{yy} = 0$. Nichts ändert sich mehr mit der Zeit.
+    Eine Probe: $u(x, t) = e^{-t} \sin x$ erfüllt die Wärmeleitungsgleichung mit $k = 1$, denn beide Seiten sind $-e^{-t} \sin x$.
+  fortgeschritten: |
+    Eine Gleichung allein hat viele Lösungen. Eindeutig wird das Problem durch **Anfangswerte** (Zustand zur Zeit 0) und **Randwerte** (zum Beispiel feste Temperatur an den Enden).
+    Auf einem Stab der Länge $\pi$ mit Randwert 0 führt der Ansatz $u(x, t) = X(x) \, T(t)$ auf die Lösungen $e^{-k n^2 t} \sin(nx)$. Jede Anfangsverteilung zerlegt man mit einer [Fourier-Reihe](thema:fourier-laplace) in solche Sinuswellen. Feine Strukturen, also große $n$, klingen viel schneller ab. Das erklärt die Glättung.
+    Bei der Wellengleichung auf der ganzen Geraden liefert die Formel von d'Alembert die Lösung direkt. Eine Störung breitet sich höchstens mit der Geschwindigkeit $c$ aus. Bei der Wärmeleitungsgleichung wirkt sie dagegen sofort überall, wenn auch winzig klein.
+  universitaet: |
+    Eine lineare Gleichung zweiter Ordnung in zwei Variablen hat den Hauptteil $A u_{xx} + 2B u_{xy} + C u_{yy}$. Sie heißt **elliptisch**, **parabolisch** oder **hyperbolisch**, je nachdem ob $B^2 - AC$ negativ, null oder positiv ist. Ein Problem heißt nach Hadamard **korrekt gestellt**, wenn eine Lösung existiert, eindeutig ist und stetig von den Daten abhängt.
+    **Maximumprinzip** (zitiert): Sei $\Omega \subset \mathbb{R}^n$ offen und beschränkt, $u \in C^2(\Omega) \cap C(\overline{\Omega})$ harmonisch, also $\Delta u = 0$. Dann nimmt $u$ Maximum und Minimum auf $\partial \Omega$ an. Daraus folgt die Eindeutigkeit für das Dirichlet-Problem.
+    Auf $\mathbb{R}^n$ löst die Faltung mit dem Wärmeleitungskern $\Phi(x, t) = (4\pi k t)^{-n/2} e^{-|x|^2/(4kt)}$ das Anfangswertproblem für beschränkte stetige Anfangswerte. Die Lösung ist für $t > 0$ unendlich oft differenzierbar.
+    Das Gegenbeispiel von Hadamard zeigt, dass Anfangswertaufgaben für die Laplace-Gleichung nicht korrekt gestellt sind: $u_n(x, y) = \frac{1}{n^2} \sin(nx) \sinh(ny)$ ist harmonisch, die Daten $u_n(x, 0) = 0$ und $\partial_y u_n(x, 0) = \frac{1}{n} \sin(nx)$ gehen gegen 0, die Lösungen für $y > 0$ werden aber beliebig groß.
+    Klassische Lösungen existieren oft nicht. Man sucht dann **schwache Lösungen** in Sobolev-Räumen, zum Beispiel mit dem Satz von Lax-Milgram.
+formeln:
+  - { name: Wärmeleitungsgleichung, latex: 'u_t = k \, \Delta u', aussage: 'Die zeitliche Änderung ist proportional zur Krümmung im Ort.', gilt: 'Für konstante Temperaturleitfähigkeit $k > 0$ ohne Wärmequellen.' }
+  - { name: Wellengleichung, latex: 'u_{tt} = c^2 \, \Delta u', aussage: 'Die Beschleunigung ist proportional zur Krümmung.', gilt: 'Für kleine Auslenkungen und konstante Ausbreitungsgeschwindigkeit $c > 0$.' }
+  - { name: Laplace-Gleichung, latex: '\Delta u = \sum_{i=1}^{n} \frac{\partial^2 u}{\partial x_i^2} = 0', aussage: 'Im Gleichgewicht ist jeder Wert der Mittelwert seiner Umgebung.', gilt: 'Lösungen aus $C^2$ heißen harmonische Funktionen.' }
+  - { name: Formel von d'Alembert, latex: 'u(x, t) = \frac{g(x + ct) + g(x - ct)}{2} + \frac{1}{2c} \int_{x - ct}^{x + ct} h(s) \, ds', aussage: 'Die Welle besteht aus einem Anteil nach links und einem nach rechts.', gilt: 'Auf ganz $\mathbb{R}$ mit $u(x,0) = g(x)$, $u_t(x,0) = h(x)$, $g \in C^2$, $h \in C^1$.' }
+beispiele:
+  - titel: Wärme in einem Stab
+    gegeben: '$u_t = u_{xx}$ auf $[0, \pi]$, $\; u(0, t) = u(\pi, t) = 0$, $\; u(x, 0) = 3 \sin x - \sin 2x$'
+    gesucht: 'die Temperatur $u(x, t)$ für $t > 0$'
+    methode: Trennung der Variablen
+    warum: 'Die Gleichung ist linear, und die Randwerte sind 0. Lösungen darf man daher addieren. Die Anfangswerte bestehen schon aus Sinuswellen, die zum Rand passen.'
+    schritte:
+      - { text: 'Ansatz für eine einzelne Welle einsetzen.', latex: 'u = T(t) \sin(nx) \;\Rightarrow\; T''(t) = -n^2 \, T(t)' }
+      - { text: 'Diese gewöhnliche Gleichung lösen.', latex: 'T(t) = T(0) \, e^{-n^2 t}' }
+      - { text: 'Für $n = 1$ und $n = 2$ zusammensetzen.', latex: 'u(x, t) = 3 e^{-t} \sin x - e^{-4t} \sin 2x' }
+    ergebnis: '$u(x,t) = 3e^{-t}\sin x - e^{-4t}\sin 2x$. Für $t = 0$ stimmen die Anfangswerte, am Rand steht 0. Für große $t$ geht alles gegen 0, der Stab nimmt die Temperatur der Enden an.'
+beweise:
+  - id: waerme-eindeutigkeit
+    titel: Die Wärmeleitungsgleichung hat höchstens eine Lösung
+    satz: 'Seien $u_1, u_2$ zwei Lösungen von $u_t = k \, u_{xx}$ auf $[0, L] \times [0, T]$ mit $k > 0$ und denselben Anfangs- und Randwerten. Dann ist $u_1 = u_2$.'
+    voraussetzungen: ['$u_1, u_2$ sind bis zum Rand zweimal stetig differenzierbar.', 'Beide haben dieselben Werte für $t = 0$ sowie an $x = 0$ und $x = L$.']
+    idee: 'Die Differenz hat eine „Energie“, die nicht wachsen kann und bei 0 startet.'
+    schritte:
+      - { aussage: 'Die Differenz $w = u_1 - u_2$ löst dieselbe Gleichung mit Anfangs- und Randwerten 0.', latex: 'w_t = k \, w_{xx}, \quad w(x, 0) = 0, \quad w(0, t) = w(L, t) = 0', grund: Linearität der Gleichung, warum: 'Ableitungen einer Differenz sind Differenzen der Ableitungen.' }
+      - { aussage: 'Definiere die Energie und leite nach der Zeit ab.', latex: 'E(t) = \frac{1}{2} \int_0^L w^2 \, dx, \qquad E''(t) = \int_0^L w \, w_t \, dx', grund: Ableiten unter dem Integral, warum: '$w$ und $w_t$ sind stetig auf einer kompakten Menge, daher darf man die Ableitung hineinziehen.' }
+      - { aussage: 'Die Gleichung einsetzen und partiell integrieren.', latex: 'E''(t) = k \int_0^L w \, w_{xx} \, dx = k \, \big[w \, w_x\big]_0^L - k \int_0^L w_x^2 \, dx', grund: 'Partielle Integration in $x$', warum: '$w$ ist in $x$ zweimal stetig differenzierbar.' }
+      - { aussage: 'Der Randterm verschwindet, die Energie wächst nicht.', latex: 'E''(t) = -k \int_0^L w_x^2 \, dx \le 0', grund: 'Randwerte von $w$ und $k > 0$', warum: 'An beiden Enden ist $w = 0$. Hier gehen die gleichen Randwerte ein.' }
+      - { aussage: 'Also ist $E(t) = 0$ für alle $t$.', latex: '0 \le E(t) \le E(0) = 0', grund: Monotonie und Anfangswerte, warum: '$E$ ist als Integral über ein Quadrat nie negativ.' }
+    schluss: 'Das Integral über die stetige Funktion $w^2 \ge 0$ ist nur dann 0, wenn $w$ überall 0 ist. Also gilt $u_1 = u_2$.'
+  - id: d-alembert
+    titel: Formel von d'Alembert
+    satz: 'Seien $g \in C^2(\mathbb{R})$, $h \in C^1(\mathbb{R})$ und $c > 0$. Das Problem $u_{tt} = c^2 u_{xx}$, $u(x, 0) = g(x)$, $u_t(x, 0) = h(x)$ hat genau eine Lösung $u \in C^2$, und sie ist durch die Formel von d''Alembert gegeben.'
+    voraussetzungen: ['Die Gleichung gilt auf der ganzen Geraden, es gibt keinen Rand.', '$u$ ist zweimal stetig differenzierbar.']
+    idee: 'In Koordinaten, die mit den Wellen mitlaufen, wird aus der Gleichung $v_{\xi\eta} = 0$.'
+    schritte:
+      - { aussage: 'Setze $\xi = x + ct$, $\eta = x - ct$ und $u(x, t) = v(\xi, \eta)$.', latex: 'u_{xx} = v_{\xi\xi} + 2v_{\xi\eta} + v_{\eta\eta}, \quad u_{tt} = c^2 (v_{\xi\xi} - 2v_{\xi\eta} + v_{\eta\eta})', grund: Kettenregel, warum: 'Die Koordinaten sind umkehrbar, weil $c \ne 0$ ist. Gemischte Ableitungen vertauschen nach dem Satz von Schwarz.' }
+      - { aussage: 'Die Wellengleichung wird sehr einfach.', latex: 'u_{tt} - c^2 u_{xx} = -4c^2 \, v_{\xi\eta} = 0', grund: 'Einsetzen aus Schritt 1', warum: 'Die Terme $v_{\xi\xi}$ und $v_{\eta\eta}$ heben sich weg.' }
+      - { aussage: 'Also zerfällt $v$ in zwei Funktionen einer Variablen.', latex: 'u(x, t) = F(x + ct) + G(x - ct)', grund: Zweimaliges Integrieren, warum: '$v_\xi$ hängt nicht von $\eta$ ab. Integration nach $\xi$ ergibt eine Funktion von $\xi$ plus eine Funktion von $\eta$.' }
+      - { aussage: 'Die Anfangswerte liefern zwei Gleichungen.', latex: 'F(x) + G(x) = g(x), \qquad F(x) - G(x) = \frac{1}{c} \int_0^x h(s) \, ds + K', grund: 'Einsetzen von $t = 0$ in $u$ und $u_t$', warum: 'Aus $u_t(x,0) = c(F''(x) - G''(x)) = h(x)$ folgt die zweite Gleichung durch Integrieren mit einer Konstanten $K$.' }
+      - { aussage: 'Nach $F$ und $G$ auflösen und an den Stellen $x + ct$ und $x - ct$ einsetzen.', latex: 'u = \frac{g(x+ct) + g(x-ct)}{2} + \frac{1}{2c} \left(\int_0^{x+ct} h \, ds - \int_0^{x-ct} h \, ds\right)', grund: Addition und Subtraktion der beiden Gleichungen, warum: 'Die Konstante $K$ tritt in $F$ mit Plus und in $G$ mit Minus auf und fällt weg.' }
+      - { aussage: 'Umgekehrt ist die Formel eine Lösung.', latex: 'u(x, 0) = g(x), \qquad u_t(x, 0) = \frac{c g''(x) - c g''(x)}{2} + \frac{c h(x) + c h(x)}{2c} = h(x)', grund: 'Hauptsatz der Differential- und Integralrechnung', warum: 'Die Formel hat die Gestalt $F(x+ct) + G(x-ct)$ mit $F, G \in C^2$ und erfüllt damit die Wellengleichung.' }
+    schluss: 'Die Schritte 1 bis 5 zeigen die Eindeutigkeit, Schritt 6 die Existenz.'
+fehler:
+  - { falsch: 'Eine partielle Differentialgleichung bestimmt ihre Lösung allein.', richtig: 'Schon $u_t = u_{xx}$ hat unendlich viele Lösungen. Erst passende Anfangs- und Randwerte machen die Lösung eindeutig.' }
+  - { falsch: 'Mehr Vorgaben am Rand schaden nicht.', richtig: 'Zu viele Vorgaben widersprechen sich meist. Bei der Laplace-Gleichung gibt man auf dem Rand den Wert oder die Normalenableitung vor, nicht beides unabhängig.' }
+  - { falsch: 'Die Wärmeleitungsgleichung kann man genauso gut rückwärts lösen.', richtig: 'Rückwärts werden feine Störungen mit $e^{k n^2 t}$ verstärkt. Kleinste Messfehler zerstören das Ergebnis, das Problem ist nicht korrekt gestellt.' }
+aufgaben:
+  - { art: formel, grad: 1, aufgabe: 'Berechne $\Delta u = u_{xx} + u_{yy}$ für $u(x, y) = x^3 y$.', ergebnis: '6x*y', hinweise: ['Beim Ableiten nach $x$ ist $y$ eine Konstante.', 'Zweimal nach $y$ abgeleitet ergibt $x^3 y$ den Wert 0.'], loesung: [{ text: 'Beide zweiten Ableitungen bilden.', latex: 'u_{xx} = 6xy, \quad u_{yy} = 0 \;\Rightarrow\; \Delta u = 6xy' }], irrtum: '$3x^2 y$ ist erst die erste Ableitung nach $x$.' }
+  - art: wahl
+    grad: 2
+    aufgabe: 'Von welchem Typ ist $u_{xx} + 4 u_{xy} + u_{yy} = 0$?'
+    hinweise: ['Vergleiche mit $A u_{xx} + 2B u_{xy} + C u_{yy}$.', 'Es ist $A = 1$, $B = 2$, $C = 1$. Welches Vorzeichen hat $B^2 - AC$?']
+    antworten: [{ t: hyperbolisch, richtig: true, weil: '$B^2 - AC = 4 - 1 = 3 > 0$. Die Gleichung verhält sich wie eine Wellengleichung.' }, { t: elliptisch, weil: 'Dafür müsste $B^2 - AC$ negativ sein.' }, { t: parabolisch, weil: 'Dafür müsste $B^2 - AC = 0$ sein.' }]
+    loesung: [{ text: 'Diskriminante des Hauptteils berechnen.', latex: 'B^2 - AC = 2^2 - 1 \cdot 1 = 3 > 0' }]
+    irrtum: 'Der Koeffizient von $u_{xy}$ ist $2B$, nicht $B$.'
+  - { art: zahl, grad: 2, aufgabe: 'Die Funktion $u(x, t) = e^{-\lambda t} \sin(3x)$ löst $u_t = 2 \, u_{xx}$. Wie groß ist $\lambda$?', ergebnis: '2*3^2', hinweise: ['Leite nach $t$ und zweimal nach $x$ ab.', 'Es ist $u_{xx} = -9u$ und $u_t = -\lambda u$.'], loesung: [{ text: 'Einsetzen.', latex: '-\lambda u = 2 \cdot (-9) u \;\Rightarrow\; \lambda = 18' }], irrtum: '6 entsteht, wenn man die innere Ableitung nur einmal berücksichtigt.' }
+  - art: schritte
+    grad: 2
+    aufgabe: 'Eine unendlich lange Saite startet in der Form $u(x, 0) = x^2$ in Ruhe, also $u_t(x, 0) = 0$. Es ist $c = 2$. Berechne $u(1, 1)$.'
+    hinweise: ['Wegen $h = 0$ bleibt nur der erste Teil der Formel von d''Alembert.', 'Die beiden Stellen sind $x + ct = 3$ und $x - ct = -1$.']
+    teile: [{ frage: 'Wie groß ist $g(x + ct)$?', ergebnis: '(1+2*1)^2' }, { frage: 'Wie groß ist $g(x - ct)$?', ergebnis: '(1-2*1)^2' }, { frage: 'Wie groß ist $u(1, 1)$?', ergebnis: '((1+2)^2+(1-2)^2)/2' }]
+    loesung: [{ text: 'Formel von d''Alembert mit $h = 0$.', latex: 'u(1, 1) = \frac{3^2 + (-1)^2}{2} = \frac{9 + 1}{2} = 5' }, { text: 'Probe mit $u = x^2 + 4t^2$: Es ist $u_{tt} = 8 = 4 \cdot 2 = c^2 u_{xx}$.' }]
+  - { art: ordnen, grad: 3, aufgabe: 'Ordne den Beweis der Eindeutigkeit für die Wärmeleitungsgleichung.', teile: ['Die Differenz $w$ zweier Lösungen hat Anfangs- und Randwerte 0.', 'Setze $E(t) = \frac{1}{2} \int_0^L w^2 \, dx$.', 'Ableiten und einsetzen ergibt $E''(t) = k \int_0^L w \, w_{xx} \, dx$.', 'Partielle Integration liefert $E''(t) = -k \int_0^L w_x^2 \, dx \le 0$.', 'Aus $0 \le E(t) \le E(0) = 0$ folgt $w = 0$.'], hinweise: ['Man beginnt mit der Differenz der beiden Lösungen.', 'Die Randwerte braucht man bei der partiellen Integration.'], loesung: [{ text: 'Differenz bilden, Energie definieren, ableiten, partiell integrieren, Vorzeichen auswerten.' }] }
+verbindungen: [{ zu: differentialgleichungen, warum: 'Die Trennung der Variablen führt auf gewöhnliche Differentialgleichungen.' }, { zu: fourier-laplace, warum: 'Mit Fourier-Reihen setzt man allgemeine Anfangswerte aus Sinuswellen zusammen.' }, { zu: mehrdimensionale-ableitung, warum: 'Partielle Ableitungen sind die Bausteine der Gleichungen.' }, { zu: mathematische-physik, warum: 'Fast alle Grundgleichungen der Physik sind partielle Differentialgleichungen.' }]
+quellen:
+  - { titel: 'Wikipedia: Partielle Differentialgleichung', url: 'https://de.wikipedia.org/wiki/Partielle_Differentialgleichung' }
+  - { titel: 'Wikipedia: Wärmeleitungsgleichung', url: 'https://de.wikipedia.org/wiki/W%C3%A4rmeleitungsgleichung' }
