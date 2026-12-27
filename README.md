@@ -110,4 +110,7 @@ Ein neues Thema ist eine YAML-Datei in `content/`, ein neues Werkzeug eine Datei
 
 ## Lizenz
 
-Für dieses Projekt ist noch keine Lizenz festgelegt. Bibliotheken und Schriften behalten ihre eigenen Bedingungen.
+- **Code:** [MIT](LICENSE)
+- **Texte:** [CC BY 4.0](LICENSE-CONTENT). Das sind alle Inhalte im Ordner `content/` und die Dokumentation.
+
+Bibliotheken und Schriften behalten ihre eigenen Bedingungen. Ihre Lizenztexte liegen nach `npm ci` in `node_modules`.

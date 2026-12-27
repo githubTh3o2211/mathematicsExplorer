@@ -55,4 +55,3 @@ Version 1.0.0 vom 27.12.2026. Alle geforderten Module sind gebaut und getestet. 
 - **Keine Konten und kein Abgleich zwischen Geräten.** Die Schnittstelle dafür ist vorbereitet, mehr nicht.
 - **Zeichnungen rechnen gerundet.** Was das im Einzelfall heißt, steht unter jedem Werkzeug.
 - **Nicht getestet:** Edge, Firefox, Safari, echte Handys, Vorleseprogramme, Docker und das Startskript unter Linux und macOS. Die Browsertests rechnen 3D ohne Grafikkarte, sie sagen nichts über die Geschwindigkeit.
-- **Keine Lizenz.** Sie muss vor einer Veröffentlichung noch gewählt werden.
